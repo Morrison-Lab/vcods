@@ -2,9 +2,12 @@
 #### A contour plot of $x_1^2 + x_2^2$
 
 Let $f(\vx) = x_1^2 + x_2^2$ for $\vx = \tp{(x_1, x_2)}$, as in @exm-level-curve.
-Its [contour plot](#def-contour-plot) at the values $1$, $4$ and $9$ draws three [level curves](#def-level-curve):
+Its [contour plot](#def-contour-plot) at the heights $1$, $4$ and $9$ draws three [level curves](#def-level-curve):
 the [circles](linear-algebra-vectors.qmd#def-circle) of radius $1$, $2$ and $3$ around $\vzero$.
-[The contour-line figure](algebra-exponentials.qmd#fig-contour-line) is this plot,
-with the [coordinates](linear-algebra-bases.qmd#def-coordinates) named $b$ and $c$.
+[The plot of the contour lines of $b^2 + c^2$ at heights $1$, $4$ and $9$](algebra-exponentials.qmd#fig-contour-line)
+is this contour plot,
+with $b$ in place of $x_1$ and $c$ in place of $x_2$;
+[the contour-line example](algebra-exponentials.qmd#exm-contour-line) checks two of its points.
+<!-- no-figure: the figure is fig-contour-line on the algebra-exponentials page, linked above, and drawing it again here would duplicate it -->
 
 :::
