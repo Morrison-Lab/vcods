@@ -1,0 +1,10 @@
+:::{#exm-contour-plot}
+#### A contour plot of $x_1^2 + x_2^2$
+
+Let $f(\vx) = x_1^2 + x_2^2$ for $\vx = \tp{(x_1, x_2)}$, as in @exm-level-curve.
+Its [contour plot](#def-contour-plot) at the values $1$, $4$ and $9$ draws three level curves:
+the circles of radius $1$, $2$ and $3$ around $\vzero$.
+[The contour-line figure](algebra-exponentials.qmd#fig-contour-line) is this plot,
+with the coordinates named $b$ and $c$.
+
+:::

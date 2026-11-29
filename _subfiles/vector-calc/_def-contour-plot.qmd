@@ -1,0 +1,12 @@
+:::{#def-contour-plot}
+#### Contour plot
+
+Let $f : \reals^2 \to \reals$,
+and let $c_1, \ldots, c_k$ be [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers).
+A **contour plot**
+[@wikipedia_contour_line]
+of $f$ at $c_1, \ldots, c_k$ draws the [level curves](#def-level-curve)
+$\levelsetof{c_1}{f}, \ldots, \levelsetof{c_k}{f}$ in one plane,
+each labeled by its value.
+
+:::
