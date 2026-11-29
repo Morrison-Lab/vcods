@@ -24,10 +24,6 @@ reticulate::py_require(py_packages)
 
 {{< include mds/_subfiles/_sec_optimization_gradient_descent_definition.qmd >}}
 
-# Moving in a descent direction {#sec-gd-descent-direction}
-
-{{< include mds/_subfiles/_sec_optimization_gradient_descent_descent_direction.qmd >}}
-
 # Following the gradient flow {#sec-gd-gradient-flow}
 
 {{< include mds/_subfiles/_sec_optimization_gradient_descent_flow.qmd >}}
