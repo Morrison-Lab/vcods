@@ -23,7 +23,7 @@
   &= 0,
   && \text{(} \tfrac{2}{3} \cdot \tfrac{1}{2} = \tfrac{1}{3} \text{)}
   \ea
-  $$
+  $$ {#eq-convex-at-hessian-cubic-average}
 
   where $f(0) = 0$.
   The [chord](algebra-convexity.qmd#def-chord) is lower:
@@ -40,7 +40,7 @@
   &< 0.
   && \text{(} \smallconst > 0 \text{)}
   \ea
-  $$
+  $$ {#eq-convex-at-hessian-cubic-chord}
 
   So the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) of @thm-convex-at-hessian is false:
   a positive semidefinite Hessian at a point does not make $f$ [convex at](#def-convex-at) that point.

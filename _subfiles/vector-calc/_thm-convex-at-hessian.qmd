@@ -5,7 +5,13 @@ Let $f : \reals^p \to \reals$ have first and [second partial derivatives](vector
 that are [continuous on](vector-calculus-hessian.qmd#def-continuous-on) $\reals^p$,
 and let $\vx_0 \in \reals^p$.
 If $f$ is [convex at](#def-convex-at) $\vx_0$,
-then the [Hessian](vector-calculus-hessian.qmd#def-hessian) $\matr{H}_f(\vx_0)$ is [positive semidefinite](linear-algebra-definite-matrices.qmd#def-positive-semidefinite).
+then the [Hessian](vector-calculus-hessian.qmd#def-hessian) $\matr{H}_f(\vx_0)$ is [positive semidefinite](linear-algebra-definite-matrices.qmd#def-positive-semidefinite):
+its [quadratic form](linear-algebra-special-matrices.qmd#def-quadratic-form) is nonnegative at every vector,
+
+$$
+\qform{\matr{H}_f(\vx_0)}{\vecf{v}} \ge 0
+\quad \text{for every } \vecf{v} \in \reals^p.
+$$ {#eq-convex-at-hessian}
 
 :::
 
@@ -14,14 +20,14 @@ then the [Hessian](vector-calculus-hessian.qmd#def-hessian) $\matr{H}_f(\vx_0)$ 
 Let $r > 0$ be a radius
 for which $f$ is [convex on](#def-convex-on) the [open ball](vector-calculus-hessian.qmd#def-ball) $B$ of radius $r$ around $\vx_0$,
 and fix $\vecf{v} \in \reals^p$ with $\vecf{v} \ne \vzero$.
-For $0 < h < r / \norm{\vecf{v}}$,
+For $h \in \paren{0, r / \norm{\vecf{v}}}$,
 the [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $\vx_0 + h \vecf{v}$ and $\vx_0 - h \vecf{v}$ are in $B$,
 and $\vx_0$ is their midpoint,
 so convexity on $B$ gives
 
 $$
 f(\vx_0) \le \tfrac{1}{2} f(\vx_0 + h \vecf{v}) + \tfrac{1}{2} f(\vx_0 - h \vecf{v}).
-$$
+$$ {#eq-convex-at-hessian-midpoint}
 
 The proof of @thm-convex-hessian-converse uses convexity only through this midpoint [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality),
 and only for $h$ near $0$.

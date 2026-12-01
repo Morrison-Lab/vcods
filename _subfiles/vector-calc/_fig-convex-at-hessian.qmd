@@ -13,7 +13,8 @@
 #| fig-height: 3.5
 #| fig-width: 6
 ch_x_ch <- seq(-1.2, 1.2, length.out = 241)
-ch_graph_ch <- tibble::tibble(x = ch_x_ch, f = ch_x_ch^3)
+ch_graph_ch <- tibble::tibble(x = ch_x_ch, f = ch_x_ch^3) |>
+  labelled::set_variable_labels(x = "x", f = "f(x)")
 ch_ends_ch <- c(-1, 0.5)
 ch_chord_ch <- tibble::tibble(x = ch_ends_ch, f = ch_ends_ch^3)
 ch_mid_x_ch <- c(0, 0)
@@ -29,7 +30,6 @@ ch_graph_ch |>
   ) +
   ggplot2::geom_point(data = ch_chord_ch, colour = "#D55E00", size = 2) +
   ggplot2::geom_point(data = ch_mid_ch, colour = ch_mid_cols_ch, size = 2) +
-  ggplot2::labs(x = "x", y = "f(x)") +
   ggplot2::theme_minimal()
 ```
 
