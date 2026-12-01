@@ -1,9 +1,9 @@
 :::{#exm-convex-at-hessian}
 #### Using the Hessian condition, and where it stops
 
-- For $f(\vx) = x_1^2 - x_2^2$, the [Hessian](vector-calculus.qmd#def-hessian) is $\matr{H}_f(\vx) = \diag(2, -2)$ at every $\vx$,
+- For $f(\vx) = x_1^2 - x_2^2$, the [Hessian](vector-calculus-hessian.qmd#def-hessian) is $\matr{H}_f(\vx) = \diag(2, -2)$ at every $\vx$,
   and $\vecf{v} = \tp{(0, 1)}$ gives $\tp{\vecf{v}}\, \matr{H}_f(\vx)\, \vecf{v} = -2 < 0$,
-  so $\matr{H}_f(\vx)$ is not [positive semidefinite](linear-algebra-special-matrices.qmd#def-positive-semidefinite).
+  so $\matr{H}_f(\vx)$ is not [positive semidefinite](linear-algebra-definite-matrices.qmd#def-positive-semidefinite).
   By @thm-convex-at-hessian, $f$ is not [convex at](#def-convex-at) any point.
 - For $f(x) = x^3$, the [second derivative](calculus-derivatives.qmd#def-second-derivative) $f''(0) = 0$ is nonnegative,
   so the conclusion of @thm-convex-at-hessian holds at $0$,
@@ -11,7 +11,7 @@
   Take any $r > 0$,
   and let $\smallconst = \tfrac{1}{2} r$.
   With $x = -\smallconst$, $y = \tfrac{1}{2} \smallconst$ and $t = \tfrac{1}{3}$,
-  both points are in the [open ball](vector-calculus.qmd#def-ball) of radius $r$ around $0$,
+  both points are in the [open ball](vector-calculus-hessian.qmd#def-ball) of radius $r$ around $0$,
   and their [weighted average](linear-algebra-vectors.qmd#def-weighted-average) is $0$:
 
   $$
@@ -26,7 +26,7 @@
   $$
 
   where $f(0) = 0$.
-  The [chord](algebra-sums.qmd#def-chord) is lower:
+  The [chord](algebra-convexity.qmd#def-chord) is lower:
 
   $$
   \ba

@@ -1,18 +1,18 @@
 :::{#thm-convex-at-hessian}
 #### A function convex at a point has a positive semidefinite Hessian there
 
-Let $f : \reals^p \to \reals$ have first and [second partial derivatives](vector-calculus.qmd#def-second-partial-derivative)
-that are [continuous on](vector-calculus.qmd#def-continuous-on) $\reals^p$,
+Let $f : \reals^p \to \reals$ have first and [second partial derivatives](vector-calculus-hessian.qmd#def-second-partial-derivative)
+that are [continuous on](vector-calculus-hessian.qmd#def-continuous-on) $\reals^p$,
 and let $\vx_0 \in \reals^p$.
 If $f$ is [convex at](#def-convex-at) $\vx_0$,
-then the [Hessian](vector-calculus.qmd#def-hessian) $\matr{H}_f(\vx_0)$ is [positive semidefinite](linear-algebra-special-matrices.qmd#def-positive-semidefinite).
+then the [Hessian](vector-calculus-hessian.qmd#def-hessian) $\matr{H}_f(\vx_0)$ is [positive semidefinite](linear-algebra-definite-matrices.qmd#def-positive-semidefinite).
 
 :::
 
 ::: proof
 
 Let $r > 0$ be a radius
-for which $f$ is [convex on](#def-convex-on) the [open ball](vector-calculus.qmd#def-ball) $B$ of radius $r$ around $\vx_0$,
+for which $f$ is [convex on](#def-convex-on) the [open ball](vector-calculus-hessian.qmd#def-ball) $B$ of radius $r$ around $\vx_0$,
 and fix $\vecf{v} \in \reals^p$ with $\vecf{v} \ne \vzero$.
 For $0 < h < r / \norm{\vecf{v}}$,
 the points $\vx_0 + h \vecf{v}$ and $\vx_0 - h \vecf{v}$ are in $B$,
