@@ -1,0 +1,33 @@
+{{< include mds/_subfiles/vector-calc/_prose-quasinewton-attribution.qmd >}}
+
+{{< include mds/_subfiles/vector-calc/_def-secant-condition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/vector-calc/_def-quasi-newton-method.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/vector-calc/_exm-quasi-newton-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/vector-calc/_fig-quasi-newton-step.qmd >}}
+
+{{< include mds/_subfiles/vector-calc/_fig-quasi-newton-step-3d.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/vector-calc/_rem-quasi-newton-cost.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/vector-calc/_def-bfgs-update.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/vector-calc/_def-lbfgs.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include mds/_subfiles/vector-calc/_exm-lbfgs-step.qmd >}}

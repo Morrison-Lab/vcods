@@ -1,0 +1,27 @@
+## Defining gradient descent {#sec-gd-definition}
+
+{{< include mds/_subfiles/optimization/_sec_optimization_gradient_descent_definition.qmd >}}
+
+## Following the gradient flow {#sec-gd-gradient-flow}
+
+{{< include mds/_subfiles/optimization/_sec_optimization_gradient_descent_flow.qmd >}}
+
+## Stopping the descent {#sec-gd-stopping}
+
+{{< include mds/_subfiles/optimization/_sec_optimization_gradient_descent_stopping.qmd >}}
+
+## Recognizing hard cost surfaces {#sec-gd-hard-surfaces}
+
+{{< include mds/_subfiles/optimization/_sec_optimization_gradient_descent_hard_surfaces.qmd >}}
+
+## Choosing the step length {#sec-gd-step-length}
+
+{{< include mds/_subfiles/optimization/_sec_optimization_gradient_descent_step_length.qmd >}}
+
+## Adding momentum and adaptive steps {#sec-gd-momentum-adaptive}
+
+{{< include mds/_subfiles/optimization/_sec_optimization_gradient_descent_momentum_adaptive.qmd >}}
+
+## Scheduling the step length {#sec-gd-schedules}
+
+{{< include mds/_subfiles/optimization/_sec_optimization_gradient_descent_schedules.qmd >}}

@@ -20,4 +20,4 @@ reticulate::py_require(py_packages)
 
 []{#sec-convexity-vector}
 
-{{< include mds/_subfiles/_sec_optimization_convexity.qmd >}}
+{{< include mds/_subfiles/optimization/_sec_optimization_convexity.qmd >}}
