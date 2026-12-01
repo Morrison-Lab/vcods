@@ -1,33 +1,33 @@
-{{< include mds/_subfiles/vector-calc/_def-piecewise-constant-schedule.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_def-piecewise-constant-schedule.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_exm-piecewise-constant-schedule.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_exm-piecewise-constant-schedule.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_def-linear-decay.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_def-linear-decay.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_exm-linear-decay.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_exm-linear-decay.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_def-exponential-decay.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_def-exponential-decay.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_exm-exponential-decay.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_exm-exponential-decay.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_def-cosine-decay.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_def-cosine-decay.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_exm-cosine-decay.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_exm-cosine-decay.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_rem-cosine-restarts.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_rem-cosine-restarts.qmd >}}

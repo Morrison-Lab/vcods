@@ -44,6 +44,6 @@ and it is a saddle point.
 the curve $t \mapsto f(t, 0)$ rises from the origin along the $x_1$ axis,
 and the curve $t \mapsto f(0, t)$ falls from the origin along the $x_2$ axis.
 
-{{< include mds/_subfiles/vector-calc/_fig-saddle-point.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_fig-saddle-point.qmd >}}
 
 :::

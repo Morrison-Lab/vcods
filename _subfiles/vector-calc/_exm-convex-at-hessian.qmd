@@ -47,6 +47,6 @@
 
 @fig-convex-at-hessian draws the chord for $x^3$.
 
-{{< include mds/_subfiles/vector-calc/_fig-convex-at-hessian.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_fig-convex-at-hessian.qmd >}}
 
 :::

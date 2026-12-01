@@ -20,6 +20,6 @@ $$ {#eq-gradient-linear-approximation-cubic}
 
 @fig-gradient-linear-approximation shows $f'$ and $\ell$.
 
-{{< include mds/_subfiles/vector-calc/_fig-gradient-linear-approximation.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_fig-gradient-linear-approximation.qmd >}}
 
 :::

@@ -7,6 +7,6 @@ So $0$ is an [inflection point](#def-inflection-point) of $f$.
 
 @fig-inflection-point shows $f$ and $f''$.
 
-{{< include mds/_subfiles/derivatives/_fig-inflection-point.qmd >}}
+{{< include /mds/_subfiles/derivatives/_fig-inflection-point.qmd >}}
 
 :::
