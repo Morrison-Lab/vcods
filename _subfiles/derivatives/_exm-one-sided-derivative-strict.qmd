@@ -1,0 +1,24 @@
+:::{#exm-one-sided-derivative-strict}
+#### A corner that is a strict local minimizer
+
+Take $f(w) = \abs{w} - w/2 + w^2$.
+For $h > 0$, $f(h) = h/2 + h^2$,
+and for $h < 0$, $f(h) = -3h/2 + h^2$.
+So the [difference quotient](calculus-derivatives.qmd#def-difference-quotient) $\paren{f(h) - f(0)} / h$ is $1/2 + h$ for $h > 0$ and $-3/2 + h$ for $h < 0$,
+and the [one-sided derivatives](calculus-derivatives.qmd#def-one-sided-derivative) at $0$ are
+
+$$
+\begin{aligned}
+f'_+(0) &= 1/2, \\
+f'_-(0) &= -3/2.
+\end{aligned}
+$$ {#eq-one-sided-derivative-strict-example}
+
+The [left-hand derivative](calculus-derivatives.qmd#def-left-hand-derivative) is negative
+and the [right-hand derivative](calculus-derivatives.qmd#def-right-hand-derivative) is positive,
+so by @thm-one-sided-derivative-strict,
+$f(w) > f(0)$ for every $w \ne 0$ near $0$.
+The middle panel of @fig-one-sided-derivative-test draws $f$
+with a half-line of each [slope](algebra-polynomials.qmd#def-slope) leaving the corner.
+
+:::

@@ -1,0 +1,33 @@
+:::{#thm-one-sided-derivative-necessary}
+#### A local minimizer has a nonpositive left-hand derivative and a nonnegative right-hand derivative
+
+Let $c$ be a [local minimizer](algebra-basics.qmd#def-local-minimizer) of a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ defined on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $c$,
+and suppose both [one-sided derivatives](calculus-derivatives.qmd#def-one-sided-derivative) of $f$ at $c$ exist.
+Then the [left-hand derivative](calculus-derivatives.qmd#def-left-hand-derivative) is at most $0$,
+and the [right-hand derivative](calculus-derivatives.qmd#def-right-hand-derivative) is at least $0$:
+
+$$
+\begin{aligned}
+f'_-(c) &\le 0, \\
+f'_+(c) &\ge 0.
+\end{aligned}
+$$ {#eq-one-sided-derivative-necessary}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+$c$ is a [local minimizer](algebra-basics.qmd#def-local-minimizer),
+so $f(c + h) - f(c) \ge 0$ for every $h$ close enough to $0$.
+For such an $h > 0$, the [difference quotient](calculus-derivatives.qmd#def-difference-quotient) $\paren{f(c + h) - f(c)} / h$ is a nonnegative number over a positive one,
+so it is at least $0$.
+Its [right-hand limit](calculus-derivatives.qmd#def-right-hand-limit) as $h \to 0^+$ is $f'_+(c)$,
+and a [limit](calculus-derivatives.qmd#def-limit) of numbers that are all at least $0$ is at least $0$,
+so $f'_+(c) \ge 0$.
+For such an $h < 0$, the difference quotient is a nonnegative number over a negative one,
+so it is at most $0$,
+and its [left-hand limit](calculus-derivatives.qmd#def-left-hand-limit) $f'_-(c)$ is at most $0$.
+
+:::

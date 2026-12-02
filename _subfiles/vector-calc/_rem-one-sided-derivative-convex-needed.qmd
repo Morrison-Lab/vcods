@@ -1,0 +1,15 @@
+:::{#rem-one-sided-derivative-convex-needed}
+#### Without convexity, the non-strict condition does not give a minimum
+
+@thm-one-sided-derivative-convex needs $f$ to be a [convex function](algebra-convexity.qmd#def-convex-function).
+$h(x) = x^3$ is not [convex](algebra-convexity.qmd#def-convex-function):
+at the midpoint of $-1$ and $0$, $h(-1/2) = -1/8$ lies above the [chord](algebra-convexity.qmd#def-chord)'s height $\paren{h(-1) + h(0)} / 2 = -1/2$.
+$h$ is [differentiable at](calculus-derivatives.qmd#def-differentiable) $0$ with $h'(0) = 0$,
+so both of its [one-sided derivatives](calculus-derivatives.qmd#def-one-sided-derivative) at $0$ are $0$,
+and $h'_-(0) \le 0$ and $h'_+(0) \ge 0$ both hold.
+Yet $h(x) < 0 = h(0)$ for every $x < 0$,
+so $0$ is not even a [local minimizer](algebra-basics.qmd#def-local-minimizer) of $h$.
+The [strict one-sided derivative test](optimization-critical-points.qmd#thm-one-sided-derivative-strict) does not apply either,
+because neither one-sided derivative is strictly signed.
+
+:::
