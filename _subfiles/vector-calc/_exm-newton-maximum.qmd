@@ -17,6 +17,6 @@ so it has no minimizer.
 
 @fig-newton-maximum shows the [cubic](algebra.qmd#def-cubic-polynomial) and its quadratic approximation.
 
-{{< include mds/_subfiles/vector-calc/_fig-newton-maximum.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_fig-newton-maximum.qmd >}}
 
 :::

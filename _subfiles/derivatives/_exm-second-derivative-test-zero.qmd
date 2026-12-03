@@ -35,6 +35,6 @@ Yet the three behave differently near $0$ (@fig-second-derivative-test-zero):
   so $h(x) < h(0)$ to the left of $0$ and $h(x) > h(0)$ to the right of $0$.
   Thus $0$ is neither a local minimizer nor a local maximizer.
 
-{{< include mds/_subfiles/derivatives/_fig-second-derivative-test-zero.qmd >}}
+{{< include /mds/_subfiles/derivatives/_fig-second-derivative-test-zero.qmd >}}
 
 :::

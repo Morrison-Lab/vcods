@@ -1,145 +1,145 @@
 # Jacobians and derivative rules {#sec-vector-derivative-rules}
 
-{{< include mds/_subfiles/vector-calc/_def-row-vector-derivative.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_def-row-vector-derivative.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_thm-row-deriv-tp-col-deriv.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_thm-row-deriv-tp-col-deriv.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_def-vector-valued-derivative.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_def-vector-valued-derivative.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_def-jacobian-matrix.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_def-jacobian-matrix.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_rem-numerator-layout.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_rem-numerator-layout.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_def-constant-wrt-vector.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_def-constant-wrt-vector.qmd >}}
 
-{{< include mds/_subfiles/vector-calc/_exm-constant-wrt-vector.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/calculus-review/_exr-miller-pderiv-independent-variable.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_exm-constant-wrt-vector.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_thm-deriv-lincom.qmd >}}
+{{< include /mds/_subfiles/calculus-review/_exr-miller-pderiv-independent-variable.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_proof-thm-deriv-lincom.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_thm-deriv-lincom.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_exm-deriv-lincom.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_proof-thm-deriv-lincom.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_thm-deriv-dot-product.qmd >}}
-
-{{< include mds/_subfiles/vector-calc/_proof-thm-deriv-dot-product.qmd >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-deriv-dot-product.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_exm-deriv-lincom.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_thm-deriv-linear-map.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_thm-deriv-dot-product.qmd >}}
 
-{{< include mds/_subfiles/vector-calc/_proof-thm-deriv-linear-map.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_proof-thm-deriv-dot-product.qmd >}}
 
-{{< include mds/_subfiles/vector-calc/_exm-deriv-linear-map.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_thm-deriv-matrix-vector.qmd >}}
-
-{{< include mds/_subfiles/vector-calc/_proof-thm-deriv-matrix-vector.qmd >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-deriv-matrix-vector.qmd >}}
-
-{{< include mds/_subfiles/vector-calc/_rem-deriv-matrix-vector-special-case.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_exm-deriv-dot-product.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_thm-deriv-matrix-product-vector.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_thm-deriv-linear-map.qmd >}}
+
+{{< include /mds/_subfiles/vector-calc/_proof-thm-deriv-linear-map.qmd >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-deriv-linear-map.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_cor-deriv-lincom-tp.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_thm-deriv-matrix-vector.qmd >}}
 
-{{< include mds/_subfiles/vector-calc/_proof-cor-deriv-lincom-tp-via-lincom.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_proof-thm-deriv-matrix-vector.qmd >}}
 
-{{< include mds/_subfiles/vector-calc/_proof-cor-deriv-lincom-tp-via-matrix-vector.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_exm-deriv-matrix-vector.qmd >}}
 
-{{< include mds/_subfiles/vector-calc/_exm-deriv-lincom-tp.qmd >}}
-
-{{< include mds/_subfiles/vector-calc/_rem-deriv-lincom-tp-transpose.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_rem-deriv-matrix-vector-special-case.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_thm-quadratic-form.qmd >}}
-
-{{< include mds/_subfiles/vector-calc/_proof-thm-quadratic-form.qmd >}}
-
-{{< include mds/_subfiles/vector-calc/_cor-quadratic-form-symmetric.qmd >}}
-
-{{< include mds/_subfiles/vector-calc/_rem-quadratic-form-scalar.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_thm-deriv-matrix-product-vector.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_exm-deriv-quadratic-form.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_cor-deriv-lincom-tp.qmd >}}
+
+{{< include /mds/_subfiles/vector-calc/_proof-cor-deriv-lincom-tp-via-lincom.qmd >}}
+
+{{< include /mds/_subfiles/vector-calc/_proof-cor-deriv-lincom-tp-via-matrix-vector.qmd >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-deriv-lincom-tp.qmd >}}
+
+{{< include /mds/_subfiles/vector-calc/_rem-deriv-lincom-tp-transpose.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_cor-deriv-normsq.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_thm-quadratic-form.qmd >}}
 
-{{< include mds/_subfiles/vector-calc/_proof-cor-deriv-normsq.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_proof-thm-quadratic-form.qmd >}}
 
-{{< include mds/_subfiles/vector-calc/_rem-deriv-normsq-scalar.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_cor-quadratic-form-symmetric.qmd >}}
 
-{{< slidebreak >}}
-
-{{< include mds/_subfiles/vector-calc/_exm-deriv-normsq.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_rem-quadratic-form-scalar.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_def-residual.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_exm-deriv-quadratic-form.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/videos/_note-video-gradient-mse.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_cor-deriv-normsq.qmd >}}
+
+{{< include /mds/_subfiles/vector-calc/_proof-cor-deriv-normsq.qmd >}}
+
+{{< include /mds/_subfiles/vector-calc/_rem-deriv-normsq-scalar.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_thm-chain-vec.qmd >}}
-
-{{< include mds/_subfiles/vector-calc/_rem-chain-vec.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_exm-deriv-normsq.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_cor-chain-qf.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_def-residual.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/videos/_note-video-chain-partials.qmd >}}
+{{< include /mds/_subfiles/videos/_note-video-gradient-mse.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_thm-deriv-matrix-product-matrix.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_thm-chain-vec.qmd >}}
+
+{{< include /mds/_subfiles/vector-calc/_rem-chain-vec.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_exr-gradient-of-linear.qmd >}}
-
-{{< include mds/_subfiles/vector-calc/_sol-gradient-of-linear.qmd >}}
+{{< include /mds/_subfiles/vector-calc/_cor-chain-qf.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include mds/_subfiles/vector-calc/_thm-gradient-of-linear.qmd >}}
+{{< include /mds/_subfiles/videos/_note-video-chain-partials.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_thm-deriv-matrix-product-matrix.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exr-gradient-of-linear.qmd >}}
+
+{{< include /mds/_subfiles/vector-calc/_sol-gradient-of-linear.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_thm-gradient-of-linear.qmd >}}
