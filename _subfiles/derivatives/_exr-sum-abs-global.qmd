@@ -1,0 +1,15 @@
+:::{#exr-sum-abs-global}
+
+#### The best constant prediction under absolute error
+
+Take the total absolute error $f(w) = \abs{w - 1} + \abs{w - 2} + \abs{w - 4}$ of @exr-sum-abs-one-sided. <!-- check-term-links: allow: error is the everyday word for a prediction's miss, not an iterate's error -->
+@sol-sum-abs-one-sided shows only that $2$ beats the predictions near it.
+
+::: {.callout-tip title="Hint"}
+Find the [derivative](calculus-derivatives.qmd#def-derivative) of $f$ on each [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) between the corners $1$, $2$ and $4$,
+and check the signs that the [first derivative test](#thm-first-derivative-test) asks for.
+:::
+
+Use the [first derivative test](#thm-first-derivative-test) to decide whether $f(2) \le f(w)$ for every [real](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) $w$.
+
+:::

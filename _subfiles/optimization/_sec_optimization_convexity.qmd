@@ -160,6 +160,26 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/vector-calc/_thm-one-sided-derivative-convex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-one-sided-derivative-convex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exr-one-sided-derivative-convex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_sol-one-sided-derivative-convex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_rem-one-sided-derivative-convex-needed.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/vector-calc/_def-convex-optimization-problem.qmd >}}
 
 {{< slidebreak >}}
