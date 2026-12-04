@@ -92,6 +92,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/derivatives/_fig-gradient-surface.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/derivatives/_thm-second-derivative-test.qmd >}}
 
 {{< slidebreak >}}

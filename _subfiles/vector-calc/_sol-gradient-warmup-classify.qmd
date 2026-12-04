@@ -1,0 +1,43 @@
+::: {#sol-gradient-warmup-classify}
+
+**The [critical point](optimization-critical-points.qmd#def-critical-point) $(0,0)$ is not a [minimum](algebra-basics.qmd#def-minimum).**
+A vanishing [gradient](vector-calculus-gradients.qmd#def-vector-derivative) says only that the [point](linear-algebra-vectors.qmd#def-real-coordinate-space) is *critical*.
+The [matrix of second derivatives](vector-calculus-hessian.qmd#def-hessian) here is
+
+$$
+\begin{bmatrix} 6 & 4 \\ 4 & 2 \end{bmatrix},
+\qquad
+\begin{aligned}
+\det
+&= 6\cdot 2 - 4 \cdot 4 \\
+&= -4 \\
+&< 0
+\end{aligned}
+$$ {#eq-gradient-warmup-saddle-hessian}
+
+and a negative [determinant](linear-algebra-determinants.qmd#def-determinant)
+means <!-- check-term-links: allow: "means" is the verb, not a sample mean -->
+the surface curves up along one [direction](vector-calculus-gradients.qmd#def-direction)
+and down along another.
+So $(0,0)$ is a **[saddle point](optimization-optimality.qmd#def-saddle-point)**.
+
+If the determinant test is unfamiliar,
+check it directly:
+$J(t, 0) = 3t^2 > 0$,
+while
+
+$$
+\begin{aligned}
+J(t, -2t) &= 3t^2 - 8t^2 + 4t^2 \\
+&= -t^2 < 0.
+\end{aligned}
+$$ {#eq-gradient-warmup-saddle-line}
+
+So every neighborhood of the origin contains points
+where $J$ is larger
+and points where it is smaller.
+
+So solving $\grad J = \vzero$ finds candidates rather than answers.
+For a [convex function](algebra-convexity.qmd#def-convex-function), [every stationary point is a global minimizer](optimization-convexity.qmd#cor-convex-stationary).
+
+:::
