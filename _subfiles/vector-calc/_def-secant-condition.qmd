@@ -5,7 +5,7 @@ Let $f : \reals^p \to \reals$ have first [partial derivatives](vector-calculus-g
 and let $\vx, \vx^+ \in \reals^p$.
 Write $\vecf{s} \eqdef \vx^+ - \vx$ for the step
 and $\vy \eqdef \deriv{\vx} f(\vx^+) - \deriv{\vx} f(\vx)$ for the change in the [gradient](vector-calculus-gradients.qmd#def-vector-derivative).
-A [symmetric matrix](linear-algebra.qmd#def-symmetric-matrix) $\matr{B}$ satisfies the **secant condition**
+A [symmetric matrix](linear-algebra-special-matrices.qmd#def-symmetric-matrix) $\matr{B}$ satisfies the **secant condition**
 [@nocedal2006numerical, Chapter 6]
 for $(\vecf{s}, \vy)$ when
 
@@ -21,7 +21,7 @@ $$
 #### The Hessian of a quadratic function satisfies the secant condition
 
 Let $f(\vx) = \tfrac{1}{2} \qform{\matr{Q}}{\vx} - \dprod{\vecf{b}}{\vx}$
-with $\matr{Q}$ [symmetric](linear-algebra.qmd#def-symmetric-matrix).
+with $\matr{Q}$ [symmetric](linear-algebra-special-matrices.qmd#def-symmetric-matrix).
 Then $\deriv{\vx} f(\vx) = \matr{Q} \vx - \vecf{b}$,
 so for any $\vx$ and $\vx^+$
 

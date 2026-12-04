@@ -204,6 +204,6 @@ the surface whose [level curves](vector-calculus-gradients.qmd#def-level-curve) 
 with the same four [iterates](#def-iterate) of [gradient descent](#def-gradient-descent) lifted onto it.
 The surface is steeper along the $x_2$ axis than along the $x_1$ axis,
 so each step overshoots the bottom of the valley and
-the path zigzags down toward the [minimizer](algebra.qmd#def-global-minimizer) $\vzero$ (diamond).
+the path zigzags down toward the [minimizer](algebra-basics.qmd#def-global-minimizer) $\vzero$ (diamond).
 
 :::

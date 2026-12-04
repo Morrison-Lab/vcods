@@ -12,7 +12,7 @@ for all $\vx \ne \vy$ in $\reals^p$ and all $t \in (0, 1)$.
 :::{#def-concave}
 #### Concave function
 
-A function $f : \reals^p \to \reals$ is **concave** if $-f$ is [convex](algebra.qmd#def-convex-function).
+A function $f : \reals^p \to \reals$ is **concave** if $-f$ is [convex](algebra-convexity.qmd#def-convex-function).
 
 :::
 

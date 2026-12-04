@@ -2,7 +2,7 @@
 #### First-order necessary condition
 
 Let $f : \reals^p \to \reals$.
-If $\vx^*$ is a [local minimizer](algebra.qmd#def-local-minimizer) of $f$
+If $\vx^*$ is a [local minimizer](algebra-basics.qmd#def-local-minimizer) of $f$
 and the gradient of $f$ exists at $\vx^*$,
 then $\vx^*$ is a stationary point of $f$ (@def-stationary-point).
 

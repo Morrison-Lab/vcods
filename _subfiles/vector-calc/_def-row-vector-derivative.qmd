@@ -15,7 +15,7 @@ $$
 }
 $$ {#eq-row-vector-derivative}
 
-When the [derivative](calculus.qmd#def-derivative) of a scalar-valued function is written as a row vector,
+When the [derivative](calculus-derivatives.qmd#def-derivative) of a scalar-valued function is written as a row vector,
 it is also called the total derivative
 [@wikipedia_total_derivative]
 of $f$.
@@ -45,7 +45,7 @@ Writing either one next to $f$ can be read in two ways:
 
 - **As a matrix product,**
   with $f$ a $1 \times 1$ matrix,
-  under the shape rule of [matrix multiplication](linear-algebra.qmd#def-matrix-mult).
+  under the [shape rule](linear-algebra-matrix-multiplication.qmd#def-shape-rule) of [matrix multiplication](linear-algebra-matrix-multiplication.qmd#def-matrix-mult).
   The column-vector operator works on the left:
   $\deriv{\vcoef} f$ is $(p \times 1)(1 \times 1)$, a $p \times 1$ column vector (@def-vector-derivative).
   The row-vector operator does not:
@@ -56,7 +56,7 @@ Writing either one next to $f$ can be read in two ways:
   which changes its meaning (see below).
 - **As a scalar multiple,**
   with $f$ a scalar,
-  the way $c \vx$ is read in [scalar multiplication](linear-algebra.qmd#def-scalar-mult),
+  the way $c \vx$ is read in [scalar multiplication](linear-algebra-matrices.qmd#def-scalar-mult),
   which has no shape rule:
   each entry of the operator vector is applied to $f$.
   Then both $\deriv{\vcoef} f$ and $\deriv{\tp{\vcoef}} f$ work with the operator on the left.
@@ -80,7 +80,7 @@ scalars commute with matrices, and products can be regrouped.
   only under the convention that it acts on the factor to its left.
 - **Products cannot be regrouped.**
   An operator acts on the whole product to its right,
-  so by the [product rule](calculus.qmd#thm-product-rule),
+  so by the [product rule](calculus-derivatives.qmd#thm-product-rule),
   $\deriv{\coef{i}} (f g) \ne \paren{\deriv{\coef{i}} f} g$ in general.
   For example, with $f(\vcoef) = \coef{1}$,
   $\deriv{\coef{1}} (f f) = 2 \coef{1}$

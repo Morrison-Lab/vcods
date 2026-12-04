@@ -37,7 +37,7 @@ g'(t)
 \ea
 $$
 
-The second step writes out the [matrix product](linear-algebra.qmd#def-matrix-mult).
+The second step writes out the [matrix product](linear-algebra-matrix-multiplication.qmd#def-matrix-mult).
 $g'$ is [continuous](vector-calculus-hessian.qmd#def-continuous-several):
 $t \mapsto \vecf{z} + t \vecf{h}$ is continuous, since $\norm{(\vecf{z} + s \vecf{h}) - (\vecf{z} + t \vecf{h})} = \abs{s - t}\,\norm{\vecf{h}}$,
 each $\deriv{x_j} f$ is continuous by assumption,
@@ -61,7 +61,7 @@ g''(t)
 \ea
 $$
 
-The last step is again the [matrix product](linear-algebra.qmd#def-matrix-mult).
+The last step is again the [matrix product](linear-algebra-matrix-multiplication.qmd#def-matrix-mult).
 Now apply @thm-taylor-1d to $g$ on $[0, 1]$:
 there is a $\midpt \in (0, 1)$ with
 

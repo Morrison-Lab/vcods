@@ -217,6 +217,6 @@ The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the 
 the surface whose [level curves](vector-calculus-gradients.qmd#def-level-set) are in @fig-quasi-newton-step.
 The start $\vx^{(0)} = \vzero$ (blue circle),
 the point $\vx^{(1)}$ reached after one [steepest-descent](#def-gradient-descent) step (vermilion circle),
-and the [minimizer](algebra.qmd#def-global-minimizer) (blue square) at the bottom of the bowl are marked on the surface. <!-- check-term-links: allow -->
+and the [minimizer](algebra-basics.qmd#def-global-minimizer) (blue square) at the bottom of the bowl are marked on the surface. <!-- check-term-links: allow: square names the shape of a plot marker, not a squared number -->
 
 :::

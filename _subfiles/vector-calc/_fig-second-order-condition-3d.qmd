@@ -272,6 +272,6 @@ and its [stationary point](#def-stationary-point) $\tp{(1, 0)}$ (circle) is the 
 a [strict local minimizer](#def-strict-local-minimizer).
 The surface of $x_1^2 - x_2^2$ is a saddle:
 it rises along the first coordinate axis and falls along the second,
-so the stationary point $\vzero$ (diamond) is not a [local minimizer](algebra.qmd#def-local-minimizer).
+so the stationary point $\vzero$ (diamond) is not a [local minimizer](algebra-basics.qmd#def-local-minimizer).
 
 :::

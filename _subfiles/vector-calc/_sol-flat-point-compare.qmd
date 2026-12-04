@@ -6,7 +6,7 @@ differ by $0.0001$,
 which is $\smallconst^2$.
 For this $f$,
 the difference between $f(w + \smallconst)$
-and its [linear approximation](calculus.qmd#def-linear-approximation)
+and [its linear approximation](calculus-derivatives.qmd#def-linear-approximation)
 is, at any $w$, exactly
 
 $$
@@ -15,7 +15,7 @@ $$
 
 so halving the step quarters that difference.
 
-A step of [gradient descent](optimization.qmd#def-gradient-descent) with [step length](optimization.qmd#def-gradient-descent) $s$
+A step of [gradient descent](optimization-gradient-descent.qmd#def-gradient-descent) with [step length](optimization-gradient-descent.qmd#def-gradient-descent) $s$
 changes $w$ by $\smallconst = -s f'(w)$.
 The linear approximation predicts the change $-s\,f'(w)^2$ in $f$,
 and the difference between $f(w + \smallconst)$ and its linear approximation is

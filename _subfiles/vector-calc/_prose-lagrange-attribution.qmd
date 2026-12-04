@@ -3,7 +3,7 @@
 
 This section is adapted from the Lagrange-multiplier part of @zhou2024optim,
 used under the MIT License
-(see the license text in [Linear Algebra](linear-algebra.qmd#sec-subspaces)).
+(see the license text in [Linear Algebra](linear-algebra-subspaces.qmd#sec-subspaces)).
 The source solves the stationarity equations of the Lagrangian and reports the solution;
 here the solution is also proved to be the unique minimizer,
 directly from the positive definiteness of the matrices involved.

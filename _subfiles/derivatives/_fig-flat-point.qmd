@@ -76,7 +76,7 @@ plt.show()
 :::
 
 These are the [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of @exm-flat-point. <!-- check-definite-antecedents: allow -->
-The [slope](algebra.qmd#def-slope) of $f(w) = w^3$ is $0$ at $w = 0$,
+The [slope](algebra-polynomials.qmd#def-slope) of $f(w) = w^3$ is $0$ at $w = 0$,
 so $0$ is a [flat point](#def-flat-point),
 yet $f$ keeps rising through it.
 The slope of $h(w) = w^2$ at $w = 1$ is $2$, so $1$ is not a flat point.

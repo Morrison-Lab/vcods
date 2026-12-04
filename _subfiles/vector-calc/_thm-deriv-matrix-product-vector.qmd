@@ -21,7 +21,7 @@ $$
 
 Apply @thm-deriv-matrix-vector
 with the constant $k \times q$ matrix $\matr{A}\matr{B}$,
-then use the [transpose of a product](linear-algebra.qmd#thm-transpose-product):
+then use the [transpose of a product](linear-algebra-matrix-multiplication.qmd#thm-transpose-product):
 
 $$
 \ba

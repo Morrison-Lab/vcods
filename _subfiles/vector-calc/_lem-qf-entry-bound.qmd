@@ -37,8 +37,8 @@ $$
 \ea
 $$
 
-The steps use the [matrix product](linear-algebra.qmd#def-matrix-mult),
-the [dot product](linear-algebra.qmd#def-dot-product)
-and the [Cauchy-Schwarz inequality](linear-algebra.qmd#thm-cauchy-schwarz).
+The steps use the [matrix product](linear-algebra-matrix-multiplication.qmd#def-matrix-mult),
+the [dot product](linear-algebra-vectors.qmd#def-dot-product)
+and the [Cauchy-Schwarz inequality](linear-algebra-inner-products.qmd#thm-cauchy-schwarz).
 
 :::

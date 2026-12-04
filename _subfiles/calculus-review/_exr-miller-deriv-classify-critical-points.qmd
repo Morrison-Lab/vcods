@@ -3,14 +3,14 @@
 
 Adapted from @problifesavercalc, Question 1.1.11.
 
-An [optimization algorithm](optimization.qmd#def-optimization-algorithm) such as
-[Newton's method](optimization.qmd#def-newton-method)
-or [gradient descent](optimization.qmd#def-gradient-descent)
+An [optimization algorithm](optimization-constrained.qmd#def-optimization-algorithm) such as
+[Newton's method](optimization-newton.qmd#def-newton-method)
+or [gradient descent](optimization-gradient-descent.qmd#def-gradient-descent)
 can stop at a [critical point](#def-critical-point),
-which may be a local [maximum](algebra.qmd#def-maximum), a local [minimum](algebra.qmd#def-minimum), or neither.
+which may be a [local maximum](optimization-optimality.qmd#def-local-maximizer), a [local minimum](algebra-basics.qmd#def-local-minimizer), or neither.
 The [second derivative test](#thm-second-derivative-test) tells these apart.
 
-Consider the [cubic](algebra.qmd#def-cubic-polynomial)
+Consider the [cubic](algebra-polynomials.qmd#def-cubic-polynomial)
 
 $$f(x) = 4x^3 - 3x^2.$$
 

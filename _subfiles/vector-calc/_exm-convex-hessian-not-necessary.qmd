@@ -11,7 +11,7 @@ f''(0) &= 12 \cdot 0^2 \\
 \end{aligned}
 $$
 
-so $\matr{H}_f(0) = [0]$ is [singular](linear-algebra.qmd#def-invertible-matrix) and not positive definite.
+so $\matr{H}_f(0) = [0]$ is [singular](linear-algebra-special-matrices.qmd#def-invertible-matrix) and not [positive definite](linear-algebra-definite-matrices.qmd#def-positive-definite).
 Yet $f$ is strictly convex, by the strict form of @eq-supporting-hyperplane: for $x \ne y$,
 
 $$

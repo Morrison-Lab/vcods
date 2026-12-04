@@ -3,7 +3,7 @@
 
 In the setting of @thm-gd-quadratic-error,
 let $\eigval_{\min}$ and $\eigval_{\max}$ be the smallest and largest
-[eigenvalues](linear-algebra.qmd#def-eigenvalue) of $\matr{S}$.
+[eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue) of $\matr{S}$.
 The factor $\convrate(\steplen) = \max_i \abs{1 - \steplen\,\eigval_i}$ of @thm-gd-quadratic-error
 is smallest over $\steplen > 0$ at
 
@@ -30,7 +30,7 @@ $u_{\min} \eqdef 1 - \steplen\,\eigval_{\max}$ and $u_{\max} \eqdef 1 - \steplen
 so $\abs{1 - \steplen\,\eigval_i} \le \maxf{u_{\max}, -u_{\min}}$.
 Both $\eigval_{\min}$ and $\eigval_{\max}$ occur among the $\eigval_i$,
 and $\abs{u_{\max}} \ge u_{\max}$ and $\abs{u_{\min}} \ge -u_{\min}$,
-so the [maximum](algebra.qmd#def-maximum) is attained:
+so the [maximum](algebra-basics.qmd#def-maximum) is attained:
 
 $$
 \convrate(\steplen) = \maxf{1 - \steplen\,\eigval_{\min},\ \steplen\,\eigval_{\max} - 1}.
@@ -57,7 +57,7 @@ For $\steplen < \steplen^*$, $\convrate(\steplen)$ is at least the decreasing ex
 which exceeds its [value](https://morrison-lab.github.io/mcs/functions.html#def-value) at $\steplen^*$.
 For $\steplen > \steplen^*$, $\convrate(\steplen)$ is at least the increasing expression,
 which exceeds its value at $\steplen^*$.
-So $\steplen^*$ is the [minimizer](algebra.qmd#def-global-minimizer), and
+So $\steplen^*$ is the [minimizer](algebra-basics.qmd#def-global-minimizer), and
 
 $$
 \ba

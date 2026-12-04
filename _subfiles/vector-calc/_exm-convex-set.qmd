@@ -22,7 +22,7 @@
   \ea
   $$
 
-  The first step is the [triangle inequality](linear-algebra.qmd#thm-triangle-inequality),
-  and the second uses [the norm of a multiple](linear-algebra.qmd#thm-norm-properties).
+  The first step is the [triangle inequality](linear-algebra-inner-products.qmd#thm-triangle-inequality),
+  and the second uses [the norm of a multiple](linear-algebra-inner-products.qmd#thm-norm-properties).
 
 :::

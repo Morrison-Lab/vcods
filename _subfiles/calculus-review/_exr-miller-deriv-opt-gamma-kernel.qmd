@@ -13,7 +13,7 @@ For shape $a = 5$, the kernel is
 
 $$f(x) = x^4 e^{-x}.$$
 
-Find the [maximum](algebra.qmd#def-maximum) of $f$ on $[0, \infty)$.
+Find the [maximum](algebra-basics.qmd#def-maximum) of $f$ on $[0, \infty)$.
 :::
 
 ::: {#sol-miller-deriv-opt-gamma-kernel}

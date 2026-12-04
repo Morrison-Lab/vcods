@@ -16,7 +16,7 @@ bcs_rho_grid_pe <- pmax(bcs_first_pe, bcs_second_pe)
 bcs_s_grid_pe <- bcs_grid_pe[which.min(bcs_rho_grid_pe)]
 ```
 
-For $\matr{S} = \sbmat{ 2 & 1 \\ 1 & 2 }$ with [eigenvalues](linear-algebra.qmd#def-eigenvalue) $3$ and $1$,
+For $\matr{S} = \sbmat{ 2 & 1 \\ 1 & 2 }$ with [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue) $3$ and $1$,
 @thm-best-constant-step gives $\steplen^* = 2 / (3 + 1) = `{r} bcs_s_star_pe`$,
 the [condition number](linear-algebra-definite-matrices.qmd#def-condition-number) $\condnum = `{r} bcs_kappa_pe`$,
 and $\convrate(\steplen^*) = (`{r} bcs_kappa_pe` - 1) / (`{r} bcs_kappa_pe` + 1) = `{r} bcs_rho_pe`$.

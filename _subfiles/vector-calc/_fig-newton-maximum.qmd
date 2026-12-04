@@ -84,7 +84,7 @@ plt.show();
 
 :::
 
-The [cubic](algebra.qmd#def-cubic-polynomial) $f(x) = x^3 / 3 - 4x$ of @exm-newton-maximum is blue,
+The [cubic](algebra-polynomials.qmd#def-cubic-polynomial) $f(x) = x^3 / 3 - 4x$ of @exm-newton-maximum is blue,
 and its [quadratic approximation](#def-quadratic-model) at the start $-2.5$ is dashed vermilion.
 The approximation opens downward,
 so its [stationary point](#def-stationary-point) $-2.05$ (triangle) is the point
