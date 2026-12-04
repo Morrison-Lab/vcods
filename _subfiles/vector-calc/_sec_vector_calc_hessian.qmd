@@ -44,6 +44,14 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/vector-calc/_def-continuous-on-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-continuous-several.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/vector-calc/_thm-continuous-several.qmd >}}
 
 {{< slidebreak >}}
