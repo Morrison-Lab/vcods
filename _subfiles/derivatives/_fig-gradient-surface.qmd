@@ -19,7 +19,6 @@ about a cost of one variable:
 #| code-summary: "Code: draw a cost curve and its tangent at three points"
 #| fig-width: 6
 #| fig-height: 4
-#| fig-format: svg
 #| classes: figure-plate
 # The cost has derivative (x - 1)(x - 2.3)(x - 4): a local minimum at 1,
 # a local maximum at 2.3 and a lower minimum at 4.
@@ -75,7 +74,6 @@ text(label_x, label_y, labels, col = "red", pos = 4)
 #|   flat at the black point, labeled dc/dx = 0;
 #|   and on the rise toward the bump, labeled dc/dx > 0.
 #| code-summary: "Code: draw a cost curve and its tangent at three points"
-#| fig-format: svg
 #| classes: figure-plate
 import matplotlib.pyplot as plt
 import numpy as np
