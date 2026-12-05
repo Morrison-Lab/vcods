@@ -120,6 +120,10 @@
 
 {{< slidebreak >}}
 
+{{< include /mds/_subfiles/vector-calc/_rem-normal-vector-orthogonal.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /mds/_subfiles/vector-calc/_fig-gradient-explorer.qmd >}}
 
 {{< slidebreak >}}

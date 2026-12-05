@@ -1,0 +1,18 @@
+::: {#rem-normal-vector-orthogonal}
+
+#### Why the coefficient vector is called normal
+
+<!-- no-figure: the straight level lines of an affine function are drawn in fig-tilt-a-plane on linear-algebra-linear-maps.qmd; a figure that also draws the normal vector is Morrison-Lab/mds#979 -->
+
+Let $\modmemf{\vx} = \dprod{\vcoef}{\vx} + \intcoef$ with $\vcoef \neq \vzero$.
+The [normal vector](linear-algebra-linear-maps.qmd#def-normal-vector) $\vcoef$ is [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to the difference of any two vectors in the same [level set](#def-level-set),
+because [a hyperplane is a translated subspace](linear-algebra-affine-subspaces.qmd#thm-hyperplane-subspace).
+This orthogonality is why $\vcoef$ is called *normal*.
+
+[A step of $t$ along the normal vector changes $\modmem$ by $t\normsq{\vcoef}$](#thm-normal-vector-uphill),
+so a step with $t > 0$ lands in a level set with a larger value,
+and $\vcoef$ is directed toward increasing values of $\modmem$.
+Among [unit vectors](linear-algebra-vectors.qmd#def-unit-vector),
+[the direction of $\vcoef$ gives the largest change](#thm-normal-vector-steepest).
+
+:::
