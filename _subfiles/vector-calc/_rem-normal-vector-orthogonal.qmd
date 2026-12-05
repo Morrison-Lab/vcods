@@ -2,8 +2,6 @@
 
 #### Why the coefficient vector is called normal
 
-<!-- no-figure: the straight level lines of an affine function are drawn in fig-tilt-a-plane on linear-algebra-linear-maps.qmd; a figure that also draws the normal vector is Morrison-Lab/mds#979 -->
-
 Let $\modmemf{\vx} = \dprod{\vcoef}{\vx} + \intcoef$ with $\vcoef \neq \vzero$.
 The [normal vector](linear-algebra-linear-maps.qmd#def-normal-vector) $\vcoef$ is [orthogonal](linear-algebra-vectors.qmd#def-orthogonal-vectors) to the difference of any two vectors in the same [level set](#def-level-set),
 because [a hyperplane is a translated subspace](linear-algebra-affine-subspaces.qmd#thm-hyperplane-subspace).
@@ -14,5 +12,9 @@ so a step with $t > 0$ lands in a level set with a larger value,
 and $\vcoef$ is directed toward increasing values of $\modmem$.
 Among [unit vectors](linear-algebra-vectors.qmd#def-unit-vector),
 [the direction of $\vcoef$ gives the largest change](#thm-normal-vector-steepest).
+
+@fig-normal-vector-level-lines draws the normal vector over the [level lines](#def-level-curve) of the [affine function](linear-algebra-linear-maps.qmd#def-affine-map) of @exm-level-sets-linear.
+
+{{< include /mds/_subfiles/vector-calc/_fig-normal-vector-level-lines.qmd >}}
 
 :::
