@@ -39,8 +39,13 @@ goes on to the page that now holds it.
   is a comprehensive reference on continuous numerical optimization, covering line search methods, trust-region methods, conjugate gradient methods, quasi-Newton methods, and nonlinear equations.
 - [Vector Calculus in Lean](https://adam.math.hhu.de/g/andrewpringle/lean-server-vector-calculus-game)
   is a free browser game
-  in which you prove results in [Lean](https://lean-lang.org/), a programming language that checks proofs.
-  Its Optimization Arena world proves facts about [critical points](optimization-critical-points.qmd#def-critical-point), second variation, [saddle points](optimization-critical-points.qmd#def-saddle-point) and [Lagrange multipliers](optimization-constrained.qmd#def-lagrange-multipliers).
+  in which you prove results in [Lean](https://lean-lang.org/),
+  a programming language that checks proofs.
+  Its Optimization Arena world proves facts about
+  [critical points](optimization-critical-points.qmd#def-critical-point),
+  second variation,
+  [saddle points](optimization-optimality.qmd#def-saddle-point),
+  and [Lagrange multipliers](optimization-constrained.qmd#def-lagrange-multipliers).
   See the [Vector Calculus further reading](vector-calculus.qmd#sec-additional-resources) for its other worlds.
 - [M/CS 335, Linear Optimization](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164321)
   at Western Washington University

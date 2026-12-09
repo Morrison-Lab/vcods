@@ -52,12 +52,16 @@ further reading](linear-algebra.qmd#sec-additional-resources).
   by Andrew Pringle is a free browser game
   in which you prove multivariable calculus results in [Lean](https://lean-lang.org/),
   a programming language that checks proofs, with nothing to install.
-  Its 16 worlds run from [vectors](linear-algebra-vectors.qmd#def-column-vector), lines and planes
-  through [partial derivatives](vector-calculus-gradients.qmd#def-partial-derivative), [gradients](vector-calculus-gradients.qmd#def-vector-derivative) and [Jacobian matrices](vector-calculus-derivative-rules.qmd#def-jacobian-matrix),
+  Its 16 worlds run from [vectors](linear-algebra-vectors.qmd#def-column-vector),
+  lines and planes
+  through [partial derivatives](vector-calculus-gradients.qmd#def-partial-derivative),
+  [gradients](vector-calculus-gradients.qmd#def-vector-derivative)
+  and [Jacobian matrices](vector-calculus-derivative-rules.qmd#def-jacobian-matrix),
   optimization and [Lagrange multipliers](optimization-constrained.qmd#def-lagrange-multipliers),
   and multiple integrals,
   to the theorems of Green, Stokes and Gauss.
-  The game assumes you have finished the [Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4) and single-variable calculus.
+  The game assumes you have finished the [Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4)
+  and single-variable calculus.
   It is optional.
 - [MATH 224, Multivariable Calculus and Geometry I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164344)
   at Western Washington University
