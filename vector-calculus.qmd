@@ -48,6 +48,17 @@ further reading](linear-algebra.qmd#sec-additional-resources).
   is a YouTube playlist by Grant Sanderson (3Blue1Brown);
   its chapters on gradient descent and backpropagation calculus visually illustrate
   how gradients of multivariate cost functions are computed and used for optimization.
+- [Vector Calculus in Lean](https://adam.math.hhu.de/g/andrewpringle/lean-server-vector-calculus-game)
+  by Andrew Pringle is a free browser game
+  in which you prove multivariable calculus results in [Lean](https://lean-lang.org/),
+  a programming language that checks proofs, with nothing to install.
+  Its 16 worlds run from vectors, lines and planes
+  through [partial derivatives](vector-calculus-gradients.qmd#def-partial-derivative), [gradients](vector-calculus-gradients.qmd#def-vector-derivative) and [Jacobian matrices](vector-calculus-derivative-rules.qmd#def-jacobian-matrix),
+  optimization and Lagrange multipliers,
+  and multiple integrals,
+  to the theorems of Green, Stokes and Gauss.
+  The game assumes you have finished the [Natural Number Game](https://adam.math.hhu.de/g/leanprover-community/nng4) and single-variable calculus.
+  It is optional.
 - [MATH 224, Multivariable Calculus and Geometry I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164344)
   at Western Washington University
   covers curves and vectors in the plane and in three-dimensional [space](linear-algebra-vectors.qmd#def-real-coordinate-space),
