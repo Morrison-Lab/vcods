@@ -2,9 +2,9 @@
 #### A negative left-hand derivative and a positive right-hand derivative give a strict local minimum
 
 Let $f$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) defined on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $c$,
-whose [one-sided derivatives](calculus-derivatives.qmd#def-one-sided-derivative) at $c$ exist.
-If the [left-hand derivative](calculus-derivatives.qmd#def-left-hand-derivative) is negative
-and the [right-hand derivative](calculus-derivatives.qmd#def-right-hand-derivative) is positive,
+whose [one-sided derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-derivative) at $c$ exist.
+If the [left-hand derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-left-hand-derivative) is negative
+and the [right-hand derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-right-hand-derivative) is positive,
 then some open interval $I$ around $c$ has $f(x) > f(c)$ at every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $x$ of $I$ other than $c$:
 
 $$
@@ -19,12 +19,12 @@ $$ {#eq-one-sided-derivative-strict}
 
 ::: proof
 
-The [difference quotient](calculus-derivatives.qmd#def-difference-quotient) $\paren{f(c + h) - f(c)} / h$ has the positive [right-hand limit](calculus-derivatives.qmd#def-right-hand-limit) $f'_+(c)$ as $h \to 0^+$,
+The [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) $\paren{f(c + h) - f(c)} / h$ has the positive [right-hand limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-right-hand-limit) $f'_+(c)$ as $h \to 0^+$,
 so it is positive for every $h > 0$ close enough to $0$.
-For such an $h$, the [denominator](algebra-sums.qmd#def-denominator) $h$ is positive,
-so the [numerator](algebra-sums.qmd#def-numerator) $f(c + h) - f(c)$ is positive too.
+For such an $h$, the [denominator](https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator) $h$ is positive,
+so the [numerator](https://morrison-lab.github.io/mds/algebra-sums.html#def-numerator) $f(c + h) - f(c)$ is positive too.
 
-The difference quotient has the negative [left-hand limit](calculus-derivatives.qmd#def-left-hand-limit) $f'_-(c)$ as $h \to 0^-$,
+The difference quotient has the negative [left-hand limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-left-hand-limit) $f'_-(c)$ as $h \to 0^-$,
 so it is negative for every $h < 0$ close enough to $0$.
 For such an $h$, the denominator $h$ is negative,
 so the numerator $f(c + h) - f(c)$ is positive.

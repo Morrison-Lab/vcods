@@ -76,7 +76,7 @@ further reading](https://morrison-lab.github.io/lads/linear-algebra.html#sec-add
   and the theorems of Green and Stokes.
 - [MATH 422, Analysis on Euclidean Spaces](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164368)
   at Western Washington University
-  proves the results behind differentiation and [integration](calculus-double-integrals.qmd#def-double-integral) in $\reals^n$,
+  proves the results behind differentiation and [integration](https://morrison-lab.github.io/mds/calculus-double-integrals.html#def-double-integral) in $\reals^n$,
   including the implicit function theorem
   and the theorem that gives an [inverse function](https://morrison-lab.github.io/mcs/functions.html#def-inverse-function).
 

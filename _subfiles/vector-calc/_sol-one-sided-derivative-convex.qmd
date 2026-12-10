@@ -1,14 +1,14 @@
 :::{#sol-one-sided-derivative-convex}
 
-Yes: $0$ is a [global minimizer](algebra-basics.qmd#def-global-minimizer) of $g$.
+Yes: $0$ is a [global minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of $g$.
 
-$w^2$ and $w^2 - w$ each have the [second derivative](calculus-derivatives.qmd#def-second-derivative) $2 > 0$,
-so each is [convex](algebra-convexity.qmd#def-convex-function) by @thm-convex-hessian,
-and $g$ is a [convex function](algebra-convexity.qmd#def-convex-function) by @thm-convex-max.
+$w^2$ and $w^2 - w$ each have the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $2 > 0$,
+so each is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) by @thm-convex-hessian,
+and $g$ is a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) by @thm-convex-max.
 
-For $h > 0$ the [difference quotient](calculus-derivatives.qmd#def-difference-quotient) $\paren{g(h) - g(0)} / h$ is $h$,
+For $h > 0$ the [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) $\paren{g(h) - g(0)} / h$ is $h$,
 and for $h < 0$ it is $h - 1$,
-so the [one-sided derivatives](calculus-derivatives.qmd#def-one-sided-derivative) at $0$ are
+so the [one-sided derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-derivative) at $0$ are
 
 $$
 \begin{aligned}

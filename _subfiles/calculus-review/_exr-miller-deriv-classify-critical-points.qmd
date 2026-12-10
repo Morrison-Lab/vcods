@@ -7,10 +7,10 @@ An [optimization algorithm](optimization-constrained.qmd#def-optimization-algori
 [Newton's method](optimization-newton.qmd#def-newton-method)
 or [gradient descent](optimization-gradient-descent.qmd#def-gradient-descent)
 can stop at a [critical point](#def-critical-point),
-which may be a [local maximum](optimization-optimality.qmd#def-local-maximizer), a [local minimum](algebra-basics.qmd#def-local-minimizer), or neither.
+which may be a [local maximum](optimization-optimality.qmd#def-local-maximizer), a [local minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer), or neither.
 The [second derivative test](#thm-second-derivative-test) tells these apart.
 
-Consider the [cubic](algebra-polynomials.qmd#def-cubic-polynomial)
+Consider the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial)
 
 $$f(x) = 4x^3 - 3x^2.$$
 

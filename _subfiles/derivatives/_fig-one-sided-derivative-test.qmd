@@ -112,7 +112,7 @@ plt.show()
 
 The [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of @exm-one-sided-derivative-necessary, @exm-one-sided-derivative-strict and the [convex corner example](optimization-convexity.qmd#exm-one-sided-derivative-convex) on a later page,
 each with a corner at $0$.
-The dashed half-lines leave the corner with the [slopes](algebra-polynomials.qmd#def-slope) of the [left-hand derivative](calculus-derivatives.qmd#def-left-hand-derivative) and the [right-hand derivative](calculus-derivatives.qmd#def-right-hand-derivative).
+The dashed half-lines leave the corner with the [slopes](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of the [left-hand derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-left-hand-derivative) and the [right-hand derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-right-hand-derivative).
 
 - **Left panel:** the right half-line falls,
   so $0$ is not the lowest [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) near the corner.

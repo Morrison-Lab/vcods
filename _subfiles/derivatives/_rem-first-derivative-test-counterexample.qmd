@@ -1,11 +1,11 @@
 :::{#rem-first-derivative-test-counterexample}
 #### The first derivative test needs the signs on both sides
 
-$h(x) = x^3$ has the [derivative](calculus-derivatives.qmd#def-derivative) $h'(x) = 3x^2 \ge 0$ on both sides of $0$.
+$h(x) = x^3$ has the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $h'(x) = 3x^2 \ge 0$ on both sides of $0$.
 For $x < 0$, $h'(x) > 0$,
 so $h'$ is not nonpositive to the left of $0$,
 and the condition of the [first derivative test](#thm-first-derivative-test) fails there.
-$0$ is not a [local minimizer](algebra-basics.qmd#def-local-minimizer) of $h$,
+$0$ is not a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer) of $h$,
 since $h(x) < 0 = h(0)$ for every $x < 0$ (@exm-second-derivative-test-zero).
 
 :::

@@ -6,7 +6,7 @@ differ by $0.0001$,
 which is $\smallconst^2$.
 For this $f$,
 the difference between $f(w + \smallconst)$
-and [its linear approximation](calculus-derivatives.qmd#def-linear-approximation)
+and [its linear approximation](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-linear-approximation)
 is, at any $w$, exactly
 
 $$

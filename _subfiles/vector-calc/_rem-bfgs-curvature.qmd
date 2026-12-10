@@ -3,7 +3,7 @@
 <!-- check-results-in-remarks: allow -->
 <!-- "holds" names the hypothesis of the convexity result the remark applies, not a new result. -->
 
-If the [strict inequality](algebra-basics.qmd#def-strict-inequality) of @thm-convex-first-order holds for distinct [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space),
+If the [strict inequality](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) of @thm-convex-first-order holds for distinct [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space),
 then $\dprod{\vy}{\vecf{s}} > 0$ for $\vecf{s} = \vx^+ - \vx \ne \vzero$ and $\vy = \deriv{\vx} f(\vx^+) - \deriv{\vx} f(\vx)$.
 Add the versions at $(\vx^+, \vx)$ and at $(\vx, \vx^+)$:
 

@@ -14,7 +14,7 @@
   for every $x \ne 2$,
   so $2$ is a strict local minimizer (any $\tolin > 0$ works).
 - A constant function $f(\vx) = 0$ has $f(\vx^*) \le f(\vx)$ for all $\vx^*$ and $\vx$,
-  so every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) is a [local minimizer](algebra-basics.qmd#def-local-minimizer),
+  so every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) is a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer),
   but no point is a strict one: $f(\vx^*) < f(\vx)$ never holds.
 
 :::

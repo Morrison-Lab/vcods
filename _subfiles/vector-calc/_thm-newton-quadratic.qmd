@@ -23,7 +23,7 @@ $$
 $$
 
 by the [Hessian of a quadratic form](vector-calculus-hessian.qmd#thm-hessian-quadratic) with $\tfrac{1}{2} \matr{S}$ in place of $\matr{S}$,
-and because the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) $-\vecf{c}$ of the [linear](algebra-polynomials.qmd#def-linear-function) [term](algebra-sums.qmd#def-term) is [constant](vector-calculus-derivative-rules.qmd#def-constant-wrt-vector),
+and because the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) $-\vecf{c}$ of the [linear](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term) is [constant](vector-calculus-derivative-rules.qmd#def-constant-wrt-vector),
 $\matr{H}_f(\vx) = \matr{S}$,
 which is [invertible](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-pd-inverse).
 So

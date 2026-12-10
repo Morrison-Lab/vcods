@@ -56,7 +56,7 @@ $f$ is the **objective function** (or **objective**).
 
 With $f$ and $F$ as in @def-objective-function,
 a **minimizer of $f$ over $F$** is a feasible $\vx^*$ with $f(\vx^*) \le f(\vx)$ for every feasible $\vx$:
-a [global minimizer](algebra-basics.qmd#def-global-minimizer) of $f$ with its [domain](https://morrison-lab.github.io/mcs/functions.html#def-domain) restricted to $F$.
+a [global minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of $f$ with its [domain](https://morrison-lab.github.io/mcs/functions.html#def-domain) restricted to $F$.
 
 :::
 

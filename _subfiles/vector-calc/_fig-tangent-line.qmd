@@ -55,7 +55,7 @@ plt.show()
 
 :::
 
-The [tangent line](calculus-derivatives.qmd#def-tangent-line) $s = 2x - 1$ of $f(x) = x^2$ at $y = 1$ (@exm-tangent-plane).
+The [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) $s = 2x - 1$ of $f(x) = x^2$ at $y = 1$ (@exm-tangent-plane).
 It touches the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) at $(1, 1)$
 and lies below it everywhere else,
 as in @exm-convex-first-order.

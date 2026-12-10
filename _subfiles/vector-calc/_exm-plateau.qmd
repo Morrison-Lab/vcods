@@ -17,7 +17,7 @@ function or its scalar variable, and the basin example writes f(x) the same way.
 -->
 
 Let $f(x) = \log\paren{1 + \e{-x}}$.
-Its [derivative](calculus-derivatives.qmd#def-derivative) is
+Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is
 $\deriv{x} f(x) = -1 / (1 + \e{x})$,
 which is negative for every $x$,
 so $f$ has no [stationary point](#def-stationary-point) at all.

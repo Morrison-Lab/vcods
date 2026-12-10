@@ -46,10 +46,10 @@ goes on to the page that now holds it.
   second variation,
   [saddle points](optimization-optimality.qmd#def-saddle-point),
   and [Lagrange multipliers](optimization-constrained.qmd#def-lagrange-multipliers).
-  See the [Vector Calculus further reading](vector-calculus.qmd#sec-additional-resources) for its other worlds.
+  See the [Vector Calculus further reading](https://morrison-lab.github.io/mds/calculus.html#sec-additional-resources) for its other worlds.
 - [M/CS 335, Linear Optimization](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164321)
   at Western Washington University
-  covers optimizing [linear functions](algebra-polynomials.qmd#def-linear-function)
+  covers optimizing [linear functions](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function)
   under linear [constraints](optimization-constrained.qmd#def-constraints),
   including linear programming and duality.
 - [M/CS 375, Numerical Computation](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164322)
@@ -67,9 +67,9 @@ goes on to the page that now holds it.
   and dynamic programming.
 - [M/CS 475, Numerical Analysis](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164324)
   at Western Washington University
-  covers [polynomial](algebra-polynomials.qmd#def-polynomial) interpolation,
+  covers [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) interpolation,
   [least squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) approximation,
-  numerical differentiation and [integration](calculus-integration.qmd#def-riemann-integral),
+  numerical differentiation and [integration](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral),
   and unconstrained optimization.
 - [EECE 512, Engineering Optimization](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=167018)
   at Western Washington University

@@ -1,11 +1,11 @@
 :::{#thm-first-derivative-test}
 #### First derivative test: a function is smallest at a point where it stops falling and starts rising
 
-Let $f$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that is [continuous on a closed interval](calculus-integration.qmd#def-continuous-on-interval) $[a, b]$,
+Let $f$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that is [continuous on a closed interval](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval) $[a, b]$,
 let $c$ be a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) strictly inside that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval), $c \in (a, b)$,
-and let $f$ be [differentiable at](calculus-derivatives.qmd#def-differentiable) every point of $(a, b)$ except at most [finitely many](https://morrison-lab.github.io/mcs/functions.html#def-finite-set).
-If the [derivative](calculus-derivatives.qmd#def-derivative) $f'$ is nonpositive to the left of $c$
-and nonnegative to the right of $c$, wherever $f'$ [exists](calculus-derivatives.qmd#def-limit),
+and let $f$ be [differentiable at](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) every point of $(a, b)$ except at most [finitely many](https://morrison-lab.github.io/mcs/functions.html#def-finite-set).
+If the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $f'$ is nonpositive to the left of $c$
+and nonnegative to the right of $c$, wherever $f'$ [exists](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit),
 then $f(c)$ is the smallest value of $f$ on $[a, b]$:
 
 $$
@@ -15,7 +15,7 @@ $$
 \end{aligned}
 $$ {#eq-first-derivative-test}
 
-In particular, $c$ is a [local minimizer](algebra-basics.qmd#def-local-minimizer) of $f$
+In particular, $c$ is a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer) of $f$
 [@wikipedia_derivative_test].
 
 :::
@@ -25,11 +25,11 @@ In particular, $c$ is a [local minimizer](algebra-basics.qmd#def-local-minimizer
 ::: proof
 
 Take $x$ in $(c, b]$.
-List the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of $(c, x)$ where $f$ is not [differentiable](calculus-derivatives.qmd#def-differentiable),
+List the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of $(c, x)$ where $f$ is not [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable),
 and add $c$ and $x$,
 to get $c = t_0 < t_1 < \cdots < t_k = x$.
 On each piece $[t_{i - 1}, t_i]$,
-$f$ is [continuous](calculus-integration.qmd#def-continuous), and [differentiable on](calculus-integration.qmd#def-differentiable-on) $(t_{i - 1}, t_i)$,
+$f$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), and [differentiable on](https://morrison-lab.github.io/mds/calculus-integration.html#def-differentiable-on) $(t_{i - 1}, t_i)$,
 so the mean value [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem) [@wikipedia_mean_value_theorem] gives a point $\xi_i$ in $(t_{i - 1}, t_i)$ with <!-- check-term-links: allow: mean is part of the name of the mean value theorem, not a population or sample mean -->
 
 

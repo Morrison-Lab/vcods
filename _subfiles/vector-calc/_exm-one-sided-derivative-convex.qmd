@@ -3,12 +3,12 @@
 
 Take $f(w) = \max\cb{w^2, w^2 + w}$,
 which is $w^2$ for $w \le 0$ and $w^2 + w$ for $w > 0$.
-$w^2$ and $w^2 + w$ each have the [second derivative](calculus-derivatives.qmd#def-second-derivative) $2 > 0$,
-so each is [convex](algebra-convexity.qmd#def-convex-function) by @thm-convex-hessian,
-and $f$ is a [convex function](algebra-convexity.qmd#def-convex-function) by @thm-convex-max.
-For $h > 0$ the [difference quotient](calculus-derivatives.qmd#def-difference-quotient) $\paren{f(h) - f(0)} / h$ is $h + 1$,
+$w^2$ and $w^2 + w$ each have the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $2 > 0$,
+so each is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) by @thm-convex-hessian,
+and $f$ is a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) by @thm-convex-max.
+For $h > 0$ the [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) $\paren{f(h) - f(0)} / h$ is $h + 1$,
 and for $h < 0$ it is $h$,
-so the [one-sided derivatives](calculus-derivatives.qmd#def-one-sided-derivative) at $0$ are
+so the [one-sided derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-derivative) at $0$ are
 
 $$
 \begin{aligned}
@@ -17,11 +17,11 @@ f'_-(0) &= 0.
 \end{aligned}
 $$ {#eq-one-sided-derivative-convex-example}
 
-The [left-hand derivative](calculus-derivatives.qmd#def-left-hand-derivative) is $0$, not negative,
+The [left-hand derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-left-hand-derivative) is $0$, not negative,
 so the [strict one-sided derivative test](optimization-critical-points.qmd#thm-one-sided-derivative-strict) does not apply.
 @thm-one-sided-derivative-convex does:
 $f'_-(0) = 0 \le 0$ and $f'_+(0) = 1 \ge 0$,
-so $0$ is a [global minimizer](algebra-basics.qmd#def-global-minimizer) of $f$.
+so $0$ is a [global minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of $f$.
 The right panel of [the one-sided derivative figure](optimization-critical-points.qmd#fig-one-sided-derivative-test) draws $f$.
 <!-- no-figure: the function is drawn in the figure linked above, on the critical points page -->
 

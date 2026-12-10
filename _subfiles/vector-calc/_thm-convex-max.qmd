@@ -1,7 +1,7 @@
 :::{#thm-convex-max}
 #### The maximum of convex functions is convex
 
-If $f_1$ and $f_2$ are [convex functions](algebra-convexity.qmd#def-convex-function) on $\reals^p$,
+If $f_1$ and $f_2$ are [convex functions](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) on $\reals^p$,
 then $f(\vx) \eqdef \max\cb{f_1(\vx), f_2(\vx)}$ is convex.
 
 :::

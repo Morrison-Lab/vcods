@@ -1,8 +1,8 @@
 A local minimizer of a differentiable function on an open interval
 is a flat point (@def-flat-point),
-and, at a flat point, a positive [second derivative](calculus-derivatives.qmd#def-second-derivative) guarantees a [strict local minimum](optimization-optimality.qmd#def-strict-local-minimizer).
+and, at a flat point, a positive [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) guarantees a [strict local minimum](optimization-optimality.qmd#def-strict-local-minimizer).
 This section extends both facts to a function $f$ of a $p \times 1$ vector $\vx$:
-the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) $\deriv{\vx} f(\vx)$ takes the place of the first [derivative](calculus-derivatives.qmd#def-derivative),
+the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) $\deriv{\vx} f(\vx)$ takes the place of the first [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative),
 and a $p \times p$ matrix of second partial derivatives takes the place of the second;
 both facts are proved in this section, for every $p \ge 1$.
 Throughout, $\deriv{\vx} f(\vecf{z})$ means the gradient evaluated at $\vx = \vecf{z}$.

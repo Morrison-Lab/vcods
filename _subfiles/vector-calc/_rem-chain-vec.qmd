@@ -4,7 +4,7 @@
 #### The order of the factors matters
 
 The vector chain rule (@thm-chain-vec) is like the univariate
-[chain rule](calculus-derivatives.qmd#thm-chain-rule),
+[chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule),
 but the order matters now:
 $\derivf{\vy}{\vx}$ is $p \times q$ and $\derivf{z}{\vy}$ is $q \times 1$,
 so the product $\derivf{z}{\vy} \derivf{\vy}{\vx}$ in the other order

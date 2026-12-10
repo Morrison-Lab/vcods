@@ -4,7 +4,7 @@
 
 In the setting of @exr-flat-point,
 say whether $f(w)$ at the [flat point](#def-flat-point) is the
-[minimum](algebra-basics.qmd#def-minimum) or the [maximum](algebra-basics.qmd#def-maximum)
+[minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) or the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum)
 of the values of $f$.
 
 :::

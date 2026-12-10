@@ -2,7 +2,7 @@
 #### Second derivative test
 
 Let $c$ be a [flat point](#def-flat-point) of $f$,
-where the [second derivative](calculus-derivatives.qmd#def-second-derivative) $f''(c)$ is defined.
+where the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $f''(c)$ is defined.
 
 - If $f''(c) > 0$, then $f(x) > f(c)$ for every $x \ne c$ in some [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) around $c$.
 - If $f''(c) < 0$, then $f(x) < f(c)$ for every $x \ne c$ in some open interval around $c$.
@@ -14,11 +14,11 @@ where the [second derivative](calculus-derivatives.qmd#def-second-derivative) $f
 ::: proof
 
 Suppose $f''(c) > 0$.
-Because $f'(c) = 0$, the [derivative](calculus-derivatives.qmd#def-derivative) of $f'$ at $c$ is
+Because $f'(c) = 0$, the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $f'$ at $c$ is
 
 $$f''(c) = \lim_{x \to c} \frac{f'(x)}{x - c}.$$
 
-A [limit](calculus-derivatives.qmd#def-limit) that is positive forces the [quotient](algebra-sums.qmd#def-quotient) $f'(x)/(x - c)$ to be positive for $x$ near $c$.
+A [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) that is positive forces the [quotient](https://morrison-lab.github.io/mds/algebra-sums.html#def-quotient) $f'(x)/(x - c)$ to be positive for $x$ near $c$.
 So $f'(x)$ has the same sign as $x - c$ on some [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) around $c$.
 Hence $f' < 0$ to the left of $c$ and $f' > 0$ to the right of $c$,
 so $f$ is decreasing to the left of $c$ and increasing to the right of $c$.

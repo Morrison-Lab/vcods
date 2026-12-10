@@ -6,7 +6,7 @@ Let $\matr{S}$ be a $p \times p$
 with [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $\eigval_1, \ldots, \eigval_p$,
 let $\vecf{c} \in \reals^p$,
 and let $f(\vx) = \tfrac{1}{2}\,\qform{\matr{S}}{\vx} - \dprod{\vecf{c}}{\vx}$,
-whose unique [minimizer](algebra-basics.qmd#def-global-minimizer) is $\vx^* = \matr{S}^{-1} \vecf{c}$ (@thm-newton-quadratic).
+whose unique [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) is $\vx^* = \matr{S}^{-1} \vecf{c}$ (@thm-newton-quadratic).
 [Gradient descent](#def-gradient-descent) with a fixed [step length](#def-gradient-descent) $\steplen > 0$
 from any $\iterpoint{\vx}{0}$ has [errors](#def-iterate-error) satisfying, for $t = 1, 2, \ldots$,
 
@@ -69,6 +69,6 @@ The length-preserving steps apply
 The [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) holds
 because $\matr{I}_p - \steplen\,\matr{\Eigvals}$ is diagonal,
 so its $t$th power multiplies coordinate $i$ by $(1 - \steplen\,\eigval_i)^t$,
-whose [absolute value](algebra-basics.qmd#def-absolute-value) is at most $\convrate(\steplen)^t$.
+whose [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) is at most $\convrate(\steplen)^t$.
 
 :::

@@ -1,7 +1,7 @@
 :::{#rem-newton-root-vs-model}
 #### Two ways to read the Newton step
 
-@thm-newton-model reads the [Newton step](#def-newton-step) as the [minimizer](algebra-basics.qmd#def-global-minimizer) of the [quadratic approximation](#def-quadratic-model),
+@thm-newton-model reads the [Newton step](#def-newton-step) as the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of the [quadratic approximation](#def-quadratic-model),
 which needs the [Hessian](vector-calculus-hessian.qmd#def-hessian) $\matr{H}$ to be [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
 @thm-newton-linearized-gradient reads it as the root of the [linear approximation of the gradient](#def-gradient-linear-approximation),
 which needs only $\matr{H}$ [invertible](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse).

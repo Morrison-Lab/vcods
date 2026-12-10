@@ -3,6 +3,6 @@
 #### Slope at $w = 1$
 
 In the setting of @exr-flat-point,
-evaluate the [derivative](calculus-derivatives.qmd#def-derivative) at $w = 1$.
+evaluate the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $w = 1$.
 
 :::

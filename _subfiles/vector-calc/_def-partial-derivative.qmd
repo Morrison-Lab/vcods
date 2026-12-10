@@ -11,8 +11,8 @@ $$
 \lim_{h \to 0} \frac{f(x_1, \ldots, x_j + h, \ldots, x_p) - f(x_1, \ldots, x_p)}{h},
 $$
 
-when this [limit exists](calculus-derivatives.qmd#def-limit).
-It is the [derivative](calculus-derivatives.qmd#def-derivative) at $x_j$
+when this [limit exists](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit).
+It is the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $x_j$
 of the one-variable function $t \mapsto f(x_1, \ldots, t, \ldots, x_p)$,
 which varies the $j$th coordinate and holds the other coordinates fixed.
 

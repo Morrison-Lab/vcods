@@ -3,7 +3,7 @@
 
 Let $f : \reals^p \to \reals$ have first partial derivatives
 that are [continuous on](vector-calculus-hessian.qmd#def-continuous-on) $\reals^p$.
-Then $f$ is [convex](algebra-convexity.qmd#def-convex-function) [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff)
+Then $f$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff)
 
 $$
 f(\vx) \ge f(\vy) + \tp{\paren{\deriv{\vx} f(\vy)}} (\vx - \vy)
@@ -92,7 +92,7 @@ t f(\vx) + (1 - t) f(\vy)
 \ea
 $$
 
-That [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) is the defining inequality of a [convex function](algebra-convexity.qmd#def-convex-function).
+That [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) is the defining inequality of a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function).
 If @eq-supporting-hyperplane is strict for distinct points, and $\vx \ne \vy$ and $t \in (0, 1)$,
 then:
 

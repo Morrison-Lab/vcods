@@ -5,7 +5,7 @@ This section is adapted from the Newton-Raphson and gradient descent parts of @z
 used under the MIT License
 (see the license text in [Linear Algebra](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#sec-subspaces)).
 The source motivates the [Newton step](#def-newton-step) informally, as the step that minimizes a [quadratic approximation](#def-quadratic-model);
-here @thm-newton-model proves that the step is that approximation's exact [minimizer](algebra-basics.qmd#def-global-minimizer).
+here @thm-newton-model proves that the step is that approximation's exact [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer).
 In the source's zigzag example the starting value of the objective is $\tfrac{1}{2}(b^2 + b)$,
 not $\tfrac{1}{2}(1 + b^2)$ as the source writes;
 the ratio of successive values is unaffected.

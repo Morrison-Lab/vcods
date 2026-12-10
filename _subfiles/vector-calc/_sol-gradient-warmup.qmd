@@ -1,7 +1,7 @@
 ::: {#sol-gradient-warmup}
 
 Differentiate with respect to each coordinate in turn, treating the others
-as [constants](algebra-polynomials.qmd#def-constant-function):
+as [constants](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function):
 
 $$\grad_{\hvcoef} f =
   \begin{bmatrix}

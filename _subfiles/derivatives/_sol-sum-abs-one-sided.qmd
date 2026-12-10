@@ -12,9 +12,9 @@ f(w) &= (w - 1) + \abs{w - 2} + (4 - w) \\
 \end{aligned}
 $$ {#eq-sum-abs-near-2}
 
-The term $\abs{w - 2}$ has a corner at $2$ with [slope](algebra-polynomials.qmd#def-slope) $1$ to the right and $-1$ to the left,
-[as $\abs{w}$ has at $0$](calculus-derivatives.qmd#exm-one-sided-derivative),
-so the [one-sided derivatives](calculus-derivatives.qmd#def-one-sided-derivative) of $f$ at $2$ are
+The term $\abs{w - 2}$ has a corner at $2$ with [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $1$ to the right and $-1$ to the left,
+[as $\abs{w}$ has at $0$](https://morrison-lab.github.io/mds/calculus-derivatives.html#exm-one-sided-derivative),
+so the [one-sided derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-derivative) of $f$ at $2$ are
 
 $$
 \begin{aligned}
@@ -23,8 +23,8 @@ f'_-(2) &= -1.
 \end{aligned}
 $$ {#eq-sum-abs-one-sided}
 
-The [left-hand derivative](calculus-derivatives.qmd#def-left-hand-derivative) is negative
-and the [right-hand derivative](calculus-derivatives.qmd#def-right-hand-derivative) is positive,
+The [left-hand derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-left-hand-derivative) is negative
+and the [right-hand derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-right-hand-derivative) is positive,
 so by @thm-one-sided-derivative-strict, $f(w) > f(2)$ for every $w \ne 2$ near $2$.
 
 :::

@@ -2,7 +2,7 @@
 #### Three functions with second derivative $0$ at a flat point
 
 Take $f(x) = x^4$, $g(x) = -x^4$ and $h(x) = x^3$.
-Each has the [derivative](calculus-derivatives.qmd#def-derivative) $0$ at $x = 0$:
+Each has the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $0$ at $x = 0$:
 
 $$
 \begin{aligned}
@@ -13,7 +13,7 @@ h'(x) &= 3x^2, & h'(0) &= 0.
 $$
 
 So $0$ is a [flat point](#def-flat-point) of all three.
-Each has the [second derivative](calculus-derivatives.qmd#def-second-derivative) $0$ there:
+Each has the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $0$ there:
 
 $$
 \begin{aligned}
@@ -28,7 +28,7 @@ Because the second derivative is $0$ in all three cases,
 Yet the three behave differently near $0$ (@fig-second-derivative-test-zero):
 
 - $f(x) = x^4 > 0 = f(0)$ for every $x \ne 0$,
-  so $0$ is a [local minimizer](algebra-basics.qmd#def-local-minimizer).
+  so $0$ is a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer).
 - $g(x) = -x^4 < 0 = g(0)$ for every $x \ne 0$,
   so $0$ is a [local maximizer](optimization-optimality.qmd#def-local-maximizer).
 - $h(x) = x^3$ is negative for $x < 0$ and positive for $x > 0$,

@@ -97,7 +97,7 @@ on the double-well [function](https://morrison-lab.github.io/mcs/functions.html#
 of @exm-basin-of-attraction,
 from six starting points
 between $-1.5$ and $1.5$.
-Each run settles at the [local minimizer](algebra-basics.qmd#def-local-minimizer)
+Each run settles at the [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer)
 on its own side of the [local maximizer](#def-local-maximizer) at $0$.
 
 :::

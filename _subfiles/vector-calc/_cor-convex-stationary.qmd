@@ -3,7 +3,7 @@
 
 If $f$ is as in @thm-convex-first-order and convex,
 then every stationary point $\vx^*$ of $f$ (@def-stationary-point)
-is a [global minimizer](algebra-basics.qmd#def-global-minimizer).
+is a [global minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer).
 
 :::
 

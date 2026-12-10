@@ -3,8 +3,8 @@
 
 Let $a$ and $b$ be [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) with $a$ less than $b$ ($a < b$),
 and let $g$ be a [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) on $[a, b]$
-whose [derivative](calculus-derivatives.qmd#def-derivative) $g'$ is [continuous on](calculus-integration.qmd#def-continuous-on-interval) $[a, b]$
-and whose [second derivative](calculus-derivatives.qmd#def-second-derivative) $g''$ exists at every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of $(a, b)$. <!-- check-term-links: allow: exists says the second derivative is defined, which the linked definition covers -->
+whose [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $g'$ is [continuous on](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval) $[a, b]$
+and whose [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $g''$ exists at every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of $(a, b)$. <!-- check-term-links: allow: exists says the second derivative is defined, which the linked definition covers -->
 Then there is a $\midpt \in (a, b)$ with
 [@wikipedia_taylors_theorem]
 

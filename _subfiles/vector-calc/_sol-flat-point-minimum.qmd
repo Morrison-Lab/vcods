@@ -10,7 +10,7 @@ f(2) &= 4 - 8 + 7 \\
 \end{aligned}
 $$
 
-This value is the [minimum](algebra-basics.qmd#def-minimum) of the [values](https://morrison-lab.github.io/mcs/functions.html#def-value) of $f$.
+This value is the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) of the [values](https://morrison-lab.github.io/mcs/functions.html#def-value) of $f$.
 Completing the square, $f(w) = (w - 2)^2 + 3$,
 since
 
@@ -23,7 +23,7 @@ $$
 
 and $(w - 2)^2 \ge 0$,
 so $f(w) \ge 3 = f(2)$ for every $w$.
-Equivalently, the [derivative](calculus-derivatives.qmd#def-derivative) is negative below $w = 2$
+Equivalently, the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is negative below $w = 2$
 and positive above it,
 so the function falls into that point and rises out of it.
 

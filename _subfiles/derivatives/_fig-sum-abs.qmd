@@ -54,6 +54,6 @@ plt.show()
 :::
 
 The total absolute error $f(w)$ of @exr-sum-abs-one-sided, <!-- check-term-links: allow: error is the everyday word for a prediction's miss, not an iterate's error -->
-with its [minimum](algebra-basics.qmd#def-minimum) $f(2) = 3$ marked.
+with its [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) $f(2) = 3$ marked.
 
 :::

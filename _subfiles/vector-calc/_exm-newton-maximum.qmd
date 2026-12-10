@@ -4,7 +4,7 @@
 From $x^{(0)} = -2.5$ the same iteration gives $-2.05$, $-2.000610$, $-2.0000001$, approaching $-2$.
 But $-2$ is not a minimizer of $f$:
 it is a [stationary point](#def-stationary-point) of $-f$,
-whose [second derivative](calculus-derivatives.qmd#def-second-derivative) at $-2$ is $-f''(-2) = 4 > 0$,
+whose [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) at $-2$ is $-f''(-2) = 4 > 0$,
 so it is a strict local minimizer of $-f$ (@thm-second-order-condition),
 that is, $f$ is strictly larger at $-2$ than at all nearby points.
 [Newton's method](#def-newton-method) looks only for a stationary point.
@@ -15,7 +15,7 @@ Instead, the [quadratic approximation](#def-quadratic-model) $\quadmodelf{\step}
 tends to $-\infty$ as $\abs{\step} \to \infty$,
 so it has no minimizer.
 
-@fig-newton-maximum shows the [cubic](algebra-polynomials.qmd#def-cubic-polynomial) and its quadratic approximation.
+@fig-newton-maximum shows the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) and its quadratic approximation.
 
 {{< include /vcods/_subfiles/vector-calc/_fig-newton-maximum.qmd >}}
 

@@ -1,7 +1,7 @@
 :::{#thm-epigraph}
 #### Convexity through the epigraph
 
-$f : \reals^p \to \reals$ is [convex](algebra-convexity.qmd#def-convex-function)
+$f : \reals^p \to \reals$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function)
 if and only if its epigraph (@def-epigraph) is convex (@def-convex-set).
 
 :::

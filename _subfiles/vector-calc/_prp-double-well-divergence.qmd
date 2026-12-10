@@ -17,7 +17,7 @@ as $t \to \infty$.
 
 ::: proof
 
-The [derivative](calculus-derivatives.qmd#def-derivative) is $\deriv{x} f(x) = 4x^3 - 4x$,
+The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $\deriv{x} f(x) = 4x^3 - 4x$,
 so one step of [gradient descent](#def-gradient-descent) gives
 
 $$

@@ -7,11 +7,11 @@ which is $w^2 - w$ for $w < 0$ and $w^2$ for $w \ge 0$.
 $g$ is the mirror image $g(w) = f(-w)$ of the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ in @exm-one-sided-derivative-convex. <!-- check-term-links: allow: mirror image means the reflection across the vertical axis, not the image of a function -->
 
 ::: {.callout-tip title="Hint"}
-Show that $g$ is a [convex function](algebra-convexity.qmd#def-convex-function) with @thm-convex-hessian and @thm-convex-max,
-find its [one-sided derivatives](calculus-derivatives.qmd#def-one-sided-derivative) at $0$,
+Show that $g$ is a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) with @thm-convex-hessian and @thm-convex-max,
+find its [one-sided derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-derivative) at $0$,
 and compare them with @thm-one-sided-derivative-convex.
 :::
 
-Use the [one-sided derivatives](calculus-derivatives.qmd#def-one-sided-derivative) of $g$ at $0$ to decide whether $0$ is a [global minimizer](algebra-basics.qmd#def-global-minimizer) of $g$.
+Use the [one-sided derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-derivative) of $g$ at $0$ to decide whether $0$ is a [global minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of $g$.
 
 :::

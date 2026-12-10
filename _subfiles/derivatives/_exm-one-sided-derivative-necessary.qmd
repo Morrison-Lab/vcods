@@ -4,8 +4,8 @@
 Take $f(w) = \abs{w} - 2w + w^2$.
 For $h > 0$, $f(h) = h - 2h + h^2 = -h + h^2$,
 and for $h < 0$, $f(h) = -h - 2h + h^2 = -3h + h^2$.
-So the [difference quotient](calculus-derivatives.qmd#def-difference-quotient) $\paren{f(h) - f(0)} / h$ is $-1 + h$ for $h > 0$ and $-3 + h$ for $h < 0$,
-and the [one-sided derivatives](calculus-derivatives.qmd#def-one-sided-derivative) at $0$ are
+So the [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) $\paren{f(h) - f(0)} / h$ is $-1 + h$ for $h > 0$ and $-3 + h$ for $h < 0$,
+and the [one-sided derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-derivative) at $0$ are
 
 $$
 \begin{aligned}
@@ -14,9 +14,9 @@ f'_-(0) &= -3.
 \end{aligned}
 $$ {#eq-one-sided-derivative-necessary-example}
 
-The [right-hand derivative](calculus-derivatives.qmd#def-right-hand-derivative) is negative,
+The [right-hand derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-right-hand-derivative) is negative,
 so by @thm-one-sided-derivative-necessary,
-$0$ is not a [local minimizer](algebra-basics.qmd#def-local-minimizer) of $f$.
+$0$ is not a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer) of $f$.
 Directly: $f(h) = h \paren{h - 1} < 0 = f(0)$ for every $h$ in $(0, 1)$.
 The left panel of @fig-one-sided-derivative-test, after the next example, draws $f$.
 

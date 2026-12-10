@@ -2,8 +2,8 @@
 #### Continuity in one variable, and sums, multiples and compositions
 
 1. For $p = q = 1$, a function $f$ is continuous at $x$ in the sense of @def-continuous-several
-   exactly when $\lim_{y \to x} f(y) = f(x)$ ([limit](calculus-derivatives.qmd#def-limit)),
-   which is the usual [continuity](calculus-integration.qmd#def-continuous) at $x$.
+   exactly when $\lim_{y \to x} f(y) = f(x)$ ([limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit)),
+   which is the usual [continuity](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous) at $x$.
 2. If $f : \reals^p \to \reals^q$ is continuous at $\vx$ and $g : \reals^q \to \reals^r$ is continuous at $f(\vx)$,
    then the [composition](https://morrison-lab.github.io/mcs/functions.html#def-composition) $g \circ f$ is continuous at $\vx$.
 3. If $f, g : \reals^p \to \reals$ are continuous at $\vx$, then $f + g$ is continuous at $\vx$.
@@ -24,7 +24,7 @@ Let $\tolout > 0$ be given.
 For $p = q = 1$, $\norm{f(y) - f(x)} = \abs{f(y) - f(x)}$ and $\norm{y - x} = \abs{y - x}$.
 @def-continuous-several then asks for a $\tolin > 0$ such that
 $\abs{f(y) - f(x)} < \tolout$ whenever $\abs{y - x} < \tolin$.
-The [limit definition](calculus-derivatives.qmd#def-limit) with $L = f(x)$ asks for the same [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality), but only whenever $0 < \abs{y - x} < \tolin$.
+The [limit definition](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) with $L = f(x)$ asks for the same [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality), but only whenever $0 < \abs{y - x} < \tolin$.
 The two agree, because at $y = x$ the inequality $\abs{f(x) - f(x)} = 0 < \tolout$ holds for every $\tolin$.
 
 **Part 2.**

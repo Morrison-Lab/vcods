@@ -15,7 +15,7 @@ $$
 }
 $$ {#eq-row-vector-derivative}
 
-When the [derivative](calculus-derivatives.qmd#def-derivative) of a scalar-valued function is written as a row vector,
+When the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of a scalar-valued function is written as a row vector,
 it is also called the total derivative
 [@wikipedia_total_derivative]
 of $f$.
@@ -80,7 +80,7 @@ scalars commute with matrices, and products can be regrouped.
   only under the convention that it acts on the factor to its left.
 - **Products cannot be regrouped.**
   An operator acts on the whole product to its right,
-  so by the [product rule](calculus-derivatives.qmd#thm-product-rule),
+  so by the [product rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-product-rule),
   $\deriv{\coef{i}} (f g) \ne \paren{\deriv{\coef{i}} f} g$ in general.
   For example, with $f(\vcoef) = \coef{1}$,
   $\deriv{\coef{1}} (f f) = 2 \coef{1}$

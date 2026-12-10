@@ -95,6 +95,6 @@ At the stationary point $\vzero$ of $x_1^2 - x_2^2$ (vermilion triangle),
 the Hessian is not positive definite.
 Along the first coordinate axis, $x_1^2 - x_2^2$ rises,
 and along the second it falls.
-So $\vzero$ is not a [local minimizer](algebra-basics.qmd#def-local-minimizer).
+So $\vzero$ is not a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer).
 
 :::

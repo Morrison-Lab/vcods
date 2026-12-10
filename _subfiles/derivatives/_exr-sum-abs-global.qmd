@@ -6,7 +6,7 @@ Take the total absolute error $f(w) = \abs{w - 1} + \abs{w - 2} + \abs{w - 4}$ o
 @sol-sum-abs-one-sided shows only that $2$ beats the predictions near it.
 
 ::: {.callout-tip title="Hint"}
-Find the [derivative](calculus-derivatives.qmd#def-derivative) of $f$ on each [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) between the corners $1$, $2$ and $4$,
+Find the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $f$ on each [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) between the corners $1$, $2$ and $4$,
 and check the signs that the [first derivative test](#thm-first-derivative-test) asks for.
 :::
 

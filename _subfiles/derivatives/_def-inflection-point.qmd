@@ -3,6 +3,6 @@
 
 An **inflection point** of a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ is a point $c$
 such that, on some [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) around $c$,
-the [second derivative](calculus-derivatives.qmd#def-second-derivative) $f''$ is positive on one side of $c$ and negative on the other.
+the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $f''$ is positive on one side of $c$ and negative on the other.
 
 :::

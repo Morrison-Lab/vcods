@@ -67,7 +67,7 @@ plt.show();
 
 :::
 
-The [second derivative](calculus-derivatives.qmd#def-second-derivative) $6x$ of $f(x) = x^3$ in @exm-inflection-point changes sign at $0$,
+The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $6x$ of $f(x) = x^3$ in @exm-inflection-point changes sign at $0$,
 from negative to positive.
 So the curve $f$ changes from bending downward to bending upward at the [inflection point](#def-inflection-point) $0$.
 

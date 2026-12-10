@@ -49,6 +49,6 @@ with $\matr{S} = \diag(1, -1)$, which is not [positive definite](https://morriso
 the [value](https://morrison-lab.github.io/mcs/functions.html#def-value) $f(1, x_2)$ along the constraint $x_1 = 1$
 falls without [bound](https://morrison-lab.github.io/mcs/sets.html#def-bound)
 as $\abs{x_2}$ grows,
-so this problem has no [minimizer](algebra-basics.qmd#def-global-minimizer).
+so this problem has no [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer).
 
 :::

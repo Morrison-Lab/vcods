@@ -1,11 +1,11 @@
 :::{#thm-one-sided-derivative-convex}
 #### For a convex function, a nonpositive left-hand derivative and a nonnegative right-hand derivative give a global minimum
 
-Let $f : \reals \to \reals$ be a [convex function](algebra-convexity.qmd#def-convex-function)
-whose [one-sided derivatives](calculus-derivatives.qmd#def-one-sided-derivative) at $c$ exist.
-If the [left-hand derivative](calculus-derivatives.qmd#def-left-hand-derivative) is at most $0$
-and the [right-hand derivative](calculus-derivatives.qmd#def-right-hand-derivative) is at least $0$,
-then $c$ is a [global minimizer](algebra-basics.qmd#def-global-minimizer) of $f$:
+Let $f : \reals \to \reals$ be a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function)
+whose [one-sided derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-derivative) at $c$ exist.
+If the [left-hand derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-left-hand-derivative) is at most $0$
+and the [right-hand derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-right-hand-derivative) is at least $0$,
+then $c$ is a [global minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of $f$:
 
 $$
 \paren{f'_-(c) \le 0 \text{ and } f'_+(c) \ge 0}
@@ -39,8 +39,8 @@ $$
 \frac{f(c + th) - f(c)}{th} \le \frac{f(c + h) - f(c)}{h}.
 $$ {#eq-one-sided-derivative-convex-right-quotient}
 
-As $t \to 0^+$, the left side is the [difference quotient](calculus-derivatives.qmd#def-difference-quotient) at the step $th \to 0^+$,
-so its [limit](calculus-derivatives.qmd#def-limit) is $f'_+(c)$, and
+As $t \to 0^+$, the left side is the [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) at the step $th \to 0^+$,
+so its [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) is $f'_+(c)$, and
 
 $$
 f'_+(c) \le \frac{f(c + h) - f(c)}{h}.

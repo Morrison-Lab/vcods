@@ -2,6 +2,6 @@
 
 #### Is the critical point a minimum?
 
-Decide whether the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) found in @exr-gradient-warmup-critical is a [minimum](algebra-basics.qmd#def-minimum) of $J$.
+Decide whether the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) found in @exr-gradient-warmup-critical is a [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) of $J$.
 
 :::

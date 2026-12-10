@@ -5,7 +5,7 @@
   and $\vecf{v} = \tp{(0, 1)}$ gives $\tp{\vecf{v}}\, \matr{H}_f(\vx)\, \vecf{v} = -2 < 0$,
   so $\matr{H}_f(\vx)$ is not [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite).
   By @thm-convex-at-hessian, $f$ is not [convex at](#def-convex-at) any [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space).
-- For $f(x) = x^3$, the [second derivative](calculus-derivatives.qmd#def-second-derivative) $f''(0) = 0$ is nonnegative,
+- For $f(x) = x^3$, the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $f''(0) = 0$ is nonnegative,
   so the conclusion of @thm-convex-at-hessian holds at $0$,
   but $f$ is not convex at $0$.
   Take any $r > 0$,
@@ -26,7 +26,7 @@
   $$ {#eq-convex-at-hessian-cubic-average}
 
   where $f(0) = 0$.
-  The [chord](algebra-convexity.qmd#def-chord) is lower:
+  The [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) is lower:
 
   $$
   \ba

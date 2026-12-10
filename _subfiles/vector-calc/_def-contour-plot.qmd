@@ -6,7 +6,7 @@ and let $c_1, \ldots, c_k$ be [real numbers](https://morrison-lab.github.io/mcs/
 A **contour plot**
 [@wikipedia_contour_line]
 of $f$ at $c_1, \ldots, c_k$
-draws the [contour lines](algebra-exponentials.qmd#def-contour-line) of $f$ at heights $c_1, \ldots, c_k$,
+draws the [contour lines](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-contour-line) of $f$ at heights $c_1, \ldots, c_k$,
 which are its [level curves](#def-level-curve) $\levelsetof{c_1}{f}, \ldots, \levelsetof{c_k}{f}$,
 in one plane,
 each labeled by its height.
