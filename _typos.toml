@@ -10,3 +10,5 @@ strang = "strang"
 Accademia = "Accademia"
 Ba = "Ba"
 Classe = "Classe"
+# NumPy's arange(), used in the Python chunks moved from mds.
+arange = "arange"
