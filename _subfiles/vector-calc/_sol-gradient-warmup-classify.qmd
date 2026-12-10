@@ -1,7 +1,7 @@
 ::: {#sol-gradient-warmup-classify}
 
 **The [critical point](optimization-critical-points.qmd#def-critical-point) $(0,0)$ is not a [minimum](algebra-basics.qmd#def-minimum).**
-A vanishing [gradient](vector-calculus-gradients.qmd#def-vector-derivative) says only that the [point](linear-algebra-vectors.qmd#def-real-coordinate-space) is *critical*.
+A vanishing [gradient](vector-calculus-gradients.qmd#def-vector-derivative) says only that the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) is *critical*.
 The [matrix of second derivatives](vector-calculus-hessian.qmd#def-hessian) here is
 
 $$
@@ -15,7 +15,7 @@ $$
 \end{aligned}
 $$ {#eq-gradient-warmup-saddle-hessian}
 
-and a negative [determinant](linear-algebra-determinants.qmd#def-determinant)
+and a negative [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant)
 means <!-- check-term-links: allow: "means" is the verb, not a sample mean -->
 the surface curves up along one [direction](vector-calculus-gradients.qmd#def-direction)
 and down along another.

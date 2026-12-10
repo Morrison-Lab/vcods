@@ -14,8 +14,8 @@ drop(H1 %*% y)
 ```
 
 Here $\dprod{\vy}{\vecf{s}} = `{r} sum(y * s)` > 0$, so $\rho = `{r} rho`$.
-The updated [matrix](linear-algebra-matrices.qmd#def-matrix) satisfies $\matr{H}^+ \vy = (`{r} round(H1 %*% y, 6)[1]`, `{r} round(H1 %*% y, 6)[2]`)$,
+The updated [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) satisfies $\matr{H}^+ \vy = (`{r} round(H1 %*% y, 6)[1]`, `{r} round(H1 %*% y, 6)[2]`)$,
 which is $\vecf{s} = (`{r} round(s, 6)[1]`, `{r} round(s, 6)[2]`)$,
-and its smallest [eigenvalue](linear-algebra-decompositions.qmd#def-eigenvalue) is `{r} min(eigen(H1)$values)`, so $\matr{H}^+$ is [positive definite](linear-algebra-definite-matrices.qmd#def-positive-definite).
+and its smallest [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) is `{r} min(eigen(H1)$values)`, so $\matr{H}^+$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
 
 :::

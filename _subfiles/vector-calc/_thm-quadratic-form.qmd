@@ -3,7 +3,7 @@
 #### Derivative of a quadratic form
 
 For a quadratic form
-(see [quadratic form](linear-algebra-special-matrices.qmd#def-quadratic-form)),
+(see [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form)),
 if $\matr{S}$ is a $p \times p$ matrix that is constant with respect to $\vcoef$, then:
 
 $$

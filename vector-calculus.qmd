@@ -16,7 +16,7 @@ The notes on this topic are split across these pages:
   and [level sets](vector-calculus-gradients.qmd#def-level-set). <!-- no-figure: this overview only links, and the level-set figures are on the linked page -->
 - The [Jacobians and Derivative Rules](vector-calculus-derivative-rules.qmd) page:
   [Jacobian matrices](vector-calculus-derivative-rules.qmd#def-jacobian-matrix),
-  derivatives of linear forms and [quadratic forms](linear-algebra-special-matrices.qmd#def-quadratic-form), and the vector chain rule.
+  derivatives of linear forms and [quadratic forms](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form), and the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) chain rule.
 - The [Second Partial Derivatives and the Hessian](vector-calculus-hessian.qmd) page:
   [Hessian matrices](vector-calculus-hessian.qmd#def-hessian),
   [continuity in several variables](vector-calculus-hessian.qmd#def-continuous-several),
@@ -34,14 +34,14 @@ goes on to the page that now holds it.
 - @petersen2012matrix
   is a free desk reference that collects matrix identities.
   Its chapter on derivatives lists derivatives of vector and matrix expressions,
-  such as the linear forms and [quadratic forms](linear-algebra-special-matrices.qmd#def-quadratic-form) on the [Jacobians and Derivative Rules](vector-calculus-derivative-rules.qmd) page.
+  such as the linear forms and [quadratic forms](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form) on the [Jacobians and Derivative Rules](vector-calculus-derivative-rules.qmd) page.
 - @problifesavercalc
   The [partial derivative](vector-calculus-gradients.qmd#def-partial-derivative) review exercises and worked solutions on the [Partial Derivatives and Gradients](vector-calculus-gradients.qmd) page are adapted from this supplemental review chapter. <!-- check-term-links: allow: worked solutions are answers to exercises -->
 
 -   @wp:gradient --- the gradient
 
 See also the [Linear Algebra and Vector Calculus
-further reading](linear-algebra.qmd#sec-additional-resources).
+further reading](https://morrison-lab.github.io/lads/linear-algebra.html#sec-additional-resources).
 
 - [Hua Zhou](https://hua-zhou.github.io/)'s [lecture notes for "UCLA Biostat 216 - Mathematical Methods for Biostatistics" (2023 Fall)](https://ucla-biostat-216.github.io/2023fall/schedule/schedule.html)
 - [Neural Networks](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi)
@@ -52,7 +52,7 @@ further reading](linear-algebra.qmd#sec-additional-resources).
   by Andrew Pringle is a free browser game
   in which you prove multivariable calculus results in [Lean](https://lean-lang.org/),
   a programming language that checks proofs, with nothing to install.
-  Its 16 worlds run from [vectors](linear-algebra-vectors.qmd#def-column-vector),
+  Its 16 worlds run from [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector),
   lines and planes
   through [partial derivatives](vector-calculus-gradients.qmd#def-partial-derivative),
   [gradients](vector-calculus-gradients.qmd#def-vector-derivative)
@@ -65,7 +65,7 @@ further reading](linear-algebra.qmd#sec-additional-resources).
   It is optional.
 - [MATH 224, Multivariable Calculus and Geometry I](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164344)
   at Western Washington University
-  covers curves and vectors in the plane and in three-dimensional [space](linear-algebra-vectors.qmd#def-real-coordinate-space),
+  covers curves and vectors in the plane and in three-dimensional [space](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space),
   [partial derivatives](vector-calculus-gradients.qmd#def-partial-derivative) and their use in optimization,
   and multiple integrals.
 - [MATH 225, Multivariable Calculus and Geometry II](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164345)

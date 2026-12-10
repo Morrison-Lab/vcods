@@ -3,7 +3,7 @@
 **Using @thm-deriv-lincom:**
 
 Since $\tp{\vx}\vcoef = \vx \cdot \vcoef$
-(see [dot product](linear-algebra-vectors.qmd#def-dot-product)),
+(see [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product)),
 and $\vx$ is constant with respect to $\vcoef$:
 
 $$

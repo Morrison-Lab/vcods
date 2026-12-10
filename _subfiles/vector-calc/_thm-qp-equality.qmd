@@ -1,8 +1,8 @@
 :::{#thm-qp-equality}
 #### Minimizing a positive definite quadratic under linear constraints
 
-Let $\matr{S}$ be a $p \times p$ [positive definite matrix](linear-algebra-definite-matrices.qmd#def-positive-definite),
-$\matr{A}$ a $p \times m$ [matrix](linear-algebra-matrices.qmd#def-matrix) with [linearly independent](linear-algebra-subspaces.qmd#def-linearly-independent) [columns](linear-algebra-matrices.qmd#def-matrix-column),
+Let $\matr{S}$ be a $p \times p$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
+$\matr{A}$ a $p \times m$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column),
 and $\vecf{b} \in \reals^m$.
 Then the $m \times m$ matrix $\matr{M} \eqdef \tp{\matr{A}} \matr{S}^{-1} \matr{A}$ is invertible, and
 $f(\vx) = \tfrac{1}{2}\,\qform{\matr{S}}{\vx}$ has exactly one minimizer
@@ -20,14 +20,14 @@ and the minimum value is $f(\vx^*) = \tfrac{1}{2}\,\tp{\vecf{b}} \matr{M}^{-1} \
 
 ::: proof
 
-The steps marked "transpose of a product" use the <!-- check-term-links: allow: the quoted words are a step label, and this line links the result they name --> [transpose of a product](linear-algebra-matrix-multiplication.qmd#thm-transpose-product),
-and $\matr{S}$ is [symmetric](linear-algebra-special-matrices.qmd#def-symmetric-matrix) because it is [positive definite](linear-algebra-definite-matrices.qmd#def-positive-definite).
+The steps marked "transpose of a product" use the <!-- check-term-links: allow: the quoted words are a step label, and this line links the result they name --> [transpose of a product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#thm-transpose-product),
+and $\matr{S}$ is [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix) because it is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
 
 **$\matr{M}$ is invertible.**
-$\matr{S}^{-1}$ is positive definite, by the [positive definite inverse theorem](linear-algebra-definite-matrices.qmd#thm-pd-inverse),
-so $\matr{M} = \tp{\matr{A}} \matr{S}^{-1} \matr{A}$ is positive definite, by [operations that preserve definiteness](linear-algebra-cholesky.qmd#thm-pd-operations) (part 1),
+$\matr{S}^{-1}$ is positive definite, by the [positive definite inverse theorem](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-pd-inverse),
+so $\matr{M} = \tp{\matr{A}} \matr{S}^{-1} \matr{A}$ is positive definite, by [operations that preserve definiteness](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-pd-operations) (part 1),
 and so invertible, again by the positive definite inverse.
-$\matr{S}^{-1}$ and $\matr{M}^{-1}$ are symmetric, by the [inverse of a symmetric matrix](linear-algebra-special-matrices.qmd#cor-inverse-symmetric),
+$\matr{S}^{-1}$ and $\matr{M}^{-1}$ are symmetric, by the [inverse of a symmetric matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#cor-inverse-symmetric),
 because $\matr{S}$ and $\matr{M}$ are.
 
 **$\vx^*$ satisfies the constraint, and the pair solves @eq-kkt.**

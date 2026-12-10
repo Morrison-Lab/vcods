@@ -115,7 +115,7 @@ each with a corner at $0$.
 The dashed half-lines leave the corner with the [slopes](algebra-polynomials.qmd#def-slope) of the [left-hand derivative](calculus-derivatives.qmd#def-left-hand-derivative) and the [right-hand derivative](calculus-derivatives.qmd#def-right-hand-derivative).
 
 - **Left panel:** the right half-line falls,
-  so $0$ is not the lowest [point](linear-algebra-vectors.qmd#def-real-coordinate-space) near the corner.
+  so $0$ is not the lowest [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) near the corner.
 - **Middle panel:** the left half-line rises to the left,
   and the right half-line rises to the right,
   so $0$ is the lowest point near the corner.

@@ -45,7 +45,7 @@ nv_lines_nv |>
 ```
 
 The [level lines](#def-level-curve) $\levelsetof{c}{\modmem}$ of $\modmemf{\vx} = 2 x_1 + x_2 + 1$ for $c = -2, \ldots, 3$ (blue, labeled with $c$),
-and the [normal vector](linear-algebra-linear-maps.qmd#def-normal-vector) $\vcoef = \tp{(2, 1)}$ (vermilion arrow, scaled by $1/2$),
-drawn from the [point](linear-algebra-vectors.qmd#def-real-coordinate-space) $\tp{(0, -1)}$ on $\levelsetof{0}{\modmem}$.
+and the [normal vector](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-normal-vector) $\vcoef = \tp{(2, 1)}$ (vermilion arrow, scaled by $1/2$),
+drawn from the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\tp{(0, -1)}$ on $\levelsetof{0}{\modmem}$.
 
 :::

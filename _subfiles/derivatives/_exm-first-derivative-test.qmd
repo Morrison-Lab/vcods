@@ -7,7 +7,7 @@
   so the [first derivative test](#thm-first-derivative-test) says that $f$ is smallest at $0$ on every [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) around $0$.
 - $g(w) = \abs{w}$ is not [differentiable at](calculus-derivatives.qmd#def-differentiable) $0$,
   so neither the flat-point condition nor the second derivative test applies there.
-  The first derivative test allows a [point](linear-algebra-vectors.qmd#def-real-coordinate-space) without a derivative:
+  The first derivative test allows a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) without a derivative:
   $g'(w) = -1$ for $w < 0$ and $g'(w) = 1$ for $w > 0$,
   so $g$ is smallest at $0$.
 

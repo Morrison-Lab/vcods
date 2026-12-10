@@ -10,6 +10,6 @@ with $m$ small, such as $5$ or $20$,
 and obtains $\matr{H}^{(t)} \deriv{\vx} f(\vx^{(t)})$
 implicitly, through a few vector operations,
 as if the [BFGS update](#def-bfgs-update) for those $m$ pairs were applied
-to a simple starting [matrix](linear-algebra-matrices.qmd#def-matrix), such as a multiple of $\matr{I}_p$.
+to a simple starting [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), such as a multiple of $\matr{I}_p$.
 
 :::

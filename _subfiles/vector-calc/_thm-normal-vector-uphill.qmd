@@ -14,7 +14,7 @@ So a step along $\vcoef$ with $t > 0$ increases $\modmem$.
 :::
 
 ::: proof
-By linearity of the [dot product](linear-algebra-vectors.qmd#def-dot-product),
+By linearity of the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product),
 
 $$
 \begin{aligned}

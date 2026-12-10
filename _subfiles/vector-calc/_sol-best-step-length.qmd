@@ -8,8 +8,8 @@ bsl_s_star_ps <- 2 / sum(bsl_eigs_ps)
 ```
 
 $\matr{S}$ is diagonal,
-so its [eigenvalues](linear-algebra-decompositions.qmd#def-eigenvalue) are its
-[diagonal entries](linear-algebra-matrix-multiplication.qmd#def-main-diagonal) $1$ and $9$.
+so its [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) are its
+[diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-main-diagonal) $1$ and $9$.
 Then
 
 $$

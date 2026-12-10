@@ -44,7 +44,7 @@ is the **residual sum of squares**
 :::{#rem-residual-least-squares}
 #### Least squares solutions minimize the residual sum of squares
 
-A [least squares solution](linear-algebra-least-squares.qmd#def-least-squares) of $\mX\vcoef = \vy$
+A [least squares solution](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) of $\mX\vcoef = \vy$
 makes $\norm{\vy - \mX\vcoef}$ as small as possible,
 and so makes the residual sum of squares (@def-residual-sum-of-squares) as small as possible too.
 

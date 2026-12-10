@@ -5,7 +5,7 @@ Let $f$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-fu
 whose [one-sided derivatives](calculus-derivatives.qmd#def-one-sided-derivative) at $c$ exist.
 If the [left-hand derivative](calculus-derivatives.qmd#def-left-hand-derivative) is negative
 and the [right-hand derivative](calculus-derivatives.qmd#def-right-hand-derivative) is positive,
-then some open interval $I$ around $c$ has $f(x) > f(c)$ at every [point](linear-algebra-vectors.qmd#def-real-coordinate-space) $x$ of $I$ other than $c$:
+then some open interval $I$ around $c$ has $f(x) > f(c)$ at every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $x$ of $I$ other than $c$:
 
 $$
 \paren{f'_-(c) < 0 \text{ and } f'_+(c) > 0}
