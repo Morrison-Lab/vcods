@@ -96,7 +96,7 @@ Plot.plot({
 
 :::
 
-The contour map, with the rate of change against the step direction below it.
+The contour map, with the rate of change against the step [direction](#def-direction) below it.
 
 :::
 
@@ -189,7 +189,7 @@ ${(gradRate(gradTheta) / (gradLen || 1) * 100).toFixed(0)}% of the steepest rate
 }
 ```
 
-The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the same [function](https://morrison-lab.github.io/mcs/functions.html#def-function), with the same point, [level curve](#def-level-set) and arrows.
+The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the same [function](https://morrison-lab.github.io/mcs/functions.html#def-function), with the same [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space), [level curve](#def-level-set) and arrows.
 
 :::
 
@@ -206,6 +206,6 @@ and its height gain is the amount $f$ changes along that step.
 :::
 
 ::: {.content-visible unless-format="html"}
-The course website's version of this page has an interactive plot here,
+On the course website, this page has an interactive plot here,
 with a contour map and a 3D view.
 :::
