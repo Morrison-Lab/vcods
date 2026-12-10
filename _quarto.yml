@@ -53,6 +53,7 @@ page-xrefs:
       - optimization-constrained.qmd
       - optimization-newton.qmd
       - optimization-gradient-descent.qmd
+      - optimization-step-length.qmd
       - optimization-quasi-newton.qmd
   # optimization-critical-points.qmd was split (mds#156), so links to it
   # from before that split (index#id) go on to the page now holding #id.
@@ -64,6 +65,11 @@ page-xrefs:
   - index: optimization-convexity.qmd
     pages:
       - optimization-convex-sets.qmd
+  # optimization-gradient-descent.qmd was split (vcods#5), so links to it
+  # from before that split (index#id) go on to the page now holding #id.
+  - index: optimization-gradient-descent.qmd
+    pages:
+      - optimization-step-length.qmd
 
 format:
   pdf:

@@ -75,6 +75,7 @@ website:
           - href: optimization-constrained.qmd
           - href: optimization-newton.qmd
           - href: optimization-gradient-descent.qmd
+          - href: optimization-step-length.qmd
           - href: optimization-quasi-newton.qmd
       - text: "Dependency Tree"
         href: dependency-tree.qmd
@@ -114,6 +115,7 @@ website:
           - optimization-constrained.qmd
           - optimization-newton.qmd
           - optimization-gradient-descent.qmd
+          - optimization-step-length.qmd
           - optimization-quasi-newton.qmd
       - dependency-tree.qmd
 
