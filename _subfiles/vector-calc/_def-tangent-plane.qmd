@@ -1,0 +1,16 @@
+:::{#def-tangent-plane}
+#### Tangent plane
+
+Let $f : \reals^p \to \reals$ have a [gradient](vector-calculus-gradients.qmd#def-vector-derivative) at $\vy$.
+The **tangent plane**
+[@wikipedia_tangent_space]
+to the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ at $\vy$
+is the graph of the function
+
+$$
+\vx \mapsto f(\vy) + \tp{\paren{\deriv{\vx} f(\vy)}} (\vx - \vy),
+$$
+
+which takes the value $f(\vy)$ at $\vx = \vy$ and has the same gradient as $f$ there.
+
+:::

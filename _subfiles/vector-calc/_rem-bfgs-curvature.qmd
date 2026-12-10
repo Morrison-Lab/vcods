@@ -1,0 +1,22 @@
+:::{#rem-bfgs-curvature}
+#### The curvature condition $\dprod{\vy}{\vecf{s}} > 0$
+<!-- check-results-in-remarks: allow -->
+<!-- "holds" names the hypothesis of the convexity result the remark applies, not a new result. -->
+
+If the [strict inequality](https://morrison-lab.github.io/mds/algebra-basics.html#def-strict-inequality) of @thm-convex-first-order holds for distinct [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space),
+then $\dprod{\vy}{\vecf{s}} > 0$ for $\vecf{s} = \vx^+ - \vx \ne \vzero$ and $\vy = \deriv{\vx} f(\vx^+) - \deriv{\vx} f(\vx)$.
+Add the versions at $(\vx^+, \vx)$ and at $(\vx, \vx^+)$:
+
+$$
+f(\vx^+) + f(\vx)
+> f(\vx) + f(\vx^+)
++ \dprod{\deriv{\vx} f(\vx)}{\vecf{s}}
+- \dprod{\deriv{\vx} f(\vx^+)}{\vecf{s}},
+$$ {#eq-bfgs-curvature-sum}
+
+so $0 > -\dprod{\vy}{\vecf{s}}$.
+For a general $f$, a [line search](#def-line-search) that enforces a curvature condition on the [step length](#def-gradient-descent)
+(the Wolfe conditions [@nocedal2006numerical, Chapter 3]) guarantees $\dprod{\vy}{\vecf{s}} > 0$.
+Such a step can be found along a [descent direction](#def-descent-direction) when $f$ cannot keep decreasing forever.
+
+:::

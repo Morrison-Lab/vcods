@@ -1,0 +1,10 @@
+:::{#exr-flat-point-minimum}
+
+#### Classify the flat point
+
+In the setting of @exr-flat-point,
+say whether $f(w)$ at the [flat point](#def-flat-point) is the
+[minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) or the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum)
+of the values of $f$.
+
+:::

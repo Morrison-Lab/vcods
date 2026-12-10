@@ -66,3 +66,15 @@ jobs:
       # semantic line breaks and Quarto page structure, and the suite has
       # no per-check fail input to make it warn-only; off until gha has one.
       lint-qmd: false
+      # Entries carrying no DOI (books, a 1907 paper, a web textbook), the
+      # same list as Morrison-Lab/mds's check-bibliography-dois.yml, from
+      # which this bibliography was copied. boyd2004convex, boyd2018vmls and
+      # velleman2019prove are there because their Cambridge DOIs returned 404
+      # to the checker. Move a key out when a DOI is found and verified.
+      bib-exclude-keys: >-
+        abramson2021algebra banerjee2014linear barkerplummer2011language
+        billingsley1995probability boyd2004convex boyd2018vmls calclifesaver
+        CaseBerg01 cheng2025math folland1999real fubini1907 goodfellow2016deep
+        larsonCalc11e marsden2013vector mosaiccalc nield2022essential
+        problifesavercalc realanalysislifesaver rudin1976principles
+        searle2017matrix strang2023linear velleman2019prove

@@ -1,0 +1,7 @@
+:::{#sol-flat-point}
+
+Differentiating each [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term):
+
+$$\frac{df}{dw} = 2w - 4$$
+
+:::

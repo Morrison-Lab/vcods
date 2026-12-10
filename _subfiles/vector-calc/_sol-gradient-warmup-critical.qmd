@@ -1,0 +1,17 @@
+::: {#sol-gradient-warmup-critical}
+
+Setting both components of @eq-gradient-warmup-saddle-gradient to zero gives $6z_1 + 4z_2 = 0$ and $4z_1 + 2z_2 = 0$.
+The second gives $z_2 = -2z_1$;
+substituting into the first gives
+
+$$
+\begin{aligned}
+6z_1 - 8z_1 &= -2z_1 \\
+&= 0,
+\end{aligned}
+$$ {#eq-gradient-warmup-saddle-solve}
+
+so $z_1 = 0$ and then $z_2 = 0$.
+The only [critical point](optimization-critical-points.qmd#def-critical-point) is $(0,0)$.
+
+:::

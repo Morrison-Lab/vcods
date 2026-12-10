@@ -1,0 +1,9 @@
+{{< include /vcods/_subfiles/vector-calc/_def-gradient-flow.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-gradient-flow.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_rem-gradient-flow-euler.qmd >}}

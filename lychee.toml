@@ -18,6 +18,9 @@ timeout = 20
 
 # Exclude template URLs that users should replace
 exclude = [
+  # Not a link: the data-json attribute of the joined tree in dependency-tree.qmd,
+  # a comma-separated list of graph files that lychee reads as one URL (each file is live)
+  "^https://morrison-lab\\.github\\.io/mcs/dependency-graph\\.json,dependency-graph\\.json$",
   "https://github.com/YOUR-USERNAME/.*",
   "https://YOUR-USERNAME.github.io/.*",
   "https://your-username.github.io/.*",
@@ -27,4 +30,21 @@ exclude = [
   "https://127.0.0.1.*",
   # quarto.org is a trusted site but may be unreachable from CI runners
   "https://quarto.org/.*",
+  # Login-gated course sites (lecture videos and Canvas) return 401 to CI
+  "https://facultyweb.cs.wwu.edu/~hutchib2/video_lectures/.*",
+  "https://wwu.instructure.com/.*",
+  # Stanford returned 503 for this page on 2026-10-22 (cs.stanford.edu and ai.stanford.edu); remove once it answers again
+  "https://cs.stanford.edu/~epacuit/classes/phil151winter09.html",
+  # catalog.wwu.edu's certificate expired on or before 2026-11-12 ("SSL certificate expired",
+  # mds#755), failing these two course links in optimization.qmd on every PR; remove once it is renewed
+  "^https://catalog\\.wwu\\.edu/preview_course_nopop\\.php\\?catoid=23&coid=(126769|126770)$",
+  # YouTube refuses CI runners' requests with an HTTP/2 protocol error on some runs
+  # (mds#929 and mds#913 on 2026-11-30; pds#546 made the same exclusion); the links work in a browser.
+  # calculus.qmd has two http:// links, so the scheme is optional.
+  "^https?://(www\\.)?youtube\\.com/",
 ]
+
+# `vcods` is a symlink to the repository root, so include paths read
+# `vcods/...` both here and in a host site that keeps a copy at its root.
+# Without this exclusion lychee follows it recursively (vcods/vcods/vcods/...).
+exclude_path = ["^(\\./)?vcods/"]

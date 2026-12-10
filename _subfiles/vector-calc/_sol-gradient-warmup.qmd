@@ -1,0 +1,19 @@
+::: {#sol-gradient-warmup}
+
+Differentiate with respect to each coordinate in turn, treating the others
+as [constants](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function):
+
+$$\grad_{\hvcoef} f =
+  \begin{bmatrix}
+  \partial f / \partial \coef{0} \\
+  \partial f / \partial \coef{1} \\
+  \partial f / \partial \coef{2}
+  \end{bmatrix}
+  =
+  \begin{bmatrix}
+  2 \\
+  3 - \coef{2} \\
+  -\coef{1}
+  \end{bmatrix}$$ {#eq-gradient-warmup}
+
+:::

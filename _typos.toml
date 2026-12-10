@@ -1,3 +1,14 @@
 [default.extend-words]
 # Quarto theorem crossref prefix (#thm-, @thm-), as in Morrison-Lab/lds's _typos.toml.
 thm = "thm"
+# Variable name for an ancestor node in dependency-graph.js, copied from mds.
+anc = "anc"
+# Names in references.bib and the citation keys that use them, copied from mds:
+# Gilbert Strang, Accademia (Italian), Jimmy Ba, and the French "Classe".
+Strang = "Strang"
+strang = "strang"
+Accademia = "Accademia"
+Ba = "Ba"
+Classe = "Classe"
+# NumPy's arange(), used in the Python chunks moved from mds.
+arange = "arange"

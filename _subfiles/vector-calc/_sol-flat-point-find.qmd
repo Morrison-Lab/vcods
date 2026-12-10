@@ -1,0 +1,7 @@
+:::{#sol-flat-point-find}
+
+The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is zero
+where $2w - 4 = 0$,
+which gives $w = 2$.
+
+:::

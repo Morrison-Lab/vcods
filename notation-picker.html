@@ -1,0 +1,158 @@
+<script>
+// Vector-notation dropdown (mds#50). Every vector macro in latex-macros
+// (\vx, \vb, \v{...}, \vec{...}) expands to \vecf, which draws a tilde under
+// the letter. Pandoc expands those macros when it reads the page, so the
+// math MathJax receives already holds the tilde form, written out.
+// This menu rewrites that form in each expression's TeX and typesets the
+// page again, so a reader can show vectors with a tilde, in bold, with an
+// arrow, or with a harpoon. The choice is kept in localStorage under
+// "mds-vector-notation". Only the HTML pages change; the PDF and Word
+// versions keep the tilde.
+(function () {
+  var KEY = "mds-vector-notation";
+  var OPTIONS = [
+    ["tilde", "Tilde underneath", null],
+    ["bold", "Bold", "\\boldsymbol{#1}"],
+    ["arrow", "Arrow", "\\mathord{\\overset{\\rightarrow}{#1}}"],
+    ["harpoon", "Harpoon", "\\mathord{\\overset{\\rightharpoonup}{#1}}"]
+  ];
+  // The expansion of \vecf{#1}, as latex-macros/macros.qmd defines it.
+  var HEAD = "\\mathord{\\smash[b]{\\underset{\\raise.3ex\\hbox{$\\scriptstyle\\sim$}}{";
+  var MID = "}}\\vphantom{";
+  var current = "tilde";
+  var originals = null;
+  // Read a balanced brace group's contents starting just after its "{".
+  // Returns the index of the matching "}", or -1.
+  function groupEnd(s, i) {
+    var depth = 1;
+    for (; i < s.length; i++) {
+      var c = s.charAt(i);
+      if (c === "\\") { i++; continue; }
+      if (c === "{") depth++;
+      else if (c === "}" && --depth === 0) return i;
+    }
+    return -1;
+  }
+  // Replace every written-out \vecf{arg} in tex with the chosen form.
+  function rewrite(tex, template) {
+    var out = "";
+    var from = 0;
+    for (;;) {
+      var at = tex.indexOf(HEAD, from);
+      if (at < 0) break;
+      var argStart = at + HEAD.length;
+      var argEnd = groupEnd(tex, argStart);
+      if (argEnd < 0) break;
+      var arg = tex.slice(argStart, argEnd);
+      var tail = MID + arg + "}}";
+      if (tex.substr(argEnd, tail.length) !== tail) {
+        out += tex.slice(from, argStart);
+        from = argStart;
+        continue;
+      }
+      // Rewrite vectors nested inside the argument too.
+      var inner = rewrite(arg, template);
+      out += tex.slice(from, at) + template.split("#1").join(inner);
+      from = argEnd + tail.length;
+    }
+    return out + tex.slice(from);
+  }
+  function stored() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function known(choice) {
+    return OPTIONS.some(function (o) { return o[0] === choice; });
+  }
+  function template(choice) {
+    for (var i = 0; i < OPTIONS.length; i++) {
+      if (OPTIONS[i][0] === choice) return OPTIONS[i][2];
+    }
+    return null;
+  }
+  function mark(choice) {
+    document.querySelectorAll(".notation-picker [data-notation-choice]").forEach(function (b) {
+      var on = b.getAttribute("data-notation-choice") === choice;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-checked", on ? "true" : "false");
+    });
+  }
+  // Resolve once MathJax has typeset the page for the first time.
+  function mathjaxReady() {
+    return new Promise(function (resolve) {
+      var tries = 0;
+      (function poll() {
+        var mj = window.MathJax;
+        if (mj && mj.startup && mj.startup.promise && mj.tex2mml) {
+          mj.startup.promise.then(function () { resolve(mj); });
+        } else if (tries++ < 600) {
+          setTimeout(poll, 100);
+        }
+      })();
+    });
+  }
+  function retypeset(mj, choice) {
+    var doc = mj.startup.document;
+    var tpl = template(choice);
+    var changed = false;
+    var items = Array.from(doc.math);
+    // Typesetting again makes new items, in the same document order, so
+    // the original (tilde) sources are kept by position.
+    if (!originals || originals.length !== items.length) {
+      originals = items.map(function (item) { return item.math; });
+    }
+    // Set each expression's TeX from its original source.
+    items.forEach(function (item, i) {
+      var tex = tpl ? rewrite(originals[i], tpl) : originals[i];
+      if (tex !== item.math) { item.math = tex; changed = true; }
+    });
+    if (!changed) {
+      // Warn only when the page seems to hold a vector (the tilde glyph that
+      // \vecf draws), so a page with no vectors stays quiet.
+      var hasTilde = originals.some(function (t) { return t.indexOf("\\scriptstyle\\sim") >= 0; });
+      if (tpl && hasTilde) console.warn("notation-picker: no written-out \\vecf found on this page; if the page has vectors, HEAD and MID no longer match latex-macros");
+      return Promise.resolve();
+    }
+    // Put every expression back into the page as its (new) TeX source,
+    // then let MathJax find and typeset the page again.
+    doc.state(0, true);
+    doc.clear();
+    if (mj.texReset) mj.texReset();
+    return mj.typesetPromise();
+  }
+  var queue = Promise.resolve();
+  function apply(choice, remember) {
+    if (!known(choice)) choice = "tilde";
+    if (remember) { try { localStorage.setItem(KEY, choice); } catch (e) {} }
+    mark(choice);
+    if (choice === current) return;
+    current = choice;
+    queue = queue.then(mathjaxReady).then(function (mj) {
+      return retypeset(mj, choice);
+    }).catch(function (e) {
+      console.error("notation-picker: could not typeset again", e);
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var anchor = document.querySelector(".theme-picker") ||
+      document.querySelector(".quarto-color-scheme-toggle");
+    if (anchor) {
+      var wrap = document.createElement("div");
+      wrap.className = "notation-picker dropdown";
+      wrap.innerHTML =
+        '<button type="button" class="nav-link dropdown-toggle px-1 border-0 bg-transparent" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Vector notation" title="Vector notation"><i class="bi bi-arrow-up-right"></i></button>' +
+        '<ul class="dropdown-menu dropdown-menu-end" role="menu">' +
+        '<li role="none"><h6 class="dropdown-header">Vector notation</h6></li>' +
+        OPTIONS.map(function (o) {
+          return '<li role="none"><button type="button" class="dropdown-item" role="menuitemradio" aria-checked="false" data-notation-choice="' + o[0] + '">' + o[1] + "</button></li>";
+        }).join("") + "</ul>";
+      anchor.parentNode.insertBefore(wrap, anchor);
+      wrap.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-notation-choice]");
+        if (b) apply(b.getAttribute("data-notation-choice"), true);
+      });
+    }
+    var choice = stored();
+    apply(known(choice) ? choice : "tilde", false);
+  });
+})();
+</script>

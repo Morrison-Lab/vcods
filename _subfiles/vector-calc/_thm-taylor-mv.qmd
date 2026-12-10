@@ -1,0 +1,88 @@
+:::{#thm-taylor-mv}
+#### Second-order Taylor theorem in several variables
+
+Let $f : \reals^p \to \reals$ have first and second partial derivatives
+that are [continuous on](vector-calculus-hessian.qmd#def-continuous-on) $\reals^p$,
+and let $\vecf{z}, \vecf{h} \in \reals^p$.
+Then there is a $\midpt \in (0, 1)$ with
+[@wikipedia_taylors_theorem]
+
+$$
+f(\vecf{z} + \vecf{h})
+= f(\vecf{z})
++ \tp{\paren{\deriv{\vx} f(\vecf{z})}} \vecf{h}
++ \frac{1}{2}\,\tp{\vecf{h}}\,\matr{H}_f(\vecf{z} + \midpt \vecf{h})\,\vecf{h}.
+$$
+
+:::
+
+::: proof
+
+Let $g(t) \eqdef f(\vecf{z} + t \vecf{h})$ for $t \in \reals$,
+the values of $f$ along the line through $\vecf{z}$ in the direction $\vecf{h}$.
+The [inner function](https://morrison-lab.github.io/mcs/functions.html#def-inner-function) $\vy(t) = \vecf{z} + t \vecf{h}$ has entries $y_j = z_j + t h_j$,
+so $\deriv{t} y_j = h_j$,
+and its [derivative](vector-calculus-derivative-rules.qmd#def-vector-valued-derivative) is the $1 \times p$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\tp{\vecf{h}}$.
+By the [vector chain rule](vector-calculus-derivative-rules.qmd#thm-chain-vec) applied with the [argument](https://morrison-lab.github.io/mcs/functions.html#def-argument) $t$,
+the inner function $\vy(t) = \vecf{z} + t \vecf{h}$, and the [outer function](https://morrison-lab.github.io/mcs/functions.html#def-outer-function) $f$,
+
+$$
+\ba
+g'(t)
+&= \tp{\vecf{h}}\,\deriv{\vx} f(\vecf{z} + t \vecf{h})
+&& \text{(vector chain rule)}
+\\
+&= \sumjp h_j\,\deriv{x_j} f(\vecf{z} + t \vecf{h}).
+&& \text{(matrix product)}
+\ea
+$$
+
+The second step writes out the [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult).
+$g'$ is [continuous](vector-calculus-hessian.qmd#def-continuous-several):
+$t \mapsto \vecf{z} + t \vecf{h}$ is continuous, since $\norm{(\vecf{z} + s \vecf{h}) - (\vecf{z} + t \vecf{h})} = \abs{s - t}\,\norm{\vecf{h}}$,
+each $\deriv{x_j} f$ is continuous by assumption,
+and compositions, sums and constant multiples of continuous functions are continuous.
+Each $\deriv{x_j} f$ has continuous partial derivatives, the second partial derivatives of $f$,
+so the same chain-rule computation applies to it:
+$\deriv{t} \sb{\deriv{x_j} f(\vecf{z} + t \vecf{h})} = \sumip h_i\,\deriv{x_i} \paren{\deriv{x_j} f(\vecf{z} + t \vecf{h})}$.
+So
+
+$$
+\ba
+g''(t)
+&= \sumjp h_j \sumip h_i\,\deriv{x_i} \paren{\deriv{x_j} f(\vecf{z} + t \vecf{h})}
+&& \text{(differentiate each term of } g'(t) \text{)}
+\\
+&= \sumip \sumjp h_i\,\sb{\matr{H}_f(\vecf{z} + t \vecf{h})}_{ij}\,h_j
+&& \text{(definition of the Hessian; reorder the finite sums)}
+\\
+&= \tp{\vecf{h}}\,\matr{H}_f(\vecf{z} + t \vecf{h})\,\vecf{h}.
+&& \text{(matrix product)}
+\ea
+$$
+
+The last step is again the [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult).
+Now apply @thm-taylor-1d to $g$ on $[0, 1]$:
+there is a $\midpt \in (0, 1)$ with
+
+$$
+\ba
+f(\vecf{z} + \vecf{h})
+&= g(1)
+&& \text{(definition of } g \text{)}
+\\
+&= g(0) + g'(0)\,(1 - 0) + \frac{1}{2}\,g''(\midpt)\,(1 - 0)^2
+&& \text{(@thm-taylor-1d, with } a = 0, b = 1 \text{)}
+\\
+&= g(0) + g'(0) + \frac{1}{2}\,g''(\midpt)
+&& \text{(} 1 - 0 = 1 \text{)}
+\\
+&= f(\vecf{z}) + \tp{\vecf{h}}\,\deriv{\vx} f(\vecf{z}) + \frac{1}{2}\,\tp{\vecf{h}}\,\matr{H}_f(\vecf{z} + \midpt \vecf{h})\,\vecf{h}
+&& \text{(substitute } g(0), g'(0), g''(\midpt) \text{)}
+\\
+&= f(\vecf{z}) + \tp{\paren{\deriv{\vx} f(\vecf{z})}} \vecf{h} + \frac{1}{2}\,\tp{\vecf{h}}\,\matr{H}_f(\vecf{z} + \midpt \vecf{h})\,\vecf{h}.
+&& \text{(a } 1 \times 1 \text{ matrix equals its transpose)}
+\ea
+$$
+
+:::

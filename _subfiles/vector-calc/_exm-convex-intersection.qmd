@@ -1,0 +1,16 @@
+:::{#exm-convex-intersection}
+#### Intersecting a ball with a half-plane
+
+The closed [unit ball](vector-calculus-hessian.qmd#def-unit-ball) in $\reals^2$ is [convex](optimization-convexity.qmd#def-convex-set) (@exm-convex-set),
+and so is the [half-plane](#def-half-space-inequality) $\cb{\vx : x_1 \ge 0}$:
+if $x_1 \ge 0$ and $y_1 \ge 0$, then $t x_1 + (1 - t) y_1 \ge 0$ for $t \in [0, 1]$.
+By @thm-convex-intersection, the closed half-disk $\cb{\vx : \norm{\vx} \le 1,\ x_1 \ge 0}$ is convex.
+A union need not be convex:
+$\cb{x \in \reals : x \le -1}$ and $\cb{x \in \reals : x \ge 1}$ are convex,
+but their union is the set of @exm-not-convex-set.
+
+@fig-convex-intersection shows the half-disk.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-convex-intersection.qmd >}}
+
+:::

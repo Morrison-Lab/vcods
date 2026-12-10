@@ -1,0 +1,8 @@
+::: {#exr-gradient-warmup-critical}
+
+#### Where the gradient vanishes
+
+For $J$ from @exr-gradient-warmup-part2,
+find every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) where $\grad_{\vz} J = \vzero$.
+
+:::

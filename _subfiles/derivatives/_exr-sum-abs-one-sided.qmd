@@ -1,0 +1,23 @@
+:::{#exr-sum-abs-one-sided}
+
+#### A corner of a sum of absolute values
+
+A [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function) prediction $w$ of the three outcomes $1$, $2$ and $4$ has the total absolute error <!-- check-term-links: allow: outcomes and error are the everyday words for observed values and a prediction's miss, not the sample-space outcome or an iterate's error -->
+
+$$
+f(w) = \abs{w - 1} + \abs{w - 2} + \abs{w - 4}.
+$$ {#eq-sum-abs}
+
+The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ has a corner at each outcome, <!-- check-term-links: allow: outcome is the everyday word for an observed value, not the sample-space outcome -->
+so the [second derivative test](#thm-second-derivative-test) cannot say which prediction makes it smallest.
+
+::: {.callout-tip title="Hint"}
+Near $2$, two of the three terms have no corner.
+Find the [one-sided derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-derivative) of the third term from the [one-sided derivatives of the absolute value](https://morrison-lab.github.io/mds/calculus-derivatives.html#exm-one-sided-derivative),
+and compare them with @thm-one-sided-derivative-strict.
+:::
+
+Use the [one-sided derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-derivative) of $f$ at $w = 2$
+to decide whether $f(w) > f(2)$ for every $w \ne 2$ near $2$.
+
+:::

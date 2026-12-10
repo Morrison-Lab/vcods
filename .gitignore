@@ -12,6 +12,8 @@
 !page-navigation.html
 !anchor-landing.html
 !tabset-code-in-tabs.html
+!table-roles.html
+!notation-picker.html
 *_files/
 site_libs/
 
@@ -84,3 +86,6 @@ renv/staging/
 # Lychee link checker
 .lycheecache/
 lychee-output/
+
+# Written by tools/build_dependency_graph.py, a pre-render step.
+/dependency-graph.json

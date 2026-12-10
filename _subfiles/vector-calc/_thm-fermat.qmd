@@ -1,0 +1,31 @@
+:::{#thm-fermat}
+#### A minimizer has derivative zero
+
+Let $g$ be a [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $c$,
+and let $g$ be [differentiable at](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) $c$.
+If $c$ is a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer) of $g$,
+then $g'(c) = 0$.
+[@wikipedia_fermats_theorem_stationary_points]
+
+:::
+
+::: proof
+
+Take $\tolin > 0$ as in the definition of a local minimizer,
+shrunk if needed so that $(c - \tolin, c + \tolin)$ lies inside the interval;
+then $g(c) \le g(c + h)$ whenever $\abs{h} < \tolin$.
+For $0 < h < \tolin$, the difference quotient is
+
+$$
+\frac{g(c + h) - g(c)}{h} \ge 0,
+$$
+
+because its numerator is at least $0$ and its denominator is positive.
+As $h \to 0$ from the right, these quotients tend to $g'(c)$
+(the two-sided [limit exists](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit), so the [one-sided limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-limit) equals it), <!-- check-term-links: allow: equals compares two limits, which are numbers, not two matrices -->
+and a limit of numbers that are all at least $0$ is at least $0$; so $g'(c) \ge 0$.
+For $-\tolin < h < 0$, the numerator is still at least $0$ but the denominator is negative,
+so the quotient is at most $0$, and in the same way, with $h \to 0$ from the left, $g'(c) \le 0$.
+Together, $g'(c) = 0$.
+
+:::

@@ -1,0 +1,10 @@
+::: {#exr-gradient-warmup-part2}
+
+#### A second gradient by hand
+
+(Continuation of @exr-gradient-warmup.)
+
+Let $J(z_1, z_2) = 3z_1^2 + 4z_1 z_2 + z_2^2$.
+Compute $\grad_{\vz} J$.
+
+:::

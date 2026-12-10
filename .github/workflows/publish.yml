@@ -23,16 +23,39 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/quarto-publish.yml@v3
     with:
       setup-r: true
-      # downlit and xml2 are for `code-link: true`; without them every page warns.
       r-packages: |
+        deps::.
         any::knitr
+        any::reticulate
         any::rmarkdown
         any::tibble
-        any::downlit
-        any::xml2
       tinytex: true
-      # One bare `quarto render` of every declared format, as before.
-      formats: ''
+      # The whole-project PDF pass ran Deno out of memory (a 12 GB heap, exit
+      # 133; run 39843335598). Render the other formats in one process each,
+      # and the PDFs one file at a time, each in its own process
+      # (https://github.com/Morrison-Lab/gha/issues/1170).
+      formats: 'html revealjs docx'
+      # html is listed in both, so it renders one page per process in its own
+      # job: one process over every page grew to the 12 GB heap once mds#943
+      # made 22 pages re-execute (mds#964, https://github.com/Morrison-Lab/gha/pull/2330).
+      # revealjs is listed in both for the same reason: its one-process pass hit
+      # the 12 GB heap after mds#998 added plotly figures (runs 48350334722 and
+      # 48390868956).
+      per-file-formats: html revealjs pdf
       timezone: America/Los_Angeles
+      # The full render (every page in html, slides, PDF and docx) outlasts gha's
+      # default 45-minute cap. Publishes took 56 to 76 minutes on 2026-10-22,
+      # and the build job took 114 minutes on 2026-11-02 (run 41549778937).
+      # The next publish hit the 120-minute cap with 14 of 48 PDFs still to go
+      # (run 41562044472: html 32, revealjs 30, docx 24 minutes, then PDFs at
+      # about 55 seconds a page), so the cap is 180 minutes.
+      # Render each format in its own job, and the PDFs in four shards,
+      # in parallel (https://github.com/Morrison-Lab/gha/issues/1420).
+      # A serial publish took 80 minutes on 2026-11-29 (run 46359357468);
+      # the parallel test took 33 (run 46367872673), with html the
+      # longest job at 32 minutes.
+      parallel-formats: true
+      per-file-shards: 4
+      timeout-minutes: 180
       freeze-cache: true
       checkout-submodules: true

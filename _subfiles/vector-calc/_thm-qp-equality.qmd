@@ -1,0 +1,152 @@
+:::{#thm-qp-equality}
+#### Minimizing a positive definite quadratic under linear constraints
+
+Let $\matr{S}$ be a $p \times p$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
+$\matr{A}$ a $p \times m$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column),
+and $\vecf{b} \in \reals^m$.
+Then the $m \times m$ matrix $\matr{M} \eqdef \tp{\matr{A}} \matr{S}^{-1} \matr{A}$ is invertible, and
+$f(\vx) = \tfrac{1}{2}\,\qform{\matr{S}}{\vx}$ has exactly one minimizer
+over the $\vx \in \reals^p$ with $\tp{\matr{A}} \vx = \vecf{b}$, namely
+
+$$
+\vx^* = \matr{S}^{-1} \matr{A} \matr{M}^{-1} \vecf{b}.
+$$
+
+With $\vlagmult^* \eqdef -\matr{M}^{-1} \vecf{b}$,
+the pair $(\vx^*, \vlagmult^*)$ solves @eq-kkt,
+and the minimum value is $f(\vx^*) = \tfrac{1}{2}\,\tp{\vecf{b}} \matr{M}^{-1} \vecf{b}$.
+
+:::
+
+::: proof
+
+The steps marked "transpose of a product" use the <!-- check-term-links: allow: the quoted words are a step label, and this line links the result they name --> [transpose of a product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#thm-transpose-product),
+and $\matr{S}$ is [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix) because it is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
+
+**$\matr{M}$ is invertible.**
+$\matr{S}^{-1}$ is positive definite, by the [positive definite inverse theorem](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-pd-inverse),
+so $\matr{M} = \tp{\matr{A}} \matr{S}^{-1} \matr{A}$ is positive definite, by [operations that preserve definiteness](https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-pd-operations) (part 1),
+and so invertible, again by the positive definite inverse.
+$\matr{S}^{-1}$ and $\matr{M}^{-1}$ are symmetric, by the [inverse of a symmetric matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#cor-inverse-symmetric),
+because $\matr{S}$ and $\matr{M}$ are.
+
+**$\vx^*$ satisfies the constraint, and the pair solves @eq-kkt.**
+
+$$
+\ba
+\tp{\matr{A}} \vx^*
+&= \tp{\matr{A}} \matr{S}^{-1} \matr{A} \matr{M}^{-1} \vecf{b}
+&& \text{(substitute } \vx^* \text{)}
+\\
+&= \matr{M} \matr{M}^{-1} \vecf{b}
+&& \text{(definition of } \matr{M} \text{)}
+\\
+&= \vecf{b},
+&& \text{(} \matr{M} \matr{M}^{-1} = \matr{I}_m \text{)}
+\\
+\matr{S} \vx^* + \matr{A} \vlagmult^*
+&= \matr{S} \matr{S}^{-1} \matr{A} \matr{M}^{-1} \vecf{b} - \matr{A} \matr{M}^{-1} \vecf{b}
+&& \text{(substitute } \vx^* \text{ and } \vlagmult^* \text{)}
+\\
+&= \matr{A} \matr{M}^{-1} \vecf{b} - \matr{A} \matr{M}^{-1} \vecf{b}
+&& \text{(} \matr{S} \matr{S}^{-1} = \matr{I}_p \text{)}
+\\
+&= \vzero_{p \times 1}.
+&& \text{(subtract)}
+\ea
+$$
+
+**$\vx^*$ is the unique minimizer.**
+Let $\vx$ satisfy $\tp{\matr{A}} \vx = \vecf{b}$, and let $\vecf{d} \eqdef \vx - \vx^*$,
+so
+
+$$
+\begin{aligned}
+\tp{\matr{A}} \vecf{d} &= \tp{\matr{A}} \vx - \tp{\matr{A}} \vx^* \\
+&= \vecf{b} - \vecf{b} \\
+&= \vzero_{m \times 1}
+\end{aligned}
+$$
+
+(matrix products distribute; both points satisfy the constraint).
+First, the cross term vanishes:
+
+$$
+\ba
+\tp{\vecf{d}} \matr{S} \vx^*
+&= \tp{\vecf{d}} \matr{S} \matr{S}^{-1} \matr{A} \matr{M}^{-1} \vecf{b}
+&& \text{(substitute } \vx^* \text{)}
+\\
+&= \tp{\vecf{d}} \matr{A} \matr{M}^{-1} \vecf{b}
+&& \text{(} \matr{S} \matr{S}^{-1} = \matr{I}_p \text{)}
+\\
+&= \tp{(\tp{\matr{A}} \vecf{d})} \matr{M}^{-1} \vecf{b}
+&& \text{(transpose of a product; } \tp{(\tp{\matr{A}})} = \matr{A} \text{)}
+\\
+&= \tp{\vzero_{m \times 1}} \matr{M}^{-1} \vecf{b}
+&& \text{(} \tp{\matr{A}} \vecf{d} = \vzero_{m \times 1} \text{)}
+\\
+&= 0.
+&& \text{(a product with a zero factor is zero)}
+\ea
+$$
+
+Then
+
+$$
+\ba
+f(\vx)
+&= \tfrac{1}{2}\,\tp{(\vx^* + \vecf{d})} \matr{S} (\vx^* + \vecf{d})
+&& \text{(} \vx = \vx^* + \vecf{d} \text{)}
+\\
+&= \tfrac{1}{2} \paren{\tp{\vx^*{}} + \tp{\vecf{d}}} \matr{S} (\vx^* + \vecf{d})
+&& \text{(the transpose of a sum is the sum of the transposes)}
+\\
+&= \tfrac{1}{2} \paren{\tp{\vx^*{}} \matr{S} \vx^* + \tp{\vx^*{}} \matr{S} \vecf{d} + \tp{\vecf{d}} \matr{S} \vx^* + \tp{\vecf{d}} \matr{S} \vecf{d}}
+&& \text{(distribute)}
+\\
+&= \tfrac{1}{2} \paren{\tp{\vx^*{}} \matr{S} \vx^* + \tp{\vecf{d}} \tp{\matr{S}} \vx^* + \tp{\vecf{d}} \matr{S} \vx^* + \tp{\vecf{d}} \matr{S} \vecf{d}}
+&& \text{(} 1 \times 1 \text{: } \tp{\vx^*{}} \matr{S} \vecf{d} = \tp{(\tp{\vx^*{}} \matr{S} \vecf{d})} \text{; transpose of a product)}
+\\
+&= \tfrac{1}{2} \paren{\tp{\vx^*{}} \matr{S} \vx^* + 2\,\tp{\vecf{d}} \matr{S} \vx^* + \tp{\vecf{d}} \matr{S} \vecf{d}}
+&& \text{(} \tp{\matr{S}} = \matr{S} \text{; combine)}
+\\
+&= \tfrac{1}{2}\,\tp{\vx^*{}} \matr{S} \vx^* + \tp{\vecf{d}} \matr{S} \vx^* + \tfrac{1}{2}\,\tp{\vecf{d}} \matr{S} \vecf{d}
+&& \text{(distribute } \tfrac{1}{2} \text{)}
+\\
+&= f(\vx^*) + \tfrac{1}{2}\,\tp{\vecf{d}} \matr{S} \vecf{d}
+&& \text{(the cross term is } 0 \text{)}
+\\
+&\ge f(\vx^*),
+&& \text{(} \matr{S} \text{ is positive definite)}
+\ea
+$$
+
+with equality only when $\vecf{d} = \vzero_{p \times 1}$, that is, $\vx = \vx^*$.
+
+**The minimum value.**
+
+$$
+\ba
+f(\vx^*)
+&= \tfrac{1}{2}\,\tp{(\matr{S}^{-1} \matr{A} \matr{M}^{-1} \vecf{b})} \matr{S} \matr{S}^{-1} \matr{A} \matr{M}^{-1} \vecf{b}
+&& \text{(substitute } \vx^* \text{)}
+\\
+&= \tfrac{1}{2}\,\tp{\vecf{b}}\,\tp{(\matr{M}^{-1})}\,\tp{\matr{A}}\,\tp{(\matr{S}^{-1})}\,\matr{S} \matr{S}^{-1} \matr{A} \matr{M}^{-1} \vecf{b}
+&& \text{(transpose of a product, applied repeatedly)}
+\\
+&= \tfrac{1}{2}\,\tp{\vecf{b}} \matr{M}^{-1} \tp{\matr{A}} \matr{S}^{-1} \matr{S} \matr{S}^{-1} \matr{A} \matr{M}^{-1} \vecf{b}
+&& \text{(} \matr{S}^{-1} \text{ and } \matr{M}^{-1} \text{ are symmetric)}
+\\
+&= \tfrac{1}{2}\,\tp{\vecf{b}} \matr{M}^{-1} \tp{\matr{A}} \matr{S}^{-1} \matr{A} \matr{M}^{-1} \vecf{b}
+&& \text{(} \matr{S}^{-1} \matr{S} = \matr{I}_p \text{)}
+\\
+&= \tfrac{1}{2}\,\tp{\vecf{b}} \matr{M}^{-1} \matr{M} \matr{M}^{-1} \vecf{b}
+&& \text{(definition of } \matr{M} \text{)}
+\\
+&= \tfrac{1}{2}\,\tp{\vecf{b}} \matr{M}^{-1} \vecf{b}.
+&& \text{(} \matr{M}^{-1} \matr{M} = \matr{I}_m \text{)}
+\ea
+$$
+
+:::

@@ -1,0 +1,74 @@
+:::{#thm-one-sided-derivative-convex}
+#### For a convex function, a nonpositive left-hand derivative and a nonnegative right-hand derivative give a global minimum
+
+Let $f : \reals \to \reals$ be a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function)
+whose [one-sided derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-derivative) at $c$ exist.
+If the [left-hand derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-left-hand-derivative) is at most $0$
+and the [right-hand derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-right-hand-derivative) is at least $0$,
+then $c$ is a [global minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of $f$:
+
+$$
+\paren{f'_-(c) \le 0 \text{ and } f'_+(c) \ge 0}
+\implies
+f(c) \le f(x) \text{ for every } x \in \reals.
+$$ {#eq-one-sided-derivative-convex}
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Fix $h \ne 0$ and $t$ in $(0, 1]$.
+Convexity at the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $c + h$ and $c$, with [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) $t$ on $c + h$, gives
+
+$$
+f(c + th) \le t f(c + h) + (1 - t) f(c),
+$$ {#eq-one-sided-derivative-convex-def}
+
+and subtracting $f(c)$ from both sides gives
+
+$$
+f(c + th) - f(c) \le t \paren{f(c + h) - f(c)}.
+$$ {#eq-one-sided-derivative-convex-chord}
+
+Suppose $h > 0$.
+Dividing @eq-one-sided-derivative-convex-chord by the positive number $th$ gives
+
+$$
+\frac{f(c + th) - f(c)}{th} \le \frac{f(c + h) - f(c)}{h}.
+$$ {#eq-one-sided-derivative-convex-right-quotient}
+
+As $t \to 0^+$, the left side is the [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) at the step $th \to 0^+$,
+so its [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) is $f'_+(c)$, and
+
+$$
+f'_+(c) \le \frac{f(c + h) - f(c)}{h}.
+$$ {#eq-one-sided-derivative-convex-right-bound}
+
+Multiplying by $h > 0$ gives $f(c + h) - f(c) \ge h f'_+(c)$, <!-- check-term-links: allow: multiplying here is multiplication of real numbers, not a matrix-vector product -->
+and $h f'_+(c) \ge 0$,
+so $f(c + h) - f(c) \ge 0$.
+
+Suppose $h < 0$.
+Dividing @eq-one-sided-derivative-convex-chord by the negative number $th$ reverses the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality):
+
+$$
+\frac{f(c + th) - f(c)}{th} \ge \frac{f(c + h) - f(c)}{h}.
+$$ {#eq-one-sided-derivative-convex-left-quotient}
+
+As $t \to 0^+$, the step $th \to 0^-$,
+so the left side tends to $f'_-(c)$, and
+
+$$
+f'_-(c) \ge \frac{f(c + h) - f(c)}{h}.
+$$ {#eq-one-sided-derivative-convex-left-bound}
+
+Multiplying by $h < 0$ reverses the inequality again: <!-- check-term-links: allow: multiplying here is multiplication of real numbers, not a matrix-vector product -->
+$f(c + h) - f(c) \ge h f'_-(c)$,
+which is at least $0$,
+because $h < 0$ and $f'_-(c) \le 0$.
+
+In both cases $f(c + h) \ge f(c)$.
+
+:::

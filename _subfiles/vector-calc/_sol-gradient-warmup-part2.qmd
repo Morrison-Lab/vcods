@@ -1,0 +1,7 @@
+::: {#sol-gradient-warmup-part2}
+
+$$\grad_{\vz} J
+  = \begin{bmatrix} \partial J/\partial z_1 \\ \partial J/\partial z_2 \end{bmatrix}
+  = \begin{bmatrix} 6z_1 + 4z_2 \\ 4z_1 + 2z_2 \end{bmatrix}$$ {#eq-gradient-warmup-saddle-gradient}
+
+:::

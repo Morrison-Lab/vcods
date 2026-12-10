@@ -26,5 +26,8 @@ rm(snake_case_ACROs1)
 exclusions <- list(
   `data-raw` = list(
     pipe_consistency_linter = Inf
-  )
+  ),
+  # Their chunks are OJS, which lintr parses as R (the same exclusions mds had)
+  `_subfiles/vector-calc/_fig-gradient-explorer.qmd` = Inf,
+  `_subfiles/vector-calc/_fig-gradient-explorer-3d.qmd` = Inf
 )

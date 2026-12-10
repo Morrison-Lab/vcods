@@ -1,0 +1,59 @@
+::: {#fig-sum-abs}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: sum-abs-r
+#| fig-alt: >-
+#|   A blue piecewise-linear curve of the total absolute error against the
+#|   prediction w, from w = 0 to w = 5. It falls steeply to a corner at w = 1,
+#|   falls gently to its lowest point, 3, at w = 2, marked by a vermilion
+#|   circle, rises gently to a corner at w = 4, and then rises steeply.
+#| fig-height: 3
+#| fig-width: 5
+# total absolute error of the constant prediction w for the outcomes 1, 2, 4
+sa_w <- seq(0, 5, length.out = 501)
+sa_value <- abs(sa_w - 1) + abs(sa_w - 2) + abs(sa_w - 4)
+sa_curve <- tibble::tibble(w = sa_w, value = sa_value) |>
+  labelled::set_variable_labels(value = "total absolute error f(w)")
+sa_min <- tibble::tibble(w = 2, value = 3)
+sa_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = w, y = value) +
+  ggplot2::geom_line(colour = "#0072B2", linewidth = 1) +
+  ggplot2::geom_point(data = sa_min, colour = "#D55E00", size = 3)
+```
+
+### Python
+
+```{python}
+#| label: sum-abs-python
+#| fig-alt: >-
+#|   A blue piecewise-linear curve of the total absolute error against the
+#|   prediction w, from w = 0 to w = 5. It falls steeply to a corner at w = 1,
+#|   falls gently to its lowest point, 3, at w = 2, marked by a vermilion
+#|   circle, rises gently to a corner at w = 4, and then rises steeply.
+#| fig-height: 3
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+# total absolute error of the constant prediction w for the outcomes 1, 2, 4
+sa_w = np.linspace(0, 5, 501)
+sa_value = np.abs(sa_w - 1) + np.abs(sa_w - 2) + np.abs(sa_w - 4)
+fig, ax = plt.subplots(figsize=(5, 3), layout="constrained")
+ax.plot(sa_w, sa_value, color="#0072B2", linewidth=2)
+ax.plot(2, 3, "o", color="#D55E00", markersize=8)
+ax.set_xlabel("w")
+ax.set_ylabel("total absolute error f(w)")
+plt.show()
+```
+
+:::
+
+The total absolute error $f(w)$ of @exr-sum-abs-one-sided, <!-- check-term-links: allow: error is the everyday word for a prediction's miss, not an iterate's error -->
+with its [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) $f(2) = 3$ marked.
+
+:::

@@ -1,0 +1,15 @@
+:::{#def-lbfgs}
+#### Limited-memory BFGS (L-BFGS)
+
+**Limited-memory BFGS** (**L-BFGS**)
+[@nocedal2006numerical, Chapter 7]
+is the [quasi-Newton method](#def-quasi-newton-method)
+that never forms $\matr{H}^{(t)}$.
+It stores only the $m$ most recent pairs $(\vecf{s}^{(j)}, \vy^{(j)})$,
+with $m$ small, such as $5$ or $20$,
+and obtains $\matr{H}^{(t)} \deriv{\vx} f(\vx^{(t)})$
+implicitly, through a few vector operations,
+as if the [BFGS update](#def-bfgs-update) for those $m$ pairs were applied
+to a simple starting [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), such as a multiple of $\matr{I}_p$.
+
+:::

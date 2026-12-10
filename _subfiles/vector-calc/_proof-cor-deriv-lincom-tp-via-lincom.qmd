@@ -1,0 +1,19 @@
+::: proof
+
+**Using @thm-deriv-lincom:**
+
+Since $\tp{\vx}\vcoef = \vx \cdot \vcoef$
+(see [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product)),
+and $\vx$ is constant with respect to $\vcoef$:
+
+$$
+\begin{aligned}
+\deriv{\vcoef}(\tp{\vx}\vcoef)
+&= \deriv{\vcoef}(\vx \cdot \vcoef) \\
+&= \vx
+\end{aligned}
+$$
+
+by @thm-deriv-lincom.
+
+:::
