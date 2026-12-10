@@ -2,6 +2,7 @@ profile:
   default: website
 
 bibliography: references.bib
+csl: latex-macros/citations/numeric-author.csl
 
 editor_options:
   chunk_output_type: console
@@ -17,30 +18,51 @@ execute:
   freeze: auto
 
 filters:
-  # First, so the filters after it see @site:label references as the links they become.
+  # Turns @mcs:def-function, a label on another lab notes site, into a link
+  # to it (qwt#230); first, so later filters see links, not citations.
   - cross-site-xrefs.lua
-  # Then turns a cited id that another page of this site defines, such as
-  # @def-derivative cited from chapter 1, into a link, before Quarto's
-  # cross-reference filter marks it unresolved. A site that includes
-  # subfiles from another lab site's submodule names those submodules in
-  # `cross-page-refs: fallbacks: [...]` (see the filter's header).
-  - cross-page-refs.lua
   - div-anchors
   - slidebreak
   - equation-anchors
   - code-language-labels
   - revealjs-level1-slide-breaks.lua
   - revealjs-html-links.lua
+  - page-xrefs.lua
+  - math-xrefs.lua
+  - latex-macros/citations/numeric-citations.lua
+
+# The pages of a chapter split across several pages, for page-xrefs.lua,
+# which resolves @id references from one of them to another, and sends
+# links to the old single page (index#id) on to the page holding #id.
+page-xrefs:
+  # vector-calculus.qmd was split (mds#156), so @id references resolve
+  # across its pages, and links to it from before that split (index#id)
+  # go on to the page now holding #id.
+  - index: vector-calculus.qmd
+    pages:
+      - vector-calculus-gradients.qmd
+      - vector-calculus-derivative-rules.qmd
+      - vector-calculus-hessian.qmd
+  # optimization.qmd was split into the pages below.
+  - index: optimization.qmd
+    pages:
+      - optimization-critical-points.qmd
+      - optimization-optimality.qmd
+      - optimization-convexity.qmd
+      - optimization-constrained.qmd
+      - optimization-newton.qmd
+      - optimization-gradient-descent.qmd
+      - optimization-quasi-newton.qmd
+  # optimization-critical-points.qmd was split (mds#156), so links to it
+  # from before that split (index#id) go on to the page now holding #id.
+  - index: optimization-critical-points.qmd
+    pages:
+      - optimization-optimality.qmd
 
 format:
   pdf:
     filters:
-      # Keeps each remark's and solution's \label with its title, so a
-      # callout box split across pages cannot drop it (see the filter).
-      - path: label-first.lua
-        at: post-render
       - Morrison-Lab/callouty-theorem
-      # Listed by path: see tools/install-extensions.py.
       - _extensions/coatless-quarto/custom-callout/customcallout.lua
       - _extensions/coatless-quarto/custom-callout/fa.lua
     include-in-header:
@@ -48,25 +70,10 @@ format:
         \usepackage{needspace}
         \usepackage{etoolbox}
         \AtBeginEnvironment{longtable}{\Needspace{8\baselineskip}}
-        % Keep a callout box from starting near the foot of a page: a box
-        % shorter than 12 lines moves whole to the next page, and a longer
-        % one keeps its title with its first lines. Every tcolorbox here is
-        % a callout (Quarto's own, and callouty-theorem's theorem-type
-        % boxes), and none of them sets `before`, so this applies to all of
-        % them on purpose. A page with no callout does not load tcolorbox,
-        % so guard the call.
-        \AtBeginDocument{\ifdefined\tcbset\tcbset{before=\Needspace{12\baselineskip}}\fi}
-        % Number theorem-type environments through the whole handout, as the
-        % web page does, rather than within each section ("1.1", "2.1", ...).
-        % refremark and refsolution are Quarto's counters for #rem- and #sol-
-        % divs.
-        \makeatletter
-        \AtBeginDocument{%
-          \@for\thm:=theorem,lemma,corollary,proposition,conjecture,definition,example,exercise,refremark,refsolution\do{%
-            \@ifundefined{c@\thm}{}{\counterwithout{\thm}{section}}%
-          }%
-        }
-        \makeatother
+        % unicode-math's \mathbf prints nothing for Greek letters, so the
+        % bold matrices \matr{\Eigvals} and \matr{\covmat} came out blank.
+        % \symbfup is the same upright bold, and it has the Greek glyphs.
+        \AtBeginDocument{\let\mathbf\symbfup}
 
 knitr:
   opts_chunk:

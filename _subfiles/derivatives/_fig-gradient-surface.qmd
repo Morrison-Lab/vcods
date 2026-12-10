@@ -125,9 +125,9 @@ so a zero derivative does not by itself mark the smallest cost.
 
 :::
 
-[gs-mds-derivative]: calculus-derivatives.qmd#def-derivative
-[gs-mds-tangent]: calculus-derivatives.qmd#def-tangent-line
+[gs-mds-derivative]: https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative
+[gs-mds-tangent]: https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line
 [gs-mds-point]: https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space
-[gs-mds-local-min]: algebra-basics.qmd#def-local-minimizer
+[gs-mds-local-min]: https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer
 [gs-mds-local-max]: optimization-optimality.qmd#def-local-maximizer
-[gs-mds-minimum]: algebra-basics.qmd#def-minimum
+[gs-mds-minimum]: https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum

@@ -55,9 +55,26 @@ jobs:
       # it warns, and the annotation gate fails on the warning, so schedule
       # and manual runs diff against their own commit, which adds no lines.
       markdown-base-ref: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
+      # Report informal definitions only on lines a change adds:
+      # the text moved from mds carries known findings, tracked in vcods#1.
+      # Schedule and manual runs diff against their own commit, which adds no lines.
+      informal-definitions-diff-scoped: true
+      informal-definitions-base-ref: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
       # PR screenshots are linked from PR bodies by URL, not from source files.
       orphaned-images-paths-ignore: 'assets/pr-screenshots/**'
       # lint-qmd's defaults (80-column lines, one H1 per file) contradict
       # semantic line breaks and Quarto page structure, and the suite has
       # no per-check fail input to make it warn-only; off until gha has one.
       lint-qmd: false
+      # Entries carrying no DOI (books, a 1907 paper, a web textbook), the
+      # same list as Morrison-Lab/mds's check-bibliography-dois.yml, from
+      # which this bibliography was copied. boyd2004convex, boyd2018vmls and
+      # velleman2019prove are there because their Cambridge DOIs returned 404
+      # to the checker. Move a key out when a DOI is found and verified.
+      bib-exclude-keys: >-
+        abramson2021algebra banerjee2014linear barkerplummer2011language
+        billingsley1995probability boyd2004convex boyd2018vmls calclifesaver
+        CaseBerg01 cheng2025math folland1999real fubini1907 goodfellow2016deep
+        larsonCalc11e marsden2013vector mosaiccalc nield2022essential
+        problifesavercalc realanalysislifesaver rudin1976principles
+        searle2017matrix strang2023linear velleman2019prove
