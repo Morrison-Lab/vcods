@@ -6,7 +6,7 @@ that are [continuous on](vector-calculus-hessian.qmd#def-continuous-on) $\reals^
 and let $\vx_0 \in \reals^p$.
 If $f$ is [convex at](#def-convex-at) $\vx_0$,
 then the [Hessian](vector-calculus-hessian.qmd#def-hessian) $\matr{H}_f(\vx_0)$ is [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite):
-its [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form) is nonnegative at every vector,
+its [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form) is nonnegative at every [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector),
 
 $$
 \qform{\matr{H}_f(\vx_0)}{\vecf{v}} \ge 0

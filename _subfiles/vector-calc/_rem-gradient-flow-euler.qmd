@@ -9,7 +9,7 @@ For a [linear function](algebra-polynomials.qmd#def-linear-function) $f$,
 the flow moves along the negative [normal vector](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-normal-vector).
 
 By the [level sets of a linear function](vector-calculus-gradients.qmd#thm-level-sets-linear),
-that vector is [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors) to every [level set](vector-calculus-gradients.qmd#def-level-set),
+that [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) is [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors) to every [level set](vector-calculus-gradients.qmd#def-level-set),
 so the flow is too.
 
 :::

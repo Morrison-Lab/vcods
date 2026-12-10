@@ -3,7 +3,7 @@
 #### Why the coefficient vector is called normal
 
 Let $\modmemf{\vx} = \dprod{\vcoef}{\vx} + \intcoef$ with $\vcoef \neq \vzero$.
-The [normal vector](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-normal-vector) $\vcoef$ is [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors) to the difference of any two vectors in the same [level set](#def-level-set),
+The [normal vector](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-normal-vector) $\vcoef$ is [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors) to the difference of any two [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) in the same [level set](#def-level-set),
 because [a hyperplane is a translated subspace](https://morrison-lab.github.io/lads/linear-algebra-affine-subspaces.html#thm-hyperplane-subspace).
 This orthogonality is why $\vcoef$ is called *normal*.
 

@@ -16,7 +16,7 @@ The notes on this topic are split across these pages:
   and [level sets](vector-calculus-gradients.qmd#def-level-set). <!-- no-figure: this overview only links, and the level-set figures are on the linked page -->
 - The [Jacobians and Derivative Rules](vector-calculus-derivative-rules.qmd) page:
   [Jacobian matrices](vector-calculus-derivative-rules.qmd#def-jacobian-matrix),
-  derivatives of linear forms and [quadratic forms](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form), and the vector chain rule.
+  derivatives of linear forms and [quadratic forms](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form), and the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) chain rule.
 - The [Second Partial Derivatives and the Hessian](vector-calculus-hessian.qmd) page:
   [Hessian matrices](vector-calculus-hessian.qmd#def-hessian),
   [continuity in several variables](vector-calculus-hessian.qmd#def-continuous-several),
