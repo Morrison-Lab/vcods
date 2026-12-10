@@ -55,6 +55,11 @@ jobs:
       # it warns, and the annotation gate fails on the warning, so schedule
       # and manual runs diff against their own commit, which adds no lines.
       markdown-base-ref: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
+      # Report informal definitions only on lines a change adds:
+      # the text moved from mds carries known findings, tracked in vcods#1.
+      # Schedule and manual runs diff against their own commit, which adds no lines.
+      informal-definitions-diff-scoped: true
+      informal-definitions-base-ref: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
       # PR screenshots are linked from PR bodies by URL, not from source files.
       orphaned-images-paths-ignore: 'assets/pr-screenshots/**'
       # lint-qmd's defaults (80-column lines, one H1 per file) contradict
