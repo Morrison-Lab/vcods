@@ -1,0 +1,31 @@
+---
+title: "Step Length and Momentum"
+format:
+  html: default
+  revealjs:
+    output-file: optimization-step-length-slides.html
+  pdf:
+    output-file: optimization-step-length-handout.pdf
+  docx:
+    output-file: optimization-step-length.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- c("numpy", "pandas", "matplotlib", "plotly")
+reticulate::py_require(py_packages)
+```
+
+# Choosing the step length {#sec-gd-step-length}
+
+{{< include vcods/_subfiles/optimization/_sec_optimization_gradient_descent_step_length.qmd >}}
+
+# Adding momentum and adaptive steps {#sec-gd-momentum-adaptive}
+
+{{< include vcods/_subfiles/optimization/_sec_optimization_gradient_descent_momentum_adaptive.qmd >}}
+
+# Scheduling the step length {#sec-gd-schedules}
+
+{{< include vcods/_subfiles/optimization/_sec_optimization_gradient_descent_schedules.qmd >}}
