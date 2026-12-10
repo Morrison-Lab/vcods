@@ -1,0 +1,181 @@
+# Critical points and optimization {#sec-critical-points}
+
+{{< include /vcods/_subfiles/derivatives/_def-flat-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_exm-flat-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_fig-flat-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-flat-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-flat-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-flat-point-find.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-flat-point-find.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-flat-point-minimum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-flat-point-minimum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-flat-point-slope.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-flat-point-slope.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-flat-point-predict.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-flat-point-predict.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-flat-point-exact.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-flat-point-exact.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-flat-point-compare.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-flat-point-compare.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_def-critical-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_exm-critical-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_fig-critical-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_thm-flat-point-critical.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_exm-flat-point-critical.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_fig-flat-point-critical.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_fig-gradient-surface.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_thm-second-derivative-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_exm-second-derivative-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_rem-second-derivative-test-zero.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_exm-second-derivative-test-zero.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_def-inflection-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_rem-inflection-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_exm-inflection-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_thm-first-derivative-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_exm-first-derivative-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_rem-first-derivative-test-counterexample.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_thm-one-sided-derivative-necessary.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_exm-one-sided-derivative-necessary.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_thm-one-sided-derivative-strict.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_exm-one-sided-derivative-strict.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_fig-one-sided-derivative-test.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_exr-sum-abs-one-sided.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_sol-sum-abs-one-sided.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_exr-sum-abs-global.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/derivatives/_sol-sum-abs-global.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/calculus-review/_exr-miller-deriv-opt-gamma-kernel.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/calculus-review/_exr-miller-deriv-classify-critical-points.qmd >}}
+
+{{< slidebreak >}}

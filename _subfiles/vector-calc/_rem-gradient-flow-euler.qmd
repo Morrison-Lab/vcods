@@ -1,0 +1,15 @@
+:::{#rem-gradient-flow-euler}
+#### Gradient descent is Euler's method for the gradient flow
+
+[Gradient descent](#def-gradient-descent) with a fixed [step length](#def-gradient-descent) $\steplen$ updates
+$\iterpoint{\vx}{t+1} = \iterpoint{\vx}{t} - \steplen\,\deriv{\vx} f(\iterpoint{\vx}{t})$.
+This is Euler's method with time step $\steplen$ for the [gradient flow](#def-gradient-flow) equation.
+
+For a [linear function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) $f$,
+the flow moves along the negative [normal vector](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-normal-vector).
+
+By the [level sets of a linear function](vector-calculus-gradients.qmd#thm-level-sets-linear),
+that [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) is [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors) to every [level set](vector-calculus-gradients.qmd#def-level-set),
+so the flow is too.
+
+:::

@@ -1,0 +1,9 @@
+:::{#cor-deriv-normsq}
+
+#### Derivative of a simple quadratic form
+
+$$
+\underbrace{\deriv{\vcoef} (\dprod{\vcoef}{\vcoef})}_{p \times 1} = \underbrace{2\vcoef}_{p \times 1}
+$$
+
+:::

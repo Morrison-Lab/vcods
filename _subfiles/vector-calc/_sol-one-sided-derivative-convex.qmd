@@ -1,0 +1,24 @@
+:::{#sol-one-sided-derivative-convex}
+
+Yes: $0$ is a [global minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of $g$.
+
+$w^2$ and $w^2 - w$ each have the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $2 > 0$,
+so each is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) by @thm-convex-hessian,
+and $g$ is a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) by @thm-convex-max.
+
+For $h > 0$ the [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) $\paren{g(h) - g(0)} / h$ is $h$,
+and for $h < 0$ it is $h - 1$,
+so the [one-sided derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-derivative) at $0$ are
+
+$$
+\begin{aligned}
+g'_+(0) &= 0, \\
+g'_-(0) &= -1.
+\end{aligned}
+$$ {#eq-one-sided-derivative-convex-exercise}
+
+$g'_-(0) = -1 \le 0$ and $g'_+(0) = 0 \ge 0$,
+so @thm-one-sided-derivative-convex says that $0$ is a global minimizer of $g$.
+<!-- no-figure: g is the mirror image of the right panel of fig-one-sided-derivative-test -->
+
+:::

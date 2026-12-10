@@ -1,0 +1,4 @@
+This section covers [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) and [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix).
+Its linear algebra prerequisites,
+such as vectors, matrices, transposes, dot products, and quadratic forms,
+are covered in [Linear Algebra](https://morrison-lab.github.io/lads/linear-algebra.html).

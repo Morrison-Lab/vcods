@@ -1,0 +1,169 @@
+{{< include /vcods/_subfiles/vector-calc/_prose-vector-calc-attribution.qmd >}}
+
+{{< include /vcods/_subfiles/vector-calc/_intro-vector-calc.qmd >}}
+
+{{< include /vcods/_subfiles/vector-calc/_prose-vector-calc-notation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-partial-derivative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-partial-derivative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/calculus-review/_exr-miller-pderiv-basic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/calculus-review/_exr-miller-pderiv-normal-parameters.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/calculus-review/_thm-pderiv-normal-parameters.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/calculus-review/_exr-miller-pderiv-exp-quadratic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/calculus-review/_exr-miller-pderiv-symmetric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-vector-derivative.qmd >}}
+
+{{< include /vcods/_subfiles/vector-calc/_note-video-gradients.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_note-video-partials.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sec-gradient-shape.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-linear-approximation-vector.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-linear-approximation-vector.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_rem-linear-approximation-vector.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-direction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-level-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-level-set-points.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-level-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_rem-level-set-curve.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-level-curve.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-level-curve.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-contour-plot.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-contour-plot.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-level-sets-linear.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-level-sets-linear.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-normal-vector-uphill.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-normal-vector-uphill.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-normal-vector-steepest.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-normal-vector-steepest.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_rem-normal-vector-orthogonal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_fig-gradient-explorer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_fig-gradient-explorer-3d.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-partials-by-hand.qmd >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-partials-by-hand.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-gradient-warmup.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-gradient-warmup.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-gradient-warmup-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-gradient-warmup-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-gradient-warmup-critical.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-gradient-warmup-critical.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-gradient-warmup-classify.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-gradient-warmup-classify.qmd >}}

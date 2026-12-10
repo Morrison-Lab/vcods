@@ -1,0 +1,8 @@
+::: {#exr-gradient-warmup}
+
+#### A gradient by hand
+
+Let $f(\hvcoef) = 2\coef{0} + 3\coef{1} - \coef{1}\coef{2}$.
+Compute $\grad_{\hvcoef} f$.
+
+:::
