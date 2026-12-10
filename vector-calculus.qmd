@@ -68,12 +68,16 @@ further reading](https://morrison-lab.github.io/lads/linear-algebra.html#sec-add
   covers curves and vectors in the plane and in three-dimensional [space](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space),
   [partial derivatives](vector-calculus-gradients.qmd#def-partial-derivative) and their use in optimization,
   and multiple integrals.
+  Branko Curgus's [Fall 2025 page for the course](https://faculty.curgus.wwu.edu/Courses/224_202540/224.html)
+  has its course materials.
 - [MATH 225, Multivariable Calculus and Geometry II](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164345)
   at Western Washington University
   covers multiple integrals,
   line and surface integrals,
   gradient fields,
   and the theorems of Green and Stokes.
+  Branko Curgus's [Summer 2019 page for the course](https://faculty.curgus.wwu.edu/Courses/225_201930/225.html)
+  has its course materials.
 - [MATH 422, Analysis on Euclidean Spaces](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164368)
   at Western Washington University
   proves the results behind differentiation and [integration](https://morrison-lab.github.io/mds/calculus-double-integrals.html#def-double-integral) in $\reals^n$,
