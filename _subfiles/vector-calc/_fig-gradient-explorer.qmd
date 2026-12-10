@@ -44,8 +44,7 @@ padding:0.5rem;
 border-radius:6px;
 font-size:min(1em, 18px)"}
 
-::: {#fig-gradient-explorer-contour style="flex:0 1 330px;
-max-width:330px"}
+::: {#fig-gradient-explorer-contour}
 
 ::: {style="display:flex;
 flex-direction:column;
@@ -130,8 +129,7 @@ ${(gradRate(gradTheta) / (gradLen || 1) * 100).toFixed(0)}% of the steepest rate
 
 :::
 
-::: {#fig-gradient-explorer-3d style="flex:0 1 400px;
-max-width:400px"}
+::: {#fig-gradient-explorer-3d}
 
 ```{ojs}
 // The graph z = f(w1, w2) of the chosen function, drawn in 3-D:
