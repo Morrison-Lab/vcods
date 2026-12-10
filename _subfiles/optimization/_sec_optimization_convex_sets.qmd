@@ -1,0 +1,90 @@
+{{< include /vcods/_subfiles/vector-calc/_prose-convexity-attribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-convex-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-convex-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-not-convex-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_fig-convex-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-half-space.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-half-space.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-convex-intersection.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-convex-intersection.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-convex-hull.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-convex-hull.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-strictly-convex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-open-ball-convex.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-convex-on.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-convex-on.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-convex-at.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-convex-at.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-convex-max.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_fig-convex-max.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-epigraph.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-def-epigraph.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_fig-epigraph.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-epigraph.qmd >}}
+

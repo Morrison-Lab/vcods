@@ -1,0 +1,21 @@
+---
+title: "Convex Sets and Functions"
+format:
+  html: default
+  revealjs:
+    output-file: optimization-convex-sets-slides.html
+  pdf:
+    output-file: optimization-convex-sets-handout.pdf
+  docx:
+    output-file: optimization-convex-sets.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- c("numpy", "pandas", "matplotlib", "plotly")
+reticulate::py_require(py_packages)
+```
+
+{{< include vcods/_subfiles/optimization/_sec_optimization_convex_sets.qmd >}}

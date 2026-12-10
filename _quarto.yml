@@ -48,6 +48,7 @@ page-xrefs:
     pages:
       - optimization-critical-points.qmd
       - optimization-optimality.qmd
+      - optimization-convex-sets.qmd
       - optimization-convexity.qmd
       - optimization-constrained.qmd
       - optimization-newton.qmd
@@ -58,6 +59,11 @@ page-xrefs:
   - index: optimization-critical-points.qmd
     pages:
       - optimization-optimality.qmd
+  # optimization-convexity.qmd was split (vcods#4), so links to it
+  # from before that split (index#id) go on to the page now holding #id.
+  - index: optimization-convexity.qmd
+    pages:
+      - optimization-convex-sets.qmd
 
 format:
   pdf:

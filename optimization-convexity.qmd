@@ -1,5 +1,5 @@
 ---
-title: "Convexity in Several Variables"
+title: "Convexity Tests in Several Variables"
 format:
   html: default
   revealjs:
