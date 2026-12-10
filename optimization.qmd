@@ -14,8 +14,10 @@ The optimization notes are split across these pages:
 - The [Optimality Conditions in Several Variables](optimization-optimality.qmd) page:
   Fermat's theorem, stationary points, Taylor approximations, <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
   the first- and second-order conditions, and saddle points. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
-- [Convexity in Several Variables](optimization-convexity.qmd):
-  convex sets and functions, epigraphs, tangent planes, <!-- check-term-links: allow -->
+- The [Convex Sets and Functions](optimization-convex-sets.qmd) page:
+  convex sets and functions, convex hulls, and epigraphs. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
+- The [Convexity Tests in Several Variables](optimization-convexity.qmd) page:
+  tangent planes <!-- check-term-links: allow -->
   and the first-order and Hessian characterizations of convexity. <!-- check-term-links: allow -->
 - [Quadratic Minimization under Linear Constraints](optimization-constrained.qmd):
   minimization problems, optimization algorithms, the Lagrangian, <!-- check-term-links: allow -->
