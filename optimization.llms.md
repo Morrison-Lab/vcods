@@ -1,0 +1,45 @@
+# Optimization
+
+Code
+
+Published
+
+Last modified: 2026-12-10 02:37:42 (PST)
+
+The optimization notes are split across these pages:
+
+- The [Critical Points and Optimization](optimization-critical-points.llms.md) page: flat points, critical points, the second derivative test, and inflection points.
+- The [Optimality Conditions in Several Variables](optimization-optimality.llms.md) page: Fermat’s theorem, stationary points, Taylor approximations, the first- and second-order conditions, and saddle points.
+- [Convexity in Several Variables](optimization-convexity.llms.md): convex sets and functions, epigraphs, tangent planes, and the first-order and Hessian characterizations of convexity.
+- [Quadratic Minimization under Linear Constraints](optimization-constrained.llms.md): minimization problems, optimization algorithms, the Lagrangian, and the sensitivity of the minimum to the constraints.
+- [Newton’s Method](optimization-newton.llms.md): iterative methods, the quadratic approximation, and quadratic convergence.
+- [Gradient Descent](optimization-gradient-descent.llms.md): descent directions, line search, step lengths, and the failure modes of gradient descent on the Rosenbrock function, double wells, and plateaus.
+- [Quasi-Newton Methods](optimization-quasi-newton.llms.md): the secant condition, the BFGS update, and L-BFGS.
+
+A link to a section, theorem or definition on this page from before the split goes on to the page that now holds it.
+
+# 1 Further reading
+
+- Boyd and Vandenberghe [\[1\]](#ref-boyd2004convex) is the standard reference on convex optimization, covering convex sets, convex functions, convex optimization problems, duality, unconstrained minimization, and interior-point methods.
+- Nocedal and Wright [\[2\]](#ref-nocedal2006numerical) is a comprehensive reference on continuous numerical optimization, covering line search methods, trust-region methods, conjugate gradient methods, quasi-Newton methods, and nonlinear equations.
+- [Vector Calculus in Lean](https://adam.math.hhu.de/g/andrewpringle/lean-server-vector-calculus-game) is a free browser game in which you prove results in [Lean](https://lean-lang.org/), a programming language that checks proofs. Its Optimization Arena world proves facts about [critical points](optimization-critical-points.llms.md#def-critical-point), second variation, [saddle points](optimization-optimality.llms.md#def-saddle-point), and [Lagrange multipliers](optimization-constrained.llms.md#def-lagrange-multipliers). See the [Vector Calculus further reading](https://morrison-lab.github.io/mds/calculus.html#sec-additional-resources) for its other worlds.
+- [M/CS 335, Linear Optimization](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164321) at Western Washington University covers optimizing [linear functions](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) under linear [constraints](optimization-constrained.llms.md#def-constraints), including linear programming and duality.
+- [M/CS 375, Numerical Computation](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164322) at Western Washington University covers computer arithmetic, solving nonlinear equations, optimization in a single variable, [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) factorization, and [iterative methods](optimization-newton.llms.md#def-iterative-method) for matrices.
+- [M/CS 435, Nonlinear Optimization](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164323) at Western Washington University covers the theory of nonlinear optimization, including [Lagrange multipliers](optimization-constrained.llms.md#def-lagrange-multipliers) and the Kuhn-Tucker conditions, algorithms that solve such problems numerically, and dynamic programming.
+- [M/CS 475, Numerical Analysis](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164324) at Western Washington University covers [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) interpolation, [least squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) approximation, numerical differentiation and [integration](https://morrison-lab.github.io/mds/calculus-integration.html#def-riemann-integral), and unconstrained optimization.
+- [EECE 512, Engineering Optimization](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=167018) at Western Washington University covers formulating optimization problems for engineering systems, gradient-based and gradient-free algorithms, problems with several [objectives](optimization-constrained.llms.md#def-objective-function), and optimization under uncertainty.
+- [Hua Zhou](https://hua-zhou.github.io/)’s [course page for “UCLA Biostat 257 - Statistical Computing” (2025 Spring)](https://ucla-biostat-257.github.io/2025spring/) has lectures on optimization, from root finding to constrained problems. Its source is [on GitHub](https://github.com/ucla-biostat-257/2025spring) under the MIT License.
+- [Hua Zhou](https://hua-zhou.github.io/)’s [lecture notes for “UCLA Biostat 216 - Mathematical Methods for Biostatistics” (2024 Fall)](https://ucla-biostat-216.github.io/2024fall/slides/13-optim/13-optim.html)
+- [Neural Networks](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi) is a YouTube playlist by Grant Sanderson (3Blue1Brown); its chapters on gradient descent and backpropagation calculus visually illustrate how gradients of multivariate cost functions are computed and used for optimization.
+
+# References
+
+\[1\]
+
+S. Boyd and L. Vandenberghe, *Convex optimization*. Cambridge University Press, 2004. doi: [10.1017/CBO9780511804441](https://doi.org/10.1017/CBO9780511804441).
+
+\[2\]
+
+J. Nocedal and S. J. Wright, *Numerical optimization*, 2nd ed. in Springer series in operations research and financial engineering. Springer, 2006. doi: [10.1007/978-0-387-40065-5](https://doi.org/10.1007/978-0-387-40065-5).
+
+Back to top

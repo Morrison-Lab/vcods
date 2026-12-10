@@ -1,35 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://morrison-lab.github.io/qwt/index.html</loc>
-    <lastmod>2026-12-10T05:26:22.539Z</lastmod>
+    <loc>https://morrison-lab.github.io/vcods/dependency-tree.html</loc>
+    <lastmod>2026-12-10T10:37:42.524Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/qwt/index-slides.html</loc>
-    <lastmod>2026-12-10T05:26:22.539Z</lastmod>
+    <loc>https://morrison-lab.github.io/vcods/index.html</loc>
+    <lastmod>2026-12-10T10:37:42.524Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/qwt/chapters/chapter2.html</loc>
-    <lastmod>2026-12-10T05:26:22.539Z</lastmod>
+    <loc>https://morrison-lab.github.io/vcods/optimization-constrained.html</loc>
+    <lastmod>2026-12-10T10:37:42.525Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/qwt/chapters/chapter2-slides.html</loc>
-    <lastmod>2026-12-10T05:26:22.539Z</lastmod>
+    <loc>https://morrison-lab.github.io/vcods/optimization-convexity.html</loc>
+    <lastmod>2026-12-10T10:37:42.525Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/qwt/chapters/chapter1-slides.html</loc>
-    <lastmod>2026-12-10T05:26:22.538Z</lastmod>
+    <loc>https://morrison-lab.github.io/vcods/optimization-critical-points.html</loc>
+    <lastmod>2026-12-10T10:37:42.525Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/qwt/chapters/chapter1.html</loc>
-    <lastmod>2026-12-10T05:26:22.538Z</lastmod>
+    <loc>https://morrison-lab.github.io/vcods/optimization-gradient-descent.html</loc>
+    <lastmod>2026-12-10T10:37:42.525Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/qwt/chapters/{stem}-slides.html</loc>
-    <lastmod>2026-12-10T05:26:22.539Z</lastmod>
+    <loc>https://morrison-lab.github.io/vcods/optimization-newton.html</loc>
+    <lastmod>2026-12-10T10:37:42.525Z</lastmod>
   </url>
   <url>
-    <loc>https://morrison-lab.github.io/qwt/chapters/theorem-examples.html</loc>
-    <lastmod>2026-12-10T05:26:22.539Z</lastmod>
+    <loc>https://morrison-lab.github.io/vcods/optimization-optimality.html</loc>
+    <lastmod>2026-12-10T10:37:42.525Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/vcods/optimization-quasi-newton.html</loc>
+    <lastmod>2026-12-10T10:37:42.525Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/vcods/optimization.html</loc>
+    <lastmod>2026-12-10T10:37:42.525Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html</loc>
+    <lastmod>2026-12-10T10:37:42.527Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/vcods/vector-calculus-gradients.html</loc>
+    <lastmod>2026-12-10T10:37:42.527Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/vcods/vector-calculus-hessian.html</loc>
+    <lastmod>2026-12-10T10:37:42.527Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/vcods/vector-calculus.html</loc>
+    <lastmod>2026-12-10T10:37:42.527Z</lastmod>
   </url>
 </urlset>
