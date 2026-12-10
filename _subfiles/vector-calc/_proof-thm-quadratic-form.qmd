@@ -1,0 +1,20 @@
+::: proof
+
+Expanding entry-wise, $\qform{\matr{S}}{\vcoef} = \sumjp \sumto{k}{p} s_{jk} \coef{j} \coef{k}$.
+Differentiating component-wise with respect to $\coef{i}$ for $i = 1, \ldots, p$:
+
+$$
+\ba
+\sb{\deriv{\vcoef}(\qform{\matr{S}}{\vcoef})}_i
+&= \deriv{\coef{i}} \sumjp \sumto{k}{p} s_{jk} \coef{j} \coef{k}
+&& \text{(expand quadratic form)} \\
+&= \sumto{k}{p} s_{ik} \coef{k} + \sumjp s_{ji} \coef{j}
+&& \text{(product rule for } \coef{i} \coef{k} \text{)} \\
+&= [\matr{S}\vcoef]_i + [\tp{\matr{S}}\vcoef]_i
+&& \text{(matrix-vector multiplication definition)} \\
+&= [(\matr{S} + \tp{\matr{S}})\vcoef]_i
+&& \text{(linearity of matrix multiplication)}
+\ea
+$$
+
+:::

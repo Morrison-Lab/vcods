@@ -1,0 +1,56 @@
+:::{#thm-first-derivative-test}
+#### First derivative test: a function is smallest at a point where it stops falling and starts rising
+
+Let $f$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that is [continuous on a closed interval](calculus-integration.qmd#def-continuous-on-interval) $[a, b]$,
+let $c$ be a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) strictly inside that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval), $c \in (a, b)$,
+and let $f$ be [differentiable at](calculus-derivatives.qmd#def-differentiable) every point of $(a, b)$ except at most [finitely many](https://morrison-lab.github.io/mcs/functions.html#def-finite-set).
+If the [derivative](calculus-derivatives.qmd#def-derivative) $f'$ is nonpositive to the left of $c$
+and nonnegative to the right of $c$, wherever $f'$ [exists](calculus-derivatives.qmd#def-limit),
+then $f(c)$ is the smallest value of $f$ on $[a, b]$:
+
+$$
+\begin{aligned}
+&\paren{f'(x) \le 0 \text{ for } x \in (a, c) \text{ and } f'(x) \ge 0 \text{ for } x \in (c, b)} \\
+&\quad \implies f(c) \le f(x) \text{ for every } x \in [a, b].
+\end{aligned}
+$$ {#eq-first-derivative-test}
+
+In particular, $c$ is a [local minimizer](algebra-basics.qmd#def-local-minimizer) of $f$
+[@wikipedia_derivative_test].
+
+:::
+
+{{< slidebreak >}}
+
+::: proof
+
+Take $x$ in $(c, b]$.
+List the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of $(c, x)$ where $f$ is not [differentiable](calculus-derivatives.qmd#def-differentiable),
+and add $c$ and $x$,
+to get $c = t_0 < t_1 < \cdots < t_k = x$.
+On each piece $[t_{i - 1}, t_i]$,
+$f$ is [continuous](calculus-integration.qmd#def-continuous), and [differentiable on](calculus-integration.qmd#def-differentiable-on) $(t_{i - 1}, t_i)$,
+so the mean value [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem) [@wikipedia_mean_value_theorem] gives a point $\xi_i$ in $(t_{i - 1}, t_i)$ with <!-- check-term-links: allow: mean is part of the name of the mean value theorem, not a population or sample mean -->
+
+
+$$
+f(t_i) - f(t_{i - 1}) = f'(\xi_i) \paren{t_i - t_{i - 1}}.
+$$ {#eq-first-derivative-test-mvt}
+
+Here $f'(\xi_i) \ge 0$ and $t_i - t_{i - 1} > 0$,
+so each difference $f(t_i) - f(t_{i - 1})$ is at least $0$.
+Adding the $k$ differences gives
+
+$$
+\begin{aligned}
+f(x) - f(c) &= \sum_{i = 1}^{k} \paren{f(t_i) - f(t_{i - 1})} \\
+&\ge 0.
+\end{aligned}
+$$ {#eq-first-derivative-test-telescope}
+
+For $x$ in $[a, c)$, the same [argument](https://morrison-lab.github.io/mcs/proof-writing.html#def-logical-argument) on the pieces of $[x, c]$,
+where $f' \le 0$,
+gives $f(c) - f(x) \le 0$.
+In both cases $f(c) \le f(x)$.
+
+:::

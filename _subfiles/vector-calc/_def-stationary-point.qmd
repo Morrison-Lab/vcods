@@ -1,0 +1,13 @@
+:::{#def-stationary-point}
+#### Stationary point
+
+Let $f$ be a scalar-valued function of a $p \times 1$ vector $\vx$.
+A point $\vecf{z}$ at which the gradient exists and
+
+$$
+\deriv{\vx} f(\vecf{z}) = \vzero_{p \times 1}
+$$
+
+is a **stationary point** of $f$.
+
+:::

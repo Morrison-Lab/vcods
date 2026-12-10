@@ -1,0 +1,14 @@
+:::{#def-lagrangian}
+#### Lagrangian
+
+For the problem of minimizing $f(\vx)$ over $\vx \in \reals^p$ subject to $\tp{\matr{A}} \vx = \vecf{b}$,
+with $\matr{A}$ a $p \times m$ matrix and $\vecf{b} \in \reals^m$,
+the **Lagrangian**
+[@wikipedia_lagrange_multiplier]
+is the function of $\vx \in \reals^p$ and $\vlagmult \in \reals^m$
+
+$$
+L(\vx, \vlagmult) \eqdef f(\vx) + \tp{\vlagmult} \paren{\tp{\matr{A}} \vx - \vecf{b}}.
+$$
+
+:::

@@ -1,0 +1,17 @@
+::: proof
+
+Applying @cor-quadratic-form-symmetric with $\matr{S} = \matr{I}_{p \times p}$ (which is symmetric and constant with respect to $\vcoef$):
+
+$$
+\ba
+\deriv{\vcoef}(\dprod{\vcoef}{\vcoef})
+&= \deriv{\vcoef}(\qform{\matr{I}_{p \times p}}{\vcoef})
+&& \text{(rewrite with identity matrix)} \\
+&= 2\matr{I}_{p \times p}\vcoef
+&& \text{(derivative of a quadratic form, with } \matr{S} = \matr{I}_{p \times p} \text{)} \\
+&= 2\vcoef
+&& \text{(identity matrix property)}
+\ea
+$$
+
+:::

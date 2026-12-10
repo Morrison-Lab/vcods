@@ -1,0 +1,21 @@
+---
+title: "Critical Points and Optimization"
+format:
+  html: default
+  revealjs:
+    output-file: optimization-critical-points-slides.html
+  pdf:
+    output-file: optimization-critical-points-handout.pdf
+  docx:
+    output-file: optimization-critical-points.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- c("numpy", "pandas", "matplotlib", "plotly")
+reticulate::py_require(py_packages)
+```
+
+{{< include mds/_subfiles/optimization/_sec_critical_points.qmd >}}

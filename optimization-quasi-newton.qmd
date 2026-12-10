@@ -1,0 +1,23 @@
+---
+title: "Quasi-Newton Methods"
+format:
+  html: default
+  revealjs:
+    output-file: optimization-quasi-newton-slides.html
+  pdf:
+    output-file: optimization-quasi-newton-handout.pdf
+  docx:
+    output-file: optimization-quasi-newton.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- c("numpy", "pandas", "matplotlib", "plotly")
+reticulate::py_require(py_packages)
+```
+
+[]{#sec-quasi-newton}
+
+{{< include mds/_subfiles/optimization/_sec_optimization_quasi_newton.qmd >}}

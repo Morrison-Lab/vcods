@@ -1,0 +1,31 @@
+:::{#sol-flat-point-compare}
+
+The prediction $3.98$ (@sol-flat-point-predict)
+and the exact [value](https://morrison-lab.github.io/mcs/functions.html#def-value) $3.9801$ (@sol-flat-point-exact)
+differ by $0.0001$,
+which is $\smallconst^2$.
+For this $f$,
+the difference between $f(w + \smallconst)$
+and [its linear approximation](calculus-derivatives.qmd#def-linear-approximation)
+is, at any $w$, exactly
+
+$$
+f(w + \smallconst) - [f(w) + f'(w)\,\smallconst] = \smallconst^2,
+$$
+
+so halving the step quarters that difference.
+
+A step of [gradient descent](optimization-gradient-descent.qmd#def-gradient-descent) with [step length](optimization-gradient-descent.qmd#def-gradient-descent) $s$
+changes $w$ by $\smallconst = -s f'(w)$.
+The linear approximation predicts the change $-s\,f'(w)^2$ in $f$,
+and the difference between $f(w + \smallconst)$ and its linear approximation is
+$\smallconst^2 = s^2 f'(w)^2$.
+The actual change in $f$ is therefore $-s\,f'(w)^2\,(1 - s)$.
+This change is negative exactly when $0 < s < 1$, for $f'(w) \ne 0$,
+so $f$ decreases only for those steps.
+For this $f$,
+the difference is smaller than the predicted decrease
+only when $s < 1$:
+the step must be short enough.
+
+:::

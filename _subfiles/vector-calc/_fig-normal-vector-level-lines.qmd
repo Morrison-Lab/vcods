@@ -1,0 +1,51 @@
+::: {#fig-normal-vector-level-lines}
+
+```{r}
+#| label: normal-vector-level-lines-r
+#| fig-alt: >-
+#|   The plane with axes x1 and x2 from -2 to 2. Six parallel blue lines
+#|   with slope -2 are the level lines of 2 x1 + x2 + 1 at the values -2
+#|   to 3, each labeled with its value. A vermilion arrow starts at the
+#|   point (0, -1) on the level line at 0 and points along (2, 1),
+#|   crossing the level lines at a right angle toward the larger values.
+#| fig-height: 4.5
+#| fig-width: 5
+nv_values_nv <- seq(-2, 3)
+nv_lines_nv <- tibble::tibble(
+  value = nv_values_nv,
+  intercept = nv_values_nv - 1,
+  slope = -2
+)
+nv_labels_nv <- tibble::tibble(
+  x1 = (nv_values_nv + 0.8) / 2,
+  x2 = -1.8,
+  label = nv_values_nv
+)
+nv_arrow_nv <- tibble::tibble(x1 = 0, x2 = -1, x1_end = 1, x2_end = -0.5)
+nv_line_aes_nv <- ggplot2::aes(intercept = intercept, slope = slope)
+nv_label_aes_nv <- ggplot2::aes(x = x1, y = x2, label = label)
+nv_arrow_aes_nv <- ggplot2::aes(
+  x = x1, y = x2, xend = x1_end, yend = x2_end
+)
+nv_head_length_nv <- grid::unit(0.1, "inches")
+nv_head_nv <- grid::arrow(length = nv_head_length_nv)
+nv_limits_nv <- c(-2, 2)
+nv_lines_nv |>
+  ggplot2::ggplot() +
+  ggplot2::geom_abline(mapping = nv_line_aes_nv, colour = "#0072B2") +
+  ggplot2::geom_label(
+    data = nv_labels_nv, mapping = nv_label_aes_nv, size = 3
+  ) +
+  ggplot2::geom_segment(
+    data = nv_arrow_nv, mapping = nv_arrow_aes_nv,
+    colour = "#D55E00", linewidth = 1, arrow = nv_head_nv
+  ) +
+  ggplot2::coord_equal(xlim = nv_limits_nv, ylim = nv_limits_nv) +
+  ggplot2::theme_minimal()
+```
+
+The [level lines](#def-level-curve) $\levelsetof{c}{\modmem}$ of $\modmemf{\vx} = 2 x_1 + x_2 + 1$ for $c = -2, \ldots, 3$ (blue, labeled with $c$),
+and the [normal vector](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-normal-vector) $\vcoef = \tp{(2, 1)}$ (vermilion arrow, scaled by $1/2$),
+drawn from the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\tp{(0, -1)}$ on $\levelsetof{0}{\modmem}$.
+
+:::

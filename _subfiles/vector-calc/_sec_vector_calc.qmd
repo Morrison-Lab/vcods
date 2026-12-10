@@ -1,0 +1,9 @@
+{{< include /mds/_subfiles/vector-calc/_sec_vector_calc_gradients.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_sec_vector_calc_derivative_rules.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_sec_vector_calc_hessian.qmd >}}

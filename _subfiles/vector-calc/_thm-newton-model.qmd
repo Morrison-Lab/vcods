@@ -1,0 +1,54 @@
+:::{#thm-newton-model}
+#### The Newton step minimizes the quadratic approximation
+
+Let $\quadmodel$ be the [quadratic approximation](#def-quadratic-model) of $f$ at $\vx$,
+with $\matr{H} = \matr{H}_f(\vx)$ [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
+Its unique minimizer is the Newton step $\stepvec^* = -\matr{H}^{-1} \vecf{g}$.
+
+:::
+
+::: proof
+
+$\matr{H}$ is [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix), by the definition of [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
+and [invertible](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-pd-inverse),
+so $\stepvec^*$ exists and $\matr{H} \stepvec^* = -\vecf{g}$.
+For any $\vecf{d} \in \reals^p$, first
+
+$$
+\ba
+\tp{\vecf{d}} \matr{H} \stepvec^*
+&= -\dprod{\vecf{d}}{\vecf{g}}
+&& \text{(} \matr{H} \stepvec^* = -\vecf{g} \text{)}
+\\
+&= -\dprod{\vecf{g}}{\vecf{d}},
+&& \text{(a } 1 \times 1 \text{ matrix equals its transpose)}
+\ea
+$$
+
+and $\tp{\stepvec^*{}} \matr{H} \vecf{d} = \tp{\vecf{d}} \matr{H} \stepvec^*$ in the same way, using $\tp{\matr{H}} = \matr{H}$. Then
+
+$$
+\ba
+\quadmodelf{\stepvec^* + \vecf{d}}
+&= f(\vx) + \dprod{\vecf{g}}{(\stepvec^* + \vecf{d})} +\tfrac{1}{2}\,\tp{(\stepvec^* + \vecf{d})} \matr{H} (\stepvec^* + \vecf{d})
+&& \text{(definition of } \quadmodel \text{)}
+\\
+&= f(\vx) + \dprod{\vecf{g}}{\stepvec^*} + \dprod{\vecf{g}}{\vecf{d}}
++ \tfrac{1}{2} \paren{\tp{\stepvec^*{}} \matr{H} \stepvec^* + \tp{\stepvec^*{}} \matr{H} \vecf{d} + \tp{\vecf{d}} \matr{H} \stepvec^* + \tp{\vecf{d}} \matr{H} \vecf{d}}
+&& \text{(distribute)}
+\\
+&= f(\vx) + \dprod{\vecf{g}}{\stepvec^*} + \dprod{\vecf{g}}{\vecf{d}}
++ \tfrac{1}{2}\,\tp{\stepvec^*{}} \matr{H} \stepvec^* - \dprod{\vecf{g}}{\vecf{d}} + \tfrac{1}{2}\,\tp{\vecf{d}} \matr{H} \vecf{d}
+&& \text{(both cross terms equal } -\dprod{\vecf{g}}{\vecf{d}} \text{)}
+\\
+&= f(\vx) + \dprod{\vecf{g}}{\stepvec^*} + \tfrac{1}{2}\,\tp{\stepvec^*{}} \matr{H} \stepvec^* + \tfrac{1}{2}\,\tp{\vecf{d}} \matr{H} \vecf{d}
+&& \text{(cancel } \dprod{\vecf{g}}{\vecf{d}} \text{)}
+\\
+&= \quadmodelf{\stepvec^*} + \tfrac{1}{2}\,\tp{\vecf{d}} \matr{H} \vecf{d},
+&& \text{(definition of } \quadmodel \text{)}
+\ea
+$$
+
+which is greater than $\quadmodelf{\stepvec^*}$ for every $\vecf{d} \ne \vzero_{p \times 1}$, since $\matr{H}$ is positive definite.
+
+:::

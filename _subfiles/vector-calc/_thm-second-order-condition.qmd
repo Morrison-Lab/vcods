@@ -1,0 +1,61 @@
+:::{#thm-second-order-condition}
+#### Second-order sufficient condition
+
+Let $f : \reals^p \to \reals$ have first and second partial derivatives
+that are [continuous on](vector-calculus-hessian.qmd#def-continuous-on) $\reals^p$.
+If $\vx^*$ is a stationary point of $f$ (@def-stationary-point)
+and $\matr{H}_f(\vx^*)$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
+then $\vx^*$ is a strict local minimizer of $f$ (@def-strict-local-minimizer).
+
+:::
+
+::: proof
+
+$\matr{H}_f(\vx^*)$ is positive definite, and so symmetric,
+so its smallest [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $\eigval$ is positive,
+by the [eigenvalue test for definiteness](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-definite-eigenvalues).
+Each of the $p^2$ entries of $\matr{H}_f$ is [continuous at](vector-calculus-hessian.qmd#def-continuous-several) $\vx^*$:
+for $\tolout = \eigval / (2p)$ there is a $\tolin_{ij} > 0$ with
+$\abs{\sb{\matr{H}_f(\vy)}_{ij} - \sb{\matr{H}_f(\vx^*)}_{ij}} < \eigval / (2p)$
+whenever $\norm{\vy - \vx^*} < \tolin_{ij}$.
+Let $\tolin$ be the smallest of these $p^2$ numbers.
+
+Now let $0 < \norm{\vecf{h}} < \tolin$.
+By @thm-taylor-mv there is a $\midpt \in (0, 1)$ for which the first step of the next display holds;
+let $\vy \eqdef \vx^* + \midpt \vecf{h}$ and $\matr{E} \eqdef \matr{H}_f(\vy) - \matr{H}_f(\vx^*)$.
+Since $\norm{\vy - \vx^*} = \midpt\,\norm{\vecf{h}} < \tolin$,
+every entry of $\matr{E}$ has absolute value less than $\eigval / (2p)$,
+so @lem-qf-entry-bound applies with $m = \eigval / (2p)$:
+
+$$
+\ba
+f(\vx^* + \vecf{h}) - f(\vx^*)
+&= \tp{\paren{\deriv{\vx} f(\vx^*)}} \vecf{h} + \frac{1}{2}\,\tp{\vecf{h}}\,\matr{H}_f(\vy)\,\vecf{h}
+&& \text{(@thm-taylor-mv)}
+\\
+&= \frac{1}{2}\,\tp{\vecf{h}}\,\matr{H}_f(\vy)\,\vecf{h}
+&& \text{(} \vx^* \text{ is stationary)}
+\\
+&= \frac{1}{2}\,\tp{\vecf{h}}\,\matr{H}_f(\vx^*)\,\vecf{h} + \frac{1}{2}\,\tp{\vecf{h}}\,\matr{E}\,\vecf{h}
+&& \text{(} \matr{H}_f(\vy) = \matr{H}_f(\vx^*) + \matr{E} \text{; distribute)}
+\\
+&\ge \frac{1}{2}\,\eigval\,\norm{\vecf{h}}^2 + \frac{1}{2}\,\tp{\vecf{h}}\,\matr{E}\,\vecf{h}
+&& \text{(@lem-qf-eigen-bound)}
+\\
+&\ge \frac{1}{2}\,\eigval\,\norm{\vecf{h}}^2 - \frac{1}{2}\,\abs{\tp{\vecf{h}}\,\matr{E}\,\vecf{h}}
+&& \text{(a number is at least minus its absolute value)}
+\\
+&\ge \frac{1}{2}\,\eigval\,\norm{\vecf{h}}^2 - \frac{1}{2}\,p\,\frac{\eigval}{2p}\,\norm{\vecf{h}}^2
+&& \text{(@lem-qf-entry-bound, } m = \eigval / (2p) \text{)}
+\\
+&= \frac{\eigval}{4}\,\norm{\vecf{h}}^2
+&& \text{(arithmetic)}
+\\
+&> 0.
+&& \text{(} \eigval > 0 \text{ and } \vecf{h} \ne \vzero \text{)}
+\ea
+$$
+
+So $f(\vx^*) < f(\vx)$ whenever $0 < \norm{\vx - \vx^*} < \tolin$ (take $\vecf{h} = \vx - \vx^*$).
+
+:::

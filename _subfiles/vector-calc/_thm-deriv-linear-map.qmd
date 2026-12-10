@@ -1,0 +1,14 @@
+:::{#thm-deriv-linear-map}
+
+#### Derivative of a linear map
+
+If $\matr{A}$ is an $m \times p$ matrix
+that is constant with respect to $\vcoef$,
+then:
+
+$$
+\underbrace{\deriv{\vcoef} (\matr{A}\vcoef)}_{p \times m} =
+\underbrace{\tp{\matr{A}}}_{p \times m}
+$$
+
+:::

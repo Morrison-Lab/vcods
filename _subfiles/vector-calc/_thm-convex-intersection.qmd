@@ -1,0 +1,16 @@
+:::{#thm-convex-intersection}
+#### An intersection of convex sets is convex
+
+If $K_1$ and $K_2$ are convex subsets of $\reals^p$ (@def-convex-set),
+then $K_1 \cap K_2$ is convex.
+
+:::
+
+::: proof
+
+Let $\vx, \vy \in K_1 \cap K_2$ and $t \in [0, 1]$.
+Then $\vx, \vy \in K_1$, so $t \vx + (1 - t) \vy \in K_1$, since $K_1$ is convex;
+in the same way $t \vx + (1 - t) \vy \in K_2$.
+So $t \vx + (1 - t) \vy \in K_1 \cap K_2$.
+
+:::

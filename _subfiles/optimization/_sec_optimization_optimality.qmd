@@ -1,0 +1,117 @@
+# Optimality conditions in several variables {#sec-optimality-vector}
+
+{{< include /mds/_subfiles/vector-calc/_prose-optim-attribution.qmd >}}
+
+{{< include /mds/_subfiles/vector-calc/_intro-optim.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_thm-fermat.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-fermat.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_def-stationary-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-stationary-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_fig-stationary-point.qmd >}}
+
+{{< include /mds/_subfiles/vector-calc/_fig-stationary-point-3d.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_rem-stationary-point-one-variable.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_thm-first-order-condition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-first-order-condition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-stationary-least-squares.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_thm-taylor-1d.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-taylor-1d.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_thm-taylor-mv.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-taylor-mv.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_def-strict-local-minimizer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-strict-local-minimizer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_lem-qf-bounds.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-qf-eigen-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_lem-qf-entry-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-qf-entry-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_thm-second-order-condition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-second-order-condition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_fig-second-order-condition.qmd >}}
+
+{{< include /mds/_subfiles/vector-calc/_fig-second-order-condition-3d.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-second-order-inconclusive.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_def-local-maximizer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-local-maximizer.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_def-saddle-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /mds/_subfiles/vector-calc/_exm-saddle-point.qmd >}}

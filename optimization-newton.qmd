@@ -1,0 +1,39 @@
+---
+title: "Newton's Method"
+format:
+  html: default
+  revealjs:
+    output-file: optimization-newton-slides.html
+  pdf:
+    output-file: optimization-newton-handout.pdf
+  docx:
+    output-file: optimization-newton.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- c("numpy", "pandas", "matplotlib")
+reticulate::py_require(py_packages)
+```
+
+[]{#sec-newton-method}
+
+{{< include mds/_subfiles/vector-calc/_prose-descent-attribution.qmd >}}
+
+# Iterative methods {#sec-newton-iterative}
+
+{{< include mds/_subfiles/optimization/_sec_optimization_newton_iterative.qmd >}}
+
+# Newton's method and the quadratic approximation {#sec-newton-quadratic-approximation}
+
+{{< include mds/_subfiles/optimization/_sec_optimization_newton_model.qmd >}}
+
+# The Newton step as a root of the linear approximation of the gradient {#sec-newton-gradient-root}
+
+{{< include mds/_subfiles/optimization/_sec_optimization_newton_root.qmd >}}
+
+# Convergence {#sec-newton-convergence}
+
+{{< include mds/_subfiles/optimization/_sec_optimization_newton_convergence.qmd >}}

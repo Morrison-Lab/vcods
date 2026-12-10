@@ -1,0 +1,33 @@
+:::{#thm-row-deriv-tp-col-deriv}
+#### Row and column derivatives are transposes
+$$\derivf{f(\vcoef)}{\tp{\vcoef}} = \tp{\paren{\derivf{f(\vcoef)}{\vcoef}}}$$ {#eq-row-deriv-tp-col-deriv}
+
+$$\derivf{f(\vcoef)}{\vcoef} = \tp{\paren{\derivf{f(\vcoef)}{\tp{\vcoef}}}}$$ {#eq-col-deriv-tp-row-deriv}
+
+:::
+
+::: proof
+By @def-vector-derivative and @def-row-vector-derivative,
+entry $j$ of both $\derivf{f(\vcoef)}{\vcoef}$ and $\derivf{f(\vcoef)}{\tp{\vcoef}}$
+is $\deriv{\coef{j}} f(\vcoef)$;
+the first is a $p \times 1$ column vector and the second a $1 \times p$ row vector
+with the same entries in the same order,
+so each is the transpose of the other.
+:::
+
+{{< slidebreak >}}
+
+:::{#exm-row-deriv-tp-col-deriv}
+#### Row and column derivatives of a linear function
+
+For $f(\vcoef) = 3\coef{1} + 5\coef{2}$:
+
+$$
+\derivf{f(\vcoef)}{\vcoef} = \sbmat{3 \\ 5},
+\qquad
+\derivf{f(\vcoef)}{\tp{\vcoef}} = \sbmat{3 & 5},
+$$
+
+and each is the transpose of the other.
+
+:::

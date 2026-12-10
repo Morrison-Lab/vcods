@@ -1,0 +1,30 @@
+:::{#sol-sum-abs-one-sided}
+
+Yes: $f(w) > f(2)$ for every $w \ne 2$ near $2$.
+
+For $w \in (1, 4)$, $\abs{w - 1} = w - 1$ and $\abs{w - 4} = 4 - w$,
+so near $2$,
+
+$$
+\begin{aligned}
+f(w) &= (w - 1) + \abs{w - 2} + (4 - w) \\
+&= 3 + \abs{w - 2}.
+\end{aligned}
+$$ {#eq-sum-abs-near-2}
+
+The term $\abs{w - 2}$ has a corner at $2$ with [slope](algebra-polynomials.qmd#def-slope) $1$ to the right and $-1$ to the left,
+[as $\abs{w}$ has at $0$](calculus-derivatives.qmd#exm-one-sided-derivative),
+so the [one-sided derivatives](calculus-derivatives.qmd#def-one-sided-derivative) of $f$ at $2$ are
+
+$$
+\begin{aligned}
+f'_+(2) &= 1, \\
+f'_-(2) &= -1.
+\end{aligned}
+$$ {#eq-sum-abs-one-sided}
+
+The [left-hand derivative](calculus-derivatives.qmd#def-left-hand-derivative) is negative
+and the [right-hand derivative](calculus-derivatives.qmd#def-right-hand-derivative) is positive,
+so by @thm-one-sided-derivative-strict, $f(w) > f(2)$ for every $w \ne 2$ near $2$.
+
+:::

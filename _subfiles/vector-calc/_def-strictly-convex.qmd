@@ -1,0 +1,64 @@
+:::{#def-strictly-convex}
+#### Strictly convex function
+
+A function $f : \reals^p \to \reals$ is **strictly convex** if
+$f(t \vx + (1 - t) \vy) < t f(\vx) + (1 - t) f(\vy)$
+for all $\vx \ne \vy$ in $\reals^p$ and all $t \in (0, 1)$.
+
+:::
+
+{{< slidebreak >}}
+
+:::{#def-concave}
+#### Concave function
+
+A function $f : \reals^p \to \reals$ is **concave** if $-f$ is [convex](algebra-convexity.qmd#def-convex-function).
+
+:::
+
+{{< slidebreak >}}
+
+:::{#def-strictly-concave}
+#### Strictly concave function
+
+A function $f : \reals^p \to \reals$ is **strictly concave** if $-f$ is strictly convex (@def-strictly-convex).
+
+:::
+
+{{< slidebreak >}}
+
+:::{#exm-strictly-convex}
+#### Strictly convex, and convex but not strictly
+
+- $f(x) = x^2$ is strictly convex:
+
+  $$
+  \ba
+  t x^2 + (1 - t) y^2 - (t x + (1 - t) y)^2
+  &= t x^2 + (1 - t) y^2 - t^2 x^2 - 2 t (1 - t) x y - (1 - t)^2 y^2
+  && \text{(expand the square)}
+  \\
+  &= t (1 - t) x^2 - 2 t (1 - t) x y + t (1 - t) y^2
+  && \text{(} t - t^2 = t (1 - t) \text{, } (1 - t) - (1 - t)^2 = t (1 - t) \text{)}
+  \\
+  &= t (1 - t) (x - y)^2,
+  && \text{(factor)}
+  \ea
+  $$
+
+  which is positive when $x \ne y$ and $t \in (0, 1)$.
+  At $t \in \cb{0, 1}$ or $x = y$ it is $0$, so $x^2$ is also convex.
+- $f(x) = 2x + 1$ is convex but not strictly convex:
+
+  $$
+  \begin{aligned}
+  f(t x + (1 - t) y) &= 2 t x + 2 (1 - t) y + 1 \\
+  &= t f(x) + (1 - t) f(y)
+  \end{aligned}
+  $$
+
+  for every $x, y, t$,
+  so the inequality holds, but never strictly.
+  It is also concave.
+
+:::

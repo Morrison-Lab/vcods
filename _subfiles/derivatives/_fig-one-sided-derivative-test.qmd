@@ -1,0 +1,126 @@
+::: {#fig-one-sided-derivative-test}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: one-sided-derivative-test-r
+#| fig-alt: >-
+#|   Three panels over w from -1 to 1, each a blue curve with a corner at the
+#|   origin and two dashed vermilion half-lines leaving the corner, one to the
+#|   left and one to the right, each touching the curve at the corner and
+#|   bending away from it. Left: absolute value of w minus 2 w plus w squared,
+#|   which falls steeply into the corner and keeps falling just to its right,
+#|   along a half-line of slope -1, so the origin is not its lowest point.
+#|   Middle: absolute value of w minus w over 2 plus w squared, which falls
+#|   into the corner and rises out of it along a half-line of slope 1/2, so
+#|   the origin is its lowest point. Right: the maximum of w squared and w
+#|   squared plus w, a parabola on the left whose half-line is flat, and a
+#|   steeper curve on the right, with its lowest point at the origin.
+#| fig-height: 3
+#| fig-width: 7
+osd_w <- seq(-1, 1, length.out = 201)
+osd_labels <- c("|w| - 2w + w^2", "|w| - w/2 + w^2", "max(w^2, w^2 + w)")
+osd_abs <- abs(osd_w)
+osd_sq <- osd_w^2
+osd_max <- pmax(osd_sq, osd_sq + osd_w)
+osd_values <- c(
+  osd_abs - 2 * osd_w + osd_sq, osd_abs - osd_w / 2 + osd_sq, osd_max
+)
+osd_n <- length(osd_w)
+osd_fn <- rep(osd_labels, each = osd_n)
+osd_fn <- factor(osd_fn, levels = osd_labels)
+osd_w_rep <- rep(osd_w, 3)
+osd_curves <- tibble::tibble(
+  w = osd_w_rep, value = osd_values, fn = osd_fn
+) |>
+  labelled::set_variable_labels(value = "function value")
+# one-sided slopes at 0: left-hand derivative, then right-hand derivative
+osd_slope_left <- c(-3, -3 / 2, 0)
+osd_slope_right <- c(-1, 1 / 2, 1)
+osd_end_left <- tibble::tibble(
+  w = -1, value = -osd_slope_left, fn = osd_labels, side = "left"
+)
+osd_end_right <- tibble::tibble(
+  w = 1, value = osd_slope_right, fn = osd_labels, side = "right"
+)
+osd_corner_left <- tibble::tibble(
+  w = 0, value = 0, fn = osd_labels, side = "left"
+)
+osd_corner_right <- tibble::tibble(
+  w = 0, value = 0, fn = osd_labels, side = "right"
+)
+osd_half_lines <- dplyr::bind_rows(
+  osd_end_left, osd_corner_left, osd_corner_right, osd_end_right
+)
+osd_half_lines$fn <- factor(osd_half_lines$fn, levels = osd_labels)
+osd_half_aes <- ggplot2::aes(group = side)
+osd_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = w, y = value) +
+  ggplot2::geom_line(colour = "#0072B2", linewidth = 1) +
+  ggplot2::geom_line(
+    data = osd_half_lines, mapping = osd_half_aes,
+    colour = "#D55E00", linetype = "dashed"
+  ) +
+  ggplot2::facet_wrap(ggplot2::vars(fn))
+```
+
+### Python
+
+```{python}
+#| label: one-sided-derivative-test-python
+#| fig-alt: >-
+#|   Three panels over w from -1 to 1, each a blue curve with a corner at the
+#|   origin and two dashed vermilion half-lines leaving the corner, one to the
+#|   left and one to the right, each touching the curve at the corner and
+#|   bending away from it. Left: absolute value of w minus 2 w plus w squared,
+#|   which falls steeply into the corner and keeps falling just to its right,
+#|   along a half-line of slope -1, so the origin is not its lowest point.
+#|   Middle: absolute value of w minus w over 2 plus w squared, which falls
+#|   into the corner and rises out of it along a half-line of slope 1/2, so
+#|   the origin is its lowest point. Right: the maximum of w squared and w
+#|   squared plus w, a parabola on the left whose half-line is flat, and a
+#|   steeper curve on the right, with its lowest point at the origin.
+#| fig-height: 3
+#| fig-width: 7
+import matplotlib.pyplot as plt
+import numpy as np
+
+osd_w = np.linspace(-1, 1, 201)
+osd_curves = [np.abs(osd_w) - 2 * osd_w + osd_w**2,
+              np.abs(osd_w) - osd_w / 2 + osd_w**2,
+              np.maximum(osd_w**2, osd_w**2 + osd_w)]
+osd_titles = ["$|w| - 2w + w^2$", "$|w| - w/2 + w^2$",
+              "$\\max(w^2, w^2 + w)$"]
+# one-sided slopes at 0: left-hand derivative, then right-hand derivative
+osd_slopes = [(-3, -1), (-1.5, 0.5), (0, 1)]
+fig, axes = plt.subplots(1, 3, figsize=(7, 3), layout="constrained")
+for ax, curve, title, (left, right) in zip(axes, osd_curves, osd_titles,
+                                           osd_slopes):
+    ax.plot(osd_w, curve, color="#0072B2", linewidth=2)
+    ax.plot([-1, 0], [-left, 0], "--", color="#D55E00")
+    ax.plot([0, 1], [0, right], "--", color="#D55E00")
+    ax.set_title(title)
+    ax.set_xlabel("w")
+axes[0].set_ylabel("function value")
+plt.show()
+```
+
+:::
+
+The [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of @exm-one-sided-derivative-necessary, @exm-one-sided-derivative-strict and the [convex corner example](optimization-convexity.qmd#exm-one-sided-derivative-convex) on a later page,
+each with a corner at $0$.
+The dashed half-lines leave the corner with the [slopes](algebra-polynomials.qmd#def-slope) of the [left-hand derivative](calculus-derivatives.qmd#def-left-hand-derivative) and the [right-hand derivative](calculus-derivatives.qmd#def-right-hand-derivative).
+
+- **Left panel:** the right half-line falls,
+  so $0$ is not the lowest [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) near the corner.
+- **Middle panel:** the left half-line rises to the left,
+  and the right half-line rises to the right,
+  so $0$ is the lowest point near the corner.
+- **Right panel:** the left half-line is flat,
+  so the strict test does not decide,
+  and convexity shows that $0$ is the lowest point.
+
+:::

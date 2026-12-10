@@ -1,0 +1,7 @@
+:::{#def-continuous-on}
+#### Continuity on a set in several variables
+
+A function $f$ from $\reals^p$ to $\reals^q$ is **continuous on** a set
+if it is continuous at every point of the set (@def-continuous-several).
+
+:::
