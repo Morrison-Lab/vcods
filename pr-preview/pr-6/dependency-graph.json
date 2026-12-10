@@ -1,0 +1,3889 @@
+{
+ "site": "vcods",
+ "base": "https://morrison-lab.github.io/vcods/",
+ "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
+ "modules": [
+  {
+   "title": "1. Vector calculus",
+   "pages": [
+    {
+     "page": "vector-calculus-gradients",
+     "title": "Partial Derivatives and Gradients"
+    },
+    {
+     "page": "vector-calculus-derivative-rules",
+     "title": "Jacobians and Derivative Rules"
+    },
+    {
+     "page": "vector-calculus-hessian",
+     "title": "Second Partial Derivatives and the Hessian"
+    }
+   ]
+  },
+  {
+   "title": "2. Optimization",
+   "pages": [
+    {
+     "page": "optimization-critical-points",
+     "title": "Critical Points and Optimization"
+    },
+    {
+     "page": "optimization-optimality",
+     "title": "Optimality Conditions in Several Variables"
+    },
+    {
+     "page": "optimization-convex-sets",
+     "title": "Convex Sets and Functions"
+    },
+    {
+     "page": "optimization-convexity",
+     "title": "Convexity Tests in Several Variables"
+    },
+    {
+     "page": "optimization-constrained",
+     "title": "Quadratic Minimization under Linear Constraints"
+    },
+    {
+     "page": "optimization-newton",
+     "title": "Newton's Method"
+    },
+    {
+     "page": "optimization-gradient-descent",
+     "title": "Gradient Descent"
+    },
+    {
+     "page": "optimization-quasi-newton",
+     "title": "Quasi-Newton Methods"
+    }
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
+   "site": "lads",
+   "page": "linear-algebra-affine-subspaces",
+   "div": "thm-hyperplane-subspace",
+   "kind": "thm",
+   "title": "hyperplane subspace",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-affine-subspaces.html#thm-hyperplane-subspace"
+  },
+  {
+   "id": "lads/linear-algebra-bases#def-dimension",
+   "site": "lads",
+   "page": "linear-algebra-bases",
+   "div": "def-dimension",
+   "kind": "def",
+   "title": "dimension",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension"
+  },
+  {
+   "id": "lads/linear-algebra-cholesky#thm-pd-operations",
+   "site": "lads",
+   "page": "linear-algebra-cholesky",
+   "div": "thm-pd-operations",
+   "kind": "thm",
+   "title": "pd operations",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-pd-operations"
+  },
+  {
+   "id": "lads/linear-algebra-decompositions#def-eigenvalue",
+   "site": "lads",
+   "page": "linear-algebra-decompositions",
+   "div": "def-eigenvalue",
+   "kind": "def",
+   "title": "eigenvalue",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue"
+  },
+  {
+   "id": "lads/linear-algebra-decompositions#thm-spectral",
+   "site": "lads",
+   "page": "linear-algebra-decompositions",
+   "div": "thm-spectral",
+   "kind": "thm",
+   "title": "spectral",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#thm-spectral"
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#def-condition-number",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-condition-number",
+   "kind": "def",
+   "title": "condition number",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number"
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#def-positive-definite",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-positive-definite",
+   "kind": "def",
+   "title": "positive definite",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite"
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#def-positive-semidefinite",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "def-positive-semidefinite",
+   "kind": "def",
+   "title": "positive semidefinite",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite"
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "thm-definite-eigenvalues",
+   "kind": "thm",
+   "title": "definite eigenvalues",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-definite-eigenvalues"
+  },
+  {
+   "id": "lads/linear-algebra-definite-matrices#thm-pd-inverse",
+   "site": "lads",
+   "page": "linear-algebra-definite-matrices",
+   "div": "thm-pd-inverse",
+   "kind": "thm",
+   "title": "pd inverse",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-pd-inverse"
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#thm-cauchy-schwarz",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-cauchy-schwarz",
+   "kind": "thm",
+   "title": "cauchy schwarz",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz"
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#thm-norm-properties",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-norm-properties",
+   "kind": "thm",
+   "title": "norm properties",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-norm-properties"
+  },
+  {
+   "id": "lads/linear-algebra-inner-products#thm-triangle-inequality",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "thm-triangle-inequality",
+   "kind": "thm",
+   "title": "triangle inequality",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-triangle-inequality"
+  },
+  {
+   "id": "lads/linear-algebra-linear-maps#def-affine-offset",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-affine-offset",
+   "kind": "def",
+   "title": "affine offset",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset"
+  },
+  {
+   "id": "lads/linear-algebra-linear-maps#def-hyperplane",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-hyperplane",
+   "kind": "def",
+   "title": "hyperplane",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-hyperplane"
+  },
+  {
+   "id": "lads/linear-algebra-linear-maps#def-normal-vector",
+   "site": "lads",
+   "page": "linear-algebra-linear-maps",
+   "div": "def-normal-vector",
+   "kind": "def",
+   "title": "normal vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-normal-vector"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix",
+   "kind": "def",
+   "title": "matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix-column",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-column",
+   "kind": "def",
+   "title": "matrix column",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column"
+  },
+  {
+   "id": "lads/linear-algebra-matrix-multiplication#def-matrix-mult",
+   "site": "lads",
+   "page": "linear-algebra-matrix-multiplication",
+   "div": "def-matrix-mult",
+   "kind": "def",
+   "title": "matrix mult",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult"
+  },
+  {
+   "id": "lads/linear-algebra-matrix-multiplication#def-square-matrix",
+   "site": "lads",
+   "page": "linear-algebra-matrix-multiplication",
+   "div": "def-square-matrix",
+   "kind": "def",
+   "title": "square matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-square-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-matrix-multiplication#thm-transpose-product",
+   "site": "lads",
+   "page": "linear-algebra-matrix-multiplication",
+   "div": "thm-transpose-product",
+   "kind": "thm",
+   "title": "transpose product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#thm-transpose-product"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#cor-inverse-symmetric",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "cor-inverse-symmetric",
+   "kind": "cor",
+   "title": "inverse symmetric",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#cor-inverse-symmetric"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-matrix-inverse",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-matrix-inverse",
+   "kind": "def",
+   "title": "matrix inverse",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-matrix-power",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-matrix-power",
+   "kind": "def",
+   "title": "matrix power",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-power"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-orthogonal-matrix",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-orthogonal-matrix",
+   "kind": "def",
+   "title": "orthogonal matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-orthogonal-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-quadratic-form",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-quadratic-form",
+   "kind": "def",
+   "title": "quadratic form",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-symmetric-matrix",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-symmetric-matrix",
+   "kind": "def",
+   "title": "symmetric matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#thm-orthogonal-norm",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "thm-orthogonal-norm",
+   "kind": "thm",
+   "title": "orthogonal norm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-orthogonal-norm"
+  },
+  {
+   "id": "lads/linear-algebra-subspaces#def-linearly-independent",
+   "site": "lads",
+   "page": "linear-algebra-subspaces",
+   "div": "def-linearly-independent",
+   "kind": "def",
+   "title": "linearly independent",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-column-vector",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-column-vector",
+   "kind": "def",
+   "title": "column vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-dot-product",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-dot-product",
+   "kind": "def",
+   "title": "dot product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-euclidean-norm",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-euclidean-norm",
+   "kind": "def",
+   "title": "euclidean norm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-norm"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-real-coordinate-space",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-real-coordinate-space",
+   "kind": "def",
+   "title": "real coordinate space",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-real-vector-valued",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-real-vector-valued",
+   "kind": "def",
+   "title": "real vector valued",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-unit-vector",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-unit-vector",
+   "kind": "def",
+   "title": "unit vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-unit-vector"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-vector-valued",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-vector-valued",
+   "kind": "def",
+   "title": "vector valued",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-vector-valued"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-zero-vector",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-zero-vector",
+   "kind": "def",
+   "title": "zero vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector"
+  },
+  {
+   "id": "mcs/expressions-algorithms#def-expression",
+   "site": "mcs",
+   "page": "expressions-algorithms",
+   "div": "def-expression",
+   "kind": "def",
+   "title": "expression",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-expression"
+  },
+  {
+   "id": "mcs/functions#def-argument",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-argument",
+   "kind": "def",
+   "title": "argument",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/functions.html#def-argument"
+  },
+  {
+   "id": "mcs/functions#def-composition",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-composition",
+   "kind": "def",
+   "title": "composition",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/functions.html#def-composition"
+  },
+  {
+   "id": "mcs/functions#def-domain",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-domain",
+   "kind": "def",
+   "title": "domain",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/functions.html#def-domain"
+  },
+  {
+   "id": "mcs/functions#def-finite-set",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-finite-set",
+   "kind": "def",
+   "title": "finite set",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/functions.html#def-finite-set"
+  },
+  {
+   "id": "mcs/functions#def-function",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-function",
+   "kind": "def",
+   "title": "function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/functions.html#def-function"
+  },
+  {
+   "id": "mcs/functions#def-graph",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-graph",
+   "kind": "def",
+   "title": "graph",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/functions.html#def-graph"
+  },
+  {
+   "id": "mcs/functions#def-inner-function",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-inner-function",
+   "kind": "def",
+   "title": "inner function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/functions.html#def-inner-function"
+  },
+  {
+   "id": "mcs/functions#def-outer-function",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-outer-function",
+   "kind": "def",
+   "title": "outer function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/functions.html#def-outer-function"
+  },
+  {
+   "id": "mcs/functions#def-preimage",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-preimage",
+   "kind": "def",
+   "title": "preimage",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/functions.html#def-preimage"
+  },
+  {
+   "id": "mcs/functions#def-sequence",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-sequence",
+   "kind": "def",
+   "title": "sequence",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/functions.html#def-sequence"
+  },
+  {
+   "id": "mcs/functions#def-value",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-value",
+   "kind": "def",
+   "title": "value",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/functions.html#def-value"
+  },
+  {
+   "id": "mcs/number-systems#def-real-numbers",
+   "site": "mcs",
+   "page": "number-systems",
+   "div": "def-real-numbers",
+   "kind": "def",
+   "title": "real numbers",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers"
+  },
+  {
+   "id": "mcs/proof-writing#def-iff",
+   "site": "mcs",
+   "page": "proof-writing",
+   "div": "def-iff",
+   "kind": "def",
+   "title": "iff",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-iff"
+  },
+  {
+   "id": "mcs/proof-writing#def-inequality",
+   "site": "mcs",
+   "page": "proof-writing",
+   "div": "def-inequality",
+   "kind": "def",
+   "title": "inequality",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality"
+  },
+  {
+   "id": "mcs/proof-writing#def-proof-by-induction",
+   "site": "mcs",
+   "page": "proof-writing",
+   "div": "def-proof-by-induction",
+   "kind": "def",
+   "title": "proof by induction",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction"
+  },
+  {
+   "id": "mcs/proof-writing#def-universal-quantifier",
+   "site": "mcs",
+   "page": "proof-writing",
+   "div": "def-universal-quantifier",
+   "kind": "def",
+   "title": "universal quantifier",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier"
+  },
+  {
+   "id": "mcs/sets#def-interval",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-interval",
+   "kind": "def",
+   "title": "interval",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/sets.html#def-interval"
+  },
+  {
+   "id": "mcs/sets#def-open-interval",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-open-interval",
+   "kind": "def",
+   "title": "open interval",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/sets.html#def-open-interval"
+  },
+  {
+   "id": "mcs/sets#def-set",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-set",
+   "kind": "def",
+   "title": "set",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/sets.html#def-set"
+  },
+  {
+   "id": "mds/algebra-basics#def-absolute-value",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-absolute-value",
+   "kind": "def",
+   "title": "absolute value",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value"
+  },
+  {
+   "id": "mds/algebra-basics#def-global-minimizer",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-global-minimizer",
+   "kind": "def",
+   "title": "global minimizer",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer"
+  },
+  {
+   "id": "mds/algebra-basics#def-local-minimizer",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-local-minimizer",
+   "kind": "def",
+   "title": "local minimizer",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer"
+  },
+  {
+   "id": "mds/algebra-basics#def-maximum",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-maximum",
+   "kind": "def",
+   "title": "maximum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum"
+  },
+  {
+   "id": "mds/algebra-convexity#def-convex-function",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-convex-function",
+   "kind": "def",
+   "title": "convex function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function"
+  },
+  {
+   "id": "mds/algebra-exponentials#def-contour-line",
+   "site": "mds",
+   "page": "algebra-exponentials",
+   "div": "def-contour-line",
+   "kind": "def",
+   "title": "contour line",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-contour-line"
+  },
+  {
+   "id": "mds/algebra-exponentials#def-exponential-function",
+   "site": "mds",
+   "page": "algebra-exponentials",
+   "div": "def-exponential-function",
+   "kind": "def",
+   "title": "exponential function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function"
+  },
+  {
+   "id": "mds/algebra-exponentials#thm-exp-log-inverse",
+   "site": "mds",
+   "page": "algebra-exponentials",
+   "div": "thm-exp-log-inverse",
+   "kind": "thm",
+   "title": "exp log inverse",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#thm-exp-log-inverse"
+  },
+  {
+   "id": "mds/algebra-polynomials#def-convergent-sequence",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-convergent-sequence",
+   "kind": "def",
+   "title": "convergent sequence",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence"
+  },
+  {
+   "id": "mds/algebra-polynomials#def-diverges-to-infinity",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-diverges-to-infinity",
+   "kind": "def",
+   "title": "diverges to infinity",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-diverges-to-infinity"
+  },
+  {
+   "id": "mds/algebra-polynomials#def-linear-function",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-linear-function",
+   "kind": "def",
+   "title": "linear function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function"
+  },
+  {
+   "id": "mds/algebra-sums#def-term",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-term",
+   "kind": "def",
+   "title": "term",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-term"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-derivative",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-derivative",
+   "kind": "def",
+   "title": "derivative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-differentiable",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-differentiable",
+   "kind": "def",
+   "title": "differentiable",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-left-hand-derivative",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-left-hand-derivative",
+   "kind": "def",
+   "title": "left hand derivative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-left-hand-derivative"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-limit",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-limit",
+   "kind": "def",
+   "title": "limit",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-one-sided-derivative",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-one-sided-derivative",
+   "kind": "def",
+   "title": "one sided derivative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-derivative"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-one-sided-limit",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-one-sided-limit",
+   "kind": "def",
+   "title": "one sided limit",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-limit"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-right-hand-derivative",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-right-hand-derivative",
+   "kind": "def",
+   "title": "right hand derivative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-right-hand-derivative"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-second-derivative",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-second-derivative",
+   "kind": "def",
+   "title": "second derivative",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative"
+  },
+  {
+   "id": "mds/calculus-integration#def-continuous",
+   "site": "mds",
+   "page": "calculus-integration",
+   "div": "def-continuous",
+   "kind": "def",
+   "title": "continuous",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous"
+  },
+  {
+   "id": "mds/calculus-integration#def-continuous-on-interval",
+   "site": "mds",
+   "page": "calculus-integration",
+   "div": "def-continuous-on-interval",
+   "kind": "def",
+   "title": "continuous on interval",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval"
+  },
+  {
+   "id": "vcods/optimization-constrained#cor-qp-sensitivity",
+   "site": "vcods",
+   "page": "optimization-constrained",
+   "div": "cor-qp-sensitivity",
+   "kind": "cor",
+   "title": "The multiplier is the sensitivity of the minimum value",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "vcods/optimization-constrained#def-constraints",
+   "site": "vcods",
+   "page": "optimization-constrained",
+   "div": "def-constraints",
+   "kind": "def",
+   "title": "Constraints",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/optimization-constrained#def-feasible-set",
+   "site": "vcods",
+   "page": "optimization-constrained",
+   "div": "def-feasible-set",
+   "kind": "def",
+   "title": "Feasible set",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/optimization-constrained#def-lagrange-multipliers",
+   "site": "vcods",
+   "page": "optimization-constrained",
+   "div": "def-lagrange-multipliers",
+   "kind": "def",
+   "title": "Lagrange multipliers",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "vcods/optimization-constrained#def-lagrangian",
+   "site": "vcods",
+   "page": "optimization-constrained",
+   "div": "def-lagrangian",
+   "kind": "def",
+   "title": "Lagrangian",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/optimization-constrained#def-minimization-problem",
+   "site": "vcods",
+   "page": "optimization-constrained",
+   "div": "def-minimization-problem",
+   "kind": "def",
+   "title": "Minimization problem",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/optimization-constrained#def-minimizer-over-feasible-set",
+   "site": "vcods",
+   "page": "optimization-constrained",
+   "div": "def-minimizer-over-feasible-set",
+   "kind": "def",
+   "title": "Minimizer over a feasible set",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/optimization-constrained#def-objective-function",
+   "site": "vcods",
+   "page": "optimization-constrained",
+   "div": "def-objective-function",
+   "kind": "def",
+   "title": "Objective function, objective",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/optimization-constrained#def-optimization-algorithm",
+   "site": "vcods",
+   "page": "optimization-constrained",
+   "div": "def-optimization-algorithm",
+   "kind": "def",
+   "title": "Optimization algorithm",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/optimization-constrained#def-quadratic-program",
+   "site": "vcods",
+   "page": "optimization-constrained",
+   "div": "def-quadratic-program",
+   "kind": "def",
+   "title": "Quadratic program (quadratic programming problem)",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "vcods/optimization-constrained#def-sensitivity",
+   "site": "vcods",
+   "page": "optimization-constrained",
+   "div": "def-sensitivity",
+   "kind": "def",
+   "title": "Sensitivity",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "vcods/optimization-constrained#thm-qp-equality",
+   "site": "vcods",
+   "page": "optimization-constrained",
+   "div": "thm-qp-equality",
+   "kind": "thm",
+   "title": "Minimizing a positive definite quadratic under linear constraints",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-concave",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-concave",
+   "kind": "def",
+   "title": "Concave function",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-convex-at",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-convex-at",
+   "kind": "def",
+   "title": "Function convex at a point",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-convex-hull",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-convex-hull",
+   "kind": "def",
+   "title": "Convex hull, convex envelope",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-convex-on",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-convex-on",
+   "kind": "def",
+   "title": "Convex function on a set",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-convex-set",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-convex-set",
+   "kind": "def",
+   "title": "Convex set",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-epigraph",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-epigraph",
+   "kind": "def",
+   "title": "Epigraph",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-half-space-inequality",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-half-space-inequality",
+   "kind": "def",
+   "title": "Half-space",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-strictly-concave",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-strictly-concave",
+   "kind": "def",
+   "title": "Strictly concave function",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-strictly-convex",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-strictly-convex",
+   "kind": "def",
+   "title": "Strictly convex function",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/optimization-convex-sets#thm-convex-intersection",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "thm-convex-intersection",
+   "kind": "thm",
+   "title": "An intersection of convex sets is convex",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/optimization-convex-sets#thm-convex-max",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "thm-convex-max",
+   "kind": "thm",
+   "title": "The maximum of convex functions is convex",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "vcods/optimization-convex-sets#thm-epigraph",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "thm-epigraph",
+   "kind": "thm",
+   "title": "Convexity through the epigraph",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "vcods/optimization-convex-sets#thm-open-ball-convex",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "thm-open-ball-convex",
+   "kind": "thm",
+   "title": "An open ball is convex",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "vcods/optimization-convexity#cor-convex-iff-hessian",
+   "site": "vcods",
+   "page": "optimization-convexity",
+   "div": "cor-convex-iff-hessian",
+   "kind": "cor",
+   "title": "Convex if and only if the Hessian is positive semidefinite",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/optimization-convexity#cor-convex-stationary",
+   "site": "vcods",
+   "page": "optimization-convexity",
+   "div": "cor-convex-stationary",
+   "kind": "cor",
+   "title": "Stationary points of a convex function are global minimizers",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "vcods/optimization-convexity#cor-log-below-tangent",
+   "site": "vcods",
+   "page": "optimization-convexity",
+   "div": "cor-log-below-tangent",
+   "kind": "cor",
+   "title": "The natural logarithm lies below its tangent line at one",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "vcods/optimization-convexity#def-convex-optimization-problem",
+   "site": "vcods",
+   "page": "optimization-convexity",
+   "div": "def-convex-optimization-problem",
+   "kind": "def",
+   "title": "Convex optimization problem, convex problem",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "vcods/optimization-convexity#def-tangent-plane",
+   "site": "vcods",
+   "page": "optimization-convexity",
+   "div": "def-tangent-plane",
+   "kind": "def",
+   "title": "Tangent plane",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/optimization-convexity#thm-concave-hessian",
+   "site": "vcods",
+   "page": "optimization-convexity",
+   "div": "thm-concave-hessian",
+   "kind": "thm",
+   "title": "Second-derivative test for concavity",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/optimization-convexity#thm-convex-at-hessian",
+   "site": "vcods",
+   "page": "optimization-convexity",
+   "div": "thm-convex-at-hessian",
+   "kind": "thm",
+   "title": "A function convex at a point has a positive semidefinite Hessian there",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/optimization-convexity#thm-convex-first-order",
+   "site": "vcods",
+   "page": "optimization-convexity",
+   "div": "thm-convex-first-order",
+   "kind": "thm",
+   "title": "First-order characterization of convexity",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/optimization-convexity#thm-convex-hessian",
+   "site": "vcods",
+   "page": "optimization-convexity",
+   "div": "thm-convex-hessian",
+   "kind": "thm",
+   "title": "Second-derivative test for convexity",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/optimization-convexity#thm-convex-hessian-converse",
+   "site": "vcods",
+   "page": "optimization-convexity",
+   "div": "thm-convex-hessian-converse",
+   "kind": "thm",
+   "title": "A convex function has a positive semidefinite Hessian",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/optimization-convexity#thm-exp-above-tangent",
+   "site": "vcods",
+   "page": "optimization-convexity",
+   "div": "thm-exp-above-tangent",
+   "kind": "thm",
+   "title": "The exponential function lies above its tangent line at zero",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "vcods/optimization-convexity#thm-one-sided-derivative-convex",
+   "site": "vcods",
+   "page": "optimization-convexity",
+   "div": "thm-one-sided-derivative-convex",
+   "kind": "thm",
+   "title": "For a convex function, a nonpositive left-hand derivative and a nonnegative right-hand derivative give a global minimum",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "vcods/optimization-critical-points#def-critical-point",
+   "site": "vcods",
+   "page": "optimization-critical-points",
+   "div": "def-critical-point",
+   "kind": "def",
+   "title": "Critical point",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/optimization-critical-points#def-flat-point",
+   "site": "vcods",
+   "page": "optimization-critical-points",
+   "div": "def-flat-point",
+   "kind": "def",
+   "title": "Flat point (stationary point)",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/optimization-critical-points#def-inflection-point",
+   "site": "vcods",
+   "page": "optimization-critical-points",
+   "div": "def-inflection-point",
+   "kind": "def",
+   "title": "Inflection point",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/optimization-critical-points#thm-first-derivative-test",
+   "site": "vcods",
+   "page": "optimization-critical-points",
+   "div": "thm-first-derivative-test",
+   "kind": "thm",
+   "title": "First derivative test: a function is smallest at a point where it stops falling and starts rising",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/optimization-critical-points#thm-flat-point-critical",
+   "site": "vcods",
+   "page": "optimization-critical-points",
+   "div": "thm-flat-point-critical",
+   "kind": "thm",
+   "title": "Every flat point is a critical point",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/optimization-critical-points#thm-one-sided-derivative-necessary",
+   "site": "vcods",
+   "page": "optimization-critical-points",
+   "div": "thm-one-sided-derivative-necessary",
+   "kind": "thm",
+   "title": "A local minimizer has a nonpositive left-hand derivative and a nonnegative right-hand derivative",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/optimization-critical-points#thm-one-sided-derivative-strict",
+   "site": "vcods",
+   "page": "optimization-critical-points",
+   "div": "thm-one-sided-derivative-strict",
+   "kind": "thm",
+   "title": "A negative left-hand derivative and a positive right-hand derivative give a strict local minimum",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "vcods/optimization-critical-points#thm-second-derivative-test",
+   "site": "vcods",
+   "page": "optimization-critical-points",
+   "div": "thm-second-derivative-test",
+   "kind": "thm",
+   "title": "Second derivative test",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#cor-double-well-basin-bound",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "cor-double-well-basin-bound",
+   "kind": "cor",
+   "title": "Basins of the double-well function are bounded",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-adam",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-adam",
+   "kind": "def",
+   "title": "Adam",
+   "external": false,
+   "position": 20
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-adaptive-method",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-adaptive-method",
+   "kind": "def",
+   "title": "Adaptive method",
+   "external": false,
+   "position": 19
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-armijo-condition",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-armijo-condition",
+   "kind": "def",
+   "title": "Armijo condition",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-backtracking-line-search",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-backtracking-line-search",
+   "kind": "def",
+   "title": "Backtracking line search",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-basin-of-attraction",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-basin-of-attraction",
+   "kind": "def",
+   "title": "Basin of attraction",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-cosine-decay",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-cosine-decay",
+   "kind": "def",
+   "title": "Cosine decay",
+   "external": false,
+   "position": 24
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-descent-direction",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-descent-direction",
+   "kind": "def",
+   "title": "Descent direction",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-exact-line-search",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-exact-line-search",
+   "kind": "def",
+   "title": "Exact line search",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-exponential-decay",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-exponential-decay",
+   "kind": "def",
+   "title": "Exponential decay",
+   "external": false,
+   "position": 23
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-gradient-ascent",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-gradient-ascent",
+   "kind": "def",
+   "title": "Gradient ascent",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-gradient-descent",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-gradient-descent",
+   "kind": "def",
+   "title": "Gradient descent",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-gradient-flow",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-gradient-flow",
+   "kind": "def",
+   "title": "Gradient flow",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-line-search",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-line-search",
+   "kind": "def",
+   "title": "Line search",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-linear-decay",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-linear-decay",
+   "kind": "def",
+   "title": "Linear decay",
+   "external": false,
+   "position": 22
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-momentum",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-momentum",
+   "kind": "def",
+   "title": "Momentum (heavy-ball method)",
+   "external": false,
+   "position": 18
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-momentum-coefficient",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-momentum-coefficient",
+   "kind": "def",
+   "title": "Momentum coefficient",
+   "external": false,
+   "position": 17
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-piecewise-constant-schedule",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-piecewise-constant-schedule",
+   "kind": "def",
+   "title": "Piecewise constant schedule",
+   "external": false,
+   "position": 21
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-plateau",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-plateau",
+   "kind": "def",
+   "title": "Plateau",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-relative-change-stopping-criterion",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-relative-change-stopping-criterion",
+   "kind": "def",
+   "title": "Relative change stopping criterion",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-rosenbrock-function",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-rosenbrock-function",
+   "kind": "def",
+   "title": "Rosenbrock function",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#prp-double-well-divergence",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "prp-double-well-divergence",
+   "kind": "prp",
+   "title": "Divergence of gradient descent on the double-well function",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#thm-best-constant-step",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "thm-best-constant-step",
+   "kind": "thm",
+   "title": "The best constant step length",
+   "external": false,
+   "position": 16
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#thm-descent-direction",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "thm-descent-direction",
+   "kind": "thm",
+   "title": "A short enough step downhill decreases the function",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "thm-gd-quadratic-error",
+   "kind": "thm",
+   "title": "A bound on the error of gradient descent on a quadratic",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "vcods/optimization-newton#def-gradient-linear-approximation",
+   "site": "vcods",
+   "page": "optimization-newton",
+   "div": "def-gradient-linear-approximation",
+   "kind": "def",
+   "title": "Linear approximation of the gradient",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "vcods/optimization-newton#def-iterate",
+   "site": "vcods",
+   "page": "optimization-newton",
+   "div": "def-iterate",
+   "kind": "def",
+   "title": "Iterate",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/optimization-newton#def-iterate-error",
+   "site": "vcods",
+   "page": "optimization-newton",
+   "div": "def-iterate-error",
+   "kind": "def",
+   "title": "Error of an iterate",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/optimization-newton#def-iterative-method",
+   "site": "vcods",
+   "page": "optimization-newton",
+   "div": "def-iterative-method",
+   "kind": "def",
+   "title": "Iterative method",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/optimization-newton#def-newton-method",
+   "site": "vcods",
+   "page": "optimization-newton",
+   "div": "def-newton-method",
+   "kind": "def",
+   "title": "Newton's method for minimization",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/optimization-newton#def-newton-step",
+   "site": "vcods",
+   "page": "optimization-newton",
+   "div": "def-newton-step",
+   "kind": "def",
+   "title": "Newton step",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/optimization-newton#def-quadratic-convergence",
+   "site": "vcods",
+   "page": "optimization-newton",
+   "div": "def-quadratic-convergence",
+   "kind": "def",
+   "title": "Quadratic convergence",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "vcods/optimization-newton#def-quadratic-model",
+   "site": "vcods",
+   "page": "optimization-newton",
+   "div": "def-quadratic-model",
+   "kind": "def",
+   "title": "Quadratic approximation, quadratic model, second-order Taylor polynomial",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/optimization-newton#def-vector-sequence-limit",
+   "site": "vcods",
+   "page": "optimization-newton",
+   "div": "def-vector-sequence-limit",
+   "kind": "def",
+   "title": "Convergence of a sequence of vectors",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/optimization-newton#lem-gradient-linear-approximation",
+   "site": "vcods",
+   "page": "optimization-newton",
+   "div": "lem-gradient-linear-approximation",
+   "kind": "lem",
+   "title": "The linear approximation of the gradient uses the Hessian",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "vcods/optimization-newton#thm-newton-linearized-gradient",
+   "site": "vcods",
+   "page": "optimization-newton",
+   "div": "thm-newton-linearized-gradient",
+   "kind": "thm",
+   "title": "The Newton step is the root of the linear approximation of the gradient",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "vcods/optimization-newton#thm-newton-model",
+   "site": "vcods",
+   "page": "optimization-newton",
+   "div": "thm-newton-model",
+   "kind": "thm",
+   "title": "The Newton step minimizes the quadratic approximation",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "vcods/optimization-newton#thm-newton-quadratic",
+   "site": "vcods",
+   "page": "optimization-newton",
+   "div": "thm-newton-quadratic",
+   "kind": "thm",
+   "title": "Newton's method minimizes a quadratic in one step",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "vcods/optimization-optimality#def-local-maximizer",
+   "site": "vcods",
+   "page": "optimization-optimality",
+   "div": "def-local-maximizer",
+   "kind": "def",
+   "title": "Local maximizer",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "vcods/optimization-optimality#def-saddle-point",
+   "site": "vcods",
+   "page": "optimization-optimality",
+   "div": "def-saddle-point",
+   "kind": "def",
+   "title": "Saddle point",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "vcods/optimization-optimality#def-stationary-point",
+   "site": "vcods",
+   "page": "optimization-optimality",
+   "div": "def-stationary-point",
+   "kind": "def",
+   "title": "Stationary point",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/optimization-optimality#def-strict-local-minimizer",
+   "site": "vcods",
+   "page": "optimization-optimality",
+   "div": "def-strict-local-minimizer",
+   "kind": "def",
+   "title": "Strict local minimizer",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/optimization-optimality#lem-qf-eigen-bound",
+   "site": "vcods",
+   "page": "optimization-optimality",
+   "div": "lem-qf-eigen-bound",
+   "kind": "lem",
+   "title": "A quadratic form is at least the smallest eigenvalue times the squared length",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/optimization-optimality#lem-qf-entry-bound",
+   "site": "vcods",
+   "page": "optimization-optimality",
+   "div": "lem-qf-entry-bound",
+   "kind": "lem",
+   "title": "A quadratic form with small entries is small",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "vcods/optimization-optimality#thm-fermat",
+   "site": "vcods",
+   "page": "optimization-optimality",
+   "div": "thm-fermat",
+   "kind": "thm",
+   "title": "A minimizer has derivative zero",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/optimization-optimality#thm-first-order-condition",
+   "site": "vcods",
+   "page": "optimization-optimality",
+   "div": "thm-first-order-condition",
+   "kind": "thm",
+   "title": "First-order necessary condition",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/optimization-optimality#thm-second-order-condition",
+   "site": "vcods",
+   "page": "optimization-optimality",
+   "div": "thm-second-order-condition",
+   "kind": "thm",
+   "title": "Second-order sufficient condition",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "vcods/optimization-optimality#thm-taylor-1d",
+   "site": "vcods",
+   "page": "optimization-optimality",
+   "div": "thm-taylor-1d",
+   "kind": "thm",
+   "title": "Taylor's theorem with a second-order remainder",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/optimization-optimality#thm-taylor-mv",
+   "site": "vcods",
+   "page": "optimization-optimality",
+   "div": "thm-taylor-mv",
+   "kind": "thm",
+   "title": "Second-order Taylor theorem in several variables",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/optimization-quasi-newton#def-bfgs-update",
+   "site": "vcods",
+   "page": "optimization-quasi-newton",
+   "div": "def-bfgs-update",
+   "kind": "def",
+   "title": "BFGS update (Broyden-Fletcher-Goldfarb-Shanno)",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/optimization-quasi-newton#def-lbfgs",
+   "site": "vcods",
+   "page": "optimization-quasi-newton",
+   "div": "def-lbfgs",
+   "kind": "def",
+   "title": "Limited-memory BFGS (L-BFGS)",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/optimization-quasi-newton#def-quasi-newton-method",
+   "site": "vcods",
+   "page": "optimization-quasi-newton",
+   "div": "def-quasi-newton-method",
+   "kind": "def",
+   "title": "Quasi-Newton method",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/optimization-quasi-newton#def-secant-condition",
+   "site": "vcods",
+   "page": "optimization-quasi-newton",
+   "div": "def-secant-condition",
+   "kind": "def",
+   "title": "Secant condition",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#cor-chain-qf",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "cor-chain-qf",
+   "kind": "cor",
+   "title": "Vector chain rule for quadratic forms",
+   "external": false,
+   "position": 20
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#cor-deriv-lincom-tp",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "cor-deriv-lincom-tp",
+   "kind": "cor",
+   "title": "Derivative of a dot product, transpose-product form",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#cor-deriv-normsq",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "cor-deriv-normsq",
+   "kind": "cor",
+   "title": "Derivative of a simple quadratic form",
+   "external": false,
+   "position": 15
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#cor-quadratic-form-symmetric",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "cor-quadratic-form-symmetric",
+   "kind": "cor",
+   "title": "Derivative of a quadratic form with a symmetric matrix",
+   "external": false,
+   "position": 14
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#def-constant-wrt-vector",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "def-constant-wrt-vector",
+   "kind": "def",
+   "title": "Constant",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#def-denominator-layout",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "def-denominator-layout",
+   "kind": "def",
+   "title": "Denominator layout",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#def-jacobian-matrix",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "def-jacobian-matrix",
+   "kind": "def",
+   "title": "Jacobian matrix",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#def-matrix-derivative",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "def-matrix-derivative",
+   "kind": "def",
+   "title": "Matrix derivative (gradient)",
+   "external": false,
+   "position": 21
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#def-numerator-layout",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "def-numerator-layout",
+   "kind": "def",
+   "title": "Numerator layout",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#def-residual",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "def-residual",
+   "kind": "def",
+   "title": "Residual vector and residuals",
+   "external": false,
+   "position": 16
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#def-residual-sum-of-squares",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "def-residual-sum-of-squares",
+   "kind": "def",
+   "title": "Residual sum of squares",
+   "external": false,
+   "position": 18
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#def-row-vector-derivative",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "def-row-vector-derivative",
+   "kind": "def",
+   "title": "Row-vector derivative",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#def-squared-error",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "def-squared-error",
+   "kind": "def",
+   "title": "Squared error",
+   "external": false,
+   "position": 17
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "def-vector-valued-derivative",
+   "kind": "def",
+   "title": "Derivative of a vector-valued function",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#thm-chain-vec",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "thm-chain-vec",
+   "kind": "thm",
+   "title": "Vector chain rule",
+   "external": false,
+   "position": 19
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#thm-deriv-dot-product",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "thm-deriv-dot-product",
+   "kind": "thm",
+   "title": "Product rule for dot-products",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#thm-deriv-lincom",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "thm-deriv-lincom",
+   "kind": "thm",
+   "title": "Derivative of a dot product",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#thm-deriv-linear-map",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "thm-deriv-linear-map",
+   "kind": "thm",
+   "title": "Derivative of a linear map",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#thm-deriv-matrix-product-matrix",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "thm-deriv-matrix-product-matrix",
+   "kind": "thm",
+   "title": "Matrix derivative of the trace of a matrix product",
+   "external": false,
+   "position": 22
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#thm-deriv-matrix-product-vector",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "thm-deriv-matrix-product-vector",
+   "kind": "thm",
+   "title": "Vector-derivative of a product of matrices",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#thm-deriv-matrix-vector",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "thm-deriv-matrix-vector",
+   "kind": "thm",
+   "title": "Vector-derivative of a matrix-vector product",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#thm-gradient-of-linear",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "thm-gradient-of-linear",
+   "kind": "thm",
+   "title": "Gradient of an entrywise inner product with a fixed matrix",
+   "external": false,
+   "position": 23
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#thm-quadratic-form",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "thm-quadratic-form",
+   "kind": "thm",
+   "title": "Derivative of a quadratic form",
+   "external": false,
+   "position": 13
+  },
+  {
+   "id": "vcods/vector-calculus-derivative-rules#thm-row-deriv-tp-col-deriv",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "thm-row-deriv-tp-col-deriv",
+   "kind": "thm",
+   "title": "Row and column derivatives are transposes",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/vector-calculus-gradients#def-contour-plot",
+   "site": "vcods",
+   "page": "vector-calculus-gradients",
+   "div": "def-contour-plot",
+   "kind": "def",
+   "title": "Contour plot",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "vcods/vector-calculus-gradients#def-direction",
+   "site": "vcods",
+   "page": "vector-calculus-gradients",
+   "div": "def-direction",
+   "kind": "def",
+   "title": "Direction",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/vector-calculus-gradients#def-level-curve",
+   "site": "vcods",
+   "page": "vector-calculus-gradients",
+   "div": "def-level-curve",
+   "kind": "def",
+   "title": "Level curve",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "vcods/vector-calculus-gradients#def-level-set",
+   "site": "vcods",
+   "page": "vector-calculus-gradients",
+   "div": "def-level-set",
+   "kind": "def",
+   "title": "Level set",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/vector-calculus-gradients#def-linear-approximation-vector",
+   "site": "vcods",
+   "page": "vector-calculus-gradients",
+   "div": "def-linear-approximation-vector",
+   "kind": "def",
+   "title": "Linear approximation of a function of a vector, first-order Taylor approximation of a function of a vector",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/vector-calculus-gradients#def-partial-derivative",
+   "site": "vcods",
+   "page": "vector-calculus-gradients",
+   "div": "def-partial-derivative",
+   "kind": "def",
+   "title": "Partial derivative",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/vector-calculus-gradients#def-vector-derivative",
+   "site": "vcods",
+   "page": "vector-calculus-gradients",
+   "div": "def-vector-derivative",
+   "kind": "def",
+   "title": "Vector derivative, gradient",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/vector-calculus-gradients#thm-level-set-points",
+   "site": "vcods",
+   "page": "vector-calculus-gradients",
+   "div": "thm-level-set-points",
+   "kind": "thm",
+   "title": "A level set is the set of points where the function takes the value",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/vector-calculus-gradients#thm-level-sets-linear",
+   "site": "vcods",
+   "page": "vector-calculus-gradients",
+   "div": "thm-level-sets-linear",
+   "kind": "thm",
+   "title": "Level sets of a linear function",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "vcods/vector-calculus-gradients#thm-normal-vector-steepest",
+   "site": "vcods",
+   "page": "vector-calculus-gradients",
+   "div": "thm-normal-vector-steepest",
+   "kind": "thm",
+   "title": "The normal vector is the steepest direction",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "vcods/vector-calculus-gradients#thm-normal-vector-uphill",
+   "site": "vcods",
+   "page": "vector-calculus-gradients",
+   "div": "thm-normal-vector-uphill",
+   "kind": "thm",
+   "title": "Stepping along the normal vector",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "vcods/vector-calculus-gradients#thm-pderiv-normal-parameters",
+   "site": "vcods",
+   "page": "vector-calculus-gradients",
+   "div": "thm-pderiv-normal-parameters",
+   "kind": "thm",
+   "title": "Partial derivatives of the normal density with respect to its parameters",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/vector-calculus-hessian#def-ball",
+   "site": "vcods",
+   "page": "vector-calculus-hessian",
+   "div": "def-ball",
+   "kind": "def",
+   "title": "Open ball",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/vector-calculus-hessian#def-closed-ball",
+   "site": "vcods",
+   "page": "vector-calculus-hessian",
+   "div": "def-closed-ball",
+   "kind": "def",
+   "title": "Closed ball",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/vector-calculus-hessian#def-continuous-on",
+   "site": "vcods",
+   "page": "vector-calculus-hessian",
+   "div": "def-continuous-on",
+   "kind": "def",
+   "title": "Continuity on a set in several variables",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "vcods/vector-calculus-hessian#def-continuous-several",
+   "site": "vcods",
+   "page": "vector-calculus-hessian",
+   "div": "def-continuous-several",
+   "kind": "def",
+   "title": "Continuity at a point in several variables",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "vcods/vector-calculus-hessian#def-hessian",
+   "site": "vcods",
+   "page": "vector-calculus-hessian",
+   "div": "def-hessian",
+   "kind": "def",
+   "title": "Hessian matrix",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/vector-calculus-hessian#def-mixed-partial-derivative",
+   "site": "vcods",
+   "page": "vector-calculus-hessian",
+   "div": "def-mixed-partial-derivative",
+   "kind": "def",
+   "title": "Mixed partial derivative",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/vector-calculus-hessian#def-second-partial-derivative",
+   "site": "vcods",
+   "page": "vector-calculus-hessian",
+   "div": "def-second-partial-derivative",
+   "kind": "def",
+   "title": "Second partial derivative",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/vector-calculus-hessian#def-unit-ball",
+   "site": "vcods",
+   "page": "vector-calculus-hessian",
+   "div": "def-unit-ball",
+   "kind": "def",
+   "title": "Unit ball",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/vector-calculus-hessian#thm-continuous-several",
+   "site": "vcods",
+   "page": "vector-calculus-hessian",
+   "div": "thm-continuous-several",
+   "kind": "thm",
+   "title": "Continuity in one variable, and sums, multiples and compositions",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "vcods/vector-calculus-hessian#thm-hessian-forms",
+   "site": "vcods",
+   "page": "vector-calculus-hessian",
+   "div": "thm-hessian-forms",
+   "kind": "thm",
+   "title": "Other ways to write the Hessian, and its entries",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/vector-calculus-hessian#thm-hessian-quadratic",
+   "site": "vcods",
+   "page": "vector-calculus-hessian",
+   "div": "thm-hessian-quadratic",
+   "kind": "thm",
+   "title": "Hessian of a quadratic form",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "vcods/vector-calculus-hessian#thm-hessian-symmetric",
+   "site": "vcods",
+   "page": "vector-calculus-hessian",
+   "div": "thm-hessian-symmetric",
+   "kind": "thm",
+   "title": "Symmetry of the Hessian",
+   "external": false,
+   "position": 10
+  }
+ ],
+ "edges": [
+  [
+   "vcods/optimization-constrained#cor-qp-sensitivity",
+   "vcods/optimization-constrained#def-sensitivity"
+  ],
+  [
+   "vcods/optimization-constrained#cor-qp-sensitivity",
+   "vcods/optimization-constrained#thm-qp-equality"
+  ],
+  [
+   "vcods/optimization-constrained#cor-qp-sensitivity",
+   "vcods/vector-calculus-derivative-rules#cor-quadratic-form-symmetric"
+  ],
+  [
+   "vcods/optimization-constrained#def-constraints",
+   "vcods/optimization-constrained#def-feasible-set"
+  ],
+  [
+   "vcods/optimization-constrained#def-lagrange-multipliers",
+   "vcods/optimization-constrained#def-lagrangian"
+  ],
+  [
+   "vcods/optimization-constrained#def-minimization-problem",
+   "vcods/optimization-constrained#def-constraints"
+  ],
+  [
+   "vcods/optimization-constrained#def-minimization-problem",
+   "vcods/optimization-constrained#def-minimizer-over-feasible-set"
+  ],
+  [
+   "vcods/optimization-constrained#def-minimization-problem",
+   "vcods/optimization-constrained#def-objective-function"
+  ],
+  [
+   "vcods/optimization-constrained#def-minimizer-over-feasible-set",
+   "mcs/functions#def-domain"
+  ],
+  [
+   "vcods/optimization-constrained#def-minimizer-over-feasible-set",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "vcods/optimization-constrained#def-minimizer-over-feasible-set",
+   "vcods/optimization-constrained#def-objective-function"
+  ],
+  [
+   "vcods/optimization-constrained#def-objective-function",
+   "vcods/optimization-constrained#def-feasible-set"
+  ],
+  [
+   "vcods/optimization-constrained#def-optimization-algorithm",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-constrained#def-optimization-algorithm",
+   "vcods/optimization-constrained#def-feasible-set"
+  ],
+  [
+   "vcods/optimization-constrained#def-optimization-algorithm",
+   "vcods/optimization-constrained#def-objective-function"
+  ],
+  [
+   "vcods/optimization-constrained#def-quadratic-program",
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "vcods/optimization-constrained#def-quadratic-program",
+   "mcs/proof-writing#def-inequality"
+  ],
+  [
+   "vcods/optimization-constrained#def-quadratic-program",
+   "vcods/optimization-constrained#def-constraints"
+  ],
+  [
+   "vcods/optimization-constrained#def-quadratic-program",
+   "vcods/optimization-constrained#def-minimization-problem"
+  ],
+  [
+   "vcods/optimization-constrained#def-quadratic-program",
+   "vcods/optimization-constrained#def-objective-function"
+  ],
+  [
+   "vcods/optimization-constrained#def-sensitivity",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "vcods/optimization-constrained#def-sensitivity",
+   "vcods/optimization-constrained#def-minimization-problem"
+  ],
+  [
+   "vcods/optimization-constrained#def-sensitivity",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-constrained#def-sensitivity",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-constrained#thm-qp-equality",
+   "lads/linear-algebra-cholesky#thm-pd-operations"
+  ],
+  [
+   "vcods/optimization-constrained#thm-qp-equality",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-constrained#thm-qp-equality",
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "vcods/optimization-constrained#thm-qp-equality",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "vcods/optimization-constrained#thm-qp-equality",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "vcods/optimization-constrained#thm-qp-equality",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "vcods/optimization-constrained#thm-qp-equality",
+   "lads/linear-algebra-special-matrices#cor-inverse-symmetric"
+  ],
+  [
+   "vcods/optimization-constrained#thm-qp-equality",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "vcods/optimization-constrained#thm-qp-equality",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-concave",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-convex-at",
+   "vcods/optimization-convex-sets#def-convex-on"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-convex-at",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-convex-hull",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-convex-hull",
+   "vcods/optimization-convex-sets#def-convex-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-convex-on",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-convex-on",
+   "vcods/optimization-convex-sets#def-convex-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-epigraph",
+   "mcs/functions#def-graph"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-epigraph",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-half-space-inequality",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-half-space-inequality",
+   "lads/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-half-space-inequality",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-strictly-concave",
+   "vcods/optimization-convex-sets#def-strictly-convex"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-convex-intersection",
+   "vcods/optimization-convex-sets#def-convex-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-convex-max",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-epigraph",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-epigraph",
+   "vcods/optimization-convex-sets#def-convex-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-epigraph",
+   "vcods/optimization-convex-sets#def-epigraph"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-open-ball-convex",
+   "lads/linear-algebra-inner-products#thm-norm-properties"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-open-ball-convex",
+   "lads/linear-algebra-inner-products#thm-triangle-inequality"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-open-ball-convex",
+   "vcods/optimization-convex-sets#def-convex-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-open-ball-convex",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/optimization-convexity#cor-convex-iff-hessian",
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "vcods/optimization-convexity#cor-convex-iff-hessian",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-convexity#cor-convex-iff-hessian",
+   "mcs/proof-writing#def-iff"
+  ],
+  [
+   "vcods/optimization-convexity#cor-convex-iff-hessian",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convexity#cor-convex-iff-hessian",
+   "vcods/optimization-convexity#thm-convex-hessian"
+  ],
+  [
+   "vcods/optimization-convexity#cor-convex-iff-hessian",
+   "vcods/optimization-convexity#thm-convex-hessian-converse"
+  ],
+  [
+   "vcods/optimization-convexity#cor-convex-iff-hessian",
+   "vcods/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "vcods/optimization-convexity#cor-convex-iff-hessian",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-convexity#cor-convex-iff-hessian",
+   "vcods/vector-calculus-hessian#def-second-partial-derivative"
+  ],
+  [
+   "vcods/optimization-convexity#cor-convex-stationary",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "vcods/optimization-convexity#cor-convex-stationary",
+   "vcods/optimization-convexity#thm-convex-first-order"
+  ],
+  [
+   "vcods/optimization-convexity#cor-log-below-tangent",
+   "mds/algebra-exponentials#thm-exp-log-inverse"
+  ],
+  [
+   "vcods/optimization-convexity#cor-log-below-tangent",
+   "vcods/optimization-convexity#thm-exp-above-tangent"
+  ],
+  [
+   "vcods/optimization-convexity#def-convex-optimization-problem",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convexity#def-convex-optimization-problem",
+   "vcods/optimization-constrained#def-feasible-set"
+  ],
+  [
+   "vcods/optimization-convexity#def-convex-optimization-problem",
+   "vcods/optimization-constrained#def-minimization-problem"
+  ],
+  [
+   "vcods/optimization-convexity#def-convex-optimization-problem",
+   "vcods/optimization-constrained#def-objective-function"
+  ],
+  [
+   "vcods/optimization-convexity#def-tangent-plane",
+   "mcs/functions#def-graph"
+  ],
+  [
+   "vcods/optimization-convexity#def-tangent-plane",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-convexity#thm-concave-hessian",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-convexity#thm-concave-hessian",
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "vcods/optimization-convexity#thm-concave-hessian",
+   "mcs/proof-writing#def-iff"
+  ],
+  [
+   "vcods/optimization-convexity#thm-concave-hessian",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convexity#thm-concave-hessian",
+   "vcods/optimization-convexity#cor-convex-iff-hessian"
+  ],
+  [
+   "vcods/optimization-convexity#thm-concave-hessian",
+   "vcods/optimization-convexity#thm-convex-hessian"
+  ],
+  [
+   "vcods/optimization-convexity#thm-concave-hessian",
+   "vcods/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "vcods/optimization-convexity#thm-concave-hessian",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-convexity#thm-concave-hessian",
+   "vcods/vector-calculus-hessian#def-second-partial-derivative"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-at-hessian",
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-at-hessian",
+   "lads/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-at-hessian",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-at-hessian",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-at-hessian",
+   "mcs/proof-writing#def-inequality"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-at-hessian",
+   "vcods/optimization-convexity#thm-convex-hessian-converse"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-at-hessian",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-at-hessian",
+   "vcods/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-at-hessian",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-at-hessian",
+   "vcods/vector-calculus-hessian#def-second-partial-derivative"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-first-order",
+   "mcs/functions#def-inner-function"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-first-order",
+   "mcs/proof-writing#def-iff"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-first-order",
+   "mcs/proof-writing#def-inequality"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-first-order",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-first-order",
+   "vcods/optimization-convexity#def-tangent-plane"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-first-order",
+   "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-first-order",
+   "vcods/vector-calculus-derivative-rules#thm-chain-vec"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-first-order",
+   "vcods/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-hessian",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-hessian",
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-hessian",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-hessian",
+   "vcods/optimization-convexity#thm-convex-first-order"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-hessian",
+   "vcods/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-hessian-converse",
+   "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-hessian-converse",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-hessian-converse",
+   "vcods/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-hessian-converse",
+   "vcods/vector-calculus-hessian#def-continuous-several"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-hessian-converse",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-hessian-converse",
+   "vcods/vector-calculus-hessian#def-second-partial-derivative"
+  ],
+  [
+   "vcods/optimization-convexity#thm-exp-above-tangent",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-convexity#thm-exp-above-tangent",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "vcods/optimization-convexity#thm-exp-above-tangent",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "vcods/optimization-convexity#thm-exp-above-tangent",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "vcods/optimization-convexity#thm-exp-above-tangent",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convexity#thm-exp-above-tangent",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "vcods/optimization-convexity#thm-exp-above-tangent",
+   "mds/algebra-polynomials#def-linear-function"
+  ],
+  [
+   "vcods/optimization-convexity#thm-exp-above-tangent",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/optimization-convexity#thm-exp-above-tangent",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "vcods/optimization-convexity#thm-exp-above-tangent",
+   "vcods/optimization-convexity#cor-convex-stationary"
+  ],
+  [
+   "vcods/optimization-convexity#thm-exp-above-tangent",
+   "vcods/optimization-convexity#thm-convex-hessian"
+  ],
+  [
+   "vcods/optimization-convexity#thm-exp-above-tangent",
+   "vcods/optimization-optimality#thm-fermat"
+  ],
+  [
+   "vcods/optimization-convexity#thm-one-sided-derivative-convex",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "vcods/optimization-convexity#thm-one-sided-derivative-convex",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convexity#thm-one-sided-derivative-convex",
+   "mds/calculus-derivatives#def-left-hand-derivative"
+  ],
+  [
+   "vcods/optimization-convexity#thm-one-sided-derivative-convex",
+   "mds/calculus-derivatives#def-one-sided-derivative"
+  ],
+  [
+   "vcods/optimization-convexity#thm-one-sided-derivative-convex",
+   "mds/calculus-derivatives#def-right-hand-derivative"
+  ],
+  [
+   "vcods/optimization-critical-points#def-critical-point",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-critical-points#def-critical-point",
+   "mcs/sets#def-open-interval"
+  ],
+  [
+   "vcods/optimization-critical-points#def-critical-point",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "vcods/optimization-critical-points#def-flat-point",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "vcods/optimization-critical-points#def-inflection-point",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-critical-points#def-inflection-point",
+   "mcs/sets#def-open-interval"
+  ],
+  [
+   "vcods/optimization-critical-points#def-inflection-point",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-first-derivative-test",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-first-derivative-test",
+   "mcs/functions#def-finite-set"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-first-derivative-test",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-first-derivative-test",
+   "mcs/sets#def-interval"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-first-derivative-test",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-first-derivative-test",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-first-derivative-test",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-first-derivative-test",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-first-derivative-test",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-flat-point-critical",
+   "vcods/optimization-critical-points#def-critical-point"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-flat-point-critical",
+   "vcods/optimization-critical-points#def-flat-point"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-one-sided-derivative-necessary",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-one-sided-derivative-necessary",
+   "mcs/sets#def-open-interval"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-one-sided-derivative-necessary",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-one-sided-derivative-necessary",
+   "mds/calculus-derivatives#def-left-hand-derivative"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-one-sided-derivative-necessary",
+   "mds/calculus-derivatives#def-one-sided-derivative"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-one-sided-derivative-necessary",
+   "mds/calculus-derivatives#def-right-hand-derivative"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-one-sided-derivative-strict",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-one-sided-derivative-strict",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-one-sided-derivative-strict",
+   "mcs/sets#def-open-interval"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-one-sided-derivative-strict",
+   "mds/calculus-derivatives#def-left-hand-derivative"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-one-sided-derivative-strict",
+   "mds/calculus-derivatives#def-one-sided-derivative"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-one-sided-derivative-strict",
+   "mds/calculus-derivatives#def-right-hand-derivative"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-second-derivative-test",
+   "mcs/sets#def-open-interval"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-second-derivative-test",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "vcods/optimization-critical-points#thm-second-derivative-test",
+   "vcods/optimization-critical-points#def-flat-point"
+  ],
+  [
+   "vcods/optimization-gradient-descent#cor-double-well-basin-bound",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "vcods/optimization-gradient-descent#cor-double-well-basin-bound",
+   "mds/algebra-polynomials#def-diverges-to-infinity"
+  ],
+  [
+   "vcods/optimization-gradient-descent#cor-double-well-basin-bound",
+   "vcods/optimization-gradient-descent#def-basin-of-attraction"
+  ],
+  [
+   "vcods/optimization-gradient-descent#cor-double-well-basin-bound",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-gradient-descent#cor-double-well-basin-bound",
+   "vcods/optimization-gradient-descent#prp-double-well-divergence"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-adam",
+   "vcods/optimization-gradient-descent#def-adaptive-method"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-adaptive-method",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-adaptive-method",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-backtracking-line-search",
+   "vcods/optimization-gradient-descent#def-armijo-condition"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-backtracking-line-search",
+   "vcods/optimization-gradient-descent#def-line-search"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-basin-of-attraction",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-basin-of-attraction",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-basin-of-attraction",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-cosine-decay",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-descent-direction",
+   "vcods/vector-calculus-gradients#def-direction"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-exact-line-search",
+   "vcods/optimization-gradient-descent#def-line-search"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-exponential-decay",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-gradient-ascent",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-gradient-ascent",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-gradient-flow",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-gradient-flow",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-line-search",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-linear-decay",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-momentum",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-momentum",
+   "vcods/optimization-gradient-descent#def-momentum-coefficient"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-momentum",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-piecewise-constant-schedule",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-plateau",
+   "lads/linear-algebra-vectors#def-euclidean-norm"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-plateau",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-plateau",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-relative-change-stopping-criterion",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-gradient-descent#prp-double-well-divergence",
+   "mcs/proof-writing#def-proof-by-induction"
+  ],
+  [
+   "vcods/optimization-gradient-descent#prp-double-well-divergence",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/optimization-gradient-descent#prp-double-well-divergence",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-best-constant-step",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-best-constant-step",
+   "lads/linear-algebra-definite-matrices#def-condition-number"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-best-constant-step",
+   "mcs/expressions-algorithms#def-expression"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-best-constant-step",
+   "mcs/functions#def-value"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-best-constant-step",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-best-constant-step",
+   "mds/algebra-basics#def-maximum"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-best-constant-step",
+   "vcods/optimization-gradient-descent#thm-gd-quadratic-error"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-descent-direction",
+   "mcs/functions#def-inner-function"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-descent-direction",
+   "vcods/optimization-gradient-descent#def-descent-direction"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-descent-direction",
+   "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-descent-direction",
+   "vcods/vector-calculus-derivative-rules#thm-chain-vec"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-descent-direction",
+   "vcods/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
+   "lads/linear-algebra-decompositions#thm-spectral"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
+   "lads/linear-algebra-special-matrices#def-matrix-power"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
+   "lads/linear-algebra-special-matrices#thm-orthogonal-norm"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
+   "mcs/proof-writing#def-inequality"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
+   "mcs/proof-writing#def-proof-by-induction"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-newton#def-gradient-linear-approximation",
+   "lads/linear-algebra-vectors#def-vector-valued"
+  ],
+  [
+   "vcods/optimization-newton#def-gradient-linear-approximation",
+   "mcs/functions#def-graph"
+  ],
+  [
+   "vcods/optimization-newton#def-gradient-linear-approximation",
+   "vcods/optimization-newton#def-newton-method"
+  ],
+  [
+   "vcods/optimization-newton#def-gradient-linear-approximation",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-newton#def-iterate",
+   "vcods/optimization-newton#def-iterative-method"
+  ],
+  [
+   "vcods/optimization-newton#def-iterate-error",
+   "vcods/optimization-newton#def-iterate"
+  ],
+  [
+   "vcods/optimization-newton#def-iterate-error",
+   "vcods/optimization-newton#def-iterative-method"
+  ],
+  [
+   "vcods/optimization-newton#def-newton-step",
+   "vcods/optimization-newton#def-newton-method"
+  ],
+  [
+   "vcods/optimization-newton#def-quadratic-convergence",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "vcods/optimization-newton#def-quadratic-convergence",
+   "vcods/optimization-newton#def-vector-sequence-limit"
+  ],
+  [
+   "vcods/optimization-newton#def-quadratic-model",
+   "vcods/optimization-newton#def-newton-method"
+  ],
+  [
+   "vcods/optimization-newton#def-vector-sequence-limit",
+   "mcs/functions#def-sequence"
+  ],
+  [
+   "vcods/optimization-newton#def-vector-sequence-limit",
+   "mds/algebra-polynomials#def-convergent-sequence"
+  ],
+  [
+   "vcods/optimization-newton#lem-gradient-linear-approximation",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-newton#lem-gradient-linear-approximation",
+   "vcods/optimization-newton#def-gradient-linear-approximation"
+  ],
+  [
+   "vcods/optimization-newton#lem-gradient-linear-approximation",
+   "vcods/optimization-newton#def-quadratic-model"
+  ],
+  [
+   "vcods/optimization-newton#lem-gradient-linear-approximation",
+   "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
+  ],
+  [
+   "vcods/optimization-newton#lem-gradient-linear-approximation",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-newton#lem-gradient-linear-approximation",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/optimization-newton#lem-gradient-linear-approximation",
+   "vcods/vector-calculus-hessian#def-continuous-several"
+  ],
+  [
+   "vcods/optimization-newton#lem-gradient-linear-approximation",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-newton#lem-gradient-linear-approximation",
+   "vcods/vector-calculus-hessian#def-second-partial-derivative"
+  ],
+  [
+   "vcods/optimization-newton#lem-gradient-linear-approximation",
+   "vcods/vector-calculus-hessian#thm-hessian-symmetric"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-linearized-gradient",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-linearized-gradient",
+   "vcods/optimization-newton#def-gradient-linear-approximation"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-linearized-gradient",
+   "vcods/optimization-newton#def-newton-step"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-linearized-gradient",
+   "vcods/optimization-newton#lem-gradient-linear-approximation"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-linearized-gradient",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-model",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-model",
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-model",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-model",
+   "vcods/optimization-newton#def-quadratic-model"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-quadratic",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-quadratic",
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-quadratic",
+   "mds/algebra-polynomials#def-linear-function"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-quadratic",
+   "mds/algebra-sums#def-term"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-quadratic",
+   "vcods/optimization-newton#def-newton-method"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-quadratic",
+   "vcods/vector-calculus-derivative-rules#cor-deriv-lincom-tp"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-quadratic",
+   "vcods/vector-calculus-derivative-rules#cor-quadratic-form-symmetric"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-quadratic",
+   "vcods/vector-calculus-derivative-rules#def-constant-wrt-vector"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-quadratic",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-quadratic",
+   "vcods/vector-calculus-hessian#thm-hessian-quadratic"
+  ],
+  [
+   "vcods/optimization-optimality#def-local-maximizer",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "vcods/optimization-optimality#def-local-maximizer",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/optimization-optimality#def-saddle-point",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "vcods/optimization-optimality#def-saddle-point",
+   "vcods/optimization-optimality#def-local-maximizer"
+  ],
+  [
+   "vcods/optimization-optimality#def-saddle-point",
+   "vcods/optimization-optimality#def-stationary-point"
+  ],
+  [
+   "vcods/optimization-optimality#def-strict-local-minimizer",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/optimization-optimality#lem-qf-eigen-bound",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "vcods/optimization-optimality#lem-qf-eigen-bound",
+   "lads/linear-algebra-decompositions#thm-spectral"
+  ],
+  [
+   "vcods/optimization-optimality#lem-qf-eigen-bound",
+   "lads/linear-algebra-matrix-multiplication#def-square-matrix"
+  ],
+  [
+   "vcods/optimization-optimality#lem-qf-eigen-bound",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "vcods/optimization-optimality#lem-qf-eigen-bound",
+   "lads/linear-algebra-special-matrices#def-orthogonal-matrix"
+  ],
+  [
+   "vcods/optimization-optimality#lem-qf-eigen-bound",
+   "lads/linear-algebra-special-matrices#thm-orthogonal-norm"
+  ],
+  [
+   "vcods/optimization-optimality#lem-qf-entry-bound",
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz"
+  ],
+  [
+   "vcods/optimization-optimality#lem-qf-entry-bound",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "vcods/optimization-optimality#lem-qf-entry-bound",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "vcods/optimization-optimality#thm-fermat",
+   "lads/linear-algebra-vectors#def-real-vector-valued"
+  ],
+  [
+   "vcods/optimization-optimality#thm-fermat",
+   "mcs/sets#def-open-interval"
+  ],
+  [
+   "vcods/optimization-optimality#thm-fermat",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "vcods/optimization-optimality#thm-fermat",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "vcods/optimization-optimality#thm-fermat",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "vcods/optimization-optimality#thm-fermat",
+   "mds/calculus-derivatives#def-one-sided-limit"
+  ],
+  [
+   "vcods/optimization-optimality#thm-first-order-condition",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "vcods/optimization-optimality#thm-first-order-condition",
+   "vcods/optimization-optimality#def-stationary-point"
+  ],
+  [
+   "vcods/optimization-optimality#thm-first-order-condition",
+   "vcods/optimization-optimality#thm-fermat"
+  ],
+  [
+   "vcods/optimization-optimality#thm-first-order-condition",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-optimality#thm-second-order-condition",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "vcods/optimization-optimality#thm-second-order-condition",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-optimality#thm-second-order-condition",
+   "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues"
+  ],
+  [
+   "vcods/optimization-optimality#thm-second-order-condition",
+   "vcods/optimization-optimality#def-stationary-point"
+  ],
+  [
+   "vcods/optimization-optimality#thm-second-order-condition",
+   "vcods/optimization-optimality#def-strict-local-minimizer"
+  ],
+  [
+   "vcods/optimization-optimality#thm-second-order-condition",
+   "vcods/optimization-optimality#lem-qf-eigen-bound"
+  ],
+  [
+   "vcods/optimization-optimality#thm-second-order-condition",
+   "vcods/optimization-optimality#lem-qf-entry-bound"
+  ],
+  [
+   "vcods/optimization-optimality#thm-second-order-condition",
+   "vcods/optimization-optimality#thm-taylor-mv"
+  ],
+  [
+   "vcods/optimization-optimality#thm-second-order-condition",
+   "vcods/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "vcods/optimization-optimality#thm-second-order-condition",
+   "vcods/vector-calculus-hessian#def-continuous-several"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-1d",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-1d",
+   "lads/linear-algebra-vectors#def-real-vector-valued"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-1d",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-1d",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-1d",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-1d",
+   "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-mv",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-mv",
+   "lads/linear-algebra-matrix-multiplication#def-matrix-mult"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-mv",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-mv",
+   "mcs/functions#def-inner-function"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-mv",
+   "mcs/functions#def-outer-function"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-mv",
+   "vcods/optimization-optimality#thm-taylor-1d"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-mv",
+   "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-mv",
+   "vcods/vector-calculus-derivative-rules#thm-chain-vec"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-mv",
+   "vcods/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-mv",
+   "vcods/vector-calculus-hessian#def-continuous-several"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-bfgs-update",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-bfgs-update",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-bfgs-update",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-lbfgs",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-lbfgs",
+   "vcods/optimization-quasi-newton#def-bfgs-update"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-lbfgs",
+   "vcods/optimization-quasi-newton#def-quasi-newton-method"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-quasi-newton-method",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-quasi-newton-method",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-quasi-newton-method",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-quasi-newton-method",
+   "vcods/optimization-quasi-newton#def-secant-condition"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-quasi-newton-method",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-secant-condition",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-secant-condition",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-secant-condition",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#cor-chain-qf",
+   "vcods/vector-calculus-derivative-rules#cor-deriv-normsq"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#cor-chain-qf",
+   "vcods/vector-calculus-derivative-rules#thm-chain-vec"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#cor-deriv-lincom-tp",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#cor-deriv-lincom-tp",
+   "vcods/vector-calculus-derivative-rules#thm-deriv-lincom"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#cor-deriv-normsq",
+   "vcods/vector-calculus-derivative-rules#cor-quadratic-form-symmetric"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#cor-quadratic-form-symmetric",
+   "vcods/vector-calculus-derivative-rules#thm-quadratic-form"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#def-constant-wrt-vector",
+   "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#def-denominator-layout",
+   "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#def-jacobian-matrix",
+   "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#def-numerator-layout",
+   "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#def-residual-sum-of-squares",
+   "vcods/vector-calculus-derivative-rules#def-residual"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#def-residual-sum-of-squares",
+   "vcods/vector-calculus-derivative-rules#def-squared-error"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#def-row-vector-derivative",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#def-squared-error",
+   "vcods/vector-calculus-derivative-rules#def-residual"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#thm-chain-vec",
+   "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#thm-deriv-linear-map",
+   "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#thm-deriv-matrix-product-vector",
+   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#thm-deriv-matrix-product-vector",
+   "vcods/vector-calculus-derivative-rules#thm-deriv-matrix-vector"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#thm-deriv-matrix-vector",
+   "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#thm-quadratic-form",
+   "lads/linear-algebra-special-matrices#def-quadratic-form"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#thm-row-deriv-tp-col-deriv",
+   "vcods/vector-calculus-derivative-rules#def-row-vector-derivative"
+  ],
+  [
+   "vcods/vector-calculus-gradients#def-contour-plot",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "vcods/vector-calculus-gradients#def-contour-plot",
+   "mds/algebra-exponentials#def-contour-line"
+  ],
+  [
+   "vcods/vector-calculus-gradients#def-contour-plot",
+   "vcods/vector-calculus-gradients#def-level-curve"
+  ],
+  [
+   "vcods/vector-calculus-gradients#def-level-curve",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "vcods/vector-calculus-gradients#def-level-curve",
+   "mds/algebra-exponentials#def-contour-line"
+  ],
+  [
+   "vcods/vector-calculus-gradients#def-level-curve",
+   "vcods/vector-calculus-gradients#def-level-set"
+  ],
+  [
+   "vcods/vector-calculus-gradients#def-level-set",
+   "mcs/functions#def-preimage"
+  ],
+  [
+   "vcods/vector-calculus-gradients#def-level-set",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "vcods/vector-calculus-gradients#def-linear-approximation-vector",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/vector-calculus-gradients#def-partial-derivative",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/vector-calculus-gradients#def-partial-derivative",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "vcods/vector-calculus-gradients#def-vector-derivative",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/vector-calculus-gradients#thm-level-set-points",
+   "mcs/functions#def-preimage"
+  ],
+  [
+   "vcods/vector-calculus-gradients#thm-level-set-points",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "vcods/vector-calculus-gradients#thm-level-set-points",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/vector-calculus-gradients#thm-level-set-points",
+   "vcods/vector-calculus-gradients#def-level-set"
+  ],
+  [
+   "vcods/vector-calculus-gradients#thm-level-sets-linear",
+   "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace"
+  ],
+  [
+   "vcods/vector-calculus-gradients#thm-level-sets-linear",
+   "lads/linear-algebra-bases#def-dimension"
+  ],
+  [
+   "vcods/vector-calculus-gradients#thm-level-sets-linear",
+   "lads/linear-algebra-linear-maps#def-affine-offset"
+  ],
+  [
+   "vcods/vector-calculus-gradients#thm-level-sets-linear",
+   "lads/linear-algebra-linear-maps#def-hyperplane"
+  ],
+  [
+   "vcods/vector-calculus-gradients#thm-level-sets-linear",
+   "lads/linear-algebra-linear-maps#def-normal-vector"
+  ],
+  [
+   "vcods/vector-calculus-gradients#thm-level-sets-linear",
+   "vcods/vector-calculus-gradients#def-level-set"
+  ],
+  [
+   "vcods/vector-calculus-gradients#thm-normal-vector-steepest",
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz"
+  ],
+  [
+   "vcods/vector-calculus-gradients#thm-normal-vector-steepest",
+   "lads/linear-algebra-vectors#def-unit-vector"
+  ],
+  [
+   "vcods/vector-calculus-gradients#thm-normal-vector-uphill",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "vcods/vector-calculus-hessian#def-ball",
+   "lads/linear-algebra-vectors#def-euclidean-norm"
+  ],
+  [
+   "vcods/vector-calculus-hessian#def-ball",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/vector-calculus-hessian#def-ball",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/vector-calculus-hessian#def-closed-ball",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/vector-calculus-hessian#def-continuous-on",
+   "vcods/vector-calculus-hessian#def-continuous-several"
+  ],
+  [
+   "vcods/vector-calculus-hessian#def-hessian",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/vector-calculus-hessian#def-hessian",
+   "vcods/vector-calculus-hessian#def-second-partial-derivative"
+  ],
+  [
+   "vcods/vector-calculus-hessian#def-mixed-partial-derivative",
+   "vcods/vector-calculus-hessian#def-second-partial-derivative"
+  ],
+  [
+   "vcods/vector-calculus-hessian#def-second-partial-derivative",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/vector-calculus-hessian#def-unit-ball",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/vector-calculus-hessian#def-unit-ball",
+   "vcods/vector-calculus-hessian#def-closed-ball"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-continuous-several",
+   "mcs/functions#def-composition"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-continuous-several",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-continuous-several",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-continuous-several",
+   "vcods/vector-calculus-hessian#def-continuous-several"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-hessian-forms",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-hessian-quadratic",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-hessian-symmetric",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-hessian-symmetric",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-hessian-symmetric",
+   "vcods/vector-calculus-hessian#def-continuous-several"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-hessian-symmetric",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ]
+ ],
+ "cycles": [],
+ "forwardReferences": []
+}
