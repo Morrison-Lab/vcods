@@ -3,8 +3,8 @@
 
 The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of a [concave](#def-concave) function opens downward,
 like the graph of $-x^2$,
-because the graph of a [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) function opens upward.
-Calculus courses call a concave function "concave down" [@wikipedia_convex_function],
-and some other texts call it "convex up" [@wikipedia_convex_function].
+because the graph of a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) opens upward.
+Calculus courses call a concave function "concave down" [@wikipedia_convex_function], <!-- check-term-links: allow: a quoted name from other texts; the term is linked above -->
+and some other texts call it "convex up" [@wikipedia_convex_function]. <!-- check-term-links: allow: a quoted name from other texts, not a use of the term -->
 
 :::
