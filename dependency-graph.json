@@ -32,8 +32,12 @@
      "title": "Optimality Conditions in Several Variables"
     },
     {
+     "page": "optimization-convex-sets",
+     "title": "Convex Sets and Functions"
+    },
+    {
      "page": "optimization-convexity",
-     "title": "Convexity in Several Variables"
+     "title": "Convexity Tests in Several Variables"
     },
     {
      "page": "optimization-constrained",
@@ -966,6 +970,136 @@
    "position": 9
   },
   {
+   "id": "vcods/optimization-convex-sets#def-concave",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-concave",
+   "kind": "def",
+   "title": "Concave function",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-convex-at",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-convex-at",
+   "kind": "def",
+   "title": "Function convex at a point",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-convex-hull",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-convex-hull",
+   "kind": "def",
+   "title": "Convex hull, convex envelope",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-convex-on",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-convex-on",
+   "kind": "def",
+   "title": "Convex function on a set",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-convex-set",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-convex-set",
+   "kind": "def",
+   "title": "Convex set",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-epigraph",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-epigraph",
+   "kind": "def",
+   "title": "Epigraph",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-half-space-inequality",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-half-space-inequality",
+   "kind": "def",
+   "title": "Half-space",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-strictly-concave",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-strictly-concave",
+   "kind": "def",
+   "title": "Strictly concave function",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/optimization-convex-sets#def-strictly-convex",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "def-strictly-convex",
+   "kind": "def",
+   "title": "Strictly convex function",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/optimization-convex-sets#thm-convex-intersection",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "thm-convex-intersection",
+   "kind": "thm",
+   "title": "An intersection of convex sets is convex",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/optimization-convex-sets#thm-convex-max",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "thm-convex-max",
+   "kind": "thm",
+   "title": "The maximum of convex functions is convex",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "vcods/optimization-convex-sets#thm-epigraph",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "thm-epigraph",
+   "kind": "thm",
+   "title": "Convexity through the epigraph",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "vcods/optimization-convex-sets#thm-open-ball-convex",
+   "site": "vcods",
+   "page": "optimization-convex-sets",
+   "div": "thm-open-ball-convex",
+   "kind": "thm",
+   "title": "An open ball is convex",
+   "external": false,
+   "position": 7
+  },
+  {
    "id": "vcods/optimization-convexity#cor-convex-iff-hessian",
    "site": "vcods",
    "page": "optimization-convexity",
@@ -973,7 +1107,7 @@
    "kind": "cor",
    "title": "Convex if and only if the Hessian is positive semidefinite",
    "external": false,
-   "position": 17
+   "position": 4
   },
   {
    "id": "vcods/optimization-convexity#cor-convex-stationary",
@@ -983,7 +1117,7 @@
    "kind": "cor",
    "title": "Stationary points of a convex function are global minimizers",
    "external": false,
-   "position": 20
+   "position": 7
   },
   {
    "id": "vcods/optimization-convexity#cor-log-below-tangent",
@@ -993,47 +1127,7 @@
    "kind": "cor",
    "title": "The natural logarithm lies below its tangent line at one",
    "external": false,
-   "position": 24
-  },
-  {
-   "id": "vcods/optimization-convexity#def-concave",
-   "site": "vcods",
-   "page": "optimization-convexity",
-   "div": "def-concave",
-   "kind": "def",
-   "title": "Concave function",
-   "external": false,
-   "position": 5
-  },
-  {
-   "id": "vcods/optimization-convexity#def-convex-at",
-   "site": "vcods",
-   "page": "optimization-convexity",
-   "div": "def-convex-at",
-   "kind": "def",
-   "title": "Function convex at a point",
-   "external": false,
-   "position": 9
-  },
-  {
-   "id": "vcods/optimization-convexity#def-convex-hull",
-   "site": "vcods",
-   "page": "optimization-convexity",
-   "div": "def-convex-hull",
-   "kind": "def",
-   "title": "Convex hull, convex envelope",
-   "external": false,
-   "position": 3
-  },
-  {
-   "id": "vcods/optimization-convexity#def-convex-on",
-   "site": "vcods",
-   "page": "optimization-convexity",
-   "div": "def-convex-on",
-   "kind": "def",
-   "title": "Convex function on a set",
-   "external": false,
-   "position": 8
+   "position": 11
   },
   {
    "id": "vcods/optimization-convexity#def-convex-optimization-problem",
@@ -1043,57 +1137,7 @@
    "kind": "def",
    "title": "Convex optimization problem, convex problem",
    "external": false,
-   "position": 22
-  },
-  {
-   "id": "vcods/optimization-convexity#def-convex-set",
-   "site": "vcods",
-   "page": "optimization-convexity",
-   "div": "def-convex-set",
-   "kind": "def",
-   "title": "Convex set",
-   "external": false,
-   "position": 0
-  },
-  {
-   "id": "vcods/optimization-convexity#def-epigraph",
-   "site": "vcods",
-   "page": "optimization-convexity",
-   "div": "def-epigraph",
-   "kind": "def",
-   "title": "Epigraph",
-   "external": false,
-   "position": 11
-  },
-  {
-   "id": "vcods/optimization-convexity#def-half-space-inequality",
-   "site": "vcods",
-   "page": "optimization-convexity",
-   "div": "def-half-space-inequality",
-   "kind": "def",
-   "title": "Half-space",
-   "external": false,
-   "position": 1
-  },
-  {
-   "id": "vcods/optimization-convexity#def-strictly-concave",
-   "site": "vcods",
-   "page": "optimization-convexity",
-   "div": "def-strictly-concave",
-   "kind": "def",
-   "title": "Strictly concave function",
-   "external": false,
-   "position": 6
-  },
-  {
-   "id": "vcods/optimization-convexity#def-strictly-convex",
-   "site": "vcods",
-   "page": "optimization-convexity",
-   "div": "def-strictly-convex",
-   "kind": "def",
-   "title": "Strictly convex function",
-   "external": false,
-   "position": 4
+   "position": 9
   },
   {
    "id": "vcods/optimization-convexity#def-tangent-plane",
@@ -1103,7 +1147,7 @@
    "kind": "def",
    "title": "Tangent plane",
    "external": false,
-   "position": 13
+   "position": 0
   },
   {
    "id": "vcods/optimization-convexity#thm-concave-hessian",
@@ -1113,7 +1157,7 @@
    "kind": "thm",
    "title": "Second-derivative test for concavity",
    "external": false,
-   "position": 19
+   "position": 6
   },
   {
    "id": "vcods/optimization-convexity#thm-convex-at-hessian",
@@ -1123,7 +1167,7 @@
    "kind": "thm",
    "title": "A function convex at a point has a positive semidefinite Hessian there",
    "external": false,
-   "position": 18
+   "position": 5
   },
   {
    "id": "vcods/optimization-convexity#thm-convex-first-order",
@@ -1133,7 +1177,7 @@
    "kind": "thm",
    "title": "First-order characterization of convexity",
    "external": false,
-   "position": 14
+   "position": 1
   },
   {
    "id": "vcods/optimization-convexity#thm-convex-hessian",
@@ -1143,7 +1187,7 @@
    "kind": "thm",
    "title": "Second-derivative test for convexity",
    "external": false,
-   "position": 15
+   "position": 2
   },
   {
    "id": "vcods/optimization-convexity#thm-convex-hessian-converse",
@@ -1153,37 +1197,7 @@
    "kind": "thm",
    "title": "A convex function has a positive semidefinite Hessian",
    "external": false,
-   "position": 16
-  },
-  {
-   "id": "vcods/optimization-convexity#thm-convex-intersection",
-   "site": "vcods",
-   "page": "optimization-convexity",
-   "div": "thm-convex-intersection",
-   "kind": "thm",
-   "title": "An intersection of convex sets is convex",
-   "external": false,
-   "position": 2
-  },
-  {
-   "id": "vcods/optimization-convexity#thm-convex-max",
-   "site": "vcods",
-   "page": "optimization-convexity",
-   "div": "thm-convex-max",
-   "kind": "thm",
-   "title": "The maximum of convex functions is convex",
-   "external": false,
-   "position": 10
-  },
-  {
-   "id": "vcods/optimization-convexity#thm-epigraph",
-   "site": "vcods",
-   "page": "optimization-convexity",
-   "div": "thm-epigraph",
-   "kind": "thm",
-   "title": "Convexity through the epigraph",
-   "external": false,
-   "position": 12
+   "position": 3
   },
   {
    "id": "vcods/optimization-convexity#thm-exp-above-tangent",
@@ -1193,7 +1207,7 @@
    "kind": "thm",
    "title": "The exponential function lies above its tangent line at zero",
    "external": false,
-   "position": 23
+   "position": 10
   },
   {
    "id": "vcods/optimization-convexity#thm-one-sided-derivative-convex",
@@ -1203,17 +1217,7 @@
    "kind": "thm",
    "title": "For a convex function, a nonpositive left-hand derivative and a nonnegative right-hand derivative give a global minimum",
    "external": false,
-   "position": 21
-  },
-  {
-   "id": "vcods/optimization-convexity#thm-open-ball-convex",
-   "site": "vcods",
-   "page": "optimization-convexity",
-   "div": "thm-open-ball-convex",
-   "kind": "thm",
-   "title": "An open ball is convex",
-   "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "vcods/optimization-critical-points#def-critical-point",
@@ -2440,6 +2444,94 @@
    "lads/linear-algebra-subspaces#def-linearly-independent"
   ],
   [
+   "vcods/optimization-convex-sets#def-concave",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-convex-at",
+   "vcods/optimization-convex-sets#def-convex-on"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-convex-at",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-convex-hull",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-convex-hull",
+   "vcods/optimization-convex-sets#def-convex-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-convex-on",
+   "mcs/proof-writing#def-universal-quantifier"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-convex-on",
+   "vcods/optimization-convex-sets#def-convex-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-epigraph",
+   "mcs/functions#def-graph"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-epigraph",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-half-space-inequality",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-half-space-inequality",
+   "lads/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-half-space-inequality",
+   "mcs/number-systems#def-real-numbers"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-strictly-concave",
+   "vcods/optimization-convex-sets#def-strictly-convex"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-convex-intersection",
+   "vcods/optimization-convex-sets#def-convex-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-convex-max",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-epigraph",
+   "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-epigraph",
+   "vcods/optimization-convex-sets#def-convex-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-epigraph",
+   "vcods/optimization-convex-sets#def-epigraph"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-open-ball-convex",
+   "lads/linear-algebra-inner-products#thm-norm-properties"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-open-ball-convex",
+   "lads/linear-algebra-inner-products#thm-triangle-inequality"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-open-ball-convex",
+   "vcods/optimization-convex-sets#def-convex-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#thm-open-ball-convex",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
    "vcods/optimization-convexity#cor-convex-iff-hessian",
    "lads/linear-algebra-definite-matrices#def-positive-semidefinite"
   ],
@@ -2492,34 +2584,6 @@
    "vcods/optimization-convexity#thm-exp-above-tangent"
   ],
   [
-   "vcods/optimization-convexity#def-concave",
-   "mds/algebra-convexity#def-convex-function"
-  ],
-  [
-   "vcods/optimization-convexity#def-convex-at",
-   "vcods/optimization-convexity#def-convex-on"
-  ],
-  [
-   "vcods/optimization-convexity#def-convex-at",
-   "vcods/vector-calculus-hessian#def-ball"
-  ],
-  [
-   "vcods/optimization-convexity#def-convex-hull",
-   "mcs/sets#def-set"
-  ],
-  [
-   "vcods/optimization-convexity#def-convex-hull",
-   "vcods/optimization-convexity#def-convex-set"
-  ],
-  [
-   "vcods/optimization-convexity#def-convex-on",
-   "mcs/proof-writing#def-universal-quantifier"
-  ],
-  [
-   "vcods/optimization-convexity#def-convex-on",
-   "vcods/optimization-convexity#def-convex-set"
-  ],
-  [
    "vcods/optimization-convexity#def-convex-optimization-problem",
    "mds/algebra-convexity#def-convex-function"
   ],
@@ -2534,34 +2598,6 @@
   [
    "vcods/optimization-convexity#def-convex-optimization-problem",
    "vcods/optimization-constrained#def-objective-function"
-  ],
-  [
-   "vcods/optimization-convexity#def-convex-optimization-problem",
-   "vcods/optimization-convexity#def-convex-set"
-  ],
-  [
-   "vcods/optimization-convexity#def-epigraph",
-   "mcs/functions#def-graph"
-  ],
-  [
-   "vcods/optimization-convexity#def-epigraph",
-   "mcs/sets#def-set"
-  ],
-  [
-   "vcods/optimization-convexity#def-half-space-inequality",
-   "lads/linear-algebra-vectors#def-column-vector"
-  ],
-  [
-   "vcods/optimization-convexity#def-half-space-inequality",
-   "lads/linear-algebra-vectors#def-zero-vector"
-  ],
-  [
-   "vcods/optimization-convexity#def-half-space-inequality",
-   "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "vcods/optimization-convexity#def-strictly-concave",
-   "vcods/optimization-convexity#def-strictly-convex"
   ],
   [
    "vcods/optimization-convexity#def-tangent-plane",
@@ -2590,18 +2626,6 @@
   [
    "vcods/optimization-convexity#thm-concave-hessian",
    "vcods/optimization-convexity#cor-convex-iff-hessian"
-  ],
-  [
-   "vcods/optimization-convexity#thm-concave-hessian",
-   "vcods/optimization-convexity#def-concave"
-  ],
-  [
-   "vcods/optimization-convexity#thm-concave-hessian",
-   "vcods/optimization-convexity#def-strictly-concave"
-  ],
-  [
-   "vcods/optimization-convexity#thm-concave-hessian",
-   "vcods/optimization-convexity#def-strictly-convex"
   ],
   [
    "vcods/optimization-convexity#thm-concave-hessian",
@@ -2641,14 +2665,6 @@
   ],
   [
    "vcods/optimization-convexity#thm-convex-at-hessian",
-   "vcods/optimization-convexity#def-convex-at"
-  ],
-  [
-   "vcods/optimization-convexity#thm-convex-at-hessian",
-   "vcods/optimization-convexity#def-convex-on"
-  ],
-  [
-   "vcods/optimization-convexity#thm-convex-at-hessian",
    "vcods/optimization-convexity#thm-convex-hessian-converse"
   ],
   [
@@ -2685,10 +2701,6 @@
   ],
   [
    "vcods/optimization-convexity#thm-convex-first-order",
-   "vcods/optimization-convexity#def-strictly-convex"
-  ],
-  [
-   "vcods/optimization-convexity#thm-convex-first-order",
    "vcods/optimization-convexity#def-tangent-plane"
   ],
   [
@@ -2714,10 +2726,6 @@
   [
    "vcods/optimization-convexity#thm-convex-hessian",
    "mds/algebra-convexity#def-convex-function"
-  ],
-  [
-   "vcods/optimization-convexity#thm-convex-hessian",
-   "vcods/optimization-convexity#def-strictly-convex"
   ],
   [
    "vcods/optimization-convexity#thm-convex-hessian",
@@ -2750,26 +2758,6 @@
   [
    "vcods/optimization-convexity#thm-convex-hessian-converse",
    "vcods/vector-calculus-hessian#def-second-partial-derivative"
-  ],
-  [
-   "vcods/optimization-convexity#thm-convex-intersection",
-   "vcods/optimization-convexity#def-convex-set"
-  ],
-  [
-   "vcods/optimization-convexity#thm-convex-max",
-   "mds/algebra-convexity#def-convex-function"
-  ],
-  [
-   "vcods/optimization-convexity#thm-epigraph",
-   "mds/algebra-convexity#def-convex-function"
-  ],
-  [
-   "vcods/optimization-convexity#thm-epigraph",
-   "vcods/optimization-convexity#def-convex-set"
-  ],
-  [
-   "vcods/optimization-convexity#thm-epigraph",
-   "vcods/optimization-convexity#def-epigraph"
   ],
   [
    "vcods/optimization-convexity#thm-exp-above-tangent",
@@ -2838,22 +2826,6 @@
   [
    "vcods/optimization-convexity#thm-one-sided-derivative-convex",
    "mds/calculus-derivatives#def-right-hand-derivative"
-  ],
-  [
-   "vcods/optimization-convexity#thm-open-ball-convex",
-   "lads/linear-algebra-inner-products#thm-norm-properties"
-  ],
-  [
-   "vcods/optimization-convexity#thm-open-ball-convex",
-   "lads/linear-algebra-inner-products#thm-triangle-inequality"
-  ],
-  [
-   "vcods/optimization-convexity#thm-open-ball-convex",
-   "vcods/optimization-convexity#def-convex-set"
-  ],
-  [
-   "vcods/optimization-convexity#thm-open-ball-convex",
-   "vcods/vector-calculus-hessian#def-ball"
   ],
   [
    "vcods/optimization-critical-points#def-critical-point",

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:37:42 (PST)
+Last modified: 2026-12-10 15:41:02 (PST)
 
 > **NOTE:**
 >
@@ -171,7 +171,7 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > &= 0.5.
 > \end{aligned}$$
 >
-> [Figure 1](#fig-quadratic-program) shows that it is the [minimizer](#def-minimizer-over-feasible-set): it is where the smallest contour [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) of the objective touches the feasible [half-plane](optimization-convexity.llms.md#def-half-space-inequality).
+> [Figure 1](#fig-quadratic-program) shows that it is the [minimizer](#def-minimizer-over-feasible-set): it is where the smallest contour [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) of the objective touches the feasible [half-plane](optimization-convex-sets.llms.md#def-half-space-inequality).
 >
 > > **NOTE:**
 > >
@@ -212,7 +212,7 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > >
 > > [![Contour circles of x1 squared plus x2 squared around the origin, at heights 0.25, 0.5, 1 and 2, drawn on equal axes. The shaded region above the line x1 + x2 = 1 is the feasible half-plane. A dot at (0.5, 0.5) marks where the circle at height 0.5 touches the line.](optimization-constrained_files/figure-html/quadratic-program-plot-1.png)](optimization-constrained_files/figure-html/quadratic-program-plot-1.png "Figure 1: The objective x_1^2 + x_2^2 has circular contours at heights 0.25, 0.5, 1 and 2. The shaded half-plane satisfies x_1 + x_2 \ge 1, and the dot at (0.5, 0.5) is where the contour at height 0.5 touches its edge.")
 > >
-> > Figure 1: The [objective](#def-objective-function) $x_1^2 + x_2^2$ has circular contours at heights $0.25$, $0.5$, $1$ and $2$. The shaded [half-plane](optimization-convexity.llms.md#def-half-space-inequality) satisfies $x_1 + x_2 \ge 1$, and the dot at $(0.5, 0.5)$ is where the contour at height $0.5$ touches its edge.
+> > Figure 1: The [objective](#def-objective-function) $x_1^2 + x_2^2$ has circular contours at heights $0.25$, $0.5$, $1$ and $2$. The shaded [half-plane](optimization-convex-sets.llms.md#def-half-space-inequality) satisfies $x_1 + x_2 \ge 1$, and the dot at $(0.5, 0.5)$ is where the contour at height $0.5$ touches its edge.
 >
 > [Figure 2](#fig-quadratic-program-3d) shows the same [function](https://morrison-lab.github.io/mcs/functions.html#def-function) as a surface.
 >
@@ -281,7 +281,7 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > >   plotly::layout(scene = qp_scene_sf, legend = qp_legend_sf)
 > > ```
 > >
-> > Figure 2: The [objective](#def-objective-function) $x_1^2 + x_2^2$ of [Example 5](#exm-quadratic-program) as a surface, whose [level curves](vector-calculus-gradients.llms.md#def-level-set) are the [circles](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) in [Figure 1](#fig-quadratic-program). The dashed curve lies above the edge $x_1 + x_2 = 1$ of the feasible [half-plane](optimization-convexity.llms.md#def-half-space-inequality), and its lowest point, at ${(0.5, 0.5)}^{\top}$ and height $0.5$, is the dot.
+> > Figure 2: The [objective](#def-objective-function) $x_1^2 + x_2^2$ of [Example 5](#exm-quadratic-program) as a surface, whose [level curves](vector-calculus-gradients.llms.md#def-level-set) are the [circles](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) in [Figure 1](#fig-quadratic-program). The dashed curve lies above the edge $x_1 + x_2 = 1$ of the feasible [half-plane](optimization-convex-sets.llms.md#def-half-space-inequality), and its lowest point, at ${(0.5, 0.5)}^{\top}$ and height $0.5$, is the dot.
 
 > **NOTE:**
 >

@@ -4,13 +4,14 @@ Code
 
 Published
 
-Last modified: 2026-12-10 02:37:42 (PST)
+Last modified: 2026-12-10 15:41:02 (PST)
 
 The optimization notes are split across these pages:
 
 - The [Critical Points and Optimization](optimization-critical-points.llms.md) page: flat points, critical points, the second derivative test, and inflection points.
 - The [Optimality Conditions in Several Variables](optimization-optimality.llms.md) page: Fermat’s theorem, stationary points, Taylor approximations, the first- and second-order conditions, and saddle points.
-- [Convexity in Several Variables](optimization-convexity.llms.md): convex sets and functions, epigraphs, tangent planes, and the first-order and Hessian characterizations of convexity.
+- The [Convex Sets and Functions](optimization-convex-sets.llms.md) page: convex sets and functions, convex hulls, and epigraphs.
+- The [Convexity Tests in Several Variables](optimization-convexity.llms.md) page: tangent planes and the first-order and Hessian characterizations of convexity.
 - [Quadratic Minimization under Linear Constraints](optimization-constrained.llms.md): minimization problems, optimization algorithms, the Lagrangian, and the sensitivity of the minimum to the constraints.
 - [Newton’s Method](optimization-newton.llms.md): iterative methods, the quadratic approximation, and quadratic convergence.
 - [Gradient Descent](optimization-gradient-descent.llms.md): descent directions, line search, step lengths, and the failure modes of gradient descent on the Rosenbrock function, double wells, and plateaus.
