@@ -46,7 +46,10 @@ font-size:min(1em, 18px)"}
 
 ::: {#fig-gradient-explorer-contour}
 
-::: {style="display:flex; flex-direction:column; gap:0.5rem; align-items:flex-start"}
+::: {style="display:flex;
+flex-direction:column;
+gap:0.5rem;
+align-items:flex-start"}
 
 ```{ojs}
 {
@@ -100,7 +103,8 @@ The contour map, with the rate of change against the step [direction](#def-direc
 
 :::
 
-::: {style="flex:0 1 16rem; min-width:14rem"}
+::: {style="flex:0 1 16rem;
+min-width:14rem"}
 
 ```{ojs}
 // The controls sit between the two views,
