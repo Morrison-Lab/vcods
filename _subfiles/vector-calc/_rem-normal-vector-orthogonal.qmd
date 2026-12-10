@@ -15,6 +15,6 @@ Among [unit vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.
 
 @fig-normal-vector-level-lines draws the normal vector over the [level lines](#def-level-curve) of the [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of @exm-level-sets-linear.
 
-{{< include /mds/_subfiles/vector-calc/_fig-normal-vector-level-lines.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_fig-normal-vector-level-lines.qmd >}}
 
 :::

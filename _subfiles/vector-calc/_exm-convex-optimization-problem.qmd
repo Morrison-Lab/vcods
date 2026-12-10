@@ -36,6 +36,6 @@ so $f$ is [convex](algebra-convexity.qmd#def-convex-function) by part 1 of @thm-
 
 @fig-convex-optimization-problem shows both feasible sets.
 
-{{< include /mds/_subfiles/vector-calc/_fig-convex-optimization-problem.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_fig-convex-optimization-problem.qmd >}}
 
 :::

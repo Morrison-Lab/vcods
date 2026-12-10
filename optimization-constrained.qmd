@@ -20,4 +20,4 @@ reticulate::py_require(py_packages)
 
 []{#sec-lagrange}
 
-{{< include mds/_subfiles/optimization/_sec_optimization_constrained.qmd >}}
+{{< include vcods/_subfiles/optimization/_sec_optimization_constrained.qmd >}}

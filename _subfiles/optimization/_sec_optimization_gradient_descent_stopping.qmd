@@ -1,5 +1,5 @@
-{{< include /mds/_subfiles/vector-calc/_def-relative-change-stopping-criterion.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_def-relative-change-stopping-criterion.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_exm-relative-change-stopping-criterion.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_exm-relative-change-stopping-criterion.qmd >}}

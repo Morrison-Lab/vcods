@@ -1,71 +1,71 @@
-{{< include /mds/_subfiles/vector-calc/_prose-lagrange-attribution.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_prose-lagrange-attribution.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_def-minimization-problem.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_def-minimization-problem.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_def-optimization-algorithm.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_def-optimization-algorithm.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_exm-optimization-algorithm.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_exm-optimization-algorithm.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_intro-lagrange.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_intro-lagrange.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_def-lagrangian.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_def-lagrangian.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_def-lagrange-multipliers.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_def-lagrange-multipliers.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_exm-lagrangian.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_exm-lagrangian.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_def-quadratic-program.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_def-quadratic-program.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_exm-quadratic-program.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_exm-quadratic-program.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_thm-qp-equality.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_thm-qp-equality.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_exm-qp-equality.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_exm-qp-equality.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_fig-lagrange-line.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_fig-lagrange-line.qmd >}}
 
-{{< include /mds/_subfiles/vector-calc/_fig-lagrange-line-3d.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/vector-calc/_exm-qp-equality-fails.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_fig-lagrange-line-3d.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_fig-qp-equality-fails.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_exm-qp-equality-fails.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_def-sensitivity.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_fig-qp-equality-fails.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_exm-sensitivity.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_def-sensitivity.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_cor-qp-sensitivity.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_exm-sensitivity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_cor-qp-sensitivity.qmd >}}

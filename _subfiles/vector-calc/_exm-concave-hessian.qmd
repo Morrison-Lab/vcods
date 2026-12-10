@@ -24,6 +24,6 @@ so $-\matr{H}_f(\vx)$ is [positive definite](https://morrison-lab.github.io/lads
 and $f$ is [strictly concave](#def-strictly-concave) by part 2 of @thm-concave-hessian.
 @fig-concave-hessian shows the dome that its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) forms.
 
-{{< include /mds/_subfiles/vector-calc/_fig-concave-hessian.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_fig-concave-hessian.qmd >}}
 
 :::

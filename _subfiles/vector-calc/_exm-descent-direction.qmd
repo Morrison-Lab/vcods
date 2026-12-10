@@ -8,6 +8,6 @@ and the step $s = 1.5$ of that example was too long.
 
 @fig-descent-direction plots the [ratio](algebra-sums.qmd#def-ratio) $f(x - 2 s x) / f(x)$ against $s$.
 
-{{< include /mds/_subfiles/vector-calc/_fig-descent-direction.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_fig-descent-direction.qmd >}}
 
 :::

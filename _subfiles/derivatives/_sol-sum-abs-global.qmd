@@ -32,6 +32,6 @@ so $f(2) = 3 \le f(w)$ for every real $w$.
 it falls with [slope](algebra-polynomials.qmd#def-slope) $-3$, then $-1$, rises with slope $1$, then $3$,
 and is lowest at $2$.
 
-{{< include /mds/_subfiles/derivatives/_fig-sum-abs.qmd >}}
+{{< include /vcods/_subfiles/derivatives/_fig-sum-abs.qmd >}}
 
 :::

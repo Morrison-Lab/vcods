@@ -29,6 +29,6 @@ Let $f(x) = \minf{x^2, 1}$.
 In @fig-convex-on, the [chord](algebra-convexity.qmd#def-chord) from $0$ to $2$ passes below the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) at $1$,
 while every chord with both ends in $[-1, 1]$ lies on or above it.
 
-{{< include /mds/_subfiles/vector-calc/_fig-convex-on.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_fig-convex-on.qmd >}}
 
 :::

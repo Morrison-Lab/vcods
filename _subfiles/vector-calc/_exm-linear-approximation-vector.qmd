@@ -58,6 +58,6 @@ so the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of t
 is a plane that touches the graph of $f$ along the line $\coef{2} = 2$
 and lies below it everywhere else.
 
-{{< include /mds/_subfiles/vector-calc/_fig-linear-approximation-vector.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_fig-linear-approximation-vector.qmd >}}
 
 :::

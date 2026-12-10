@@ -20,4 +20,4 @@ reticulate::py_require(py_packages)
 
 []{#sec-quasi-newton}
 
-{{< include mds/_subfiles/optimization/_sec_optimization_quasi_newton.qmd >}}
+{{< include vcods/_subfiles/optimization/_sec_optimization_quasi_newton.qmd >}}

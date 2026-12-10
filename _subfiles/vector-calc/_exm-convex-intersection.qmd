@@ -11,6 +11,6 @@ but their union is the set of @exm-not-convex-set.
 
 @fig-convex-intersection shows the half-disk.
 
-{{< include /mds/_subfiles/vector-calc/_fig-convex-intersection.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_fig-convex-intersection.qmd >}}
 
 :::

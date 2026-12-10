@@ -49,6 +49,6 @@ the [convex hull](#def-convex-hull) of $S$ is $T$.
 
 @fig-convex-hull shows $S$, $T$ and the two steps for one point of $T$.
 
-{{< include /mds/_subfiles/vector-calc/_fig-convex-hull.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_fig-convex-hull.qmd >}}
 
 :::

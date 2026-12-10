@@ -20,4 +20,4 @@ py_packages <- c("numpy", "pandas", "matplotlib", "plotly")
 reticulate::py_require(py_packages)
 ```
 
-{{< include mds/_subfiles/optimization/_sec_optimization_optimality.qmd >}}
+{{< include vcods/_subfiles/optimization/_sec_optimization_optimality.qmd >}}

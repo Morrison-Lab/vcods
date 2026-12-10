@@ -13,6 +13,6 @@ where $f$ takes that value:
 
 @fig-level-set draws the first two.
 
-{{< include /mds/_subfiles/vector-calc/_fig-level-set.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_fig-level-set.qmd >}}
 
 :::

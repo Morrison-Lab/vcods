@@ -1,47 +1,47 @@
-{{< include /mds/_subfiles/vector-calc/_def-rosenbrock-function.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_def-rosenbrock-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_exm-rosenbrock-function.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_exm-rosenbrock-function.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_fig-rosenbrock-function.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_fig-rosenbrock-function.qmd >}}
 
-{{< include /mds/_subfiles/vector-calc/_fig-rosenbrock-function-3d.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /mds/_subfiles/vector-calc/_def-basin-of-attraction.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_fig-rosenbrock-function-3d.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_exm-basin-of-attraction.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_def-basin-of-attraction.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_fig-basin-of-attraction.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_exm-basin-of-attraction.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_prp-double-well-divergence.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_fig-basin-of-attraction.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_cor-double-well-basin-bound.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_prp-double-well-divergence.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_exm-double-well-divergence.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_cor-double-well-basin-bound.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_def-plateau.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_exm-double-well-divergence.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_exm-plateau.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_def-plateau.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /mds/_subfiles/vector-calc/_fig-plateau.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_exm-plateau.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_fig-plateau.qmd >}}

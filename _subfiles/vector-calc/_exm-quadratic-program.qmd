@@ -74,6 +74,6 @@ and the dot at $(0.5, 0.5)$ is where the contour at height $0.5$ touches its edg
 
 @fig-quadratic-program-3d shows the same [function](https://morrison-lab.github.io/mcs/functions.html#def-function) as a surface.
 
-{{< include /mds/_subfiles/vector-calc/_fig-quadratic-program-3d.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_fig-quadratic-program-3d.qmd >}}
 
 :::
