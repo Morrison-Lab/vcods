@@ -57,7 +57,7 @@ goes on to the page that now holds it.
   covers computer arithmetic,
   solving nonlinear equations,
   optimization in a single variable,
-  [matrix](linear-algebra-matrices.qmd#def-matrix) factorization,
+  [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) factorization,
   and [iterative methods](optimization-newton.qmd#def-iterative-method) for matrices.
 - [M/CS 435, Nonlinear Optimization](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164323)
   at Western Washington University
@@ -68,7 +68,7 @@ goes on to the page that now holds it.
 - [M/CS 475, Numerical Analysis](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164324)
   at Western Washington University
   covers [polynomial](algebra-polynomials.qmd#def-polynomial) interpolation,
-  [least squares](linear-algebra-least-squares.qmd#def-least-squares) approximation,
+  [least squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) approximation,
   numerical differentiation and [integration](calculus-integration.qmd#def-riemann-integral),
   and unconstrained optimization.
 - [EECE 512, Engineering Optimization](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=167018)

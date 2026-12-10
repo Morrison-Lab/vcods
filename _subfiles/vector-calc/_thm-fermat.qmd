@@ -1,7 +1,7 @@
 :::{#thm-fermat}
 #### A minimizer has derivative zero
 
-Let $g$ be a [real-valued function](linear-algebra-vectors.qmd#def-real-vector-valued) on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $c$,
+Let $g$ be a [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) containing $c$,
 and let $g$ be [differentiable at](calculus-derivatives.qmd#def-differentiable) $c$.
 If $c$ is a [local minimizer](algebra-basics.qmd#def-local-minimizer) of $g$,
 then $g'(c) = 0$.

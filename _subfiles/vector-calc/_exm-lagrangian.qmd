@@ -2,7 +2,7 @@
 #### The gradients of the Lagrangian of a quadratic
 
 Let $f(\vx) = \tfrac{1}{2}\,\qform{\matr{S}}{\vx}$ with $\matr{S}$ symmetric and constant.
-By the [transpose of a product](linear-algebra-matrix-multiplication.qmd#thm-transpose-product),
+By the [transpose of a product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#thm-transpose-product),
 $\tp{\vlagmult} \tp{\matr{A}} = \tp{(\matr{A} \vlagmult)}$, so
 
 $$

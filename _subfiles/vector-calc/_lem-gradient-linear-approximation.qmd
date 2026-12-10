@@ -2,7 +2,7 @@
 #### The linear approximation of the gradient uses the Hessian
 
 Let $f$, $\vx$, the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) $\vecf{g}$ and the [Hessian](vector-calculus-hessian.qmd#def-hessian) $\matr{H}$ be as in the [quadratic approximation](#def-quadratic-model),
-and let the [second partial derivatives](vector-calculus-hessian.qmd#def-second-partial-derivative) of $f$ be [continuous at](vector-calculus-hessian.qmd#def-continuous-several) every [point](linear-algebra-vectors.qmd#def-real-coordinate-space) of an [open ball](vector-calculus-hessian.qmd#def-ball) around $\vx$.
+and let the [second partial derivatives](vector-calculus-hessian.qmd#def-second-partial-derivative) of $f$ be [continuous at](vector-calculus-hessian.qmd#def-continuous-several) every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of an [open ball](vector-calculus-hessian.qmd#def-ball) around $\vx$.
 Then the [linear approximation of the gradient](#def-gradient-linear-approximation) of $f$ at $\vx$ is the gradient plus the Hessian times the step:
 
 $$

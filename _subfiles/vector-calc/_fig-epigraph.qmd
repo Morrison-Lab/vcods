@@ -67,7 +67,7 @@ plt.show()
 
 :::
 
-The [epigraph](#def-epigraph) of $f(x) = x^2$ (@exm-def-epigraph): the shaded [points](linear-algebra-vectors.qmd#def-real-coordinate-space) on or above the [parabola](algebra-polynomials.qmd#def-parabola).
+The [epigraph](#def-epigraph) of $f(x) = x^2$ (@exm-def-epigraph): the shaded [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) on or above the [parabola](algebra-polynomials.qmd#def-parabola).
 $(1, 2)$ is in it,
 and $(2, 1)$ is not.
 

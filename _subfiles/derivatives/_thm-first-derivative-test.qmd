@@ -2,7 +2,7 @@
 #### First derivative test: a function is smallest at a point where it stops falling and starts rising
 
 Let $f$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that is [continuous on a closed interval](calculus-integration.qmd#def-continuous-on-interval) $[a, b]$,
-let $c$ be a [point](linear-algebra-vectors.qmd#def-real-coordinate-space) strictly inside that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval), $c \in (a, b)$,
+let $c$ be a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) strictly inside that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval), $c \in (a, b)$,
 and let $f$ be [differentiable at](calculus-derivatives.qmd#def-differentiable) every point of $(a, b)$ except at most [finitely many](https://morrison-lab.github.io/mcs/functions.html#def-finite-set).
 If the [derivative](calculus-derivatives.qmd#def-derivative) $f'$ is nonpositive to the left of $c$
 and nonnegative to the right of $c$, wherever $f'$ [exists](calculus-derivatives.qmd#def-limit),
@@ -25,7 +25,7 @@ In particular, $c$ is a [local minimizer](algebra-basics.qmd#def-local-minimizer
 ::: proof
 
 Take $x$ in $(c, b]$.
-List the [points](linear-algebra-vectors.qmd#def-real-coordinate-space) of $(c, x)$ where $f$ is not [differentiable](calculus-derivatives.qmd#def-differentiable),
+List the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of $(c, x)$ where $f$ is not [differentiable](calculus-derivatives.qmd#def-differentiable),
 and add $c$ and $x$,
 to get $c = t_0 < t_1 < \cdots < t_k = x$.
 On each piece $[t_{i - 1}, t_i]$,

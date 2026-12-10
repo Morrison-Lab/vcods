@@ -3,7 +3,7 @@
 
 This section is adapted from the convexity part of @zhou2024optim,
 used under the MIT License
-(see the license text in [Linear Algebra](linear-algebra-subspaces.qmd#sec-subspaces)).
+(see the license text in [Linear Algebra](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#sec-subspaces)).
 The source states the first-order test (in one direction) and the second-derivative test for convexity without proof;
 here both directions of the first-order test are proved, and the second-derivative test is proved from the Taylor theorem of @sec-optimality-vector.
 The source defines both concave and strictly concave as "$-f$ is strictly convex";

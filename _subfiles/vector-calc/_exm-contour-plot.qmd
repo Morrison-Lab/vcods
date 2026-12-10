@@ -3,11 +3,11 @@
 
 Let $f(\vx) = x_1^2 + x_2^2$ for $\vx = \tp{(x_1, x_2)}$, as in @exm-level-curve.
 Its [contour plot](#def-contour-plot) at the heights $1$, $4$ and $9$ draws three [level curves](#def-level-curve):
-the [circles](linear-algebra-vectors.qmd#def-circle) of radius $1$, $2$ and $3$ around $\vzero$.
+the [circles](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) of radius $1$, $2$ and $3$ around $\vzero$.
 [The plot of the contour lines of $b^2 + c^2$ at heights $1$, $4$ and $9$](algebra-exponentials.qmd#fig-contour-line)
 is this contour plot,
 with $b$ in place of $x_1$ and $c$ in place of $x_2$;
-[the contour-line example](algebra-exponentials.qmd#exm-contour-line) checks two of its [points](linear-algebra-vectors.qmd#def-real-coordinate-space).
+[the contour-line example](algebra-exponentials.qmd#exm-contour-line) checks two of its [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space).
 <!-- no-figure: the figure is fig-contour-line on the algebra-exponentials page, linked above, and drawing it again here would duplicate it -->
 
 :::

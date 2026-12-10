@@ -45,7 +45,7 @@ Writing either one next to $f$ can be read in two ways:
 
 - **As a matrix product,**
   with $f$ a $1 \times 1$ matrix,
-  under the [shape rule](linear-algebra-matrix-multiplication.qmd#def-shape-rule) of [matrix multiplication](linear-algebra-matrix-multiplication.qmd#def-matrix-mult).
+  under the [shape rule](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-shape-rule) of [matrix multiplication](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult).
   The column-vector operator works on the left:
   $\deriv{\vcoef} f$ is $(p \times 1)(1 \times 1)$, a $p \times 1$ column vector (@def-vector-derivative).
   The row-vector operator does not:
@@ -56,7 +56,7 @@ Writing either one next to $f$ can be read in two ways:
   which changes its meaning (see below).
 - **As a scalar multiple,**
   with $f$ a scalar,
-  the way $c \vx$ is read in [scalar multiplication](linear-algebra-matrices.qmd#def-scalar-mult),
+  the way $c \vx$ is read in [scalar multiplication](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-scalar-mult),
   which has no shape rule:
   each entry of the operator vector is applied to $f$.
   Then both $\deriv{\vcoef} f$ and $\deriv{\tp{\vcoef}} f$ work with the operator on the left.

@@ -70,7 +70,7 @@ plt.show()
 :::
 
 [Level curves](vector-calculus-gradients.qmd#def-level-curve) of the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of @exm-stationary-point.
-The [gradient](vector-calculus-gradients.qmd#def-vector-derivative) is $\vzero$ only at the center $(1, 0)$ of the [circles](linear-algebra-vectors.qmd#def-circle),
+The [gradient](vector-calculus-gradients.qmd#def-vector-derivative) is $\vzero$ only at the center $(1, 0)$ of the [circles](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle),
 the [stationary point](#def-stationary-point) (circle).
 At the origin (triangle) the gradient is $\gradf{f}(\vzero) = \tp{(-2, 0)}$, which is not $\vzero$.
 

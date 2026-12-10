@@ -10,7 +10,7 @@ that is, $f$ is strictly larger at $-2$ than at all nearby points.
 [Newton's method](#def-newton-method) looks only for a stationary point.
 In this example, the [Hessian](vector-calculus-hessian.qmd#def-hessian) $H = f''(x) = 2x$ is negative at every [iterate](#def-iterate).
 If $H < 0$, then @thm-newton-model does not apply,
-because it requires a [positive definite](linear-algebra-definite-matrices.qmd#def-positive-definite) Hessian.
+because it requires a [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) Hessian.
 Instead, the [quadratic approximation](#def-quadratic-model) $\quadmodelf{\step} = f + g\,\step + \tfrac{1}{2} H \step^2$
 tends to $-\infty$ as $\abs{\step} \to \infty$,
 so it has no minimizer.

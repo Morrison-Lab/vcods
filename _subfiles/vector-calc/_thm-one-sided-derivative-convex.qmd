@@ -20,7 +20,7 @@ $$ {#eq-one-sided-derivative-convex}
 ::: proof
 
 Fix $h \ne 0$ and $t$ in $(0, 1]$.
-Convexity at the [points](linear-algebra-vectors.qmd#def-real-coordinate-space) $c + h$ and $c$, with [weight](linear-algebra-vectors.qmd#def-weight) $t$ on $c + h$, gives
+Convexity at the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $c + h$ and $c$, with [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) $t$ on $c + h$, gives
 
 $$
 f(c + th) \le t f(c + h) + (1 - t) f(c),

@@ -6,7 +6,7 @@ The right [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def
 because $\eigval_i > 0$.
 The left inequality is $\steplen\,\eigval_i < 2$, that is, $\steplen < 2 / \eigval_i$.
 These $p$ [inequalities](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality),
-one for each [eigenvalue](linear-algebra-decompositions.qmd#def-eigenvalue), all hold exactly
+one for each [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue), all hold exactly
 when the inequality for the largest eigenvalue holds,
 since it is the most restrictive:
 

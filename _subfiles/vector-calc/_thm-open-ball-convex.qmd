@@ -9,8 +9,8 @@ The [open ball](vector-calculus-hessian.qmd#def-ball) of radius $r$ around $\vx_
 ::: proof
 
 Call the [open ball](vector-calculus-hessian.qmd#def-ball) $B$, and let $\vx, \vy \in B$ and $t \in [0, 1]$.
-The [triangle inequality](linear-algebra-inner-products.qmd#thm-triangle-inequality)
-and the [absolute homogeneity of the norm](linear-algebra-inner-products.qmd#thm-norm-properties) give
+The [triangle inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-triangle-inequality)
+and the [absolute homogeneity of the norm](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-norm-properties) give
 
 $$
 \ba

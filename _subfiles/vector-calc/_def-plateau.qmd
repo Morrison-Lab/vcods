@@ -6,7 +6,7 @@ with a [gradient](vector-calculus-gradients.qmd#def-vector-derivative)
 at every point of a region,
 and let $\epsilon > 0$ be a tolerance.
 The region is a **plateau** of $f$ if the
-[Euclidean norm](linear-algebra-vectors.qmd#def-euclidean-norm)
+[Euclidean norm](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-norm)
 of the gradient satisfies
 
 $$
