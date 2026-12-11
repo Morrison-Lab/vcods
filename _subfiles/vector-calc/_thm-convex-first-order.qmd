@@ -11,7 +11,7 @@ f(\vx) \ge f(\vy) + \tp{\paren{\deriv{\vx} f(\vy)}} (\vx - \vy)
 $$ {#eq-supporting-hyperplane}
 
 every tangent plane (@def-tangent-plane) lies on or under the graph.
-If the inequality is strict whenever $\vx \ne \vy$, then $f$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex).
+If the inequality is strict whenever the points differ ($\vx \ne \vy$), then $f$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex).
 
 :::
 

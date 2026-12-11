@@ -1,6 +1,8 @@
 :::{#thm-convex-hessian}
 #### Second-derivative test for convexity
 
+<!-- check-result-titles: allow-statement: older statement, fix tracked in Morrison-Lab/vcods#19 -->
+
 Let $f : \reals^p \to \reals$ have first and second partial derivatives
 that are [continuous on](vector-calculus-hessian.qmd#def-continuous-on) $\reals^p$.
 
