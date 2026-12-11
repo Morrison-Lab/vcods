@@ -128,10 +128,6 @@
 
 {{< slidebreak >}}
 
-{{< include /vcods/_subfiles/vector-calc/_fig-gradient-explorer-3d.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include /vcods/_subfiles/vector-calc/_exr-partials-by-hand.qmd >}}
 
 {{< include /vcods/_subfiles/vector-calc/_sol-partials-by-hand.qmd >}}
