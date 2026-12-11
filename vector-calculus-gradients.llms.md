@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 15:53:35 (PST)
+Last modified: 2026-12-10 16:21:38 (PST)
 
 (adapted from Fieller [\[1\]](#ref-fieller2018basics), [Section 7.2](https://www.taylorfrancis.com/chapters/mono/10.1201/9781315370200-7/vector-matrix-calculus-nick-fieller?context=ubx&refId=c310b723-786a-4f33-ae56-720a6cccd3a1))
 
@@ -613,28 +613,6 @@ Turn the blue arrow in [Figure 4](#fig-gradient-explorer) and watch the rate: i
 > Show code
 >
 > ``` js
-> viewof gradWhich = Inputs.radio(Object.keys(gradFns), {value: "3 w1 w2 + w2^3 - 5 w1", label: "f(w) ="})
-> viewof gradW1 = Inputs.range([-3, 3], {value: 2, step: 0.05, label: "w1"})
-> viewof gradW2 = Inputs.range([-3, 3], {value: -1, step: 0.05, label: "w2"})
-> viewof gradTheta = Inputs.range([0, 359], {value: 0, step: 1, label: "step direction (degrees)"})
-> ```
->
-> Show code
->
-> ``` js
-> {
->   const f2 = (v) => v.toFixed(2);
->   const deg = "\u00b0";
->   return md`f(w) = ${f2(gradF(gradW1, gradW2))};
-> gradient (${f2(gradG[0])}, ${f2(gradG[1])}), length ${f2(gradLen)}, at ${gradPhi.toFixed(0)}${deg}.
-> Along the blue arrow, f changes at rate ${f2(gradRate(gradTheta))} per unit step,
-> ${(gradRate(gradTheta) / (gradLen || 1) * 100).toFixed(0)}% of the steepest rate.`;
-> }
-> ```
->
-> Show code
->
-> ``` js
 > {
 >   const u = [Math.cos(gradTheta * Math.PI / 180), Math.sin(gradTheta * Math.PI / 180)];
 >   const g = gradLen > 1e-9 ? gradG.map((v) => v / gradLen) : [0, 0];
@@ -682,20 +660,33 @@ Turn the blue arrow in [Figure 4](#fig-gradient-explorer) and watch the rate: i
 > })
 > ```
 >
-> Figure 4: A gradient explorer: the red arrow points along the gradient at the chosen point, and the blue arrow along the chosen step direction ([Definition 4](#def-direction)).
-
-> **NOTE:**
->
 > Show code
 >
 > ``` js
+> viewof gradWhich = Inputs.radio(Object.keys(gradFns), {value: "3 w1 w2 + w2^3 - 5 w1", label: "f(w) ="})
+> viewof gradW1 = Inputs.range([-3, 3], {value: 2, step: 0.05, label: "w1"})
+> viewof gradW2 = Inputs.range([-3, 3], {value: -1, step: 0.05, label: "w2"})
+> viewof gradTheta = Inputs.range([0, 359], {value: 0, step: 1, label: "step direction (degrees)"})
 > viewof gradTurn = Inputs.range([0, 360], {value: 30, step: 5, label: "turn the view"})
 > ```
 >
 > Show code
 >
 > ``` js
-> // The graph z = f(w1, w2) of the function chosen in @fig-gradient-explorer, drawn in 3-D:
+> {
+>   const f2 = (v) => v.toFixed(2);
+>   const deg = "°";
+>   return md`f(w) = ${f2(gradF(gradW1, gradW2))};
+> gradient (${f2(gradG[0])}, ${f2(gradG[1])}), length ${f2(gradLen)}, at ${gradPhi.toFixed(0)}${deg}.
+> Along the blue arrow, f changes at rate ${f2(gradRate(gradTheta))} per unit step,
+> ${(gradRate(gradTheta) / (gradLen || 1) * 100).toFixed(0)}% of the steepest rate.`;
+> }
+> ```
+>
+> Show code
+>
+> ``` js
+> // The graph z = f(w1, w2) of the chosen function, drawn in 3-D:
 > // turn the square about the vertical axis, then look down on it from 30 degrees.
 > {
 >   const n = 41, lim = 3, w = 380, h = 320, s = 36, elev = 30 * Math.PI / 180;
@@ -756,7 +747,11 @@ Turn the blue arrow in [Figure 4](#fig-gradient-explorer) and watch the rate: i
 > }
 > ```
 >
-> Figure 5: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in the [gradient explorer](#fig-gradient-explorer), with the same point, [level curve](#def-level-set) and arrows. Each arrow takes one unit step in the plane, and its height gain is the amount $f$ changes along that step.
+> \(a\) The contour map, with the rate of change against the step [direction](#def-direction) below it.
+>
+> \(b\) The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the same [function](https://morrison-lab.github.io/mcs/functions.html#def-function), with the same [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space), [level curve](#def-level-set) and arrows.
+>
+> Figure 4: A gradient explorer: the red arrow points along the gradient at the chosen point, and the blue arrow along the chosen step direction ([Definition 4](#def-direction)). In the 3D view, each arrow takes one unit step in the plane, and its height gain is the amount $f$ changes along that step.
 
 > **NOTE:**
 >

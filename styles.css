@@ -396,3 +396,17 @@ pre.sourceCode:not(.number-lines) > code > span::before {
     max-width: min(24em, calc(100vw - 6rem));
   }
 }
+
+/* The gradient explorer's two views share one row with the controls between
+   them: cap each subfigure at its plot's width, so a caption on one line
+   cannot widen it and push the 3D view onto a row of its own. Set here
+   because the CI Quarto drops a style attribute on a float div. */
+#fig-gradient-explorer-contour {
+  flex: 0 1 330px;
+  max-width: 330px;
+}
+
+#fig-gradient-explorer-3d {
+  flex: 0 1 400px;
+  max-width: 400px;
+}
