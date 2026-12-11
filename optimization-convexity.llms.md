@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 17:16:36 (PST)
+Last modified: 2026-12-10 20:50:43 (PST)
 
 > **NOTE:**
 >
@@ -160,7 +160,7 @@ Last modified: 2026-12-10 17:16:36 (PST)
 > \qquad \text{for all } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p:
 > \tag{3}$$
 >
-> every tangent plane ([Definition 1](#def-tangent-plane)) lies on or under the graph. If the inequality is strict whenever $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, then $f$ is strictly convex ([Definition 4 in Convex Sets and Functions](optimization-convex-sets.llms.md#def-strictly-convex)).
+> every tangent plane ([Definition 1](#def-tangent-plane)) lies on or under the graph. If the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) is strict whenever the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) differ ($\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$), then $f$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex).
 
 > **NOTE:**
 >
@@ -288,10 +288,12 @@ Last modified: 2026-12-10 17:16:36 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Second-derivative test for convexity)** Let $f : \mathbb{R}^p \to \mathbb{R}$ have first and second partial derivatives that are [continuous on](vector-calculus-hessian.llms.md#def-continuous-on) $\mathbb{R}^p$.
+> **Theorem 2 (Second-derivative test for convexity)**  
+>
+> Let $f : \mathbb{R}^p \to \mathbb{R}$ have first and second partial derivatives that are [continuous on](vector-calculus-hessian.llms.md#def-continuous-on) $\mathbb{R}^p$.
 >
 > 1.  If $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, then $f$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function).
-> 2.  If $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, then $f$ is strictly convex ([Definition 4 in Convex Sets and Functions](optimization-convex-sets.llms.md#def-strictly-convex)).
+> 2.  If $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, then $f$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex).
 
 > **NOTE:**
 >
@@ -383,7 +385,7 @@ Last modified: 2026-12-10 17:16:36 (PST)
 >
 > [![Contour plot of f(x) = exp(2 x1 + x2) - x1 for x1 from -1 to 1 and x2 from -3 to 3. The level curves are long parallel curves that run along the direction (1, -2), crowded together on the upper right and spread out on the lower left. A dashed vermilion line along that direction through the origin marks where f is linear.](optimization-convexity_files/figure-html/convex-hessian-fig-python-1.png)](optimization-convexity_files/figure-html/convex-hessian-fig-python-1.png "Figure 3: Level curves of the third function in Example 4. Along the dashed line through the origin in the direction {(1, -2)}^{\top} the function is linear, so the function is convex but not strictly convex.")
 >
-> Figure 3: [Level curves](vector-calculus-gradients.llms.md#def-level-set) of the third [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 4](#exm-convex-hessian). Along the dashed line through the origin in the [direction](vector-calculus-gradients.llms.md#def-direction) ${(1, -2)}^{\top}$ the function is [linear](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function), so the function is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) but not [strictly convex](optimization-convex-sets.llms.md#def-strictly-convex).
+> Figure 3: [Level curves](vector-calculus-gradients.llms.md#def-level-set) of the third [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 4](#exm-convex-hessian). Along the dashed line through the origin in the [direction](vector-calculus-gradients.llms.md#def-direction) ${(1, -2)}^{\top}$ the function is [linear](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function), so the function is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) but not [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex).
 
 > **NOTE:**
 >
@@ -498,7 +500,7 @@ Last modified: 2026-12-10 17:16:36 (PST)
 >
 > ## Python
 >
-> Figure 4: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the third [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 4](#exm-convex-hessian), the surface whose [level curves](vector-calculus-gradients.llms.md#def-level-set) are in [Figure 3](#fig-convex-hessian). Along the dashed line through the origin in the [direction](vector-calculus-gradients.llms.md#def-direction) ${(1, -2)}^{\top}$ the surface is a straight line, so the function is [linear](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) there. The function is therefore [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) but not [strictly convex](optimization-convex-sets.llms.md#def-strictly-convex).
+> Figure 4: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the third [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 4](#exm-convex-hessian), the surface whose [level curves](vector-calculus-gradients.llms.md#def-level-set) are in [Figure 3](#fig-convex-hessian). Along the dashed line through the origin in the [direction](vector-calculus-gradients.llms.md#def-direction) ${(1, -2)}^{\top}$ the surface is a straight line, so the function is [linear](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) there. The function is therefore [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) but not [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex).
 
 > **NOTE:**
 >
@@ -687,15 +689,15 @@ Last modified: 2026-12-10 17:16:36 (PST)
 >
 > **Theorem 5 (Second-derivative test for concavity)** Let $f : \mathbb{R}^p \to \mathbb{R}$ have first and [second partial derivatives](vector-calculus-hessian.llms.md#def-second-partial-derivative) that are [continuous on](vector-calculus-hessian.llms.md#def-continuous-on) $\mathbb{R}^p$.
 >
-> 1.  $f$ is [concave](optimization-convex-sets.llms.md#def-concave) [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) $-\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$.
-> 2.  If $-\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$, then $f$ is [strictly concave](optimization-convex-sets.llms.md#def-strictly-concave).
+> 1.  $f$ is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) $-\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$.
+> 2.  If $-\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$, then $f$ is [strictly concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-concave).
 
 > **NOTE:**
 >
 > *Proof*. Its negative $-f$ has the [second partial derivatives](vector-calculus-hessian.llms.md#def-second-partial-derivative) $-\frac{\partial}{\partial x_j}\frac{\partial}{\partial x_k} f$, which are [continuous on](vector-calculus-hessian.llms.md#def-continuous-on) $\mathbb{R}^p$, so its [Hessian](vector-calculus-hessian.llms.md#def-hessian) is $\mathbf{H}_{-f}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = -\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$.
 >
-> 1.  By [Definition 5 in Convex Sets and Functions](optimization-convex-sets.llms.md#def-concave), $f$ is [concave](optimization-convex-sets.llms.md#def-concave) [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) $-f$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function). By [Corollary 1](#cor-convex-iff-hessian) applied to $-f$, that holds [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) $-\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
-> 2.  Part 2 of [Theorem 2](#thm-convex-hessian), applied to $-f$, makes $-f$ [strictly convex](optimization-convex-sets.llms.md#def-strictly-convex), so $f$ is [strictly concave](optimization-convex-sets.llms.md#def-strictly-concave) by [Definition 6 in Convex Sets and Functions](optimization-convex-sets.llms.md#def-strictly-concave).
+> 1.  By the [definition of a concave function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave), $f$ is [concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave) [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) $-f$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function). By [Corollary 1](#cor-convex-iff-hessian) applied to $-f$, that holds [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff) $-\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$.
+> 2.  Part 2 of [Theorem 2](#thm-convex-hessian), applied to $-f$, makes $-f$ [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex), so $f$ is [strictly concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-concave) by the [definition of a strictly concave function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-concave).
 
 > **NOTE:**
 >
@@ -713,7 +715,7 @@ Last modified: 2026-12-10 17:16:36 (PST)
 > && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
 > \end{aligned}$$
 >
-> so $-\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), and $f$ is [strictly concave](optimization-convex-sets.llms.md#def-strictly-concave) by part 2 of [Theorem 5](#thm-concave-hessian). [Figure 6](#fig-concave-hessian) shows the dome that its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) forms.
+> so $-\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), and $f$ is [strictly concave](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-concave) by part 2 of [Theorem 5](#thm-concave-hessian). [Figure 6](#fig-concave-hessian) shows the dome that its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) forms.
 >
 > > **NOTE:**
 > >
@@ -773,7 +775,7 @@ Last modified: 2026-12-10 17:16:36 (PST)
 > >
 > > ## Python
 > >
-> > Figure 6: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [strictly concave function](optimization-convex-sets.llms.md#def-strictly-concave) $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1 - x_1^2 - x_2^2$ of [Example 7](#exm-concave-hessian) is a dome with its highest point at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+> > Figure 6: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [strictly concave function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-concave) $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1 - x_1^2 - x_2^2$ of [Example 7](#exm-concave-hessian) is a dome with its highest point at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
 
 > **NOTE:**
 >

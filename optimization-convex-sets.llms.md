@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 17:16:36 (PST)
+Last modified: 2026-12-10 20:50:43 (PST)
 
 > **NOTE:**
 >
@@ -295,51 +295,6 @@ Last modified: 2026-12-10 17:16:36 (PST)
 
 > **NOTE:**
 >
-> **Definition 4 (Strictly convex function)** A function $f : \mathbb{R}^p \to \mathbb{R}$ is **strictly convex** if $f(t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) < t f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + (1 - t) f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$ for all $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ in $\mathbb{R}^p$ and all $t \in (0, 1)$.
-
-> **NOTE:**
->
-> **Definition 5 (Concave function)** A function $f : \mathbb{R}^p \to \mathbb{R}$ is **concave** if $-f$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function).
-
-> **NOTE:**
->
-> **Definition 6 (Strictly concave function)** A function $f : \mathbb{R}^p \to \mathbb{R}$ is **strictly concave** if $-f$ is strictly convex ([Definition 4](#def-strictly-convex)).
-
-> **NOTE:**
->
-> **Example 6 (Strictly convex, and convex but not strictly)**  
->
-> - $f(x) = x^2$ is strictly convex:
->
->   $$\begin{aligned}
->   t x^2 + (1 - t) y^2 - (t x + (1 - t) y)^2
->   &= t x^2 + (1 - t) y^2 - t^2 x^2 - 2 t (1 - t) x y - (1 - t)^2 y^2
->   && \text{(expand the square)}
->   \\
->   &= t (1 - t) x^2 - 2 t (1 - t) x y + t (1 - t) y^2
->   && \text{(} t - t^2 = t (1 - t) \text{, } (1 - t) - (1 - t)^2 = t (1 - t) \text{)}
->   \\
->   &= t (1 - t) (x - y)^2,
->   && \text{(factor)}
->   \end{aligned}$$
->
->   which is positive when $x \ne y$ and $t \in (0, 1)$. At $t \in \mathopen{}\left\{0, 1\right\}\mathclose{}$ or $x = y$ it is $0$, so $x^2$ is also convex.
->
-> - $f(x) = 2x + 1$ is convex but not strictly convex:
->
->   $$\begin{aligned}
->   f(t x + (1 - t) y) &= 2 t x + 2 (1 - t) y + 1 \\
->   &= t f(x) + (1 - t) f(y)
->   \end{aligned}$$
->
->   for every $x, y, t$, so the inequality holds, but never strictly. It is also concave.
-
-> **NOTE:**
->
-> *Remark 1* (Which way a concave function bends). The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of a [concave function](#def-concave) opens downward, like the graph of $-x^2$, because the graph of a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) opens upward. Calculus courses call a concave function “concave down” [\[4\]](#ref-wikipedia_convex_function), and some other texts call it “convex up” [\[4\]](#ref-wikipedia_convex_function).
-
-> **NOTE:**
->
 > **Theorem 2 (An open ball is convex)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 \in \mathbb{R}^p$ and $r > 0$. The [open ball](vector-calculus-hessian.llms.md#def-ball) of radius $r$ around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ is a [convex set](#def-convex-set).
 
 > **NOTE:**
@@ -362,7 +317,7 @@ Last modified: 2026-12-10 17:16:36 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (Convex function on a set)** Let $K \subseteq \mathbb{R}^p$ be a [convex set](#def-convex-set). A function $f : \mathbb{R}^p \to \mathbb{R}$ is **convex on** $K$ if
+> **Definition 4 (Convex function on a set)** Let $K \subseteq \mathbb{R}^p$ be a [convex set](#def-convex-set). A function $f : \mathbb{R}^p \to \mathbb{R}$ is **convex on** $K$ if
 >
 > $$f(t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \le t f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + (1 - t) f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$$
 >
@@ -370,9 +325,9 @@ Last modified: 2026-12-10 17:16:36 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (A function convex on an interval but not on the whole line)** Let $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$.
+> **Example 6 (A function convex on an interval but not on the whole line)** Let $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$.
 >
-> - $f$ is [convex on](#def-convex-on) $[-1, 1]$, which is the [closed ball](vector-calculus-hessian.llms.md#def-closed-ball) of radius $1$ around $0$ and so [convex](#def-convex-set) by [Example 1](#exm-convex-set). For $x, y \in [-1, 1]$ and $t \in [0, 1]$, the point $t x + (1 - t) y$ is also in $[-1, 1]$, where $f$ agrees with $x^2$, so the defining [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) of $f$ is the defining inequality of $x^2$, which holds by [Example 6](#exm-strictly-convex).
+> - $f$ is [convex on](#def-convex-on) $[-1, 1]$, which is the [closed ball](vector-calculus-hessian.llms.md#def-closed-ball) of radius $1$ around $0$ and so [convex](#def-convex-set) by [Example 1](#exm-convex-set). For $x, y \in [-1, 1]$ and $t \in [0, 1]$, the point $t x + (1 - t) y$ is also in $[-1, 1]$, where $f$ agrees with $x^2$, so the defining [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) of $f$ is the defining inequality of $x^2$, which holds by [the example of a strictly convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#exm-strictly-convex).
 >
 > - $f$ is not [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) on all of $\mathbb{R}$: with $x = 0$, $y = 2$ and $t = \tfrac{1}{2}$,
 >
@@ -444,23 +399,23 @@ Last modified: 2026-12-10 17:16:36 (PST)
 > >
 > > ## R
 > >
-> > [![The graph of f(x) = min(x^2, 1) for x from -2 to 2.5: a parabola between -1 and 1, flat at height 1 outside. The interval from -1 to 1 is shaded. A dashed vermilion chord joins (0, 0) and (2, 1) and passes through (1, 0.5), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-on-r-3.png)](optimization-convex-sets_files/figure-html/convex-on-r-3.png "Figure 4: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} from Example 7. On the shaded interval [-1, 1], f is x^2 and is convex on it. The dashed chord from 0 to 2 is at \tfrac{1}{2} above x = 1, below f(1) = 1.")
+> > [![The graph of f(x) = min(x^2, 1) for x from -2 to 2.5: a parabola between -1 and 1, flat at height 1 outside. The interval from -1 to 1 is shaded. A dashed vermilion chord joins (0, 0) and (2, 1) and passes through (1, 0.5), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-on-r-3.png)](optimization-convex-sets_files/figure-html/convex-on-r-3.png "Figure 4: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} from Example 6. On the shaded interval [-1, 1], f is x^2 and is convex on it. The dashed chord from 0 to 2 is at \tfrac{1}{2} above x = 1, below f(1) = 1.")
 > >
 > > ## Python
 > >
-> > [![The graph of f(x) = min(x^2, 1) for x from -2 to 2.5: a parabola between -1 and 1, flat at height 1 outside. The interval from -1 to 1 is shaded. A dashed vermilion chord joins (0, 0) and (2, 1) and passes through (1, 0.5), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-on-python-1.png)](optimization-convex-sets_files/figure-html/convex-on-python-1.png "Figure 4: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} from Example 7. On the shaded interval [-1, 1], f is x^2 and is convex on it. The dashed chord from 0 to 2 is at \tfrac{1}{2} above x = 1, below f(1) = 1.")
+> > [![The graph of f(x) = min(x^2, 1) for x from -2 to 2.5: a parabola between -1 and 1, flat at height 1 outside. The interval from -1 to 1 is shaded. A dashed vermilion chord joins (0, 0) and (2, 1) and passes through (1, 0.5), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-on-python-1.png)](optimization-convex-sets_files/figure-html/convex-on-python-1.png "Figure 4: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} from Example 6. On the shaded interval [-1, 1], f is x^2 and is convex on it. The dashed chord from 0 to 2 is at \tfrac{1}{2} above x = 1, below f(1) = 1.")
 > >
-> > Figure 4: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$ from [Example 7](#exm-convex-on). On the shaded [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) $[-1, 1]$, $f$ is $x^2$ and is [convex on](#def-convex-on) it. The dashed [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $0$ to $2$ is at $\tfrac{1}{2}$ above $x = 1$, below $f(1) = 1$.
+> > Figure 4: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$ from [Example 6](#exm-convex-on). On the shaded [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) $[-1, 1]$, $f$ is $x^2$ and is [convex on](#def-convex-on) it. The dashed [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $0$ to $2$ is at $\tfrac{1}{2}$ above $x = 1$, below $f(1) = 1$.
 
 > **NOTE:**
 >
-> **Definition 8 (Function convex at a point)** Let $f : \mathbb{R}^p \to \mathbb{R}$ and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 \in \mathbb{R}^p$. $f$ is **convex at** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ if there is an $r > 0$ such that $f$ is [convex on](#def-convex-on) the [open ball](vector-calculus-hessian.llms.md#def-ball) of radius $r$ around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$.
+> **Definition 5 (Function convex at a point)** Let $f : \mathbb{R}^p \to \mathbb{R}$ and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 \in \mathbb{R}^p$. $f$ is **convex at** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ if there is an $r > 0$ such that $f$ is [convex on](#def-convex-on) the [open ball](vector-calculus-hessian.llms.md#def-ball) of radius $r$ around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$.
 
 > **NOTE:**
 >
-> **Example 8 (A function convex at one point and not at another)** Let $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$, as in [Example 7](#exm-convex-on).
+> **Example 7 (A function convex at one point and not at another)** Let $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$, as in [Example 6](#exm-convex-on).
 >
-> - $f$ is [convex at](#def-convex-at) $0$: the [open ball](vector-calculus-hessian.llms.md#def-ball) of radius $1$ around $0$ is $(-1, 1)$, a [subset](https://morrison-lab.github.io/mcs/sets.html#def-subset) of $[-1, 1]$, and $f$ is [convex on](#def-convex-on) $[-1, 1]$ by [Example 7](#exm-convex-on), so the defining [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) holds [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $x, y \in (-1, 1)$ as well.
+> - $f$ is [convex at](#def-convex-at) $0$: the [open ball](vector-calculus-hessian.llms.md#def-ball) of radius $1$ around $0$ is $(-1, 1)$, a [subset](https://morrison-lab.github.io/mcs/sets.html#def-subset) of $[-1, 1]$, and $f$ is [convex on](#def-convex-on) $[-1, 1]$ by [Example 6](#exm-convex-on), so the defining [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) holds [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $x, y \in (-1, 1)$ as well.
 >
 > - $f$ is not convex at $1$. Take any $r > 0$, let $\varepsilon= \tfrac{1}{2} {\min\mathopen{}\left(r, 1\right)\mathclose{}}$, and take $x = 1 - \varepsilon$, $y = 1 + \varepsilon$ and $t = \tfrac{1}{2}$, so that $x$ and $y$ are in the open ball of radius $r$ around $1$ and $t x + (1 - t) y = 1$. Then $f(1) = 1$, while
 >
@@ -539,13 +494,13 @@ Last modified: 2026-12-10 17:16:36 (PST)
 > >
 > > ## R
 > >
-> > [![The graph of f(x) = min(x^2, 1) for x from 0.4 to 1.6: rising as x^2 up to x = 1, then flat at height 1. The open ball of radius 0.5 around 1, the interval from 0.5 to 1.5, is shaded. A dashed vermilion chord joins (0.75, 0.5625) and (1.25, 1) and passes through (1, 0.78125), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-at-r-3.png)](optimization-convex-sets_files/figure-html/convex-at-r-3.png "Figure 5: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} near 1, from Example 8, with r = \tfrac{1}{2} and \varepsilon= \tfrac{1}{4}. The dashed chord from \tfrac{3}{4} to \tfrac{5}{4} stays inside the shaded open ball of radius r around 1, and is at \tfrac{25}{32} above x = 1, below f(1) = 1.")
+> > [![The graph of f(x) = min(x^2, 1) for x from 0.4 to 1.6: rising as x^2 up to x = 1, then flat at height 1. The open ball of radius 0.5 around 1, the interval from 0.5 to 1.5, is shaded. A dashed vermilion chord joins (0.75, 0.5625) and (1.25, 1) and passes through (1, 0.78125), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-at-r-3.png)](optimization-convex-sets_files/figure-html/convex-at-r-3.png "Figure 5: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} near 1, from Example 7, with r = \tfrac{1}{2} and \varepsilon= \tfrac{1}{4}. The dashed chord from \tfrac{3}{4} to \tfrac{5}{4} stays inside the shaded open ball of radius r around 1, and is at \tfrac{25}{32} above x = 1, below f(1) = 1.")
 > >
 > > ## Python
 > >
-> > [![The graph of f(x) = min(x^2, 1) for x from 0.4 to 1.6: rising as x^2 up to x = 1, then flat at height 1. The open ball of radius 0.5 around 1, the interval from 0.5 to 1.5, is shaded. A dashed vermilion chord joins (0.75, 0.5625) and (1.25, 1) and passes through (1, 0.78125), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-at-python-1.png)](optimization-convex-sets_files/figure-html/convex-at-python-1.png "Figure 5: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} near 1, from Example 8, with r = \tfrac{1}{2} and \varepsilon= \tfrac{1}{4}. The dashed chord from \tfrac{3}{4} to \tfrac{5}{4} stays inside the shaded open ball of radius r around 1, and is at \tfrac{25}{32} above x = 1, below f(1) = 1.")
+> > [![The graph of f(x) = min(x^2, 1) for x from 0.4 to 1.6: rising as x^2 up to x = 1, then flat at height 1. The open ball of radius 0.5 around 1, the interval from 0.5 to 1.5, is shaded. A dashed vermilion chord joins (0.75, 0.5625) and (1.25, 1) and passes through (1, 0.78125), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-at-python-1.png)](optimization-convex-sets_files/figure-html/convex-at-python-1.png "Figure 5: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} near 1, from Example 7, with r = \tfrac{1}{2} and \varepsilon= \tfrac{1}{4}. The dashed chord from \tfrac{3}{4} to \tfrac{5}{4} stays inside the shaded open ball of radius r around 1, and is at \tfrac{25}{32} above x = 1, below f(1) = 1.")
 > >
-> > Figure 5: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$ near $1$, from [Example 8](#exm-convex-at), with $r = \tfrac{1}{2}$ and $\varepsilon= \tfrac{1}{4}$. The dashed [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $\tfrac{3}{4}$ to $\tfrac{5}{4}$ stays inside the shaded [open ball](vector-calculus-hessian.llms.md#def-ball) of radius $r$ around $1$, and is at $\tfrac{25}{32}$ above $x = 1$, below $f(1) = 1$.
+> > Figure 5: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$ near $1$, from [Example 7](#exm-convex-at), with $r = \tfrac{1}{2}$ and $\varepsilon= \tfrac{1}{4}$. The dashed [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $\tfrac{3}{4}$ to $\tfrac{5}{4}$ stays inside the shaded [open ball](vector-calculus-hessian.llms.md#def-ball) of radius $r$ around $1$, and is at $\tfrac{25}{32}$ above $x = 1$, below $f(1) = 1$.
 
 > **NOTE:**
 >
@@ -568,9 +523,9 @@ Last modified: 2026-12-10 17:16:36 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (A maximum is convex; a minimum need not be)**  
+> **Example 8 (A maximum is convex; a minimum need not be)**  
 >
-> - $f_1(x) = x$ is convex, by the computation for $2x + 1$ in [Example 6](#exm-strictly-convex) with $2$ and $1$ replaced by $1$ and $0$, and $f_2(x) = x^2$ is convex by the same example, so $\max\mathopen{}\left\{x, x^2\right\}\mathclose{}$ is convex by [Theorem 3](#thm-convex-max).
+> - $f_1(x) = x$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function), by the computation for $2x + 1$ in [the example of a strictly convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#exm-strictly-convex) with $2$ and $1$ replaced by $1$ and $0$, and $f_2(x) = x^2$ is convex by the same example, so $\max\mathopen{}\left\{x, x^2\right\}\mathclose{}$ is convex by [Theorem 3](#thm-convex-max).
 >
 > - The minimum of two convex functions need not be convex: $g(x) = \min\mathopen{}\left\{x^2, (x - 2)^2\right\}\mathclose{}$ has
 >
@@ -661,17 +616,17 @@ Last modified: 2026-12-10 17:16:36 (PST)
 >
 > ## R
 >
-> [![Two panels over x. Left: the lines x and x squared in thin grey and their pointwise maximum in blue, a curve that is convex. Right: the curve g of x, the smaller of x squared and x minus 2 squared, in blue, a double dip with a peak of 1 at x of 1. A vermilion segment along the x-axis joins the points (0, 0) and (2, 0) on the curve, and a vermilion circle at (1, 1) lies above that segment.](optimization-convex-sets_files/figure-html/convex-max-r-3.png)](optimization-convex-sets_files/figure-html/convex-max-r-3.png "Figure 6: The functions of Example 9. The maximum of the two convex functions on the left is again one. The minimum on the right is not: g(1) = 1 is above \tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0, the height of the segment.")
+> [![Two panels over x. Left: the lines x and x squared in thin grey and their pointwise maximum in blue, a curve that is convex. Right: the curve g of x, the smaller of x squared and x minus 2 squared, in blue, a double dip with a peak of 1 at x of 1. A vermilion segment along the x-axis joins the points (0, 0) and (2, 0) on the curve, and a vermilion circle at (1, 1) lies above that segment.](optimization-convex-sets_files/figure-html/convex-max-r-3.png)](optimization-convex-sets_files/figure-html/convex-max-r-3.png "Figure 6: The functions of Example 8. The maximum of the two convex functions on the left is again one. The minimum on the right is not: g(1) = 1 is above \tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0, the height of the segment.")
 >
 > ## Python
 >
-> [![Two panels over x. Left: the lines x and x squared in thin grey and their pointwise maximum in blue, a curve that is convex. Right: the curve g of x, the smaller of x squared and x minus 2 squared, in blue, a double dip with a peak of 1 at x of 1. A vermilion segment along the x-axis joins the points (0, 0) and (2, 0) on the curve, and a vermilion circle at (1, 1) lies above that segment.](optimization-convex-sets_files/figure-html/convex-max-python-1.png)](optimization-convex-sets_files/figure-html/convex-max-python-1.png "Figure 6: The functions of Example 9. The maximum of the two convex functions on the left is again one. The minimum on the right is not: g(1) = 1 is above \tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0, the height of the segment.")
+> [![Two panels over x. Left: the lines x and x squared in thin grey and their pointwise maximum in blue, a curve that is convex. Right: the curve g of x, the smaller of x squared and x minus 2 squared, in blue, a double dip with a peak of 1 at x of 1. A vermilion segment along the x-axis joins the points (0, 0) and (2, 0) on the curve, and a vermilion circle at (1, 1) lies above that segment.](optimization-convex-sets_files/figure-html/convex-max-python-1.png)](optimization-convex-sets_files/figure-html/convex-max-python-1.png "Figure 6: The functions of Example 8. The maximum of the two convex functions on the left is again one. The minimum on the right is not: g(1) = 1 is above \tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0, the height of the segment.")
 >
-> Figure 6: The [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Example 9](#exm-convex-max). The [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the two [convex functions](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) on the left is again one. The [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) on the right is not: $g(1) = 1$ is above $\tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0$, the height of the segment.
+> Figure 6: The [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Example 8](#exm-convex-max). The [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the two [convex functions](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) on the left is again one. The [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) on the right is not: $g(1) = 1$ is above $\tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0$, the height of the segment.
 
 > **NOTE:**
 >
-> **Definition 9 (Epigraph)** The **epigraph** [\[5\]](#ref-wikipedia_epigraph_mathematics) of $f : \mathbb{R}^p \to \mathbb{R}$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points on or over its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph),
+> **Definition 6 (Epigraph)** The **epigraph** [\[4\]](#ref-wikipedia_epigraph_mathematics) of $f : \mathbb{R}^p \to \mathbb{R}$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points on or over its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph),
 >
 > $$\operatorname{epi} f \stackrel{\text{def}}{=}\mathopen{}\left\{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, s) : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p,\ s \in \mathbb{R},\ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \le s\right\}\mathclose{}.$$
 >
@@ -679,7 +634,7 @@ Last modified: 2026-12-10 17:16:36 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (The epigraph of** $x^2$) For $f(x) = x^2$, $\operatorname{epi} f = \mathopen{}\left\{(x, s) : x^2 \le s\right\}\mathclose{}$, the points $(x, s)$ on the parabola $s = x^2$ or on the side of it where $s$ is larger. $(1, 2)$ is in it, since $1^2 \le 2$; $(2, 1)$ is not, since $2^2 > 1$.
+> **Example 9 (The epigraph of** $x^2$) For $f(x) = x^2$, $\operatorname{epi} f = \mathopen{}\left\{(x, s) : x^2 \le s\right\}\mathclose{}$, the points $(x, s)$ on the parabola $s = x^2$ or on the side of it where $s$ is larger. $(1, 2)$ is in it, since $1^2 \le 2$; $(2, 1)$ is not, since $2^2 > 1$.
 
 > **NOTE:**
 >
@@ -733,17 +688,17 @@ Last modified: 2026-12-10 17:16:36 (PST)
 >
 > ## R
 >
-> [![Plot of the parabola s equals x squared for x from -2 to 2. The region on and above the parabola is shaded light blue. A vermilion filled circle at (1, 2) lies in the shaded region, and a vermilion cross at (2, 1) lies below the parabola, outside it.](optimization-convex-sets_files/figure-html/epigraph-r-3.png)](optimization-convex-sets_files/figure-html/epigraph-r-3.png "Figure 7: The epigraph of f(x) = x^2 (Example 10): the shaded points on or above the parabola. (1, 2) is in it, and (2, 1) is not.")
+> [![Plot of the parabola s equals x squared for x from -2 to 2. The region on and above the parabola is shaded light blue. A vermilion filled circle at (1, 2) lies in the shaded region, and a vermilion cross at (2, 1) lies below the parabola, outside it.](optimization-convex-sets_files/figure-html/epigraph-r-3.png)](optimization-convex-sets_files/figure-html/epigraph-r-3.png "Figure 7: The epigraph of f(x) = x^2 (Example 9): the shaded points on or above the parabola. (1, 2) is in it, and (2, 1) is not.")
 >
 > ## Python
 >
-> [![Plot of the parabola s equals x squared for x from -2 to 2. The region on and above the parabola is shaded light blue. A vermilion filled circle at (1, 2) lies in the shaded region, and a vermilion cross at (2, 1) lies below the parabola, outside it.](optimization-convex-sets_files/figure-html/epigraph-python-1.png)](optimization-convex-sets_files/figure-html/epigraph-python-1.png "Figure 7: The epigraph of f(x) = x^2 (Example 10): the shaded points on or above the parabola. (1, 2) is in it, and (2, 1) is not.")
+> [![Plot of the parabola s equals x squared for x from -2 to 2. The region on and above the parabola is shaded light blue. A vermilion filled circle at (1, 2) lies in the shaded region, and a vermilion cross at (2, 1) lies below the parabola, outside it.](optimization-convex-sets_files/figure-html/epigraph-python-1.png)](optimization-convex-sets_files/figure-html/epigraph-python-1.png "Figure 7: The epigraph of f(x) = x^2 (Example 9): the shaded points on or above the parabola. (1, 2) is in it, and (2, 1) is not.")
 >
-> Figure 7: The [epigraph](#def-epigraph) of $f(x) = x^2$ ([Example 10](#exm-def-epigraph)): the shaded [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) on or above the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola). $(1, 2)$ is in it, and $(2, 1)$ is not.
+> Figure 7: The [epigraph](#def-epigraph) of $f(x) = x^2$ ([Example 9](#exm-def-epigraph)): the shaded [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) on or above the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola). $(1, 2)$ is in it, and $(2, 1)$ is not.
 
 > **NOTE:**
 >
-> **Theorem 4 (Convexity through the epigraph)** $f : \mathbb{R}^p \to \mathbb{R}$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) if and only if its epigraph ([Definition 9](#def-epigraph)) is convex ([Definition 1](#def-convex-set)).
+> **Theorem 4 (Convexity through the epigraph)** $f : \mathbb{R}^p \to \mathbb{R}$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) if and only if its epigraph ([Definition 6](#def-epigraph)) is convex ([Definition 1](#def-convex-set)).
 
 > **NOTE:**
 >
@@ -751,7 +706,7 @@ Last modified: 2026-12-10 17:16:36 (PST)
 >
 > $$t\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})) + (1 - t)\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})) = \mathopen{}\left(t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}},\ t f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + (1 - t) f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\right)\mathclose{},$$
 >
-> and by [Definition 9](#def-epigraph) that membership means $f(t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \le t f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + (1 - t) f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$.
+> and by [Definition 6](#def-epigraph) that membership means $f(t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \le t f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + (1 - t) f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$.
 >
 > **Only if.** Let $(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, s)$ and $(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, u)$ be in $\operatorname{epi} f$, so $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \le s$ and $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) \le u$, and let $t \in [0, 1]$. Then
 >
@@ -768,7 +723,7 @@ Last modified: 2026-12-10 17:16:36 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Two epigraphs)**  
+> **Example 10 (Two epigraphs)**  
 >
 > - The epigraph of $f(x) = \mathopen{}\left|x\right|\mathclose{}$ is $\mathopen{}\left\{(x, s) : \mathopen{}\left|x\right|\mathclose{} \le s\right\}\mathclose{}$, a wedge. It is the intersection of the half-planes $\mathopen{}\left\{(x, s) : s - x \ge 0\right\}\mathclose{}$ and $\mathopen{}\left\{(x, s) : s + x \ge 0\right\}\mathclose{}$. Each half-plane is convex: if $s_1 - x_1 \ge 0$ and $s_2 - x_2 \ge 0$, then $(t s_1 + (1 - t) s_2) - (t x_1 + (1 - t) x_2) = t (s_1 - x_1) + (1 - t)(s_2 - x_2) \ge 0$, and the same with $+$ for the other. So the wedge is convex ([Theorem 1](#thm-convex-intersection)), and $\mathopen{}\left|x\right|\mathclose{}$ is convex by [Theorem 4](#thm-epigraph).
 > - The epigraph of $g(x) = -x^2$ is not convex: $(-1, -1)$ and $(1, -1)$ are in it, since $g(\pm 1) = -1$, but their midpoint $(0, -1)$ is not, since $g(0) = 0 > -1$. So $-x^2$ is not convex.
@@ -778,12 +733,9 @@ Last modified: 2026-12-10 17:16:36 (PST)
 - [Definition 1 (Convex set)](#def-convex-set)
 - [Definition 2 (Half-space)](#def-half-space-inequality)
 - [Definition 3 (Convex hull, convex envelope)](#def-convex-hull)
-- [Definition 4 (Strictly convex function)](#def-strictly-convex)
-- [Definition 5 (Concave function)](#def-concave)
-- [Definition 6 (Strictly concave function)](#def-strictly-concave)
-- [Definition 7 (Convex function on a set)](#def-convex-on)
-- [Definition 8 (Function convex at a point)](#def-convex-at)
-- [Definition 9 (Epigraph)](#def-epigraph)
+- [Definition 4 (Convex function on a set)](#def-convex-on)
+- [Definition 5 (Function convex at a point)](#def-convex-at)
+- [Definition 6 (Epigraph)](#def-epigraph)
 
 Back to top
 
@@ -802,9 +754,5 @@ Wikipedia contributors, “Convex set — Wikipedia, the free encyclopedia.” 2
 Wikipedia contributors, “Convex hull — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Convex_hull>
 
 \[4\]
-
-Wikipedia contributors, “Convex function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Convex_function>
-
-\[5\]
 
 Wikipedia contributors, “Epigraph (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Epigraph_(mathematics)>

@@ -674,6 +674,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum"
   },
   {
+   "id": "mds/algebra-convexity#def-concave",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-concave",
+   "kind": "def",
+   "title": "concave",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave"
+  },
+  {
    "id": "mds/algebra-convexity#def-convex-function",
    "site": "mds",
    "page": "algebra-convexity",
@@ -682,6 +692,26 @@
    "title": "convex function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function"
+  },
+  {
+   "id": "mds/algebra-convexity#def-strictly-concave",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-strictly-concave",
+   "kind": "def",
+   "title": "strictly concave",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-concave"
+  },
+  {
+   "id": "mds/algebra-convexity#def-strictly-convex",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-strictly-convex",
+   "kind": "def",
+   "title": "strictly convex",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex"
   },
   {
    "id": "mds/algebra-exponentials#def-contour-line",
@@ -974,16 +1004,6 @@
    "position": 9
   },
   {
-   "id": "vcods/optimization-convex-sets#def-concave",
-   "site": "vcods",
-   "page": "optimization-convex-sets",
-   "div": "def-concave",
-   "kind": "def",
-   "title": "Concave function",
-   "external": false,
-   "position": 5
-  },
-  {
    "id": "vcods/optimization-convex-sets#def-convex-at",
    "site": "vcods",
    "page": "optimization-convex-sets",
@@ -991,7 +1011,7 @@
    "kind": "def",
    "title": "Function convex at a point",
    "external": false,
-   "position": 9
+   "position": 6
   },
   {
    "id": "vcods/optimization-convex-sets#def-convex-hull",
@@ -1011,7 +1031,7 @@
    "kind": "def",
    "title": "Convex function on a set",
    "external": false,
-   "position": 8
+   "position": 5
   },
   {
    "id": "vcods/optimization-convex-sets#def-convex-set",
@@ -1031,7 +1051,7 @@
    "kind": "def",
    "title": "Epigraph",
    "external": false,
-   "position": 11
+   "position": 8
   },
   {
    "id": "vcods/optimization-convex-sets#def-half-space-inequality",
@@ -1042,26 +1062,6 @@
    "title": "Half-space",
    "external": false,
    "position": 1
-  },
-  {
-   "id": "vcods/optimization-convex-sets#def-strictly-concave",
-   "site": "vcods",
-   "page": "optimization-convex-sets",
-   "div": "def-strictly-concave",
-   "kind": "def",
-   "title": "Strictly concave function",
-   "external": false,
-   "position": 6
-  },
-  {
-   "id": "vcods/optimization-convex-sets#def-strictly-convex",
-   "site": "vcods",
-   "page": "optimization-convex-sets",
-   "div": "def-strictly-convex",
-   "kind": "def",
-   "title": "Strictly convex function",
-   "external": false,
-   "position": 4
   },
   {
    "id": "vcods/optimization-convex-sets#thm-convex-intersection",
@@ -1081,7 +1081,7 @@
    "kind": "thm",
    "title": "The maximum of convex functions is convex",
    "external": false,
-   "position": 10
+   "position": 7
   },
   {
    "id": "vcods/optimization-convex-sets#thm-epigraph",
@@ -1091,7 +1091,7 @@
    "kind": "thm",
    "title": "Convexity through the epigraph",
    "external": false,
-   "position": 12
+   "position": 9
   },
   {
    "id": "vcods/optimization-convex-sets#thm-open-ball-convex",
@@ -1101,7 +1101,7 @@
    "kind": "thm",
    "title": "An open ball is convex",
    "external": false,
-   "position": 7
+   "position": 4
   },
   {
    "id": "vcods/optimization-convexity#cor-convex-iff-hessian",
@@ -2448,10 +2448,6 @@
    "lads/linear-algebra-subspaces#def-linearly-independent"
   ],
   [
-   "vcods/optimization-convex-sets#def-concave",
-   "mds/algebra-convexity#def-convex-function"
-  ],
-  [
    "vcods/optimization-convex-sets#def-convex-at",
    "vcods/optimization-convex-sets#def-convex-on"
   ],
@@ -2494,10 +2490,6 @@
   [
    "vcods/optimization-convex-sets#def-half-space-inequality",
    "mcs/number-systems#def-real-numbers"
-  ],
-  [
-   "vcods/optimization-convex-sets#def-strictly-concave",
-   "vcods/optimization-convex-sets#def-strictly-convex"
   ],
   [
    "vcods/optimization-convex-sets#thm-convex-intersection",
@@ -2625,7 +2617,19 @@
   ],
   [
    "vcods/optimization-convexity#thm-concave-hessian",
+   "mds/algebra-convexity#def-concave"
+  ],
+  [
+   "vcods/optimization-convexity#thm-concave-hessian",
    "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convexity#thm-concave-hessian",
+   "mds/algebra-convexity#def-strictly-concave"
+  ],
+  [
+   "vcods/optimization-convexity#thm-concave-hessian",
+   "mds/algebra-convexity#def-strictly-convex"
   ],
   [
    "vcods/optimization-convexity#thm-concave-hessian",
@@ -2689,6 +2693,10 @@
   ],
   [
    "vcods/optimization-convexity#thm-convex-first-order",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-first-order",
    "mcs/functions#def-inner-function"
   ],
   [
@@ -2702,6 +2710,10 @@
   [
    "vcods/optimization-convexity#thm-convex-first-order",
    "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-first-order",
+   "mds/algebra-convexity#def-strictly-convex"
   ],
   [
    "vcods/optimization-convexity#thm-convex-first-order",
@@ -2730,6 +2742,10 @@
   [
    "vcods/optimization-convexity#thm-convex-hessian",
    "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-hessian",
+   "mds/algebra-convexity#def-strictly-convex"
   ],
   [
    "vcods/optimization-convexity#thm-convex-hessian",
@@ -3206,6 +3222,10 @@
   [
    "vcods/optimization-newton#thm-newton-quadratic",
    "lads/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-quadratic",
+   "mds/algebra-convexity#def-strictly-convex"
   ],
   [
    "vcods/optimization-newton#thm-newton-quadratic",

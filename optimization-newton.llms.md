@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 17:16:36 (PST)
+Last modified: 2026-12-10 20:50:43 (PST)
 
 > **NOTE:**
 >
@@ -523,13 +523,13 @@ Last modified: 2026-12-10 17:16:36 (PST)
 > nc_err_ax = [x - 2 for x in nc_x_ax]
 > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
 > ax.semilogy(range(4), nc_err_ax, "o-", color="#0072B2")
-> #> [<matplotlib.lines.Line2D object at 0x7cf7c1cf5e50>]
+> #> [<matplotlib.lines.Line2D object at 0x7d5ef22d1e50>]
 > ax.set_xlabel("iteration t")
 > #> Text(0.5, 0, 'iteration t')
 > ax.set_ylabel("error of the iterate")
 > #> Text(0, 0.5, 'error of the iterate')
 > ax.set_xticks(range(4))
-> #> [<matplotlib.axis.XTick object at 0x7cf7c1cd3890>, <matplotlib.axis.XTick object at 0x7cf7c1cf5f90>, <matplotlib.axis.XTick object at 0x7cf7c1cf6710>, <matplotlib.axis.XTick object at 0x7cf7c1cf6e90>]
+> #> [<matplotlib.axis.XTick object at 0x7d5ef22af890>, <matplotlib.axis.XTick object at 0x7d5ef22d1f90>, <matplotlib.axis.XTick object at 0x7d5ef22d2710>, <matplotlib.axis.XTick object at 0x7d5ef22d2e90>]
 > plt.show();
 > ```
 >
@@ -601,15 +601,15 @@ Last modified: 2026-12-10 17:16:36 (PST)
 > > nx_f_max_py = (-2)**3 / 3 - 4 * (-2)
 > > fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
 > > ax.plot(nx_x_py, nx_f_py, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7cf7c1d07250>]
+> > #> [<matplotlib.lines.Line2D object at 0x7d5ef23bf250>]
 > > ax.plot(nx_x_py, nx_q_py, "--", color="#D55E00")
-> > #> [<matplotlib.lines.Line2D object at 0x7cf7c1d07110>]
+> > #> [<matplotlib.lines.Line2D object at 0x7d5ef23bf110>]
 > > ax.plot([-2.5], [nx_f0_py], "o", color="#D55E00")
-> > #> [<matplotlib.lines.Line2D object at 0x7cf7c1d05f90>]
+> > #> [<matplotlib.lines.Line2D object at 0x7d5ef23bdf90>]
 > > ax.plot([-2.05], [nx_q_step_py], "^", color="#D55E00")
-> > #> [<matplotlib.lines.Line2D object at 0x7cf7c1d07890>]
+> > #> [<matplotlib.lines.Line2D object at 0x7d5ef23bf890>]
 > > ax.plot([-2], [nx_f_max_py], "s", color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7cf7c1d07610>]
+> > #> [<matplotlib.lines.Line2D object at 0x7d5ef23bf610>]
 > > ax.set_ylim(-2, 6.5)
 > > #> (-2.0, 6.5)
 > > ax.set_xlabel("x")
@@ -659,7 +659,7 @@ Last modified: 2026-12-10 17:16:36 (PST)
 > && \text{(cancel)}
 > \end{aligned}$$
 >
-> The gradient at $\mathbf{S}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}$ is $\mathbf{S} \mathbf{S}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{p \times 1}$, and $f$ is strictly convex ([Theorem 2 in Convexity Tests in Several Variables](optimization-convexity.llms.md#thm-convex-hessian), part 2), so $\mathbf{S}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}$ is a global minimizer ([Corollary 2 in Convexity Tests in Several Variables](optimization-convexity.llms.md#cor-convex-stationary)). It is the only one: a strictly convex function has at most one global minimizer, since the midpoint of two distinct global minimizers, which have equal values, would have a strictly smaller value ([Definition 4 in Convex Sets and Functions](optimization-convex-sets.llms.md#def-strictly-convex) with $t = \tfrac{1}{2}$).
+> The gradient at $\mathbf{S}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}$ is $\mathbf{S} \mathbf{S}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{p \times 1}$, and $f$ is strictly convex ([Theorem 2 in Convexity Tests in Several Variables](optimization-convexity.llms.md#thm-convex-hessian), part 2), so $\mathbf{S}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}$ is a global minimizer ([Corollary 2 in Convexity Tests in Several Variables](optimization-convexity.llms.md#cor-convex-stationary)). It is the only one: a strictly convex function has at most one global minimizer, since the midpoint of two distinct global minimizers, which have equal values, would have a strictly smaller value, by the [definition of a strictly convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) with $t = \tfrac{1}{2}$.
 
 > **NOTE:**
 >
@@ -723,7 +723,7 @@ Last modified: 2026-12-10 17:16:36 (PST)
 > > nq_z_py = (nq_xx_py**2 + 3 * nq_yy_py**2) / 2
 > > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
 > > ax.contour(nq_xx_py, nq_yy_py, nq_z_py, levels=10, colors="#0072B2")
-> > #> <matplotlib.contour.QuadContourSet object at 0x7cf7c1d95d30>
+> > #> <matplotlib.contour.QuadContourSet object at 0x7d5ef23ddd30>
 > > ax.annotate("", xy=(0.764, -1.236), xytext=(3, 1),
 > >             arrowprops={"arrowstyle": "->", "color": "grey"})
 > > #> Text(3, 1, '')
@@ -731,7 +731,7 @@ Last modified: 2026-12-10 17:16:36 (PST)
 > >             arrowprops={"arrowstyle": "->", "color": "#D55E00"})
 > > #> Text(3, 1, '')
 > > ax.plot([3], [1], "ko")
-> > #> [<matplotlib.lines.Line2D object at 0x7cf7bf8c6710>]
+> > #> [<matplotlib.lines.Line2D object at 0x7d5eefea2710>]
 > > ax.set_aspect("equal")
 > > ax.set_xlabel("x1")
 > > #> Text(0.5, 0, 'x1')
@@ -826,11 +826,11 @@ Last modified: 2026-12-10 17:16:36 (PST)
 > > fig = plt.figure(figsize=(6, 4.5))
 > > ax = fig.add_subplot(projection="3d")
 > > ax.plot_surface(nq_x1_3d, nq_x2_3d, nq_z_3d, color="#0072B2", alpha=0.6)
-> > #> <mpl_toolkits.mplot3d.art3d.Poly3DCollection object at 0x7cf7c1d974d0>
+> > #> <mpl_toolkits.mplot3d.art3d.Poly3DCollection object at 0x7d5ef23df4d0>
 > > ax.scatter([3], [1], [6], color="#D55E00", label="start")
-> > #> <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7cf7c1d97620>
+> > #> <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7d5ef23df620>
 > > ax.scatter([0], [0], [0], color="black", label="minimizer")
-> > #> <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7cf7bf6bec10>
+> > #> <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7d5eefc9ac10>
 > > ax.set_xlabel("x1")
 > > #> Text(0.5, 0, 'x1')
 > > ax.set_ylabel("x2")
@@ -838,7 +838,7 @@ Last modified: 2026-12-10 17:16:36 (PST)
 > > ax.set_zlabel("f(x)")
 > > #> Text(0.5, 0, 'f(x)')
 > > ax.legend(loc="upper right")
-> > #> <matplotlib.legend.Legend object at 0x7cf7c1d97770>
+> > #> <matplotlib.legend.Legend object at 0x7d5ef23df770>
 > > plt.show();
 > > ```
 > >
