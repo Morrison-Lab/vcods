@@ -50,6 +50,6 @@ and $f$ is strictly convex (@thm-convex-hessian, part 2),
 so $\matr{S}^{-1} \vecf{c}$ is a global minimizer (@cor-convex-stationary).
 It is the only one: a strictly convex function has at most one global minimizer,
 since the midpoint of two distinct global minimizers, which have equal values,
-would have a strictly smaller value (@def-strictly-convex with $t = \tfrac{1}{2}$).
+would have a strictly smaller value, by the [definition of a strictly convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex) with $t = \tfrac{1}{2}$.
 
 :::

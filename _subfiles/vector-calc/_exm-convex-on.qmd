@@ -8,7 +8,7 @@ Let $f(x) = \minf{x^2, 1}$.
   For $x, y \in [-1, 1]$ and $t \in [0, 1]$, the point $t x + (1 - t) y$ is also in $[-1, 1]$,
   where $f$ agrees with $x^2$,
   so the defining [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) of $f$ is the defining inequality of $x^2$,
-  which holds by @exm-strictly-convex.
+  which holds by [the example of a strictly convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#exm-strictly-convex).
 - $f$ is not [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) on all of $\reals$:
   with $x = 0$, $y = 2$ and $t = \tfrac{1}{2}$,
 

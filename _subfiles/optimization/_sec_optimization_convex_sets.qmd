@@ -42,14 +42,6 @@
 
 {{< slidebreak >}}
 
-{{< include /vcods/_subfiles/vector-calc/_def-strictly-convex.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_rem-concave-direction.qmd >}}
-
-{{< slidebreak >}}
-
 {{< include /vcods/_subfiles/vector-calc/_thm-open-ball-convex.qmd >}}
 
 {{< slidebreak >}}
