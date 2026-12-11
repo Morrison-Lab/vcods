@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="site_libs/cookie-consent/cookie-consent.js"></script>
+<link href="site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/tabby.min.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
+<meta name="generator" content="quarto-1.11.9">
+<title>Vector Calculus and Optimization for Data Science – Step Length and Momentum</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+<link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+<style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+      margin-bottom: 0em;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+<link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-9f3199129f1ac5956c3166fe157a3c4b.css">
+<script type="text/javascript" charset="UTF-8">
+  document.addEventListener('DOMContentLoaded', function () {
+  cookieconsent.run({
+    "notice_banner_type":"simple",
+    "consent_type":"express",
+    "palette":"light",
+    "language":"en",
+    "page_load_consent_levels":["strictly-necessary"],
+    "notice_banner_reject_button_hide":false,
+    "preferences_center_close_button_hide":false,
+    "website_name":""
+    ,
+  "language":"en"
+    });
+  });
+  </script><link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+<link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+<style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+<!--
+    Colour-theme dropdown for the qwt revealjs format: Light, Off-white,
+    Parchment, Dark. Pulled into every slide deck via the `include-in-header`
+    entry in the `revealjs:` block of `_quarto-website.yml`. Pairs with
+    `styles-reveal.scss`, which defines the palette CSS variables; the select
+    reads those vars so it stays legible in every palette. Light is the
+    default variable set, Off-white and Parchment are a data-palette attribute
+    on <html>, and Dark is the body.qwt-dark class. The choice is saved under
+    "lds-theme" (falling back to "mln-theme"), the key the website's theme
+    dropdown (theme-picker.html) uses, so it carries across the site and the
+    decks. First-time visitors get Dark if their system prefers it, and
+    Off-white otherwise.
+  --><style>
+    #qwt-theme-select {
+      position: fixed;
+      bottom: 8px;
+      left: 8px;
+      /* Matches reveal.js's `.slide-number` and the `#revealjs-html-link` chip
+         from `revealjs-html-links.lua`; the three elements occupy different
+         corners so they don't overlap. Keep them aligned if you bump this. */
+      z-index: 31;
+      padding: 2px 4px;
+      border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));
+      border-radius: 4px;
+      background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));
+      color: var(--qwt-fg, #000);
+      cursor: pointer;
+      font: 12px sans-serif;
+      opacity: 0.7;
+    }
+    #qwt-theme-select:hover,
+    #qwt-theme-select:focus-visible {
+      opacity: 1;
+      border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));
+    }
+    #qwt-theme-select:focus-visible {
+      outline: 2px solid var(--qwt-link, #2a76dd);
+      outline-offset: 2px;
+    }
+    @media print { #qwt-theme-select { display: none; } }
+  </style>
+<script>
+  (function () {
+    "use strict";
+    var KEY = "lds-theme";
+    var LEGACY_KEY = "mln-theme";
+    var DARK_CLASS = "qwt-dark";
+    var OPTIONS = [["light", "Light"], ["offwhite", "Off-white"], ["parchment", "Parchment"], ["dark", "Dark"]];
+    var root = document.documentElement;
+
+    function valid(choice) {
+      return OPTIONS.some(function (o) { return o[0] === choice; });
+    }
+
+    function stored() {
+      try { return localStorage.getItem(KEY) || localStorage.getItem(LEGACY_KEY); } catch (e) { return null; }
+    }
+
+    function initialTheme() {
+      var saved = stored();
+      if (valid(saved)) return saved;
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        return "dark";
+      }
+      return "offwhite";
+    }
+
+    function applyTheme(choice) {
+      if (choice === "offwhite" || choice === "parchment") {
+        root.setAttribute("data-palette", choice);
+      } else {
+        root.removeAttribute("data-palette");
+      }
+      // The body can be missing when this runs from <head>; init() re-applies it.
+      if (document.body) document.body.classList.toggle(DARK_CLASS, choice === "dark");
+    }
+
+    var start = initialTheme();
+    applyTheme(start); // set the palette before first paint
+
+    function init() {
+      if (document.getElementById("qwt-theme-select")) return;
+      applyTheme(start);
+      var sel = document.createElement("select");
+      sel.id = "qwt-theme-select";
+      sel.setAttribute("aria-label", "Colour theme");
+      OPTIONS.forEach(function (o) {
+        var opt = document.createElement("option");
+        opt.value = o[0];
+        opt.textContent = o[1];
+        sel.appendChild(opt);
+      });
+      sel.value = start;
+      sel.addEventListener("change", function () {
+        applyTheme(sel.value);
+        try { localStorage.setItem(KEY, sel.value); } catch (e) { /* private mode */ }
+      });
+      document.body.appendChild(sel);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  })();
+  </script><link href="site_libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet">
+<script src="site_libs/pagedtable-1.1/js/pagedtable.js"></script>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center"><h1 class="title">Step Length and Momentum</h1>
+
+<div class="quarto-title-authors">
+</div>
+
+  <p class="date">Last modified: 2026-12-10 16:01:23 (PST)</p>
+</section><section class="slide level2"></section><section id="sec-gd-step-length" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Choosing the step length</h2>
+</section><section class="slide level2"><div id="def-armijo-condition" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 1 (Armijo condition)</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> have first partial derivatives, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. A step length <span class="math inline">\(s &gt; 0\)</span> satisfies the <strong>Armijo condition</strong> <span class="citation" data-cites="wikipedia_backtracking_line_search"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> with constant <span class="math inline">\(c \in (0, 1)\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> if</p>
+<p><span id="eqn-ebf03236" class="equation-anchor-auto"><span class="math display">\[
+f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}) \le f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - c\, s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2.
+\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-armijo-condition" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (The Armijo condition on a parabola)</strong></span> Let <span class="math inline">\(f(x) = x^2\)</span> and <span class="math inline">\(x = 2\)</span>, so <span class="math inline">\(g = f'(2) = 4\)</span> and <span class="math inline">\(\mathopen{}\left\lVert g\right\rVert\mathclose{}^2 = 16\)</span>. With <span class="math inline">\(c = 1/4\)</span>, the condition on a step length <span class="math inline">\(s &gt; 0\)</span> is</p>
+<p><span id="eqn-d926d008" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+(2 - 4s)^2 &amp;\le 4 - 4s
+&amp;&amp; \text{(} f(2 - 4s) \le f(2) - c\, s\, \mathopen{}\left\lVert g\right\rVert\mathclose{}^2 \text{)}
+\\
+4 - 16 s + 16 s^2 &amp;\le 4 - 4s
+&amp;&amp; \text{(expand the square)}
+\\
+16 s^2 &amp;\le 12 s
+&amp;&amp; \text{(add } 16 s - 4 \text{ to both sides)}
+\\
+s &amp;\le 3/4.
+&amp;&amp; \text{(divide by } 16 s &gt; 0 \text{)}
+\end{aligned}
+\]</span></span></p>
+<p>So <span class="math inline">\(s = 1/2\)</span> satisfies the condition: <span class="math inline">\(f(0) = 0 \le 4 - 2 = 2\)</span>. And <span class="math inline">\(s = 1\)</span> does not: <span class="math inline">\(f(-2) = 4 &gt; 4 - 4 = 0\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="def-backtracking-line-search" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Backtracking line search)</strong></span> Let <span class="math inline">\(s_0 &gt; 0\)</span> be an initial step length, <span class="math inline">\(\beta \in (0, 1)\)</span> a shrink factor, and <span class="math inline">\(c \in (0, 1)\)</span>. <strong>Backtracking line search</strong> <span class="citation" data-cites="wikipedia_backtracking_line_search"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> is the <a href="./optimization-gradient-descent.html#def-line-search">line search</a> that chooses <span class="math inline">\(s^{(t)}\)</span> to be the largest of <span class="math inline">\(s_0, \beta s_0, \beta^2 s_0, \ldots\)</span> that satisfies the <a href="#/def-armijo-condition">Armijo condition</a> with constant <span class="math inline">\(c\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-backtracking-line-search" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Backtracking on a parabola)</strong></span> For <span class="math inline">\(f(x) = x^2\)</span> at <span class="math inline">\(x = 2\)</span> with <span class="math inline">\(c = 1/4\)</span>, the Armijo condition holds exactly when <span class="math inline">\(s \le 3/4\)</span> (<a href="#/exm-armijo-condition" class="quarto-xref">Example&nbsp;1</a>). With <span class="math inline">\(s_0 = 1\)</span> and <span class="math inline">\(\beta = 1/2\)</span>, the trial step lengths are <span class="math inline">\(1, 1/2, 1/4, \ldots\)</span>. The first, <span class="math inline">\(s = 1\)</span>, exceeds <span class="math inline">\(3/4\)</span> and is rejected. The second, <span class="math inline">\(s = 1/2\)</span>, is at most <span class="math inline">\(3/4\)</span> and is accepted. So backtracking chooses <span class="math inline">\(s^{(0)} = 1/2\)</span>, after two evaluations of <span class="math inline">\(f\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-gd-quadratic-error" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (A bound on the error of gradient descent on a quadratic)</strong></span> Let <span class="math inline">\(\mathbf{S}\)</span> be a <span class="math inline">\(p \times p\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite">positive definite matrix</a> with <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> <span class="math inline">\(\lambda_1, \ldots, \lambda_p\)</span>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \in \mathbb{R}^p\)</span>, and let <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, whose unique <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer">minimizer</a> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* = \mathbf{S}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\)</span> (<a href="./optimization-newton.html#thm-newton-quadratic">Theorem&nbsp;3 in Newton’s Method</a>). <a href="./optimization-gradient-descent.html#def-gradient-descent">Gradient descent</a> with a fixed <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> <span class="math inline">\(s&gt; 0\)</span> from any <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\)</span> has <a href="./optimization-newton.html#def-iterate-error">errors</a> satisfying, for <span class="math inline">\(t = 1, 2, \ldots\)</span>,</p>
+<p><span id="eqn-42d1d3d5" class="equation-anchor-auto"><span class="math display">\[
+\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{} \le \rho(s)^t\,\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{},
+\qquad
+\rho(s) \stackrel{\text{def}}{=}\max_{1 \le i \le p} \mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{}.
+\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(t)} \stackrel{\text{def}}{=}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> be the <a href="./optimization-newton.html#def-iterate-error">error</a> at step <span class="math inline">\(t\)</span>. The <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> of <span class="math inline">\(f\)</span> is <span class="math inline">\(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{S}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\)</span> (as in the proof of <a href="./optimization-newton.html#thm-newton-quadratic">Theorem&nbsp;3 in Newton’s Method</a>), and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathbf{S}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span>, so</p>
+<p><span id="eqn-7e1f8c51" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(t+1)}
+&amp;= {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\,(\mathbf{S}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}) - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*
+&amp;&amp; \text{(definition of gradient descent)}
+\\
+&amp;= {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\,\mathbf{S}({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*) - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*
+&amp;&amp; \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathbf{S}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* \text{)}
+\\
+&amp;= (\mathbf{I}_p - s\,\mathbf{S})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(t)}.
+&amp;&amp; \text{(collect the terms in } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(t)} \text{)}
+\end{aligned}
+\]</span></span></p>
+<p>By <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction">induction</a> on <span class="math inline">\(t\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(t)} = (\mathbf{I}_p - s\,\mathbf{S})^t\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(0)}\)</span>. By the <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#thm-spectral">spectral theorem</a>, write <span class="math inline">\(\mathbf{S} = \mathbf{Q}\mathbf{\Lambda}{\mathbf{Q}}^{\top}\)</span>. Then <span class="math inline">\(\mathbf{I}_p - s\,\mathbf{S} = \mathbf{Q}(\mathbf{I}_p - s\,\mathbf{\Lambda}){\mathbf{Q}}^{\top}\)</span> because <span class="math inline">\(\mathbf{Q}{\mathbf{Q}}^{\top} = \mathbf{I}_p\)</span>, and the <span class="math inline">\(t\)</span>th <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-power">power</a> cancels each inner <span class="math inline">\({\mathbf{Q}}^{\top}\mathbf{Q} = \mathbf{I}_p\)</span>, so</p>
+<p><span id="eqn-b02dc935" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(t)}\right\rVert\mathclose{}
+&amp;= \mathopen{}\left\lVert\mathbf{Q}(\mathbf{I}_p - s\,\mathbf{\Lambda})^t{\mathbf{Q}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(0)}\right\rVert\mathclose{}
+&amp;&amp; \text{(the factorization above)}
+\\
+&amp;= \mathopen{}\left\lVert(\mathbf{I}_p - s\,\mathbf{\Lambda})^t{\mathbf{Q}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(0)}\right\rVert\mathclose{}
+&amp;&amp; \text{(orthogonal matrices preserve length)}
+\\
+&amp;\le \rho(s)^t\,\mathopen{}\left\lVert{\mathbf{Q}}^{\top}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(0)}\right\rVert\mathclose{}
+&amp;&amp; \text{(each coordinate is multiplied by } (1 - s\lambda_i)^t \text{)}
+\\
+&amp;= \rho(s)^t\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}^{(0)}\right\rVert\mathclose{}.
+&amp;&amp; \text{(orthogonal matrices preserve length)}
+\end{aligned}
+\]</span></span></p>
+<p>The length-preserving steps apply <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-orthogonal-norm">orthogonal matrices preserve length</a>. The <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequality</a> holds because <span class="math inline">\(\mathbf{I}_p - s\,\mathbf{\Lambda}\)</span> is diagonal, so its <span class="math inline">\(t\)</span>th power multiplies coordinate <span class="math inline">\(i\)</span> by <span class="math inline">\((1 - s\,\lambda_i)^t\)</span>, whose <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute value</a> is at most <span class="math inline">\(\rho(s)^t\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-gd-quadratic-error" class="theorem example">
+<p><span class="theorem-title"><strong>Example 3 (The error multiplier for a step length of one quarter)</strong></span> Let <span class="math inline">\(\mathbf{S} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> with <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> <span class="math inline">\(3\)</span> and <span class="math inline">\(1\)</span>, and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}\)</span>, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}\)</span>. With <span class="math inline">\(s= 0.25\)</span>, the factors <span class="math inline">\(1 - s\,\lambda_i\)</span> are <span class="math inline">\(0.25\)</span> and <span class="math inline">\(0.75\)</span>, so <span class="math inline">\(\rho(s) = 0.75\)</span> and</p>
+<p><span id="eqn-33dc316b" class="equation-anchor-auto"><span class="math display">\[
+\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right\rVert\mathclose{} \le 0.75^t\,\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\right\rVert\mathclose{}.
+\]</span></span></p>
+<p>Along the <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector">eigenvector</a> for <span class="math inline">\(\lambda= 3\)</span> the <a href="./optimization-newton.html#def-iterate-error">error</a> shrinks fast, and along the eigenvector for <span class="math inline">\(\lambda= 1\)</span> it shrinks slowly; the <a href="https://morrison-lab.github.io/mcs/sets.html#def-bound">bound</a> follows the slower one.</p>
+</div>
+</section><section class="slide level2"><div id="thm-best-constant-step" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (The best constant step length)</strong></span> In the setting of <a href="#/thm-gd-quadratic-error" class="quarto-xref">Theorem&nbsp;1</a>, let <span class="math inline">\(\lambda_{\min}\)</span> and <span class="math inline">\(\lambda_{\max}\)</span> be the smallest and largest <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> of <span class="math inline">\(\mathbf{S}\)</span>. The factor <span class="math inline">\(\rho(s) = \max_i \mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{}\)</span> of <a href="#/thm-gd-quadratic-error" class="quarto-xref">Theorem&nbsp;1</a> is smallest over <span class="math inline">\(s&gt; 0\)</span> at</p>
+<p><span id="eqn-aff796a0" class="equation-anchor-auto"><span class="math display">\[
+s^* = \frac{2}{\lambda_{\min} + \lambda_{\max}},
+\]</span></span></p>
+<p>where</p>
+<p><span id="eqn-7b140894" class="equation-anchor-auto"><span class="math display">\[
+\rho(s^*) = \frac{\kappa- 1}{\kappa+ 1},
+\qquad
+\kappa= \kappa(\mathbf{S}),
+\]</span></span></p>
+<p>which is <span class="math inline">\(\mathbf{S}\)</span>’s <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number">condition number</a>.</p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For <span class="math inline">\(s&gt; 0\)</span>, each <span class="math inline">\(1 - s\,\lambda_i\)</span> lies between <span class="math inline">\(u_{\min} \stackrel{\text{def}}{=}1 - s\,\lambda_{\max}\)</span> and <span class="math inline">\(u_{\max} \stackrel{\text{def}}{=}1 - s\,\lambda_{\min}\)</span>, so <span class="math inline">\(\mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{} \le {\max\mathopen{}\left(u_{\max}, -u_{\min}\right)\mathclose{}}\)</span>. Both <span class="math inline">\(\lambda_{\min}\)</span> and <span class="math inline">\(\lambda_{\max}\)</span> occur among the <span class="math inline">\(\lambda_i\)</span>, and <span class="math inline">\(\mathopen{}\left|u_{\max}\right|\mathclose{} \ge u_{\max}\)</span> and <span class="math inline">\(\mathopen{}\left|u_{\min}\right|\mathclose{} \ge -u_{\min}\)</span>, so the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum">maximum</a> is attained:</p>
+<p><span id="eqn-cc40870f" class="equation-anchor-auto"><span class="math display">\[
+\rho(s) = {\max\mathopen{}\left(1 - s\,\lambda_{\min},\ s\,\lambda_{\max} - 1\right)\mathclose{}}.
+\]</span></span></p>
+<p>The first <a href="https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-expression">expression</a> is strictly decreasing in <span class="math inline">\(s\)</span>, and the second is strictly increasing, and they coincide when</p>
+<p><span id="eqn-bd6a6681" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+1 - s\,\lambda_{\min} &amp;= s\,\lambda_{\max} - 1
+&amp;&amp; \text{(set the two expressions equal)}
+\\
+2 &amp;= s\,(\lambda_{\min} + \lambda_{\max})
+&amp;&amp; \text{(collect the terms in } s\text{)}
+\\
+s&amp;= \frac{2}{\lambda_{\min} + \lambda_{\max}} = s^*.
+&amp;&amp; \text{(divide)}
+\end{aligned}
+\]</span></span></p>
+<p>For <span class="math inline">\(s&lt; s^*\)</span>, <span class="math inline">\(\rho(s)\)</span> is at least the decreasing expression, which exceeds its <a href="https://morrison-lab.github.io/mcs/functions.html#def-value">value</a> at <span class="math inline">\(s^*\)</span>. For <span class="math inline">\(s&gt; s^*\)</span>, <span class="math inline">\(\rho(s)\)</span> is at least the increasing expression, which exceeds its value at <span class="math inline">\(s^*\)</span>. So <span class="math inline">\(s^*\)</span> is the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer">minimizer</a>, and</p>
+<p><span id="eqn-0a03a3bb" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+\rho(s^*)
+&amp;= 1 - \frac{2\,\lambda_{\min}}{\lambda_{\min} + \lambda_{\max}}
+&amp;&amp; \text{(first expression at } s^* \text{)}
+\\
+&amp;= \frac{\lambda_{\max} - \lambda_{\min}}{\lambda_{\max} + \lambda_{\min}}
+&amp;&amp; \text{(common denominator)}
+\\
+&amp;= \frac{\kappa- 1}{\kappa+ 1}.
+&amp;&amp; \text{(divide the numerator and denominator by } \lambda_{\min} \text{)}
+\end{aligned}
+\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-best-constant-step" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (The best step length for eigenvalues 3 and 1)</strong></span> For <span class="math inline">\(\mathbf{S} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> with <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> <span class="math inline">\(3\)</span> and <span class="math inline">\(1\)</span>, <a href="#/thm-best-constant-step" class="quarto-xref">Theorem&nbsp;2</a> gives <span class="math inline">\(s^* = 2 / (3 + 1) = 0.5\)</span>, the <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number">condition number</a> <span class="math inline">\(\kappa= 3\)</span>, and <span class="math inline">\(\rho(s^*) = (3 - 1) / (3 + 1) = 0.5\)</span>. A grid search over <span class="math inline">\(s= 0.01, 0.02, \ldots, 1\)</span> finds the smallest <span class="math inline">\(\rho(s)\)</span> at <span class="math inline">\(s= 0.5\)</span>, the same <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a>. Each step then multiplies the <a href="./optimization-newton.html#def-iterate-error">error</a> by at most <span class="math inline">\(0.5\)</span>.</p>
+</div>
+</section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>bcs_grid_pf <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">401</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a>bcs_first_pf <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="dv">3</span> <span class="sc">*</span> bcs_grid_pf)</span>
+<span id="cb1-3"><a aria-label="3"></a>bcs_second_pf <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="dv">1</span> <span class="sc">-</span> bcs_grid_pf)</span>
+<span id="cb1-4"><a aria-label="4"></a>bcs_rho_pf <span class="ot">&lt;-</span> <span class="fu">pmax</span>(bcs_first_pf, bcs_second_pf)</span>
+<span id="cb1-5"><a aria-label="5"></a>bcs_curve_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">s =</span> bcs_grid_pf, <span class="at">rho =</span> bcs_rho_pf)</span>
+<span id="cb1-6"><a aria-label="6"></a>bcs_aes_pf <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(s, rho)</span>
+<span id="cb1-7"><a aria-label="7"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(bcs_curve_pf, bcs_aes_pf) <span class="sc">+</span></span>
+<span id="cb1-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb1-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
+<span id="cb1-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
+<span id="cb1-11"><a aria-label="11"></a>    <span class="at">xintercept =</span> <span class="fl">0.5</span>, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb1-12"><a aria-label="12"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Step length"</span>, <span class="at">y =</span> <span class="st">"Error factor"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-3"><a aria-label="3"></a></span>
+<span id="cb2-4"><a aria-label="4"></a>bcs_grid_pf <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">401</span>)</span>
+<span id="cb2-5"><a aria-label="5"></a>bcs_rho_pf <span class="op">=</span> np.maximum(np.<span class="bu">abs</span>(<span class="dv">1</span> <span class="op">-</span> <span class="dv">3</span> <span class="op">*</span> bcs_grid_pf), np.<span class="bu">abs</span>(<span class="dv">1</span> <span class="op">-</span> bcs_grid_pf))</span>
+<span id="cb2-6"><a aria-label="6"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb2-7"><a aria-label="7"></a>ax.plot(bcs_grid_pf, bcs_rho_pf, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb2-8"><a aria-label="8"></a>ax.axhline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">"black"</span>, linestyle<span class="op">=</span><span class="st">":"</span>)</span>
+<span id="cb2-9"><a aria-label="9"></a>ax.axvline(<span class="fl">0.5</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb2-10"><a aria-label="10"></a>ax.set_xlabel(<span class="st">"Step length"</span>)</span>
+<span id="cb2-11"><a aria-label="11"></a>ax.set_ylabel(<span class="st">"Error factor"</span>)</span>
+<span id="cb2-12"><a aria-label="12"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-best-constant-step" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-best-constant-step-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The factor <span class="math inline">\(\rho(s)\)</span> of <a href="#/exm-best-constant-step" class="quarto-xref">Example&nbsp;4</a> against the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> <span class="math inline">\(s\)</span> (solid). The best step length (dashed) is where the curve is lowest, and the <a href="https://morrison-lab.github.io/mcs/sets.html#def-bound">bound</a> on the <a href="./optimization-newton.html#def-iterate-error">error</a> shrinks only where the curve is below <span class="math inline">\(1\)</span> (dotted).
+</figcaption><div aria-describedby="fig-best-constant-step-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">R</a></li>
+<li><a href="#tabset-1-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-step-length_files/figure-html/best-constant-step-plot-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The factor \rho(s) of Example&nbsp;4 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted)."><img data-src="optimization-step-length_files/figure-html/best-constant-step-plot-r-1.png" alt="Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-step-length_files/figure-html/best-constant-step-plot-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: The factor \rho(s) of Example&nbsp;4 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted)."><img data-src="optimization-step-length_files/figure-html/best-constant-step-plot-python-1.png" alt="Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5." width="480"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</section><section class="slide level2"><div id="exr-step-length-range" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1 (Which step lengths shrink the error bound)</strong></span> In the setting of <a href="#/thm-gd-quadratic-error" class="quarto-xref">Theorem&nbsp;1</a>, find all <span class="math inline">\(s&gt; 0\)</span> with <span class="math inline">\(\rho(s) &lt; 1\)</span>, and write the answer as a condition on <span class="math inline">\(s\)</span> that involves <span class="math inline">\(\lambda_{\max}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-step-length-range" class="proof solution">
+<p><span class="proof-title"><em>Solution 1</em>. </span><span class="math inline">\(\rho(s) &lt; 1\)</span> says that <span class="math inline">\(\mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{} &lt; 1\)</span> for every <span class="math inline">\(i\)</span>, which is <span class="math inline">\(-1 &lt; 1 - s\,\lambda_i &lt; 1\)</span>. The right <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequality</a> holds for every <span class="math inline">\(s&gt; 0\)</span> because <span class="math inline">\(\lambda_i &gt; 0\)</span>. The left inequality is <span class="math inline">\(s\,\lambda_i &lt; 2\)</span>, that is, <span class="math inline">\(s&lt; 2 / \lambda_i\)</span>. These <span class="math inline">\(p\)</span> <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequalities</a>, one for each <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalue</a>, all hold exactly when the inequality for the largest eigenvalue holds, since it is the most restrictive:</p>
+<p><span id="eqn-7c571976" class="equation-anchor-auto"><span class="math display">\[
+0 &lt; s&lt; \frac{2}{\lambda_{\max}}.
+\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exr-best-step-length" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (The best step length for eigenvalues 1 and 9)</strong></span> In <a href="./optimization-gradient-descent.html#def-gradient-descent">gradient descent</a>, a fixed <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> that is too short <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence">converges</a> slowly, and one that is too long <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-divergent-sequence">diverges</a>. <a href="#/thm-best-constant-step" class="quarto-xref">Theorem&nbsp;2</a> gives the best one from the <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> of <span class="math inline">\(\mathbf{S}\)</span>.</p>
+<p>Let <span class="math inline">\(\mathbf{S} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 9 \end{bmatrix}\)</span>. Using <a href="#/thm-best-constant-step" class="quarto-xref">Theorem&nbsp;2</a>, find <span class="math inline">\(s^*\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-best-step-length" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span><span class="math inline">\(\mathbf{S}\)</span> is diagonal, so its <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> are its <a href="https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-main-diagonal">diagonal entries</a> <span class="math inline">\(1\)</span> and <span class="math inline">\(9\)</span>. Then</p>
+<p><span id="eqn-4c904ee3" class="equation-anchor-auto"><span class="math display">\[
+s^* = \frac{2}{1 + 9} = 0.2.
+\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exr-best-step-factor" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (The best error factor for eigenvalues 1 and 9)</strong></span> In the setting of <a href="#/exr-best-step-length" class="quarto-xref">Exercise&nbsp;2</a>, find <span class="math inline">\(\rho(s^*)\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-best-step-factor" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span>The <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number">condition number</a> is <span class="math inline">\(\kappa(\mathbf{S}) = 9 / 1 = 9\)</span>, so by <a href="#/thm-best-constant-step" class="quarto-xref">Theorem&nbsp;2</a></p>
+<p><span id="eqn-b25f1ee3" class="equation-anchor-auto"><span class="math display">\[
+\rho(s^*) = \frac{9 - 1}{9 + 1} = 0.8.
+\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exr-best-step-count" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 4 (Steps to cut the error bound by a factor of ten)</strong></span> In the setting of <a href="#/exr-best-step-length" class="quarto-xref">Exercise&nbsp;2</a> and <a href="#/exr-best-step-factor" class="quarto-xref">Exercise&nbsp;3</a>, find the smallest <span class="math inline">\(t = 1, 2, \ldots\)</span> with <span class="math inline">\(\rho(s^*)^t \le 0.1\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="sol-best-step-count" class="proof solution">
+<p><span class="proof-title"><em>Solution 4</em>. </span>From <a href="#/sol-best-step-factor" class="quarto-xref">Solution&nbsp;3</a>, <span class="math inline">\(\rho(s^*) = 0.8\)</span>. Taking logarithms, <span class="math inline">\(\rho(s^*)^t \le 0.1\)</span> becomes <span class="math inline">\(t \ln \rho(s^*) \le \ln 0.1\)</span>. Here <span class="math inline">\(\ln \rho(s^*) &lt; 0\)</span>, so dividing by it flips the <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequality</a>: <span class="math inline">\(t \ge \ln 0.1 / \ln \rho(s^*) \approx 10.32\)</span>. The smallest such <span class="math inline">\(t\)</span> is <span class="math inline">\(11\)</span>.</p>
+</div>
+</section><section id="sec-gd-momentum-adaptive" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Adding momentum and adaptive steps</h2>
+</section><section class="slide level2"><div id="def-momentum-coefficient" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Momentum coefficient)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(1)}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(2)}, \ldots\)</span> be vectors in <span class="math inline">\(\mathbb{R}^p\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)}\)</span> be a running <strong>velocity</strong> built from them. The <strong>momentum coefficient</strong> <span class="math inline">\(\beta \in [0, 1)\)</span> is the factor that multiplies the previous velocity in</p>
+<p><span id="eqn-1c4a5c73" class="equation-anchor-auto"><span class="math display">\[
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)} \stackrel{\text{def}}{=}\beta\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t-1)} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t)},
+\]</span></span></p>
+<p>for <span class="math inline">\(t = 1, 2, \ldots\)</span>, with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(0)} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-momentum-coefficient" class="theorem example">
+<p><span class="theorem-title"><strong>Example 5 (How far back the velocity remembers)</strong></span> Unrolling the recursion, the vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t-k)}\)</span> enters <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)}\)</span> with factor <span class="math inline">\(\beta^k\)</span>, for <span class="math inline">\(k &lt; t\)</span>. These factors add up to at most <span class="math inline">\(\sum_{k=0}^{\infty} \beta^k = 1 / (1 - \beta)\)</span>. As a rule of thumb, the <a href="#/def-momentum-coefficient">velocity</a> is therefore dominated by the last <span class="math inline">\(1 / (1 - \beta)\)</span> vectors.</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">R</a></li>
+<li><a href="#tabset-2-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>beta_mc <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="fl">0.9</span>, <span class="fl">0.99</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a>k_mc <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb3-3"><a aria-label="3"></a>weight_mc <span class="ot">&lt;-</span> beta_mc<span class="sc">^</span>k_mc</span>
+<span id="cb3-4"><a aria-label="4"></a>memory_mc <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> beta_mc)</span>
+<span id="cb3-5"><a aria-label="5"></a>weight_rounded_mc <span class="ot">&lt;-</span> <span class="fu">signif</span>(weight_mc, <span class="dv">2</span>)</span>
+<span id="cb3-6"><a aria-label="6"></a><span class="co"># nolint start: undesirable_function_linter.</span></span>
+<span id="cb3-7"><a aria-label="7"></a><span class="fu">rbind</span>(<span class="at">beta =</span> beta_mc, <span class="at">weight =</span> weight_rounded_mc, <span class="at">memory =</span> memory_mc)</span>
+<span id="cb3-8"><a aria-label="8"></a><span class="co">#&gt;        [,1]    [,2]  [,3]   [,4]</span></span>
+<span id="cb3-9"><a aria-label="9"></a><span class="co">#&gt; beta      0 0.50000  0.90   0.99</span></span>
+<span id="cb3-10"><a aria-label="10"></a><span class="co">#&gt; weight    0 0.00098  0.35   0.90</span></span>
+<span id="cb3-11"><a aria-label="11"></a><span class="co">#&gt; memory    1 2.00000 10.00 100.00</span></span>
+<span id="cb3-12"><a aria-label="12"></a><span class="co"># nolint end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a>beta_mc <span class="op">=</span> [<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="fl">0.9</span>, <span class="fl">0.99</span>]</span>
+<span id="cb4-2"><a aria-label="2"></a>k_mc <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb4-3"><a aria-label="3"></a><span class="cf">for</span> b_mc <span class="kw">in</span> beta_mc:</span>
+<span id="cb4-4"><a aria-label="4"></a>    <span class="bu">print</span>(b_mc, <span class="bu">float</span>(<span class="ss">f"</span><span class="sc">{</span>b_mc<span class="op">**</span>k_mc<span class="sc">:.2g}</span><span class="ss">"</span>), <span class="bu">round</span>(<span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> b_mc)))<span class="op">;</span></span>
+<span id="cb4-5"><a aria-label="5"></a><span class="co">#&gt; 0 0.0 1</span></span>
+<span id="cb4-6"><a aria-label="6"></a><span class="co">#&gt; 0.5 0.00098 2</span></span>
+<span id="cb4-7"><a aria-label="7"></a><span class="co">#&gt; 0.9 0.35 10</span></span>
+<span id="cb4-8"><a aria-label="8"></a><span class="co">#&gt; 0.99 0.9 100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p>At <span class="math inline">\(\beta = 0\)</span> the <a href="#/def-momentum-coefficient">velocity</a> is the current vector alone, and at <span class="math inline">\(\beta = 0.99\)</span> it combines about 100 vectors.</p>
+<!-- no-figure: the example tabulates weights -->
+</div>
+</section><section class="slide level2"><div id="def-momentum" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Momentum (heavy-ball method))</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> have first <a href="./vector-calculus-gradients.html#def-partial-derivative">partial derivatives</a>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}\)</span> be a starting point, let <span class="math inline">\(s&gt; 0\)</span> be a <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a>, and let <span class="math inline">\(\beta \in [0, 1)\)</span> be a <a href="#/def-momentum-coefficient">momentum coefficient</a>. <strong>Momentum</strong> (the <strong>heavy-ball method</strong>) updates, for <span class="math inline">\(t = 1, 2, \ldots\)</span>, by</p>
+<p><span id="eqn-6c763780" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)} &amp;\stackrel{\text{def}}{=}\beta\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t-1)} + \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)}) \\
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)} &amp;\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)} - s\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)},
+\end{aligned}
+\]</span></span></p>
+<p>with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(0)} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-momentum" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Momentum on a one-dimensional quadratic)</strong></span> Let <span class="math inline">\(f(x) = \tfrac{1}{2} x^2\)</span>, so <span class="math inline">\(\frac{\partial}{\partial x} f(x) = x\)</span>. Start at <span class="math inline">\(x^{(0)} = 1\)</span> with <span class="math inline">\(s= 0.1\)</span>, and take <span class="math inline">\(20\)</span> updates with <span class="math inline">\(\beta = 0\)</span>, which is plain <a href="./optimization-gradient-descent.html#def-gradient-descent">gradient descent</a>, and with <span class="math inline">\(\beta = 0.9\)</span>:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-3" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-3-1">R</a></li>
+<li><a href="#tabset-3-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-3-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>x0_mo <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb5-2"><a aria-label="2"></a>s_mo <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb5-3"><a aria-label="3"></a>beta_mo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">plain =</span> <span class="dv">0</span>, <span class="at">momentum =</span> <span class="fl">0.9</span>)</span>
+<span id="cb5-4"><a aria-label="4"></a>n_mo <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb5-5"><a aria-label="5"></a>x_mo <span class="ot">&lt;-</span> <span class="fu">rep</span>(x0_mo, <span class="dv">2</span>)</span>
+<span id="cb5-6"><a aria-label="6"></a>v_mo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb5-7"><a aria-label="7"></a>path_mo <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA_real_</span>, <span class="at">nrow =</span> n_mo, <span class="at">ncol =</span> <span class="dv">2</span>)</span>
+<span id="cb5-8"><a aria-label="8"></a><span class="cf">for</span> (k_mo <span class="cf">in</span> <span class="fu">seq_len</span>(n_mo)) {</span>
+<span id="cb5-9"><a aria-label="9"></a>  v_mo <span class="ot">&lt;-</span> beta_mo <span class="sc">*</span> v_mo <span class="sc">+</span> x_mo</span>
+<span id="cb5-10"><a aria-label="10"></a>  x_mo <span class="ot">&lt;-</span> x_mo <span class="sc">-</span> s_mo <span class="sc">*</span> v_mo</span>
+<span id="cb5-11"><a aria-label="11"></a>  path_mo[k_mo, ] <span class="ot">&lt;-</span> x_mo</span>
+<span id="cb5-12"><a aria-label="12"></a>}</span>
+<span id="cb5-13"><a aria-label="13"></a>last_mo <span class="ot">&lt;-</span> path_mo[n_mo, ]</span>
+<span id="cb5-14"><a aria-label="14"></a>lowest_mo <span class="ot">&lt;-</span> <span class="fu">apply</span>(path_mo, <span class="dv">2</span>, min)</span>
+<span id="cb5-15"><a aria-label="15"></a><span class="co"># nolint start: undesirable_function_linter.</span></span>
+<span id="cb5-16"><a aria-label="16"></a>summary_mo <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">last =</span> last_mo, <span class="at">lowest =</span> lowest_mo)</span>
+<span id="cb5-17"><a aria-label="17"></a><span class="co"># nolint end</span></span>
+<span id="cb5-18"><a aria-label="18"></a><span class="fu">round</span>(summary_mo, <span class="dv">4</span>)</span>
+<span id="cb5-19"><a aria-label="19"></a><span class="co">#&gt;          [,1]    [,2]</span></span>
+<span id="cb5-20"><a aria-label="20"></a><span class="co">#&gt; last   0.1216  0.3447</span></span>
+<span id="cb5-21"><a aria-label="21"></a><span class="co">#&gt; lowest 0.1216 -0.6037</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div id="tabset-3-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a>s_mo, n_mo <span class="op">=</span> <span class="fl">0.1</span>, <span class="dv">20</span></span>
+<span id="cb6-2"><a aria-label="2"></a><span class="cf">for</span> beta_mo <span class="kw">in</span> (<span class="fl">0.0</span>, <span class="fl">0.9</span>):</span>
+<span id="cb6-3"><a aria-label="3"></a>    x_mo, v_mo, path_mo <span class="op">=</span> <span class="fl">1.0</span>, <span class="fl">0.0</span>, []</span>
+<span id="cb6-4"><a aria-label="4"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n_mo):</span>
+<span id="cb6-5"><a aria-label="5"></a>        v_mo <span class="op">=</span> beta_mo <span class="op">*</span> v_mo <span class="op">+</span> x_mo</span>
+<span id="cb6-6"><a aria-label="6"></a>        x_mo <span class="op">=</span> x_mo <span class="op">-</span> s_mo <span class="op">*</span> v_mo</span>
+<span id="cb6-7"><a aria-label="7"></a>        path_mo.append(x_mo)</span>
+<span id="cb6-8"><a aria-label="8"></a>    <span class="bu">print</span>(beta_mo, <span class="bu">round</span>(path_mo[<span class="op">-</span><span class="dv">1</span>], <span class="dv">4</span>), <span class="bu">round</span>(<span class="bu">min</span>(path_mo), <span class="dv">4</span>))<span class="op">;</span></span>
+<span id="cb6-9"><a aria-label="9"></a><span class="co">#&gt; 0.0 0.1216 0.1216</span></span>
+<span id="cb6-10"><a aria-label="10"></a><span class="co">#&gt; 0.9 0.3447 -0.6037</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p>After <span class="math inline">\(20\)</span> updates, plain descent has reached 0.122 and <a href="#/def-momentum">momentum</a> 0.345. Momentum overshoots the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer">minimizer</a> <span class="math inline">\(0\)</span>, down to -0.604 at update 9, and then swings back. In this run, with a small <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a>, the swing leaves momentum behind plain descent after <span class="math inline">\(20\)</span> updates.</p>
+<!-- no-figure: a one-dimensional run summarized in two numbers per method -->
+</div>
+</section><section class="slide level2"><div id="def-adaptive-method" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (Adaptive method)</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> have first <a href="./vector-calculus-gradients.html#def-partial-derivative">partial derivatives</a>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}\)</span> be a starting point, let <span class="math inline">\(s&gt; 0\)</span> be a <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a>, let <span class="math inline">\(\rho \in [0, 1)\)</span> be a decay factor, and let <span class="math inline">\(\epsilon &gt; 0\)</span>. Write <span class="math inline">\(g_j^{(t)}\)</span> for coordinate <span class="math inline">\(j\)</span> of <span class="math inline">\(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)})\)</span>. An <strong>adaptive method</strong> is defined, for <span class="math inline">\(t = 1, 2, \ldots\)</span> and each coordinate <span class="math inline">\(j = 1, \ldots, p\)</span>,</p>
+<p><span id="eqn-b5846d2c" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+u_j^{(t)} &amp;\stackrel{\text{def}}{=}\rho\,u_j^{(t-1)} + (1 - \rho)\,\mathopen{}\left(g_j^{(t)}\right)\mathclose{}^2 \\
+x_j^{(t)} &amp;\stackrel{\text{def}}{=}x_j^{(t-1)} - s\,\frac{g_j^{(t)}}{\sqrt{u_j^{(t)}} + \epsilon},
+\end{aligned}
+\]</span></span></p>
+<p>with <span class="math inline">\(u_j^{(0)} \stackrel{\text{def}}{=}0\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-adaptive-method" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (Two coordinates on very different scales)</strong></span> Suppose the two coordinates of the gradient start at <span class="math inline">\(g_1^{(1)} = 100\)</span> and <span class="math inline">\(g_2^{(1)} = 0.01\)</span>, <!-- check-term-links: allow --> and both shrink by a factor of <span class="math inline">\(0.5\)</span> at each update. Take <span class="math inline">\(\rho = 0.9\)</span>, and look at the first <span class="math inline">\(5\)</span> updates. Dividing by the root of the running average gives the factor <span class="math inline">\(g_j^{(t)} / \sqrt{u_j^{(t)}}\)</span> that multiplies <span class="math inline">\(s\)</span> in the update of each coordinate: <!-- check-term-links: allow --></p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-4" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-4-1">R</a></li>
+<li><a href="#tabset-4-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-4-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>s_am <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="fl">0.01</span>)</span>
+<span id="cb7-2"><a aria-label="2"></a>rho_am <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
+<span id="cb7-3"><a aria-label="3"></a>q_am <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
+<span id="cb7-4"><a aria-label="4"></a>n_am <span class="ot">&lt;-</span> <span class="dv">5</span></span>
+<span id="cb7-5"><a aria-label="5"></a>k_am <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(n_am) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb7-6"><a aria-label="6"></a>g_am <span class="ot">&lt;-</span> <span class="fu">outer</span>(q_am<span class="sc">^</span>k_am, s_am)</span>
+<span id="cb7-7"><a aria-label="7"></a>u_am <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>, n_am, <span class="dv">2</span>)</span>
+<span id="cb7-8"><a aria-label="8"></a>u_prev_am <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb7-9"><a aria-label="9"></a><span class="cf">for</span> (t_am <span class="cf">in</span> <span class="fu">seq_len</span>(n_am)) {</span>
+<span id="cb7-10"><a aria-label="10"></a>  u_prev_am <span class="ot">&lt;-</span> rho_am <span class="sc">*</span> u_prev_am <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> rho_am) <span class="sc">*</span> g_am[t_am, ]<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb7-11"><a aria-label="11"></a>  u_am[t_am, ] <span class="ot">&lt;-</span> u_prev_am</span>
+<span id="cb7-12"><a aria-label="12"></a>}</span>
+<span id="cb7-13"><a aria-label="13"></a>factor_am <span class="ot">&lt;-</span> g_am <span class="sc">/</span> <span class="fu">sqrt</span>(u_am)</span>
+<span id="cb7-14"><a aria-label="14"></a><span class="fu">round</span>(factor_am, <span class="dv">3</span>)</span>
+<span id="cb7-15"><a aria-label="15"></a><span class="co">#&gt;       [,1]  [,2]</span></span>
+<span id="cb7-16"><a aria-label="16"></a><span class="co">#&gt; [1,] 3.162 3.162</span></span>
+<span id="cb7-17"><a aria-label="17"></a><span class="co">#&gt; [2,] 1.474 1.474</span></span>
+<span id="cb7-18"><a aria-label="18"></a><span class="co">#&gt; [3,] 0.755 0.755</span></span>
+<span id="cb7-19"><a aria-label="19"></a><span class="co">#&gt; [4,] 0.395 0.395</span></span>
+<span id="cb7-20"><a aria-label="20"></a><span class="co">#&gt; [5,] 0.208 0.208</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div id="tabset-4-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb8-2"><a aria-label="2"></a></span>
+<span id="cb8-3"><a aria-label="3"></a>s_am, rho_am, q_am, n_am <span class="op">=</span> [<span class="dv">100</span>, <span class="fl">0.01</span>], <span class="fl">0.9</span>, <span class="fl">0.5</span>, <span class="dv">5</span></span>
+<span id="cb8-4"><a aria-label="4"></a>g_am <span class="op">=</span> np.outer(q_am <span class="op">**</span> np.arange(n_am), s_am)</span>
+<span id="cb8-5"><a aria-label="5"></a>u_am <span class="op">=</span> np.zeros(<span class="dv">2</span>)</span>
+<span id="cb8-6"><a aria-label="6"></a>factor_am <span class="op">=</span> []</span>
+<span id="cb8-7"><a aria-label="7"></a><span class="cf">for</span> t_am <span class="kw">in</span> <span class="bu">range</span>(n_am):</span>
+<span id="cb8-8"><a aria-label="8"></a>    u_am <span class="op">=</span> rho_am <span class="op">*</span> u_am <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> rho_am) <span class="op">*</span> g_am[t_am] <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb8-9"><a aria-label="9"></a>    factor_am.append(g_am[t_am] <span class="op">/</span> np.sqrt(u_am))</span>
+<span id="cb8-10"><a aria-label="10"></a><span class="bu">print</span>(np.<span class="bu">round</span>(factor_am, <span class="dv">3</span>))<span class="op">;</span></span>
+<span id="cb8-11"><a aria-label="11"></a><span class="co">#&gt; [[3.162 3.162]</span></span>
+<span id="cb8-12"><a aria-label="12"></a><span class="co">#&gt;  [1.474 1.474]</span></span>
+<span id="cb8-13"><a aria-label="13"></a><span class="co">#&gt;  [0.755 0.755]</span></span>
+<span id="cb8-14"><a aria-label="14"></a><span class="co">#&gt;  [0.395 0.395]</span></span>
+<span id="cb8-15"><a aria-label="15"></a><span class="co">#&gt;  [0.208 0.208]]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p>Plain <a href="./optimization-gradient-descent.html#def-gradient-descent">gradient descent</a> would move the first coordinate <span class="math inline">\(10^{4}\)</span> times as far as the second. The factors are the same for both coordinates, so the scale of a coordinate no longer matters. <!-- check-term-links: allow --> They also shrink from 3.16 to 0.21, because the running average still holds the earlier, larger values. <!-- check-term-links: allow --> Dividing by the current gradient alone would give a factor of <span class="math inline">\(1\)</span> at every update. <!-- check-term-links: allow --></p>
+<!-- no-figure: the example tabulates five updates -->
+</div>
+</section><section class="slide level2"><div id="rem-adaptive-method-history" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (Early adaptive methods). </span>RMSProp is an early example of an <a href="#/def-adaptive-method">adaptive method</a> <span class="citation" data-cites="wikipedia_stochastic_gradient_descent"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>. AdaGrad, an earlier method, replaces the exponentially weighted average by a plain sum of squared gradients, <!-- check-term-links: allow --> <span class="math inline">\(u_j^{(t)} = u_j^{(t-1)} + \mathopen{}\left(g_j^{(t)}\right)\mathclose{}^2\)</span>. <!-- check-term-links: allow --></p>
+</div>
+</section><section class="slide level2"><div id="def-adam" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (Adam)</strong></span> Let <span class="math inline">\(f\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}\)</span>, <span class="math inline">\(s\)</span> and <span class="math inline">\(\epsilon\)</span> be as in an <a href="#/def-adaptive-method">adaptive method</a>, and let <span class="math inline">\(\beta_1, \beta_2 \in [0, 1)\)</span>, where <span class="math inline">\(\beta_2\)</span> plays the role of the decay factor <span class="math inline">\(\rho\)</span>. Write <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t)}\)</span> for <span class="math inline">\(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)})\)</span>. The <strong>Adam</strong> method <span class="citation" data-cites="kingma2015adam"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> is defined, for <span class="math inline">\(t = 1, 2, \ldots\)</span>,</p>
+<p><span id="eqn-88dd5980" class="equation-anchor-auto"><span class="math display">\[
+\begin{aligned}
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}^{(t)} &amp;\stackrel{\text{def}}{=}\beta_1\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}^{(t-1)} + (1 - \beta_1)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t)} \\
+u_j^{(t)} &amp;\stackrel{\text{def}}{=}\beta_2\,u_j^{(t-1)} + (1 - \beta_2)\,\mathopen{}\left(g_j^{(t)}\right)\mathclose{}^2 \\
+\hat{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}}^{(t)} &amp;\stackrel{\text{def}}{=}\frac{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}^{(t)}}{1 - \beta_1^t} \\
+\hat{u}_j^{(t)} &amp;\stackrel{\text{def}}{=}\frac{u_j^{(t)}}{1 - \beta_2^t} \\
+x_j^{(t)} &amp;\stackrel{\text{def}}{=}x_j^{(t-1)} - s\,\frac{\hat{m}_j^{(t)}}{\sqrt{\hat{u}_j^{(t)}} + \epsilon},
+\end{aligned}
+\]</span></span></p>
+<p>for each coordinate <span class="math inline">\(j = 1, \ldots, p\)</span>, with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}^{(0)} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and <span class="math inline">\(u_j^{(0)} \stackrel{\text{def}}{=}0\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="exm-adam" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (The first Adam step ignores the size of the gradient)</strong></span> Let <span class="math inline">\(f(x) = \tfrac{1}{2} x^2\)</span>, so <span class="math inline">\(\frac{\partial}{\partial x} f(x) = x\)</span>, and take <span class="math inline">\(s= 0.1\)</span>, <span class="math inline">\(\beta_1 = 0.9\)</span>, <span class="math inline">\(\beta_2 = 0.999\)</span> and <span class="math inline">\(\epsilon = 10^{-8}\)</span>. At <span class="math inline">\(t = 1\)</span> the corrections for the zero start of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\)</span> and <span class="math inline">\(u_j\)</span> cancel the factors <span class="math inline">\(1 - \beta_1\)</span> and <span class="math inline">\(1 - \beta_2\)</span>, so <span class="math inline">\(\hat{m}^{(1)} = g^{(1)}\)</span> and <span class="math inline">\(\hat{u}^{(1)} = \mathopen{}\left(g^{(1)}\right)\mathclose{}^2\)</span>. The first step is then <span class="math inline">\(s\, g^{(1)} / (|g^{(1)}| + \epsilon)\)</span>, which is about <span class="math inline">\(s\)</span> in size. Start at <span class="math inline">\(x^{(0)} = 2\)</span> and at <span class="math inline">\(x^{(0)} = 2000\)</span>:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-5" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-5-1">R</a></li>
+<li><a href="#tabset-5-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-5-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>s_ad <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb9-2"><a aria-label="2"></a>beta1_ad <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
+<span id="cb9-3"><a aria-label="3"></a>beta2_ad <span class="ot">&lt;-</span> <span class="fl">0.999</span></span>
+<span id="cb9-4"><a aria-label="4"></a>eps_ad <span class="ot">&lt;-</span> <span class="fl">1e-8</span></span>
+<span id="cb9-5"><a aria-label="5"></a>x0_ad <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2000</span>)</span>
+<span id="cb9-6"><a aria-label="6"></a>g_ad <span class="ot">&lt;-</span> x0_ad</span>
+<span id="cb9-7"><a aria-label="7"></a>m_ad <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> beta1_ad) <span class="sc">*</span> g_ad</span>
+<span id="cb9-8"><a aria-label="8"></a>u_ad <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> beta2_ad) <span class="sc">*</span> g_ad<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb9-9"><a aria-label="9"></a>m_hat_ad <span class="ot">&lt;-</span> m_ad <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> beta1_ad)</span>
+<span id="cb9-10"><a aria-label="10"></a>u_hat_ad <span class="ot">&lt;-</span> u_ad <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> beta2_ad)</span>
+<span id="cb9-11"><a aria-label="11"></a>step_ad <span class="ot">&lt;-</span> s_ad <span class="sc">*</span> m_hat_ad <span class="sc">/</span> (<span class="fu">sqrt</span>(u_hat_ad) <span class="sc">+</span> eps_ad)</span>
+<span id="cb9-12"><a aria-label="12"></a><span class="fu">round</span>(step_ad, <span class="dv">4</span>)</span>
+<span id="cb9-13"><a aria-label="13"></a><span class="co">#&gt; [1] 0.1 0.1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div id="tabset-5-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb10-2"><a aria-label="2"></a></span>
+<span id="cb10-3"><a aria-label="3"></a>s_ad, beta1_ad, beta2_ad, eps_ad <span class="op">=</span> <span class="fl">0.1</span>, <span class="fl">0.9</span>, <span class="fl">0.999</span>, <span class="fl">1e-8</span></span>
+<span id="cb10-4"><a aria-label="4"></a>g_ad <span class="op">=</span> np.array([<span class="fl">2.0</span>, <span class="fl">2000.0</span>])</span>
+<span id="cb10-5"><a aria-label="5"></a>m_hat_ad <span class="op">=</span> (<span class="dv">1</span> <span class="op">-</span> beta1_ad) <span class="op">*</span> g_ad <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> beta1_ad)</span>
+<span id="cb10-6"><a aria-label="6"></a>u_hat_ad <span class="op">=</span> (<span class="dv">1</span> <span class="op">-</span> beta2_ad) <span class="op">*</span> g_ad <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> beta2_ad)</span>
+<span id="cb10-7"><a aria-label="7"></a><span class="bu">print</span>(np.<span class="bu">round</span>(s_ad <span class="op">*</span> m_hat_ad <span class="op">/</span> (np.sqrt(u_hat_ad) <span class="op">+</span> eps_ad), <span class="dv">4</span>))<span class="op">;</span></span>
+<span id="cb10-8"><a aria-label="8"></a><span class="co">#&gt; [0.1 0.1]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p>Both first steps have size 0.1, though the gradients differ by a factor of 1000. <!-- check-term-links: allow --> Plain <a href="./optimization-gradient-descent.html#def-gradient-descent">gradient descent</a> would move <span class="math inline">\(s\,g^{(1)}\)</span>, which is <span class="math inline">\(0.2\)</span> and <span class="math inline">\(200\)</span>.</p>
+<!-- no-figure: the example compares two first steps -->
+</div>
+</section><section id="sec-gd-schedules" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Scheduling the step length</h2>
+</section><section class="slide level2"><div id="def-piecewise-constant-schedule" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7 (Piecewise constant schedule)</strong></span> Let <span class="math inline">\({{s}^{(0)}} &gt; 0\)</span> be the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> before update <span class="math inline">\(1\)</span>, let <span class="math inline">\(\gamma\in (0, 1)\)</span> be a drop factor, and let <span class="math inline">\(t_1 &lt; t_2 &lt; \cdots\)</span> be update counts. The <strong>piecewise constant schedule</strong> is</p>
+<p><span id="eqn-65882b6e" class="equation-anchor-auto"><span class="math display">\[
+{{s}^{(t)}} \stackrel{\text{def}}{=}{{s}^{(0)}}\,\gamma^{k(t)},
+\qquad
+k(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{j : t_j \le t\right\}\mathclose{}}\right|\mathclose{}}.
+\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-piecewise-constant-schedule" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (A ten-fold drop twice)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span> and <span class="math inline">\(\gamma= 0.1\)</span>, with drops at <span class="math inline">\(t_1 = 30\)</span> and <span class="math inline">\(t_2 = 60\)</span>. The <a href="#/def-piecewise-constant-schedule">step length</a> just before and at each drop is:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-6" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-6-1">R</a></li>
+<li><a href="#tabset-6-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-6-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>s0_pc <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb11-2"><a aria-label="2"></a>decay_pc <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb11-3"><a aria-label="3"></a>drops_pc <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">60</span>)</span>
+<span id="cb11-4"><a aria-label="4"></a>t_pc <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">29</span>, <span class="dv">30</span>, <span class="dv">59</span>, <span class="dv">60</span>, <span class="dv">90</span>)</span>
+<span id="cb11-5"><a aria-label="5"></a>dropped_pc <span class="ot">&lt;-</span> <span class="fu">outer</span>(drops_pc, t_pc, <span class="st">"&lt;="</span>)</span>
+<span id="cb11-6"><a aria-label="6"></a>k_pc <span class="ot">&lt;-</span> <span class="fu">colSums</span>(dropped_pc)</span>
+<span id="cb11-7"><a aria-label="7"></a>step_pc <span class="ot">&lt;-</span> s0_pc <span class="sc">*</span> decay_pc<span class="sc">^</span>k_pc</span>
+<span id="cb11-8"><a aria-label="8"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> t_pc, <span class="at">step_length =</span> step_pc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["t"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["step_length"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"0","2":"0.100"},{"1":"29","2":"0.100"},{"1":"30","2":"0.010"},{"1":"59","2":"0.010"},{"1":"60","2":"0.001"},{"1":"90","2":"0.001"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-6-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a>s0_pc, decay_pc, drops_pc <span class="op">=</span> <span class="fl">0.1</span>, <span class="fl">0.1</span>, [<span class="dv">30</span>, <span class="dv">60</span>]</span>
+<span id="cb12-2"><a aria-label="2"></a><span class="cf">for</span> t_pc <span class="kw">in</span> [<span class="dv">0</span>, <span class="dv">29</span>, <span class="dv">30</span>, <span class="dv">59</span>, <span class="dv">60</span>, <span class="dv">90</span>]:</span>
+<span id="cb12-3"><a aria-label="3"></a>    k_pc <span class="op">=</span> <span class="bu">sum</span>(d_pc <span class="op">&lt;=</span> t_pc <span class="cf">for</span> d_pc <span class="kw">in</span> drops_pc)</span>
+<span id="cb12-4"><a aria-label="4"></a>    <span class="bu">print</span>(t_pc, <span class="bu">round</span>(s0_pc <span class="op">*</span> decay_pc <span class="op">**</span> k_pc, <span class="dv">6</span>))<span class="op">;</span></span>
+<span id="cb12-5"><a aria-label="5"></a><span class="co">#&gt; 0 0.1</span></span>
+<span id="cb12-6"><a aria-label="6"></a><span class="co">#&gt; 29 0.1</span></span>
+<span id="cb12-7"><a aria-label="7"></a><span class="co">#&gt; 30 0.01</span></span>
+<span id="cb12-8"><a aria-label="8"></a><span class="co">#&gt; 59 0.01</span></span>
+<span id="cb12-9"><a aria-label="9"></a><span class="co">#&gt; 60 0.001</span></span>
+<span id="cb12-10"><a aria-label="10"></a><span class="co">#&gt; 90 0.001</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p>The step length stays fixed between drops. <!-- check-term-links: allow --> It falls by the factor <span class="math inline">\(\gamma\)</span> exactly at <span class="math inline">\(t = 30\)</span> and <span class="math inline">\(t = 60\)</span>.</p>
+<!-- no-figure: the example tabulates six step lengths -->
+</div>
+</section><section class="slide level2"><div id="def-linear-decay" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8 (Linear decay)</strong></span> Let <span class="math inline">\(\tau\)</span> be a number of updates, <!-- check-term-links: allow --> and let <span class="math inline">\({{s}^{(0)}}, {{s}^{(\tau)}} &gt; 0\)</span> be the <a href="./optimization-gradient-descent.html#def-gradient-descent">step lengths</a> before update <span class="math inline">\(1\)</span> and after update <span class="math inline">\(\tau\)</span>. The <strong>linear decay</strong> schedule is</p>
+<p><span id="eqn-3d589a0b" class="equation-anchor-auto"><span class="math display">\[
+{{s}^{(t)}} \stackrel{\text{def}}{=}\mathopen{}\left(1 - \zeta\right)\mathclose{}\,{{s}^{(0)}} + \zeta\,{{s}^{(\tau)}},
+\qquad
+\zeta\stackrel{\text{def}}{=}{\min\mathopen{}\left(\frac{t}{\tau}, 1\right)\mathclose{}}.
+\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-linear-decay" class="theorem example">
+<p><span class="theorem-title"><strong>Example 10 (Linear decay between two step lengths)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span>, <span class="math inline">\({{s}^{(\tau)}} = 0.001\)</span> and <span class="math inline">\(\tau= 90\)</span>. The <a href="#/def-linear-decay">step length</a> at <span class="math inline">\(t = 0, 45, 90, 120\)</span> is:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-7" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-7-1">R</a></li>
+<li><a href="#tabset-7-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-7-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>s0_ld <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb13-2"><a aria-label="2"></a>s_end_ld <span class="ot">&lt;-</span> <span class="fl">0.001</span></span>
+<span id="cb13-3"><a aria-label="3"></a>tau_ld <span class="ot">&lt;-</span> <span class="dv">90</span></span>
+<span id="cb13-4"><a aria-label="4"></a>t_ld <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">45</span>, <span class="dv">90</span>, <span class="dv">120</span>)</span>
+<span id="cb13-5"><a aria-label="5"></a>frac_ld <span class="ot">&lt;-</span> <span class="fu">pmin</span>(t_ld <span class="sc">/</span> tau_ld, <span class="dv">1</span>)</span>
+<span id="cb13-6"><a aria-label="6"></a>step_ld <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> frac_ld) <span class="sc">*</span> s0_ld <span class="sc">+</span> frac_ld <span class="sc">*</span> s_end_ld</span>
+<span id="cb13-7"><a aria-label="7"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> t_ld, <span class="at">step_length =</span> step_ld)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["t"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["step_length"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"0","2":"0.1000"},{"1":"45","2":"0.0505"},{"1":"90","2":"0.0010"},{"1":"120","2":"0.0010"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-7-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-label="1"></a>s0_ld, sT_ld, tau_ld <span class="op">=</span> <span class="fl">0.1</span>, <span class="fl">0.001</span>, <span class="dv">90</span></span>
+<span id="cb14-2"><a aria-label="2"></a><span class="cf">for</span> t_ld <span class="kw">in</span> [<span class="dv">0</span>, <span class="dv">45</span>, <span class="dv">90</span>, <span class="dv">120</span>]:</span>
+<span id="cb14-3"><a aria-label="3"></a>    frac_ld <span class="op">=</span> <span class="bu">min</span>(t_ld <span class="op">/</span> tau_ld, <span class="dv">1</span>)</span>
+<span id="cb14-4"><a aria-label="4"></a>    <span class="bu">print</span>(t_ld, <span class="bu">round</span>((<span class="dv">1</span> <span class="op">-</span> frac_ld) <span class="op">*</span> s0_ld <span class="op">+</span> frac_ld <span class="op">*</span> sT_ld, <span class="dv">6</span>))<span class="op">;</span></span>
+<span id="cb14-5"><a aria-label="5"></a><span class="co">#&gt; 0 0.1</span></span>
+<span id="cb14-6"><a aria-label="6"></a><span class="co">#&gt; 45 0.0505</span></span>
+<span id="cb14-7"><a aria-label="7"></a><span class="co">#&gt; 90 0.001</span></span>
+<span id="cb14-8"><a aria-label="8"></a><span class="co">#&gt; 120 0.001</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p>The step length falls by the same amount at each update. <!-- check-term-links: allow --> It then stays at <span class="math inline">\(0.001\)</span> for <span class="math inline">\(t \ge \tau\)</span>.</p>
+<!-- no-figure: the example tabulates four step lengths -->
+</div>
+</section><section class="slide level2"><div id="def-exponential-decay" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 9 (Exponential decay)</strong></span> Let <span class="math inline">\({{s}^{(0)}} &gt; 0\)</span> be the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> before update <span class="math inline">\(1\)</span>, and let <span class="math inline">\(\gamma\in (0, 1)\)</span> be a decay factor. The <strong>exponential decay</strong> schedule is</p>
+<p><span id="eqn-84fdfb34" class="equation-anchor-auto"><span class="math display">\[
+{{s}^{(t)}} \stackrel{\text{def}}{=}{{s}^{(0)}}\,\gamma^t.
+\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-exponential-decay" class="theorem example">
+<p><span class="theorem-title"><strong>Example 11 (The same factor over two run lengths)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span> and <span class="math inline">\(\gamma= 0.99\)</span>. The <a href="#/def-exponential-decay">step length</a> at <span class="math inline">\(t = 1000\)</span> and at <span class="math inline">\(t = 100000\)</span> is:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-8" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-8-1">R</a></li>
+<li><a href="#tabset-8-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-8-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>s0_ed <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb15-2"><a aria-label="2"></a>decay_ed <span class="ot">&lt;-</span> <span class="fl">0.99</span></span>
+<span id="cb15-3"><a aria-label="3"></a>t_ed <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1000</span>, <span class="dv">100000</span>)</span>
+<span id="cb15-4"><a aria-label="4"></a>step_ed <span class="ot">&lt;-</span> s0_ed <span class="sc">*</span> decay_ed<span class="sc">^</span>t_ed</span>
+<span id="cb15-5"><a aria-label="5"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> t_ed, <span class="at">step_length =</span> step_ed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["t"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["step_length"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"1e+03","2":"4.317125e-06"},{"1":"1e+05","2":"0.000000e+00"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-8-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-label="1"></a>s0_ed, decay_ed <span class="op">=</span> <span class="fl">0.1</span>, <span class="fl">0.99</span></span>
+<span id="cb16-2"><a aria-label="2"></a><span class="cf">for</span> t_ed <span class="kw">in</span> [<span class="dv">1000</span>, <span class="dv">100000</span>]:</span>
+<span id="cb16-3"><a aria-label="3"></a>    <span class="bu">print</span>(t_ed, s0_ed <span class="op">*</span> decay_ed <span class="op">**</span> t_ed)<span class="op">;</span></span>
+<span id="cb16-4"><a aria-label="4"></a><span class="co">#&gt; 1000 4.317124741065786e-06</span></span>
+<span id="cb16-5"><a aria-label="5"></a><span class="co">#&gt; 100000 0.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p>At <span class="math inline">\(t = 1000\)</span> the step length is about <span class="math inline">\(4.3 \times 10^{-6}\)</span>. <!-- check-term-links: allow --> At <span class="math inline">\(t = 100000\)</span> it is <span class="math inline">\(0\)</span> in floating-point arithmetic. One factor gives two very different schedules.</p>
+<!-- no-figure: the example tabulates two step lengths -->
+</div>
+</section><section class="slide level2"><div id="def-cosine-decay" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 10 (Cosine decay)</strong></span> Let <span class="math inline">\(\tau\)</span> be a number of updates, <!-- check-term-links: allow --> and let <span class="math inline">\({{s}^{(0)}} &gt; 0\)</span> be the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> before update <span class="math inline">\(1\)</span>. The <strong>cosine decay</strong> schedule <span class="citation" data-cites="loshchilov2017sgdr"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> is</p>
+<p><span id="eqn-97ce6dc1" class="equation-anchor-auto"><span class="math display">\[
+{{s}^{(t)}} \stackrel{\text{def}}{=}\frac{{{s}^{(0)}}}{2}\mathopen{}\left(1 + \cos\frac{\pi t}{\tau}\right)\mathclose{},
+\qquad
+t = 0, 1, \ldots, \tau.
+\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-cosine-decay" class="theorem example">
+<p><span class="theorem-title"><strong>Example 12 (Cosine decay over a fixed run)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span> and <span class="math inline">\(\tau= 90\)</span>. The <a href="#/def-cosine-decay">step length</a> at <span class="math inline">\(t = 0, 15, 45, 75, 90\)</span> is:</p>
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-9" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-9-1">R</a></li>
+<li><a href="#tabset-9-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-9-1">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>s0_cd <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb17-2"><a aria-label="2"></a>tau_cd <span class="ot">&lt;-</span> <span class="dv">90</span></span>
+<span id="cb17-3"><a aria-label="3"></a>t_cd <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">15</span>, <span class="dv">45</span>, <span class="dv">75</span>, <span class="dv">90</span>)</span>
+<span id="cb17-4"><a aria-label="4"></a>angle_cd <span class="ot">&lt;-</span> pi <span class="sc">*</span> t_cd <span class="sc">/</span> tau_cd</span>
+<span id="cb17-5"><a aria-label="5"></a>step_cd <span class="ot">&lt;-</span> s0_cd <span class="sc">/</span> <span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">cos</span>(angle_cd))</span>
+<span id="cb17-6"><a aria-label="6"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> t_cd, <span class="at">step_length =</span> step_cd)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div data-pagedtable="false">
+  <script data-pagedtable-source="" type="application/json">
+{"columns":[{"label":["t"],"name":[1],"type":["dbl"],"align":["right"]},{"label":["step_length"],"name":[2],"type":["dbl"],"align":["right"]}],"data":[{"1":"0","2":"0.10000000"},{"1":"15","2":"0.09330127"},{"1":"45","2":"0.05000000"},{"1":"75","2":"0.00669873"},{"1":"90","2":"0.00000000"}],"options":{"columns":{"min":{},"max":[10]},"rows":{"min":[10],"max":[10]},"pages":{}}}
+  </script>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-9-2">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-label="1"></a><span class="im">import</span> math</span>
+<span id="cb18-2"><a aria-label="2"></a></span>
+<span id="cb18-3"><a aria-label="3"></a>s0_cd, tau_cd <span class="op">=</span> <span class="fl">0.1</span>, <span class="dv">90</span></span>
+<span id="cb18-4"><a aria-label="4"></a><span class="cf">for</span> t_cd <span class="kw">in</span> [<span class="dv">0</span>, <span class="dv">15</span>, <span class="dv">45</span>, <span class="dv">75</span>, <span class="dv">90</span>]:</span>
+<span id="cb18-5"><a aria-label="5"></a>    <span class="bu">print</span>(t_cd, <span class="bu">round</span>(s0_cd <span class="op">/</span> <span class="dv">2</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> math.cos(math.pi <span class="op">*</span> t_cd <span class="op">/</span> tau_cd)), <span class="dv">6</span>))<span class="op">;</span></span>
+<span id="cb18-6"><a aria-label="6"></a><span class="co">#&gt; 0 0.1</span></span>
+<span id="cb18-7"><a aria-label="7"></a><span class="co">#&gt; 15 0.093301</span></span>
+<span id="cb18-8"><a aria-label="8"></a><span class="co">#&gt; 45 0.05</span></span>
+<span id="cb18-9"><a aria-label="9"></a><span class="co">#&gt; 75 0.006699</span></span>
+<span id="cb18-10"><a aria-label="10"></a><span class="co">#&gt; 90 0.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+<p>The step length is <span class="math inline">\(0.1\)</span> at the start, <!-- check-term-links: allow --> half of that at <span class="math inline">\(t = 45\)</span>, and zero at <span class="math inline">\(t = 90\)</span>. It changes slowly near both ends and fastest in the middle.</p>
+<!-- no-figure: the example tabulates five step lengths -->
+</div>
+</section><section class="slide level2 smaller scrollable" id="references"><div id="rem-cosine-restarts" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (Restarting the cosine schedule). </span>Restarting the schedule periodically is a common variant of <a href="#/def-cosine-decay">cosine decay</a> <span class="citation" data-cites="loshchilov2017sgdr"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>: jump the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> back to <span class="math inline">\({{s}^{(0)}}\)</span> and decay again. One motivation is that the jump can move the <a href="./optimization-newton.html#def-iterate">iterates</a> out of one <a href="./optimization-gradient-descent.html#def-basin-of-attraction">basin of attraction</a> and into a better one.</p>
+</div>
+
+
+<script>
+function getQuartoHeadingAnchorIcon() {
+  const afterBodyScript = document.getElementById("quarto-html-after-body");
+  if (!afterBodyScript) {
+    return null;
+  }
+
+  const match = afterBodyScript.textContent.match(/const icon = ["']([^"']+)["']/);
+  return match ? match[1] : null;
+}
+
+// Quarto chain-link glyph from Bootstrap Icons.
+const chainLinkIconFallback = "\ue9cb";
+const headingAnchorIcon = getQuartoHeadingAnchorIcon();
+const defaultAnchorIconFallback =
+  headingAnchorIcon && headingAnchorIcon !== "#" ? headingAnchorIcon : chainLinkIconFallback;
+
+function getDefaultAnchorTemplate() {
+  // Prefer Quarto heading anchors first so the visible chain-link icon is reused.
+  const defaultAnchor =
+    document.querySelector(".anchored > a.anchorjs-link") ||
+    document.querySelector("a.anchorjs-link[data-anchorjs-icon]");
+  if (!defaultAnchor) {
+    return null;
+  }
+
+  return {
+    // Detect icon value from the template anchor's attribute or text.
+    icon: defaultAnchor.getAttribute("data-anchorjs-icon") || defaultAnchor.textContent.trim(),
+    hasDataIcon: defaultAnchor.hasAttribute("data-anchorjs-icon"),
+    style: defaultAnchor.getAttribute("style")
+  };
+}
+
+function normalizeAnchorIcon(icon) {
+  if (!icon || icon === "#") {
+    return defaultAnchorIconFallback;
+  }
+
+  return icon;
+}
+
+function createChainLinkSvgIcon() {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "equation-anchor-icon");
+
+  [
+    "M6.354 5.5H4a3 3 0 0 0 0 6h3a3 3 0 0 0 2.83-2H11a4 4 0 0 1-4 3H4a4 4 0 0 1 0-8h2.354z",
+    "M9.646 10.5H12a3 3 0 1 0 0-6H9a3 3 0 0 0-2.83 2H5a4 4 0 0 1 4-3h3a4 4 0 0 1 0 8H9.646z",
+    "M5.5 8a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H6a.5.5 0 0 1-.5-.5"
+  ].forEach(function (pathData) {
+    const path = document.createElementNS(svgNs, "path");
+    path.setAttribute("d", pathData);
+    svg.appendChild(path);
+  });
+
+  return svg;
+}
+
+function alignEquationAnchorWithDefault(anchor, template) {
+  if (!anchor) {
+    return;
+  }
+
+  anchor.classList.remove("external");
+  anchor.classList.add("no-external");
+
+  const normalizedIcon = normalizeAnchorIcon(template && template.icon);
+  if (normalizedIcon === chainLinkIconFallback) {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = "";
+    anchor.appendChild(createChainLinkSvgIcon());
+  } else if (template && template.hasDataIcon) {
+    anchor.setAttribute("data-anchorjs-icon", normalizedIcon);
+    anchor.textContent = normalizedIcon;
+  } else {
+    anchor.removeAttribute("data-anchorjs-icon");
+    anchor.textContent = normalizedIcon;
+  }
+
+  if (template && template.style) {
+    anchor.setAttribute("style", template.style);
+  } else {
+    anchor.removeAttribute("style");
+  }
+}
+
+function alignEquationAnchorsWithDefault() {
+  const template = getDefaultAnchorTemplate();
+  document.querySelectorAll("a.equation-anchor").forEach(function (anchor) {
+    alignEquationAnchorWithDefault(anchor, template);
+  });
+}
+
+function markCollapseTogglesExpanded(collapseEl) {
+  const toggleTargets = [];
+  if (collapseEl.id) {
+    toggleTargets.push("#" + collapseEl.id);
+  }
+
+  const genericCollapseClasses = new Set(["collapse", "show", "collapsing", "callout-collapse", "navbar-collapse"]);
+  collapseEl.classList.forEach(function (className) {
+    if (!genericCollapseClasses.has(className)) {
+      toggleTargets.push("." + className);
+    }
+  });
+
+  document.querySelectorAll("[data-bs-target], [href]").forEach(function (toggle) {
+    if (
+      toggleTargets.includes(toggle.getAttribute("data-bs-target")) ||
+      toggleTargets.includes(toggle.getAttribute("href"))
+    ) {
+      toggle.classList.remove("collapsed");
+      toggle.setAttribute("aria-expanded", "true");
+    }
+  });
+}
+
+function expandCollapsedAncestors(target) {
+  if (!target) {
+    return;
+  }
+
+  const collapsedAncestors = [];
+  let current = target.parentElement;
+  while (current) {
+    if (current.classList && current.classList.contains("collapse") && !current.classList.contains("show")) {
+      collapsedAncestors.unshift(current);
+    }
+    current = current.parentElement;
+  }
+
+  collapsedAncestors.forEach(function (collapseEl) {
+    if (window.bootstrap && window.bootstrap.Collapse) {
+      window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false }).show();
+    } else {
+      collapseEl.classList.add("show");
+      collapseEl.style.height = "";
+    }
+
+    markCollapseTogglesExpanded(collapseEl);
+  });
+}
+
+// Version 1.0.0 numbered unlabeled equations `eq-anchor-1`, `eq-anchor-2`, ...
+// in page order. A link saved from then still lands on the Nth unlabeled
+// equation, which is the one it named if no equation was added above it.
+function legacyCounterTarget(id) {
+  const match = id.match(/^eq-anchor-(\d+)$/);
+  if (!match) {
+    return null;
+  }
+
+  const autoTargets = document.querySelectorAll(".equation-anchor-auto[id]");
+  return autoTargets[Number(match[1]) - 1] || null;
+}
+
+function revealEquationHashTarget() {
+  if (!window.location.hash) {
+    return;
+  }
+
+  const rawId = window.location.hash.slice(1);
+  let id = rawId;
+  try {
+    id = decodeURIComponent(rawId);
+  } catch (error) {
+    // A malformed percent-escape: look the hash up as written.
+  }
+  if (!id) {
+    return;
+  }
+
+  const target = document.getElementById(id) || legacyCounterTarget(id);
+  if (!target) {
+    return;
+  }
+
+  expandCollapsedAncestors(target);
+
+  window.setTimeout(function () {
+    target.scrollIntoView({ block: "center" });
+  }, 400);
+}
+
+function ensureEquationAnchorStyles() {
+  if (document.getElementById("equation-anchor-styles")) {
+    return;
+  }
+
+  const style = document.createElement("style");
+  style.id = "equation-anchor-styles";
+  style.textContent = `
+    .equation-anchor-target {
+      --equation-anchor-offset: 1.2rem;
+      position: relative;
+      display: block;
+    }
+    .equation-anchor {
+      position: absolute;
+      left: calc(-1 * var(--equation-anchor-offset));
+      top: 50%;
+      transform: translateY(-50%);
+      text-decoration: none;
+      opacity: 0.7;
+      font-size: 0.9em;
+    }
+    .equation-anchor:hover {
+      opacity: 1;
+    }
+    .equation-anchor-icon {
+      width: 0.9em;
+      height: 0.9em;
+      vertical-align: -0.125em;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  ensureEquationAnchorStyles();
+
+  let counter = 0;
+
+  document.querySelectorAll(".math.display").forEach(function (mathEl) {
+    // For labeled equations, Quarto wraps the math display span in an eq-* span.
+    // For unlabeled equations, the Lua filter wraps it in a span whose id is
+    // a hash of the equation's TeX, so the id survives reordering.
+    // Only output this filter did not process falls back to the parent element.
+    const labeledContainer =
+      mathEl.closest("[id^='eq-']") || mathEl.closest(".equation-anchor-auto[id]");
+    const target = labeledContainer || mathEl.parentElement;
+
+    if (!target) {
+      return;
+    }
+
+    // Skip if already processed.
+    if (target.querySelector(".equation-anchor")) {
+      return;
+    }
+
+    // Use the labeled container's id, or assign an auto-generated id.
+    let id = labeledContainer ? labeledContainer.id : target.id;
+    if (!id) {
+      counter++;
+      id = "eq-anchor-" + counter;
+      target.id = id;
+    }
+
+    target.classList.add("equation-anchor-target");
+
+    const anchor = document.createElement("a");
+    anchor.className = "equation-anchor anchorjs-link";
+    anchor.href = "#" + id;
+    anchor.setAttribute("aria-label", "Permalink to this equation");
+    target.appendChild(anchor);
+  });
+
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+
+window.addEventListener("load", function () {
+  alignEquationAnchorsWithDefault();
+  revealEquationHashTarget();
+});
+window.addEventListener("hashchange", revealEquationHashTarget);
+</script><script>
+(function () {
+  var css = [
+    "#revealjs-html-link {",
+    "  position: fixed;",
+    "  top: 8px;",
+    "  right: 8px;",
+    "  z-index: 31;",
+    "  font-size: 0.55em;",
+    "  line-height: 1;",
+    "}",
+    "#revealjs-html-link a {",
+    "  color: var(--qwt-muted, rgba(0, 0, 0, 0.5));",
+    "  text-decoration: none;",
+    "  border: 1px solid var(--qwt-border, rgba(0, 0, 0, 0.2));",
+    "  padding: 4px 8px;",
+    "  border-radius: 4px;",
+    "  background: var(--qwt-chip-bg, rgba(255, 255, 255, 0.8));",
+    "  transition: color 0.15s, background 0.15s, border-color 0.15s;",
+    "}",
+    "#revealjs-html-link a:hover {",
+    "  color: var(--qwt-fg, rgba(0, 0, 0, 0.9));",
+    "  background: var(--qwt-chip-bg-hover, rgba(255, 255, 255, 0.98));",
+    "  border-color: var(--qwt-fg, rgba(0, 0, 0, 0.4));",
+    "}"
+  ].join("\n");
+
+  function getHtmlBase() {
+    var url = window.location.href.split("#")[0];
+    return url.replace(/-slides\.html$/, ".html");
+  }
+
+  function getCurrentSectionId() {
+    if (typeof Reveal === "undefined" || !Reveal.getCurrentSlide) {
+      return null;
+    }
+    var slide = Reveal.getCurrentSlide();
+    if (!slide) {
+      return null;
+    }
+    // If the current slide itself has an id, use it
+    if (slide.id) {
+      return slide.id;
+    }
+    // Walk backwards through sibling sections to find the nearest one with an id
+    var sibling = slide.previousElementSibling;
+    while (sibling) {
+      if (sibling.tagName === "SECTION" && sibling.id) {
+        return sibling.id;
+      }
+      sibling = sibling.previousElementSibling;
+    }
+    // Fall back to the first section[id] inside the parent container
+    var parent = slide.parentElement;
+    if (parent && parent.tagName === "SECTION") {
+      var firstNamed = parent.querySelector("section[id]");
+      if (firstNamed) {
+        return firstNamed.id;
+      }
+    }
+    return null;
+  }
+
+  function updateHtmlLink() {
+    var anchor = document.getElementById("revealjs-html-anchor");
+    if (!anchor) {
+      return;
+    }
+    var sectionId = getCurrentSectionId();
+    anchor.href = getHtmlBase() + (sectionId ? "#" + sectionId : "");
+  }
+
+  function initRevealJsHtmlLink() {
+    var htmlBase = getHtmlBase();
+
+    // Don't add the link if the URL doesn't follow the -slides.html convention
+    if (htmlBase === window.location.href.split("#")[0]) {
+      return;
+    }
+
+    // Inject styles
+    var styleElement = document.createElement("style");
+    styleElement.textContent = css;
+    document.head.appendChild(styleElement);
+
+    // Create the link element and append it directly to body so it stays
+    // visible across all slides regardless of Reveal.js section visibility
+    var div = document.createElement("div");
+    div.id = "revealjs-html-link";
+    var anchor = document.createElement("a");
+    anchor.id = "revealjs-html-anchor";
+    anchor.href = htmlBase;
+    anchor.target = "_blank";
+    anchor.title = "View this section in the HTML notes";
+    anchor.setAttribute("aria-label", "View this section in the HTML notes");
+    anchor.innerHTML = "&#128196;&nbsp;Webpage version";
+    div.appendChild(anchor);
+    document.body.appendChild(div);
+
+    // Register Reveal.js slide-change listener to keep the link updated
+    if (typeof Reveal !== "undefined") {
+      Reveal.on("ready", updateHtmlLink);
+      Reveal.on("slidechanged", updateHtmlLink);
+    }
+
+    updateHtmlLink();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initRevealJsHtmlLink);
+  } else {
+    initRevealJsHtmlLink();
+  }
+})();
+</script><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-wikipedia_backtracking_line_search" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Backtracking line search — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Backtracking_line_search">https://en.wikipedia.org/wiki/Backtracking_line_search</a>
+</div>
+</div>
+<div id="ref-wikipedia_stochastic_gradient_descent" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Stochastic gradient descent — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Stochastic_gradient_descent">https://en.wikipedia.org/wiki/Stochastic_gradient_descent</a>
+</div>
+</div>
+<div id="ref-kingma2015adam" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">D. P. Kingma and J. Ba, <span>“Adam: A method for stochastic optimization,”</span> in <em>3rd international conference on learning representations</em>, 2015. doi: <a href="https://doi.org/10.48550/arXiv.1412.6980">10.48550/arXiv.1412.6980</a>.</div>
+</div>
+<div id="ref-loshchilov2017sgdr" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">I. Loshchilov and F. Hutter, <span>“<span>SGDR</span>: Stochastic gradient descent with warm restarts,”</span> in <em>International conference on learning representations</em>, 2017. doi: <a href="https://doi.org/10.48550/arXiv.1608.03983">10.48550/arXiv.1608.03983</a>.</div>
+</div>
+</div>
+</section>
+</div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="site_libs/revealjs/dist/reveal.js"></script><!-- reveal.js plugins --><script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script><script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script><script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script><script src="site_libs/revealjs/plugin/quarto-support/support.js"></script><script src="site_libs/revealjs/plugin/notes/notes.js"></script><script src="site_libs/revealjs/plugin/search/search.js"></script><script src="site_libs/revealjs/plugin/zoom/zoom.js"></script><script src="site_libs/revealjs/plugin/math/math.js"></script><script>window.define = window.backupDefine; window.backupDefine = undefined;</script><script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': true,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'slide',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script><script>
+    // Put each folded code cell inside the tab it belongs to.
+    // Quarto hoists the `details.code-fold` of a cross-referenced figure out of the figure,
+    // so an R and a Python tab end up with their folds stacked above the whole figure.
+    // For every language tabset, take the run of folds immediately before it (or before the figure
+    // that holds it), match each fold to a tab by language, and move it to the top of that tab.
+    // The selectors cover both the website tabsets (Bootstrap) and the slide tabsets (tabby).
+    document.querySelectorAll("div.panel-tabset").forEach(function (tabset) {
+      var anchor = tabset.closest("div.quarto-float") || tabset;
+      var panes = Array.prototype.slice.call(tabset.querySelectorAll(":scope > .tab-content > div"));
+      var tabs = Array.prototype.slice.call(tabset.querySelectorAll(":scope > ul > li > a"));
+      var folds = [];
+      var node = anchor.previousElementSibling;
+      while (node && node.matches("details.code-fold")) {
+        folds.unshift(node);
+        node = node.previousElementSibling;
+      }
+      if (folds.length === 0 || folds.length !== panes.length || tabs.length !== panes.length) {
+        return;
+      }
+      var language = function (fold) {
+        var code = fold.querySelector("pre.sourceCode");
+        var found = code && Array.prototype.find.call(code.classList, function (name) {
+          return name !== "sourceCode" && name !== "downlit" && name !== "code-with-copy";
+        });
+        return found ? found.toLowerCase() : "";
+      };
+      var used = {};
+      var unused = function () {
+        return tabs.findIndex(function (tab, j) {
+          return !used[j];
+        });
+      };
+      folds.forEach(function (fold) {
+        var index = tabs.findIndex(function (tab, j) {
+          return !used[j] && tab.textContent.trim().toLowerCase() === language(fold);
+        });
+        if (index < 0) {
+          index = unused();
+        }
+        used[index] = true;
+        panes[index].insertBefore(fold, panes[index].firstChild);
+      });
+    });
+    </script><script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/morrison-lab\.github\.io\/vcods\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+
+
+</body></html>
