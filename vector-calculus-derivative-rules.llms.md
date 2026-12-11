@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 16:21:38 (PST)
+Last modified: 2026-12-10 16:31:27 (PST)
 
 # 1 Jacobians and derivative rules
 

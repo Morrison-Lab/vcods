@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 16:21:38 (PST)
+Last modified: 2026-12-10 16:31:27 (PST)
 
 (adapted from Fieller [\[1\]](#ref-fieller2018basics), [Section 7.2](https://www.taylorfrancis.com/chapters/mono/10.1201/9781315370200-7/vector-matrix-calculus-nick-fieller?context=ubx&refId=c310b723-786a-4f33-ae56-720a6cccd3a1))
 
@@ -667,7 +667,6 @@ Turn the blue arrow in [Figure 4](#fig-gradient-explorer) and watch the rate: i
 > viewof gradW1 = Inputs.range([-3, 3], {value: 2, step: 0.05, label: "w1"})
 > viewof gradW2 = Inputs.range([-3, 3], {value: -1, step: 0.05, label: "w2"})
 > viewof gradTheta = Inputs.range([0, 359], {value: 0, step: 1, label: "step direction (degrees)"})
-> viewof gradTurn = Inputs.range([0, 360], {value: 30, step: 5, label: "turn the view"})
 > ```
 >
 > Show code
@@ -686,70 +685,83 @@ Turn the blue arrow in [Figure 4](#fig-gradient-explorer) and watch the rate: i
 > Show code
 >
 > ``` js
-> // The graph z = f(w1, w2) of the chosen function, drawn in 3-D:
-> // turn the square about the vertical axis, then look down on it from 30 degrees.
-> {
->   const n = 41, lim = 3, w = 380, h = 320, s = 36, elev = 30 * Math.PI / 180;
->   const turn = gradTurn * Math.PI / 180;
->   const grid = d3.range(n).map((i) => d3.range(n).map((j) => {
->     const a = -lim + 2 * lim * i / (n - 1);
->     const b = -lim + 2 * lim * j / (n - 1);
->     return gradF(a, b);
->   }));
->   const top = d3.max(grid.flat().map(Math.abs)) || 1;
->   const sz = 2.5 / top;
->   const at = (a, b, z) => {
->     const u = a * Math.cos(turn) - b * Math.sin(turn);
->     const v = a * Math.sin(turn) + b * Math.cos(turn);
->     return [w / 2 + s * u, h / 2 - s * Math.sin(elev) * v - s * Math.cos(elev) * z * sz];
->   };
->   const path = (pts) => d3.line()(pts.map(([a, b, z]) => at(a, b, z)));
->   const svg = d3.create("svg").attr("width", w).attr("height", h)
->     .attr("role", "img")
->     .attr("aria-label", "The graph of the chosen function drawn in three dimensions over a square of inputs, " +
->       "with the chosen point lifted onto the surface, " +
->       "the level curve through it at constant height, " +
->       "a red arrow along the gradient and a blue arrow in the chosen step direction, " +
->       "each rising at its rate of change.");
->   const ticks = d3.range(-lim, lim + 0.01, 1);
->   const fill = "none";
->   for (const t of ticks) {
->     svg.append("path").attr("d", path(d3.range(n).map((j) => [t, -lim + 2 * lim * j / (n - 1), gradF(t, -lim + 2 * lim * j / (n - 1))])))
->       .attr("stroke", "#1f77b4").attr("stroke-opacity", 0.45).attr("fill", fill);
->     svg.append("path").attr("d", path(d3.range(n).map((i) => [-lim + 2 * lim * i / (n - 1), t, gradF(-lim + 2 * lim * i / (n - 1), t)])))
->       .attr("stroke", "#1f77b4").attr("stroke-opacity", 0.45).attr("fill", fill);
->   }
->   // The level curve through the chosen point, at the point's height.
+> // The 3D view's plotting area; drag it to turn the surface.
+> gradSurfDiv = html`<div style="width:400px;height:360px"
+>   role="img"
+>   aria-label="The graph of the chosen function drawn in three dimensions over a square of inputs, with the chosen point lifted onto the surface, the level curve through it at constant height, a red arrow along the gradient and a blue arrow in the chosen step direction, each rising at its rate of change. Drag to turn it."></div>`
+> ```
+>
+> Show code
+>
+> ``` js
+> gradPlotly = require("plotly.js-dist-min@2.35.2")
+> // The surface on a 41 by 41 grid over the square [-3, 3]^2; row j holds w2 = ws[j].
+> gradSurface = {
+>   const ws = d3.range(-3, 3.001, 0.15);
+>   const z = ws.map((b) => ws.map((a) => gradF(a, b)));
+>   const lo = d3.min(z.flat()), hi = d3.max(z.flat());
+>   const pad = 0.1 * (hi - lo);
+>   return {ws, z, zRange: [lo - pad, hi + pad], cRange: [lo, hi]};
+> }
+> // Redraw in place on every slider move, keeping the axes and the reader's view.
+> // The cell is named so that the page does not print its value, undefined.
+> gradRedraw = {
+>   const {ws, z, zRange, cRange} = gradSurface;
+>   const n = ws.length;
 >   const fv = gradF(gradW1, gradW2);
->   const flat = d3.range(n * n).map((k) => grid[k % n][Math.floor(k / n)]);
+>   // The level curve through the chosen point, at the point's height.
+>   const flat = d3.range(n * n).map((k) => z[Math.floor(k / n)][k % n]);
 >   const level = d3.contours().size([n, n]).thresholds([fv])(flat)[0];
+>   const cx = [], cy = [], cz = [];
 >   for (const polygon of level.coordinates) {
 >     for (const ring of polygon) {
->       const pts = ring.map(([i, j]) => [-lim + 2 * lim * i / (n - 1), -lim + 2 * lim * j / (n - 1), fv]);
->       svg.append("path").attr("d", path(pts)).attr("stroke", "#222").attr("stroke-width", 2).attr("fill", fill);
+>       for (const [i, j] of ring) {
+>         cx.push(-3 + 6 * i / (n - 1)); cy.push(-3 + 6 * j / (n - 1)); cz.push(fv);
+>       }
+>       cx.push(null); cy.push(null); cz.push(null);
 >     }
 >   }
 >   // Arrows from the point: one unit step in the plane, rising by the rate of change along it.
 >   const u = [Math.cos(gradTheta * Math.PI / 180), Math.sin(gradTheta * Math.PI / 180)];
 >   const g = gradLen > 1e-9 ? gradG.map((v) => v / gradLen) : [0, 0];
->   const arrow = (dir, rise, color) => {
->     svg.append("path")
->       .attr("d", path([[gradW1, gradW2, fv], [gradW1 + dir[0], gradW2 + dir[1], fv + rise]]))
->       .attr("stroke", color).attr("stroke-width", 3).attr("fill", fill);
->     const [x, y] = at(gradW1 + dir[0], gradW2 + dir[1], fv + rise);
->     svg.append("circle").attr("cx", x).attr("cy", y).attr("r", 3.5).attr("fill", color);
->   };
->   arrow(u, gradRate(gradTheta), "#1f77b4");
->   arrow(g, gradLen, "#d62728");
->   const [px, py] = at(gradW1, gradW2, fv);
->   svg.append("circle").attr("cx", px).attr("cy", py).attr("r", 5).attr("fill", "#222");
->   return svg.node();
+>   const arrow = (dir, rise, color, name) => ({
+>     type: "scatter3d", mode: "lines+markers", name: name, showlegend: false,
+>     x: [gradW1, gradW1 + dir[0]], y: [gradW2, gradW2 + dir[1]], z: [fv, fv + rise],
+>     line: {color: color, width: 8}, marker: {color: color, size: [0, 4]}
+>   });
+>   const axis = (t, range) => ({title: {text: t}, range: range, autorange: false});
+>   // A 3D plot already drawn keeps the camera the reader has dragged it to.
+>   // This reads plotly internals: re-check the rotation when bumping plotly.
+>   const defaultCamera = {eye: {x: 1.5, y: -1.6, z: 0.9}};
+>   const camera = gradSurfDiv._fullLayout?.scene?._scene?.getCamera?.() ?? defaultCamera;
+>   gradPlotly.react(gradSurfDiv, [
+>     // The colors match the contour map, low values yellow and high values blue,
+>     // on a color range fixed for each function, like the axes.
+>     {type: "surface", x: ws, y: ws, z: z, colorscale: "YlGnBu", reversescale: true,
+>      cmin: cRange[0], cmax: cRange[1], showscale: false, opacity: 0.85,
+>      hovertemplate: "w1 = %{x:.2f}<br>w2 = %{y:.2f}<br>f(w) = %{z:.2f}<extra></extra>"},
+>     {type: "scatter3d", mode: "lines", x: cx, y: cy, z: cz, showlegend: false,
+>      line: {color: "#222", width: 5}, hoverinfo: "skip"},
+>     arrow(u, gradRate(gradTheta), "#1f77b4", "step direction"),
+>     arrow(g, gradLen, "#d62728", "gradient"),
+>     {type: "scatter3d", mode: "markers", x: [gradW1], y: [gradW2], z: [fv], showlegend: false,
+>      marker: {color: "#222", size: 5}}
+>   ], {
+>     uirevision: "keep", paper_bgcolor: "#fbfbfb", margin: {l: 0, r: 0, t: 0, b: 0},
+>     // Fixed axes, so that moving a slider moves the point and arrows, not the box.
+>     // The axes cover the function's values over the square, with a margin;
+>     // an arrow from a point near the top can rise past them, and the box cuts it off.
+>     scene: {
+>       xaxis: axis("w1", [-3, 3]), yaxis: axis("w2", [-3, 3]), zaxis: axis("f(w)", zRange),
+>       aspectmode: "cube", camera: camera
+>     }
+>   }, {displaylogo: false, scrollZoom: false});
 > }
 > ```
 >
 > \(a\) The contour map, with the rate of change against the step [direction](#def-direction) below it.
 >
-> \(b\) The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the same [function](https://morrison-lab.github.io/mcs/functions.html#def-function), with the same [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space), [level curve](#def-level-set) and arrows.
+> \(b\) The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the same [function](https://morrison-lab.github.io/mcs/functions.html#def-function), with the same [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space), [level curve](#def-level-set) and arrows. Drag it to turn the view.
 >
 > Figure 4: A gradient explorer: the red arrow points along the gradient at the chosen point, and the blue arrow along the chosen step direction ([Definition 4](#def-direction)). In the 3D view, each arrow takes one unit step in the plane, and its height gain is the amount $f$ changes along that step.
 
