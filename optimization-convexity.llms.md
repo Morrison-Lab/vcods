@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 17:08:15 (PST)
+Last modified: 2026-12-10 17:16:36 (PST)
 
 > **NOTE:**
 >
@@ -594,7 +594,7 @@ Last modified: 2026-12-10 17:08:15 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Using the Hessian condition, and where it stops)**  
+> **Example 6 (The Hessian condition can show that a function is not convex at a point, but cannot show that it is)**  
 >
 > - For $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 - x_2^2$, the [Hessian](vector-calculus-hessian.llms.md#def-hessian) is $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \operatorname{diag}(2, -2)$ at every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = {(0, 1)}^{\top}$ gives ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\, \mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = -2 < 0$, so $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is not [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite). By [Theorem 4](#thm-convex-at-hessian), $f$ is not [convex at](optimization-convex-sets.llms.md#def-convex-at) any [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space).
 >
