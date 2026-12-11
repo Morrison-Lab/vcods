@@ -1,5 +1,5 @@
 :::{#exm-convex-at-hessian}
-#### Using the Hessian condition, and where it stops
+#### The Hessian condition can show that a function is not convex at a point, but cannot show that it is
 
 - For $f(\vx) = x_1^2 - x_2^2$, the [Hessian](vector-calculus-hessian.qmd#def-hessian) is $\matr{H}_f(\vx) = \diag(2, -2)$ at every $\vx$,
   and $\vecf{v} = \tp{(0, 1)}$ gives $\tp{\vecf{v}}\, \matr{H}_f(\vx)\, \vecf{v} = -2 < 0$,
