@@ -52,6 +52,10 @@
      "title": "Gradient Descent"
     },
     {
+     "page": "optimization-step-length",
+     "title": "Step Length and Momentum"
+    },
+    {
      "page": "optimization-quasi-newton",
      "title": "Quasi-Newton Methods"
     }
@@ -1310,46 +1314,6 @@
    "position": 11
   },
   {
-   "id": "vcods/optimization-gradient-descent#def-adam",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "def-adam",
-   "kind": "def",
-   "title": "Adam",
-   "external": false,
-   "position": 20
-  },
-  {
-   "id": "vcods/optimization-gradient-descent#def-adaptive-method",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "def-adaptive-method",
-   "kind": "def",
-   "title": "Adaptive method",
-   "external": false,
-   "position": 19
-  },
-  {
-   "id": "vcods/optimization-gradient-descent#def-armijo-condition",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "def-armijo-condition",
-   "kind": "def",
-   "title": "Armijo condition",
-   "external": false,
-   "position": 13
-  },
-  {
-   "id": "vcods/optimization-gradient-descent#def-backtracking-line-search",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "def-backtracking-line-search",
-   "kind": "def",
-   "title": "Backtracking line search",
-   "external": false,
-   "position": 14
-  },
-  {
    "id": "vcods/optimization-gradient-descent#def-basin-of-attraction",
    "site": "vcods",
    "page": "optimization-gradient-descent",
@@ -1358,16 +1322,6 @@
    "title": "Basin of attraction",
    "external": false,
    "position": 9
-  },
-  {
-   "id": "vcods/optimization-gradient-descent#def-cosine-decay",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "def-cosine-decay",
-   "kind": "def",
-   "title": "Cosine decay",
-   "external": false,
-   "position": 24
   },
   {
    "id": "vcods/optimization-gradient-descent#def-descent-direction",
@@ -1388,16 +1342,6 @@
    "title": "Exact line search",
    "external": false,
    "position": 3
-  },
-  {
-   "id": "vcods/optimization-gradient-descent#def-exponential-decay",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "def-exponential-decay",
-   "kind": "def",
-   "title": "Exponential decay",
-   "external": false,
-   "position": 23
   },
   {
    "id": "vcods/optimization-gradient-descent#def-gradient-ascent",
@@ -1440,46 +1384,6 @@
    "position": 2
   },
   {
-   "id": "vcods/optimization-gradient-descent#def-linear-decay",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "def-linear-decay",
-   "kind": "def",
-   "title": "Linear decay",
-   "external": false,
-   "position": 22
-  },
-  {
-   "id": "vcods/optimization-gradient-descent#def-momentum",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "def-momentum",
-   "kind": "def",
-   "title": "Momentum (heavy-ball method)",
-   "external": false,
-   "position": 18
-  },
-  {
-   "id": "vcods/optimization-gradient-descent#def-momentum-coefficient",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "def-momentum-coefficient",
-   "kind": "def",
-   "title": "Momentum coefficient",
-   "external": false,
-   "position": 17
-  },
-  {
-   "id": "vcods/optimization-gradient-descent#def-piecewise-constant-schedule",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "def-piecewise-constant-schedule",
-   "kind": "def",
-   "title": "Piecewise constant schedule",
-   "external": false,
-   "position": 21
-  },
-  {
    "id": "vcods/optimization-gradient-descent#def-plateau",
    "site": "vcods",
    "page": "optimization-gradient-descent",
@@ -1520,16 +1424,6 @@
    "position": 10
   },
   {
-   "id": "vcods/optimization-gradient-descent#thm-best-constant-step",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "thm-best-constant-step",
-   "kind": "thm",
-   "title": "The best constant step length",
-   "external": false,
-   "position": 16
-  },
-  {
    "id": "vcods/optimization-gradient-descent#thm-descent-direction",
    "site": "vcods",
    "page": "optimization-gradient-descent",
@@ -1538,16 +1432,6 @@
    "title": "A short enough step downhill decreases the function",
    "external": false,
    "position": 5
-  },
-  {
-   "id": "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "thm-gd-quadratic-error",
-   "kind": "thm",
-   "title": "A bound on the error of gradient descent on a quadratic",
-   "external": false,
-   "position": 15
   },
   {
    "id": "vcods/optimization-newton#def-gradient-linear-approximation",
@@ -1828,6 +1712,126 @@
    "title": "Secant condition",
    "external": false,
    "position": 0
+  },
+  {
+   "id": "vcods/optimization-step-length#def-adam",
+   "site": "vcods",
+   "page": "optimization-step-length",
+   "div": "def-adam",
+   "kind": "def",
+   "title": "Adam",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "vcods/optimization-step-length#def-adaptive-method",
+   "site": "vcods",
+   "page": "optimization-step-length",
+   "div": "def-adaptive-method",
+   "kind": "def",
+   "title": "Adaptive method",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/optimization-step-length#def-armijo-condition",
+   "site": "vcods",
+   "page": "optimization-step-length",
+   "div": "def-armijo-condition",
+   "kind": "def",
+   "title": "Armijo condition",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/optimization-step-length#def-backtracking-line-search",
+   "site": "vcods",
+   "page": "optimization-step-length",
+   "div": "def-backtracking-line-search",
+   "kind": "def",
+   "title": "Backtracking line search",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/optimization-step-length#def-cosine-decay",
+   "site": "vcods",
+   "page": "optimization-step-length",
+   "div": "def-cosine-decay",
+   "kind": "def",
+   "title": "Cosine decay",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "vcods/optimization-step-length#def-exponential-decay",
+   "site": "vcods",
+   "page": "optimization-step-length",
+   "div": "def-exponential-decay",
+   "kind": "def",
+   "title": "Exponential decay",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "vcods/optimization-step-length#def-linear-decay",
+   "site": "vcods",
+   "page": "optimization-step-length",
+   "div": "def-linear-decay",
+   "kind": "def",
+   "title": "Linear decay",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "vcods/optimization-step-length#def-momentum",
+   "site": "vcods",
+   "page": "optimization-step-length",
+   "div": "def-momentum",
+   "kind": "def",
+   "title": "Momentum (heavy-ball method)",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/optimization-step-length#def-momentum-coefficient",
+   "site": "vcods",
+   "page": "optimization-step-length",
+   "div": "def-momentum-coefficient",
+   "kind": "def",
+   "title": "Momentum coefficient",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/optimization-step-length#def-piecewise-constant-schedule",
+   "site": "vcods",
+   "page": "optimization-step-length",
+   "div": "def-piecewise-constant-schedule",
+   "kind": "def",
+   "title": "Piecewise constant schedule",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "vcods/optimization-step-length#thm-best-constant-step",
+   "site": "vcods",
+   "page": "optimization-step-length",
+   "div": "thm-best-constant-step",
+   "kind": "thm",
+   "title": "The best constant step length",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/optimization-step-length#thm-gd-quadratic-error",
+   "site": "vcods",
+   "page": "optimization-step-length",
+   "div": "thm-gd-quadratic-error",
+   "kind": "thm",
+   "title": "A bound on the error of gradient descent on a quadratic",
+   "external": false,
+   "position": 2
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#cor-chain-qf",
@@ -2980,26 +2984,6 @@
    "vcods/optimization-gradient-descent#prp-double-well-divergence"
   ],
   [
-   "vcods/optimization-gradient-descent#def-adam",
-   "vcods/optimization-gradient-descent#def-adaptive-method"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-adaptive-method",
-   "vcods/optimization-gradient-descent#def-gradient-descent"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-adaptive-method",
-   "vcods/vector-calculus-gradients#def-partial-derivative"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-backtracking-line-search",
-   "vcods/optimization-gradient-descent#def-armijo-condition"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-backtracking-line-search",
-   "vcods/optimization-gradient-descent#def-line-search"
-  ],
-  [
    "vcods/optimization-gradient-descent#def-basin-of-attraction",
    "mcs/sets#def-set"
   ],
@@ -3012,20 +2996,12 @@
    "vcods/optimization-gradient-descent#def-gradient-descent"
   ],
   [
-   "vcods/optimization-gradient-descent#def-cosine-decay",
-   "vcods/optimization-gradient-descent#def-gradient-descent"
-  ],
-  [
    "vcods/optimization-gradient-descent#def-descent-direction",
    "vcods/vector-calculus-gradients#def-direction"
   ],
   [
    "vcods/optimization-gradient-descent#def-exact-line-search",
    "vcods/optimization-gradient-descent#def-line-search"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-exponential-decay",
-   "vcods/optimization-gradient-descent#def-gradient-descent"
   ],
   [
    "vcods/optimization-gradient-descent#def-gradient-ascent",
@@ -3045,26 +3021,6 @@
   ],
   [
    "vcods/optimization-gradient-descent#def-line-search",
-   "vcods/optimization-gradient-descent#def-gradient-descent"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-linear-decay",
-   "vcods/optimization-gradient-descent#def-gradient-descent"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-momentum",
-   "vcods/optimization-gradient-descent#def-gradient-descent"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-momentum",
-   "vcods/optimization-gradient-descent#def-momentum-coefficient"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-momentum",
-   "vcods/vector-calculus-gradients#def-partial-derivative"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-piecewise-constant-schedule",
    "vcods/optimization-gradient-descent#def-gradient-descent"
   ],
   [
@@ -3096,34 +3052,6 @@
    "vcods/optimization-gradient-descent#def-gradient-descent"
   ],
   [
-   "vcods/optimization-gradient-descent#thm-best-constant-step",
-   "lads/linear-algebra-decompositions#def-eigenvalue"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-best-constant-step",
-   "lads/linear-algebra-definite-matrices#def-condition-number"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-best-constant-step",
-   "mcs/expressions-algorithms#def-expression"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-best-constant-step",
-   "mcs/functions#def-value"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-best-constant-step",
-   "mds/algebra-basics#def-global-minimizer"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-best-constant-step",
-   "mds/algebra-basics#def-maximum"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-best-constant-step",
-   "vcods/optimization-gradient-descent#thm-gd-quadratic-error"
-  ],
-  [
    "vcods/optimization-gradient-descent#thm-descent-direction",
    "mcs/functions#def-inner-function"
   ],
@@ -3142,50 +3070,6 @@
   [
    "vcods/optimization-gradient-descent#thm-descent-direction",
    "vcods/vector-calculus-hessian#def-continuous-on"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
-   "lads/linear-algebra-decompositions#def-eigenvalue"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
-   "lads/linear-algebra-decompositions#thm-spectral"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
-   "lads/linear-algebra-definite-matrices#def-positive-definite"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
-   "lads/linear-algebra-special-matrices#def-matrix-power"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
-   "lads/linear-algebra-special-matrices#thm-orthogonal-norm"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
-   "mcs/proof-writing#def-inequality"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
-   "mcs/proof-writing#def-proof-by-induction"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
-   "mds/algebra-basics#def-absolute-value"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
-   "mds/algebra-basics#def-global-minimizer"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
-   "vcods/optimization-gradient-descent#def-gradient-descent"
-  ],
-  [
-   "vcods/optimization-gradient-descent#thm-gd-quadratic-error",
-   "vcods/vector-calculus-gradients#def-vector-derivative"
   ],
   [
    "vcods/optimization-newton#def-gradient-linear-approximation",
@@ -3613,6 +3497,94 @@
   ],
   [
    "vcods/optimization-quasi-newton#def-secant-condition",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-step-length#def-adam",
+   "vcods/optimization-step-length#def-adaptive-method"
+  ],
+  [
+   "vcods/optimization-step-length#def-adaptive-method",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-step-length#def-backtracking-line-search",
+   "vcods/optimization-step-length#def-armijo-condition"
+  ],
+  [
+   "vcods/optimization-step-length#def-momentum",
+   "vcods/optimization-step-length#def-momentum-coefficient"
+  ],
+  [
+   "vcods/optimization-step-length#def-momentum",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-step-length#thm-best-constant-step",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "vcods/optimization-step-length#thm-best-constant-step",
+   "lads/linear-algebra-definite-matrices#def-condition-number"
+  ],
+  [
+   "vcods/optimization-step-length#thm-best-constant-step",
+   "mcs/expressions-algorithms#def-expression"
+  ],
+  [
+   "vcods/optimization-step-length#thm-best-constant-step",
+   "mcs/functions#def-value"
+  ],
+  [
+   "vcods/optimization-step-length#thm-best-constant-step",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "vcods/optimization-step-length#thm-best-constant-step",
+   "mds/algebra-basics#def-maximum"
+  ],
+  [
+   "vcods/optimization-step-length#thm-best-constant-step",
+   "vcods/optimization-step-length#thm-gd-quadratic-error"
+  ],
+  [
+   "vcods/optimization-step-length#thm-gd-quadratic-error",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "vcods/optimization-step-length#thm-gd-quadratic-error",
+   "lads/linear-algebra-decompositions#thm-spectral"
+  ],
+  [
+   "vcods/optimization-step-length#thm-gd-quadratic-error",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-step-length#thm-gd-quadratic-error",
+   "lads/linear-algebra-special-matrices#def-matrix-power"
+  ],
+  [
+   "vcods/optimization-step-length#thm-gd-quadratic-error",
+   "lads/linear-algebra-special-matrices#thm-orthogonal-norm"
+  ],
+  [
+   "vcods/optimization-step-length#thm-gd-quadratic-error",
+   "mcs/proof-writing#def-inequality"
+  ],
+  [
+   "vcods/optimization-step-length#thm-gd-quadratic-error",
+   "mcs/proof-writing#def-proof-by-induction"
+  ],
+  [
+   "vcods/optimization-step-length#thm-gd-quadratic-error",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "vcods/optimization-step-length#thm-gd-quadratic-error",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "vcods/optimization-step-length#thm-gd-quadratic-error",
    "vcods/vector-calculus-gradients#def-vector-derivative"
   ],
   [

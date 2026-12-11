@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 15:46:16 (PST)
+Last modified: 2026-12-10 15:55:33 (PST)
 
 The optimization notes are split across these pages:
 
@@ -14,7 +14,8 @@ The optimization notes are split across these pages:
 - The [Convexity Tests in Several Variables](optimization-convexity.llms.md) page: tangent planes and the first-order and Hessian characterizations of convexity.
 - [Quadratic Minimization under Linear Constraints](optimization-constrained.llms.md): minimization problems, optimization algorithms, the Lagrangian, and the sensitivity of the minimum to the constraints.
 - [Newton’s Method](optimization-newton.llms.md): iterative methods, the quadratic approximation, and quadratic convergence.
-- [Gradient Descent](optimization-gradient-descent.llms.md): descent directions, line search, step lengths, and the failure modes of gradient descent on the Rosenbrock function, double wells, and plateaus.
+- The [Gradient Descent](optimization-gradient-descent.llms.md) page: descent directions, gradient flow, stopping rules, and the failure modes of gradient descent on the Rosenbrock function, double wells, and plateaus.
+- The [Step Length and Momentum](optimization-step-length.llms.md) page: line search, step lengths, momentum, adaptive steps, and step-length schedules.
 - [Quasi-Newton Methods](optimization-quasi-newton.llms.md): the secant condition, the BFGS update, and L-BFGS.
 
 A link to a section, theorem or definition on this page from before the split goes on to the page that now holds it.
