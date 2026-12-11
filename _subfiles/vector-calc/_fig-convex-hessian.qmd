@@ -63,6 +63,6 @@ plt.show();
 
 [Level curves](vector-calculus-gradients.qmd#def-level-set) of the third [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in @exm-convex-hessian.
 Along the dashed line through the origin in the [direction](vector-calculus-gradients.qmd#def-direction) $\tp{(1, -2)}$ the function is [linear](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function),
-so the function is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) but not [strictly convex](#def-strictly-convex).
+so the function is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) but not [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex).
 
 :::

@@ -7,7 +7,7 @@ that are [continuous on](vector-calculus-hessian.qmd#def-continuous-on) $\reals^
 1. If $\matr{H}_f(\vx)$ is [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite) for every $\vx$,
    then $f$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function).
 2. If $\matr{H}_f(\vx)$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) for every $\vx$,
-   then $f$ is strictly convex (@def-strictly-convex).
+   then $f$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex).
 
 :::
 
