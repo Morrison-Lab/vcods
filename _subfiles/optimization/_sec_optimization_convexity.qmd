@@ -10,6 +10,10 @@
 
 {{< slidebreak >}}
 
+{{< include /vcods/_subfiles/vector-calc/_exm-tangent-line.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /vcods/_subfiles/vector-calc/_rem-tangent-plane-one-variable.qmd >}}
 
 {{< slidebreak >}}

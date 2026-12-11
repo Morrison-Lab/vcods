@@ -1,0 +1,21 @@
+:::{#exm-tangent-line}
+#### A tangent line
+
+For $f(x) = x^2$ at $y = 1$, $f(1) = 1$ and $f'(1) = 2$,
+so the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) is
+
+$$
+\ba
+s
+&= 1 + 2\,(x - 1)
+&& \text{(substitute } f(1) \text{ and } f'(1) \text{)}
+\\
+&= 1 + 2x - 2
+&& \text{(distribute)}
+\\
+&= 2x - 1.
+&& \text{(} 1 - 2 = -1 \text{)}
+\ea
+$$ {#eq-tangent-line-square}
+
+:::
