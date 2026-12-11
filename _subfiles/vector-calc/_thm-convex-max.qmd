@@ -31,7 +31,7 @@ so their maximum $f(t \vx + (1 - t) \vy)$ is too.
 :::{#exm-convex-max}
 #### A maximum is convex; a minimum need not be
 
-- $f_1(x) = x$ is convex, by the computation for $2x + 1$ in [the example of a strictly convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#exm-strictly-convex) with $2$ and $1$ replaced by $1$ and $0$,
+- $f_1(x) = x$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function), by the computation for $2x + 1$ in [the example of a strictly convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#exm-strictly-convex) with $2$ and $1$ replaced by $1$ and $0$,
   and $f_2(x) = x^2$ is convex by the same example, so $\max\cb{x, x^2}$ is convex by @thm-convex-max.
 - The minimum of two convex functions need not be convex:
   $g(x) = \min\cb{x^2, (x - 2)^2}$ has
