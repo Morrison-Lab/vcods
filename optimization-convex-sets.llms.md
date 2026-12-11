@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-10 16:31:27 (PST)
+Last modified: 2026-12-10 16:45:42 (PST)
 
 > **NOTE:**
 >
@@ -333,6 +333,10 @@ Last modified: 2026-12-10 16:31:27 (PST)
 >   \end{aligned}$$
 >
 >   for every $x, y, t$, so the inequality holds, but never strictly. It is also concave.
+
+> **NOTE:**
+>
+> *Remark 1* (Which way a concave function bends). The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of a [concave function](#def-concave) opens downward, like the graph of $-x^2$, because the graph of a [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) opens upward. Calculus courses call a concave function “concave down” [\[4\]](#ref-wikipedia_convex_function), and some other texts call it “convex up” [\[4\]](#ref-wikipedia_convex_function).
 
 > **NOTE:**
 >
@@ -667,7 +671,7 @@ Last modified: 2026-12-10 16:31:27 (PST)
 
 > **NOTE:**
 >
-> **Definition 9 (Epigraph)** The **epigraph** [\[4\]](#ref-wikipedia_epigraph_mathematics) of $f : \mathbb{R}^p \to \mathbb{R}$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points on or over its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph),
+> **Definition 9 (Epigraph)** The **epigraph** [\[5\]](#ref-wikipedia_epigraph_mathematics) of $f : \mathbb{R}^p \to \mathbb{R}$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points on or over its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph),
 >
 > $$\operatorname{epi} f \stackrel{\text{def}}{=}\mathopen{}\left\{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, s) : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p,\ s \in \mathbb{R},\ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \le s\right\}\mathclose{}.$$
 >
@@ -798,5 +802,9 @@ Wikipedia contributors, “Convex set — Wikipedia, the free encyclopedia.” 2
 Wikipedia contributors, “Convex hull — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Convex_hull>
 
 \[4\]
+
+Wikipedia contributors, “Convex function — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Convex_function>
+
+\[5\]
 
 Wikipedia contributors, “Epigraph (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Epigraph_(mathematics)>
