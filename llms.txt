@@ -1,0 +1,7 @@
+# Vector Calculus and Optimization for Data Science
+
+> Vector calculus and optimization prerequisites for data science courses
+
+## Pages
+
+- [Dependency Tree](https://morrison-lab.github.io/vcods/dependency-tree.llms.md)
