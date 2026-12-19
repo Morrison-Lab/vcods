@@ -51,15 +51,16 @@ further reading](https://morrison-lab.github.io/lads/linear-algebra.html#sec-add
 - [Calculus III: Multivariable Calculus](https://www.youtube.com/playlist?list=PLHXZ9OQGMqxc_CvEy7xBKRQr6I214QJcd)
   and [Calculus IV: Vector Calculus](https://www.youtube.com/playlist?list=PLHXZ9OQGMqxfW0GMqeUE1bLKaYor6kbHa)
   are full-course YouTube playlists by Trefor Bazett.
-  Calculus III covers curves in space,
+  Calculus III covers curves,
   [partial derivatives](vector-calculus-gradients.qmd#def-partial-derivative),
   multiple integrals,
   and optimization,
   including [Lagrange multipliers](optimization-constrained.qmd#def-lagrange-multipliers)
   and [gradient descent](optimization-gradient-descent.qmd).
   Calculus IV covers vector fields,
-  line and surface integrals,
-  and the theorems of Green, Gauss and Stokes.
+  line integrals,
+  surface integrals,
+  and the theorems of Green, Gauss, and Stokes.
 - [Vector Calculus in Lean](https://adam.math.hhu.de/g/andrewpringle/lean-server-vector-calculus-game)
   by Andrew Pringle is a free browser game
   in which you prove multivariable calculus results in [Lean](https://lean-lang.org/),
