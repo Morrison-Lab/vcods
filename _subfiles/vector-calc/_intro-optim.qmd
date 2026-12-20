@@ -5,4 +5,4 @@ This section extends both facts to a function $f$ of a $p \times 1$ vector $\vx$
 the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) $\deriv{\vx} f(\vx)$ takes the place of the first [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative),
 and a $p \times p$ matrix of second partial derivatives takes the place of the second;
 both facts are proved in this section, for every $p \ge 1$.
-Throughout, $\deriv{\vx} f(\vecf{z})$ means the gradient evaluated at $\vx = \vecf{z}$.
+The gradient evaluated at a point $\vecf{z}$ is written with an evaluation bar, $\evalAt{\deriv{\vx} f(\vx)}{\vx = \vecf{z}}$.

@@ -36,13 +36,13 @@ $$
 
 $0$ is a local minimizer of $g_i$.
 Moving $\vx$ from $\vx^*$ along $\vecf{e}_i$ changes only $x_i$,
-so $g_i'(0)$ is the partial derivative $\deriv{x_i} f(\vx^*)$,
+so $g_i'(0)$ is the partial derivative $\evalAt{\deriv{x_i} f(\vx)}{\vx = \vx^*}$,
 which exists because the gradient does.
 By @thm-fermat,
 
 $$
 \begin{aligned}
-\deriv{x_i} f(\vx^*) &= g_i'(0) \\
+\evalAt{\deriv{x_i} f(\vx)}{\vx = \vx^*} &= g_i'(0) \\
 &= 0.
 \end{aligned}
 $$

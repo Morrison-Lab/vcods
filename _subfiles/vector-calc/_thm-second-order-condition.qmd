@@ -30,7 +30,7 @@ so @lem-qf-entry-bound applies with $m = \eigval / (2p)$:
 $$
 \ba
 f(\vx^* + \vecf{h}) - f(\vx^*)
-&= \tp{\paren{\deriv{\vx} f(\vx^*)}} \vecf{h} + \frac{1}{2}\,\tp{\vecf{h}}\,\matr{H}_f(\vy)\,\vecf{h}
+&= \tp{\paren{\evalAt{\deriv{\vx} f(\vx)}{\vx = \vx^*}}} \vecf{h} + \frac{1}{2}\,\tp{\vecf{h}}\,\matr{H}_f(\vy)\,\vecf{h}
 && \text{(@thm-taylor-mv)}
 \\
 &= \frac{1}{2}\,\tp{\vecf{h}}\,\matr{H}_f(\vy)\,\vecf{h}
