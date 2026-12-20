@@ -46,6 +46,8 @@
 
 {{< include /vcods/_subfiles/vector-calc/_thm-taylor-1d.qmd >}}
 
+{{< include /vcods/_subfiles/vector-calc/_rem-source-taylor-1d.qmd >}}
+
 {{< slidebreak >}}
 
 {{< include /vcods/_subfiles/vector-calc/_exm-taylor-1d.qmd >}}

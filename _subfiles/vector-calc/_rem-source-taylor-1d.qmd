@@ -1,0 +1,8 @@
+:::{#rem-source-taylor-1d}
+#### Source: where to find a proof of Taylor's theorem
+
+@thm-taylor-1d is the case $n = 2$ of [@rudin1976principles, Theorem 5.15],
+whose proof uses the mean value theorem, <!-- check-term-links: allow: mean is part of the name of the mean value theorem, not a population or sample mean -->
+which these notes do not develop.
+
+:::
