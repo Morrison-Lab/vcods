@@ -7,10 +7,11 @@ Let $\vy$ be a [vector-valued function](https://morrison-lab.github.io/lads/line
 Stacking the [row-vector derivatives](#def-row-vector-derivative) of the entries of $\vy$, in order,
 as the rows of a [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix)
 gives the **row-vector derivative of a vector-valued function** $\vy$,
-written $\derivf{\vy}{\tp{\vcoef}}$ <!-- check-macro-expansions: allow --> <!-- a derivative fraction, not an outer product -->
+which we denote $\derivf{\vy}{\tp{\vcoef}}$ <!-- check-macro-expansions: allow --> <!-- a derivative fraction, not an outer product -->
 [@wikipedia_matrix_calculus; @wiktionary_derivative;
 @wikipedia_vector_valued_function].
 It is the transpose of the matrix $\deriv{\vcoef} \tp{\vy}$ of @def-vector-valued-derivative. <!-- check-macro-expansions: allow --> <!-- a derivative operator applied to a row vector, not an outer product -->
+It is the same matrix as the [Jacobian matrix](#def-jacobian-matrix) of $\vy$.
 In symbols,
 
 $$\derivf{\vy}{\tp{\vcoef}} \eqdef \tp{\paren{\deriv{\vcoef} \tp{\vy}}}$$ {#eq-row-vector-derivative-vector} <!-- check-macro-expansions: allow --> <!-- a derivative fraction, not an outer product -->

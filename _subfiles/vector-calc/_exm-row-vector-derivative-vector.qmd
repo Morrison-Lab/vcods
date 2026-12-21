@@ -11,7 +11,7 @@ Stacking them in order gives
 $$\derivf{\vy}{\tp{\vcoef}} = \sbmat{2\coef{1} & 0 \\ \coef{2} & \coef{1} \\ 0 & 3}$$ {#eq-exm-row-vector-derivative-vector} <!-- check-macro-expansions: allow --> <!-- a derivative fraction, not an outer product -->
 
 This [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix)
-is the [Jacobian matrix](#def-jacobian-matrix) found in @exm-jacobian-matrix,
-and it is the transpose of the $2 \times 3$ matrix $\deriv{\vcoef} \tp{\vy}$ found in @exm-vector-valued-derivative.
+is the [Jacobian matrix](#def-jacobian-matrix) found in @exm-jacobian-matrix.
+It is also the transpose of the $2 \times 3$ matrix $\deriv{\vcoef} \tp{\vy}$ found in @exm-vector-valued-derivative.
 
 :::
