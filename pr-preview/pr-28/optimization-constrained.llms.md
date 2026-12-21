@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-20 16:25:52 (PST)
+Last modified: 2026-12-20 16:47:49 (PST)
 
 > **NOTE:**
 >
@@ -154,7 +154,9 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 
 > **NOTE:**
 >
-> **Definition 9 (Dual function, Lagrange dual function)** For a [minimization problem](#def-minimization-problem) with equality [constraints](#def-constraints) and [Lagrangian](#def-lagrangian) ${L\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}\right)\mathclose{}}$, the **dual function** (or **Lagrange dual function**) [\[5, Sec. 5.1.2\]](#ref-boyd2004convex) is the function of the [Lagrange multipliers](#def-lagrange-multipliers) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}$ whose value is the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) of the Lagrangian over $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}$ held fixed:
+> **Definition 9 (Dual function, Lagrange dual function)**  
+>
+> For a [minimization problem](#def-minimization-problem) with equality [constraints](#def-constraints) and [Lagrangian](#def-lagrangian) ${L\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}\right)\mathclose{}}$, the **dual function** (or **Lagrange dual function**) [\[5, Sec. 5.1.2\]](#ref-boyd2004convex), [\[6\]](#ref-wiktionary_lagrange), [\[7\]](#ref-wiktionary_dual), [\[8\]](#ref-wiktionary_function) is the function of the [Lagrange multipliers](#def-lagrange-multipliers) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}$ whose value is the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) of the Lagrangian over $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}$ held fixed:
 >
 > $${{\mathcal{J}_{\mathrm{D}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}\right)\mathclose{}} \stackrel{\text{def}}{=}\min_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {L\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}\right)\mathclose{}},
 > \tag{3}$$
@@ -266,7 +268,7 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 
 > **NOTE:**
 >
-> **Definition 10 (Dual problem, Lagrange dual problem)** For a [minimization problem](#def-minimization-problem) with equality [constraints](#def-constraints) and [dual function](#def-dual-function) ${\mathcal{J}_{\mathrm{D}}}$, the **dual problem** (or **Lagrange dual problem**) [\[5, Sec. 5.2\]](#ref-boyd2004convex) is to find [Lagrange multipliers](#def-lagrange-multipliers) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}^*$ at which ${\mathcal{J}_{\mathrm{D}}}$ reaches its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum):
+> **Definition 10 (Dual problem, Lagrange dual problem)** For a [minimization problem](#def-minimization-problem) with equality [constraints](#def-constraints) and [dual function](#def-dual-function) ${\mathcal{J}_{\mathrm{D}}}$, the **dual problem** (or **Lagrange dual problem**) [\[5, Sec. 5.2\]](#ref-boyd2004convex), [\[6\]](#ref-wiktionary_lagrange), [\[9\]](#ref-wikipedia_dual_problem) is to find [Lagrange multipliers](#def-lagrange-multipliers) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}^*$ at which ${\mathcal{J}_{\mathrm{D}}}$ reaches its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum):
 >
 > $${{\mathcal{J}_{\mathrm{D}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}^*\right)\mathclose{}} = \max_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}} {{\mathcal{J}_{\mathrm{D}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}\right)\mathclose{}}.
 > \tag{7}$$
@@ -341,7 +343,7 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 
 > **NOTE:**
 >
-> **Definition 11 (Quadratic program (quadratic programming problem))** A **quadratic program**, or **quadratic programming problem**, [\[6\]](#ref-wikipedia_quadratic_programming) is a [minimization problem](#def-minimization-problem) whose [objective](#def-objective-function) is
+> **Definition 11 (Quadratic program (quadratic programming problem))** A **quadratic program**, or **quadratic programming problem**, [\[10\]](#ref-wikipedia_quadratic_programming) is a [minimization problem](#def-minimization-problem) whose [objective](#def-objective-function) is
 >
 > $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}},$$
 >
@@ -992,5 +994,21 @@ Wikipedia contributors, “Lagrange multiplier — Wikipedia, the free encyclope
 S. Boyd and L. Vandenberghe, *Convex optimization*. Cambridge University Press, 2004. doi: [10.1017/CBO9780511804441](https://doi.org/10.1017/CBO9780511804441).
 
 \[6\]
+
+Wiktionary contributors, “Lagrange — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/Lagrange>
+
+\[7\]
+
+Wiktionary contributors, “Dual — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/dual>
+
+\[8\]
+
+Wiktionary contributors, “Function — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/function>
+
+\[9\]
+
+Wikipedia contributors, “Duality (optimization) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Dual_problem>
+
+\[10\]
 
 Wikipedia contributors, “Quadratic programming — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Quadratic_programming>
