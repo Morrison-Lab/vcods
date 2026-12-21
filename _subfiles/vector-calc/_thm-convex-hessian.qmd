@@ -9,8 +9,8 @@ that are [continuous on](vector-calculus-hessian.qmd#def-continuous-on) $\reals^
    In symbols, the hypothesis holds when
 
    $$
-   \tp{\vecf{v}}\,\matr{H}_f(\vx)\,\vecf{v} \ge 0
-   \qquad \text{for all } \vx, \vecf{v} \in \reals^p.
+   \qform{\hessmatf{\optfn}{\vx}}{\vv} \ge 0
+   \qquad \text{for all } \vx, \vv \in \reals^{\coorddim}.
    $$ {#eq-hessian-psd-everywhere}
 
 2. If $\matr{H}_f(\vx)$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) for every $\vx$,
@@ -18,8 +18,8 @@ that are [continuous on](vector-calculus-hessian.qmd#def-continuous-on) $\reals^
    In symbols, the hypothesis holds when
 
    $$
-   \tp{\vecf{v}}\,\matr{H}_f(\vx)\,\vecf{v} > 0
-   \qquad \text{for all } \vx \in \reals^p \text{ and all nonzero } \vecf{v} \in \reals^p.
+   \qform{\hessmatf{\optfn}{\vx}}{\vv} > 0
+   \qquad \text{for all } \vx \in \reals^{\coorddim} \text{ and all nonzero } \vv \in \reals^{\coorddim}.
    $$ {#eq-hessian-pd-everywhere}
 
 :::
