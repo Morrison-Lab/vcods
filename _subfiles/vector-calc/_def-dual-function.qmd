@@ -1,0 +1,16 @@
+:::{#def-dual-function}
+#### Dual function, Lagrange dual function
+
+For a [minimization problem](#def-minimization-problem) with equality [constraints](#def-constraints) and [Lagrangian](#def-lagrangian) $\lagrf{\vx, \vlagmult}$,
+the **dual function** (or **Lagrange dual function**)
+[@boyd2004convex, Section 5.1.2]
+is the function of the [Lagrange multipliers](#def-lagrange-multipliers) $\vlagmult$
+whose value is the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) of the Lagrangian over $\vx$ with $\vlagmult$ held fixed:
+
+$$
+\dualobjf{\vlagmult} \eqdef \min_{\vx} \lagrf{\vx, \vlagmult},
+$$ {#eq-dual-function}
+
+defined at each $\vlagmult$ for which that minimum exists.
+
+:::
