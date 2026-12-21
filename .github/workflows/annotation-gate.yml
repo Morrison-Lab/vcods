@@ -45,5 +45,11 @@ jobs:
       run-attempt: ${{ github.event.workflow_run.run_attempt }}
       head-sha: ${{ github.event.workflow_run.head_sha || inputs.head-sha }}
       all-runs: true
+      # Quarto prints this for the {ojs} chunks on every html and revealjs
+      # render. preview.yml already allows it (allow-render-warnings), as
+      # Ezra allowed it on pds#582 (2026-12-08); publish on main reports it
+      # too, which failed this gate on every main commit (#32).
+      allow-patterns: |
+        OJS block count mismatch
       # defer-while-running: true  # only the last gate of a burst does the work
       # levels: 'warning,failure'  # skip notices
