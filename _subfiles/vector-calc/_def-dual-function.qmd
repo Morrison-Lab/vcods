@@ -4,7 +4,8 @@
 
 For a [minimization problem](#def-minimization-problem) with equality [constraints](#def-constraints) and [Lagrangian](#def-lagrangian) $\lagrf{\vx, \vlagmult}$,
 the **dual function** (or **Lagrange dual function**)
-[@boyd2004convex, Section 5.1.2; @wiktionary_lagrange; @wiktionary_dual; @wiktionary_function]
+[@boyd2004convex, Section 5.1.2;
+@wiktionary_lagrange; @wiktionary_dual; @wiktionary_function]
 is the function of the [Lagrange multipliers](#def-lagrange-multipliers) $\vlagmult$
 whose value is the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) of the Lagrangian over $\vx$ with $\vlagmult$ held fixed:
 
