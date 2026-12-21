@@ -30,7 +30,7 @@ so @lem-qf-entry-bound applies with $m = \eigval / (2p)$:
 $$
 \ba
 f(\vx^* + \vecf{h}) - f(\vx^*)
-&= \tp{\paren{\deriv{\vx} f(\vx^*)}} \vecf{h} + \frac{1}{2}\,\tp{\vecf{h}}\,\matr{H}_f(\vy)\,\vecf{h}
+&= \tp{\paren{\evalAt{\deriv{\vx} \optfnf{\vx}}{\vx = \vx^*}}} \vdisp + \frac{1}{2}\,\tp{\vdisp}\,\hessmatf{\optfn}{\vy}\,\vdisp
 && \text{(@thm-taylor-mv)}
 \\
 &= \frac{1}{2}\,\tp{\vecf{h}}\,\matr{H}_f(\vy)\,\vecf{h}
@@ -54,7 +54,7 @@ f(\vx^* + \vecf{h}) - f(\vx^*)
 &> 0.
 && \text{(} \eigval > 0 \text{ and } \vecf{h} \ne \vzero \text{)}
 \ea
-$$
+$$ {#eq-second-order-increment-bound}
 
 So $f(\vx^*) < f(\vx)$ whenever $0 < \norm{\vx - \vx^*} < \tolin$ (take $\vecf{h} = \vx - \vx^*$).
 

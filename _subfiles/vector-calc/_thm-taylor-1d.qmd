@@ -13,7 +13,3 @@ g(b) = g(a) + g'(a)\,(b - a) + \frac{1}{2}\,g''(\midpt)\,(b - a)^2.
 $$
 
 :::
-
-This is the case $n = 2$ of [@rudin1976principles, Theorem 5.15],
-whose proof uses the mean value theorem, <!-- check-term-links: allow -->
-which these notes do not develop.
