@@ -1,0 +1,17 @@
+:::{#exm-row-vector-derivative-vector}
+#### Row-vector derivative of a $3 \times 1$ function of a $2 \times 1$ vector
+
+<!-- no-figure: the result is one 3 x 2 matrix, which a graph would not show more clearly than the display -->
+
+Take $\vy(\vcoef) = \tp{(\coef{1}^2,\ \coef{1}\coef{2},\ 3\coef{2})}$ of @exm-vector-valued-derivative.
+The [row-vector derivatives](#def-row-vector-derivative) of its three entries are
+$\sbmat{2\coef{1} & 0}$, $\sbmat{\coef{2} & \coef{1}}$, and $\sbmat{0 & 3}$.
+Stacking them in order gives
+
+$$\derivf{\vy}{\tp{\vcoef}} = \sbmat{2\coef{1} & 0 \\ \coef{2} & \coef{1} \\ 0 & 3}$$ {#eq-exm-row-vector-derivative-vector} <!-- check-macro-expansions: allow --> <!-- a derivative fraction, not an outer product -->
+
+This [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix)
+is the [Jacobian matrix](#def-jacobian-matrix) found in @exm-jacobian-matrix,
+and it is the transpose of the $2 \times 3$ matrix $\deriv{\vcoef} \tp{\vy}$ found in @exm-vector-valued-derivative.
+
+:::

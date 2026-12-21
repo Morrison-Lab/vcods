@@ -16,6 +16,12 @@
 
 {{< slidebreak >}}
 
+{{< include /vcods/_subfiles/vector-calc/_def-row-vector-derivative-vector.qmd >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-row-vector-derivative-vector.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /vcods/_subfiles/vector-calc/_rem-numerator-layout.qmd >}}
 
 {{< slidebreak >}}
