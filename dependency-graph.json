@@ -674,6 +674,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum"
   },
   {
+   "id": "mds/algebra-basics#def-minimum",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-minimum",
+   "kind": "def",
+   "title": "minimum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum"
+  },
+  {
    "id": "mds/algebra-convexity#def-concave",
    "site": "mds",
    "page": "algebra-convexity",
@@ -891,7 +901,7 @@
    "kind": "cor",
    "title": "The multiplier is the sensitivity of the minimum value",
    "external": false,
-   "position": 11
+   "position": 13
   },
   {
    "id": "vcods/optimization-constrained#def-constraints",
@@ -902,6 +912,26 @@
    "title": "Constraints",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "vcods/optimization-constrained#def-dual-function",
+   "site": "vcods",
+   "page": "optimization-constrained",
+   "div": "def-dual-function",
+   "kind": "def",
+   "title": "Dual function, Lagrange dual function",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "vcods/optimization-constrained#def-dual-problem",
+   "site": "vcods",
+   "page": "optimization-constrained",
+   "div": "def-dual-problem",
+   "kind": "def",
+   "title": "Dual problem, Lagrange dual problem",
+   "external": false,
+   "position": 9
   },
   {
    "id": "vcods/optimization-constrained#def-feasible-set",
@@ -981,7 +1011,7 @@
    "kind": "def",
    "title": "Quadratic program (quadratic programming problem)",
    "external": false,
-   "position": 8
+   "position": 10
   },
   {
    "id": "vcods/optimization-constrained#def-sensitivity",
@@ -991,7 +1021,7 @@
    "kind": "def",
    "title": "Sensitivity",
    "external": false,
-   "position": 10
+   "position": 12
   },
   {
    "id": "vcods/optimization-constrained#thm-qp-equality",
@@ -1001,7 +1031,7 @@
    "kind": "thm",
    "title": "Minimizing a positive definite quadratic under linear constraints",
    "external": false,
-   "position": 9
+   "position": 11
   },
   {
    "id": "vcods/optimization-convex-sets#def-convex-at",
@@ -2330,6 +2360,46 @@
   [
    "vcods/optimization-constrained#def-constraints",
    "vcods/optimization-constrained#def-feasible-set"
+  ],
+  [
+   "vcods/optimization-constrained#def-dual-function",
+   "mds/algebra-basics#def-minimum"
+  ],
+  [
+   "vcods/optimization-constrained#def-dual-function",
+   "vcods/optimization-constrained#def-constraints"
+  ],
+  [
+   "vcods/optimization-constrained#def-dual-function",
+   "vcods/optimization-constrained#def-lagrange-multipliers"
+  ],
+  [
+   "vcods/optimization-constrained#def-dual-function",
+   "vcods/optimization-constrained#def-lagrangian"
+  ],
+  [
+   "vcods/optimization-constrained#def-dual-function",
+   "vcods/optimization-constrained#def-minimization-problem"
+  ],
+  [
+   "vcods/optimization-constrained#def-dual-problem",
+   "mds/algebra-basics#def-maximum"
+  ],
+  [
+   "vcods/optimization-constrained#def-dual-problem",
+   "vcods/optimization-constrained#def-constraints"
+  ],
+  [
+   "vcods/optimization-constrained#def-dual-problem",
+   "vcods/optimization-constrained#def-dual-function"
+  ],
+  [
+   "vcods/optimization-constrained#def-dual-problem",
+   "vcods/optimization-constrained#def-lagrange-multipliers"
+  ],
+  [
+   "vcods/optimization-constrained#def-dual-problem",
+   "vcods/optimization-constrained#def-minimization-problem"
   ],
   [
    "vcods/optimization-constrained#def-lagrange-multipliers",
