@@ -1,0 +1,96 @@
+::::{#exm-dual-problem}
+#### Solving the dual of a one-variable problem
+
+The [dual function](#def-dual-function) of @exm-dual-function is $\dualobjf{\lagmult} = -\tfrac{\lagmult^2}{4} - \lagmult$.
+Expanding a completed square gives the same function:
+
+$$
+\ba
+-\paren{\tfrac{\lagmult}{2} + 1}^2 + 1
+&= -\paren{\tfrac{\lagmult^2}{4} + \lagmult + 1} + 1
+&& \text{(square of a sum)}
+\\
+&= -\tfrac{\lagmult^2}{4} - \lagmult - 1 + 1
+&& \text{(distribute } -1 \text{)}
+\\
+&= -\tfrac{\lagmult^2}{4} - \lagmult.
+&& \text{(} -1 + 1 = 0 \text{)}
+\ea
+$$ {#eq-dual-problem-exm-square}
+
+The square $\paren{\tfrac{\lagmult}{2} + 1}^2$ is never negative and equals $0$ at $\lagmult = -2$,
+so the [dual problem](#def-dual-problem) has the solution $\lagmult^* = -2$, with
+
+$$
+\dualobjf{-2} = 1.
+$$ {#eq-dual-problem-exm-max}
+
+In the original problem, the constraint allows only $\decvar = 1$, where the [objective](#def-objective-function) is $1^2 = 1$.
+@fig-dual-function shows that the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the dual function
+equals the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) of the original problem.
+
+::: {#fig-dual-function}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: dual-function-fig-r
+#| fig-alt: >-
+#|   Graph of the dual function of lambda, minus lambda squared over 4
+#|   minus lambda, for lambda from -6 to 2. The blue curve is a
+#|   downward-opening parabola whose peak, marked with a point, is at lambda
+#|   equal to -2 with height 1. A dashed grey horizontal line at height 1
+#|   marks the minimum value of the original problem, and it touches the
+#|   curve only at the peak.
+#| fig-height: 3
+#| fig-width: 5
+dual_lambda <- seq(-6, 2, length.out = 201)
+dual_curve <- tibble::tibble(
+  lambda = dual_lambda,
+  g = -dual_lambda^2 / 4 - dual_lambda
+)
+dual_peak <- tibble::tibble(lambda = -2, g = 1)
+ggplot2::ggplot(dual_curve, ggplot2::aes(lambda, g)) +
+  ggplot2::geom_hline(yintercept = 1, linetype = "dashed", colour = "grey50") +
+  ggplot2::geom_line(colour = "#0072B2") +
+  ggplot2::geom_point(data = dual_peak, colour = "#0072B2", size = 2) +
+  ggplot2::labs(x = "Lagrange multiplier (lambda)", y = "dual function value")
+```
+
+### Python
+
+```{python}
+#| label: dual-function-fig-python
+#| fig-alt: >-
+#|   Graph of the dual function of lambda, minus lambda squared over 4
+#|   minus lambda, for lambda from -6 to 2. The blue curve is a
+#|   downward-opening parabola whose peak, marked with a point, is at lambda
+#|   equal to -2 with height 1. A dashed grey horizontal line at height 1
+#|   marks the minimum value of the original problem, and it touches the
+#|   curve only at the peak.
+#| fig-height: 3
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+dual_lambda = np.linspace(-6, 2, 201)
+fig, ax = plt.subplots(figsize=(5, 3), layout="constrained")
+ax.axhline(1, linestyle="--", color="grey")
+ax.plot(dual_lambda, -dual_lambda**2 / 4 - dual_lambda, color="#0072B2")
+ax.plot([-2], [1], "o", color="#0072B2")
+ax.set_xlabel("Lagrange multiplier (lambda)")
+ax.set_ylabel("dual function value")
+plt.show();
+```
+
+:::
+
+The [dual function](#def-dual-function) of @exm-dual-function (blue curve)
+reaches its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of $1$ at $\lagmult = -2$ (dot),
+the same value as the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) of $\decvar^2$ subject to $\decvar = 1$ (dashed line).
+
+:::
+
+::::
