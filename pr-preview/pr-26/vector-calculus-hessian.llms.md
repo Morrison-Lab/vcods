@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-20 16:27:14 (PST)
+Last modified: 2026-12-20 17:31:18 (PST)
 
 # 1 Second partial derivatives and the Hessian
 

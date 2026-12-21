@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-20 16:27:14 (PST)
+Last modified: 2026-12-20 17:31:18 (PST)
 
 # 1 Defining gradient descent
 
@@ -953,7 +953,7 @@ Last modified: 2026-12-20 16:27:14 (PST)
 > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > grid_bf = np.linspace(-1.6, 1.6, 321)
 > ax.plot(grid_bf, basin_cost_bf(grid_bf), color="grey")
-> #> [<matplotlib.lines.Line2D object at 0x7f5dcf358690>]
+> #> [<matplotlib.lines.Line2D object at 0x7fedcf5aae90>]
 > for start in sorted(basin_starts_bs[:6], reverse=True):
 >     x = [start]
 >     for _ in range(30):
@@ -965,18 +965,18 @@ Last modified: 2026-12-20 16:27:14 (PST)
 >             marker="o" if above else "^",
 >             label=("start above 0" if above else "start below 0")
 >             if abs(start) == 0.1 else None)
-> #> [<matplotlib.lines.Line2D object at 0x7f5dcf3587d0>]
-> #> [<matplotlib.lines.Line2D object at 0x7f5dcf358910>]
-> #> [<matplotlib.lines.Line2D object at 0x7f5dcf358a50>]
-> #> [<matplotlib.lines.Line2D object at 0x7f5dcf358b90>]
-> #> [<matplotlib.lines.Line2D object at 0x7f5dcf358cd0>]
-> #> [<matplotlib.lines.Line2D object at 0x7f5dcf358e10>]
+> #> [<matplotlib.lines.Line2D object at 0x7fedcf5aafd0>]
+> #> [<matplotlib.lines.Line2D object at 0x7fedcf5ab110>]
+> #> [<matplotlib.lines.Line2D object at 0x7fedcf5ab250>]
+> #> [<matplotlib.lines.Line2D object at 0x7fedcf5ab390>]
+> #> [<matplotlib.lines.Line2D object at 0x7fedcf5ab4d0>]
+> #> [<matplotlib.lines.Line2D object at 0x7fedcf5ab610>]
 > ax.set_xlabel("x")
 > #> Text(0.5, 0, 'x')
 > ax.set_ylabel("f(x)")
 > #> Text(0, 0.5, 'f(x)')
 > fig.legend(loc="outside lower center", ncol=2)
-> #> <matplotlib.legend.Legend object at 0x7f5dcf358f50>
+> #> <matplotlib.legend.Legend object at 0x7fedcf5ab750>
 > plt.show()
 > ```
 >
@@ -1066,19 +1066,19 @@ Last modified: 2026-12-20 16:27:14 (PST)
 > >             solid_capstyle="butt")
 > >     ax.plot([dwf_cut_py, 8], [dwf_i_py] * 2, color="#D55E00", lw=8,
 > >             solid_capstyle="butt")
-> > #> [<matplotlib.lines.Line2D object at 0x7f5dcf3e0b90>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f5dcf3e0cd0>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f5dcf3e0e10>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f5dcf3e0f50>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f5dcf3e1090>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f5dcf3e11d0>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f5dcf3e1310>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f5dcf3e1450>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f5dcf3e1590>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fedcf437390>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fedcf4374d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fedcf437610>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fedcf437750>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fedcf437890>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fedcf4379d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fedcf437b10>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fedcf437c50>]
+> > #> [<matplotlib.lines.Line2D object at 0x7fedcf437d90>]
 > > ax.axvline(4, linestyle=":", color="black")
-> > #> <matplotlib.lines.Line2D object at 0x7f5dcf3e16d0>
+> > #> <matplotlib.lines.Line2D object at 0x7fedcf437ed0>
 > > ax.set_yticks(range(3), [str(s) for s in dwf_step_py])
-> > #> [<matplotlib.axis.YTick object at 0x7f5dcf3b2fd0>, <matplotlib.axis.YTick object at 0x7f5dcf3e1950>, <matplotlib.axis.YTick object at 0x7f5dcf3e20d0>]
+> > #> [<matplotlib.axis.YTick object at 0x7fedcf435810>, <matplotlib.axis.YTick object at 0x7fedcf470190>, <matplotlib.axis.YTick object at 0x7fedcf470910>]
 > > ax.set_xlabel("starting point")
 > > #> Text(0.5, 0, 'starting point')
 > > ax.set_ylabel("step length")
@@ -1147,10 +1147,10 @@ Last modified: 2026-12-20 16:27:14 (PST)
 > plateau_marks_pf = np.array([0, 10])
 > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > ax.plot(plateau_grid_pf, 1 / (1 + np.exp(plateau_grid_pf)), color="#0072B2")
-> #> [<matplotlib.lines.Line2D object at 0x7f5dcf4e60d0>]
+> #> [<matplotlib.lines.Line2D object at 0x7fedcf52efd0>]
 > ax.plot(plateau_marks_pf, 1 / (1 + np.exp(plateau_marks_pf)),
 >         color="#D55E00", marker="^", markersize=8, linestyle="")
-> #> [<matplotlib.lines.Line2D object at 0x7f5dcf4e5bd0>]
+> #> [<matplotlib.lines.Line2D object at 0x7fedcf52ed50>]
 > ax.set_yscale("log")
 > ax.set_xlabel("x")
 > #> Text(0.5, 0, 'x')
