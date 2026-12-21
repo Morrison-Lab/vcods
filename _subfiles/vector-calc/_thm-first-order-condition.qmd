@@ -36,16 +36,16 @@ $$
 
 $0$ is a local minimizer of $g_i$.
 Moving $\vx$ from $\vx^*$ along $\vecf{e}_i$ changes only $x_i$,
-so $g_i'(0)$ is the [partial derivative](vector-calculus-gradients.qmd#def-partial-derivative) $\evalAt{\deriv{x_i} f(\vx)}{\vx = \vx^*}$,
+so ${\linerestr_{\coordidx}}'(0)$ is the [partial derivative](vector-calculus-gradients.qmd#def-partial-derivative) $\evalAt{\deriv{\vxentry{\coordidx}} \optfnf{\vx}}{\vx = \vx^*}$,
 which exists because the gradient does.
 By @thm-fermat,
 
 $$
 \begin{aligned}
-\evalAt{\deriv{x_i} f(\vx)}{\vx = \vx^*} &= g_i'(0) \\
+\evalAt{\deriv{\vxentry{\coordidx}} \optfnf{\vx}}{\vx = \vx^*} &= {\linerestr_{\coordidx}}'(0) \\
 &= 0.
 \end{aligned}
-$$
+$$ {#eq-first-order-partial-zero}
 
 The equation $g_i'(0) = 0$ holds for every $i$, so every entry of the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) at $\vx^*$ is $0$.
 

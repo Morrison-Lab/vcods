@@ -2,13 +2,13 @@
 #### Stationary point
 <!-- local-definition-ok: this is the several-variable form, with the gradient; def-flat-point is the one-variable case -->
 
-Let $f$ be a scalar-valued function of a $p \times 1$ vector $\vx$.
-A point $\vecf{z}$ at which the gradient exists and
+Let $\optfn$ be a scalar-valued function of a $\coorddim \times 1$ [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vx$.
+A [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\vbasept$ at which the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) $\deriv{\vx} \optfnf{\vx}$ exists and
 
 $$
-\evalAt{\deriv{\vx} f(\vx)}{\vx = \vecf{z}} =\vzero_{p \times 1}
-$$
+\evalAt{\deriv{\vx} \optfnf{\vx}}{\vx = \vbasept} = \vzero_{\coorddim \times 1}
+$$ {#eq-stationary-point}
 
-is a **stationary point** of $f$.
+is a **stationary point** of $\optfn$.
 
 :::

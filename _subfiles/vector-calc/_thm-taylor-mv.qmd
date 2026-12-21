@@ -8,11 +8,11 @@ Then there is a $\midpt \in (0, 1)$ with
 [@wikipedia_taylors_theorem]
 
 $$
-f(\vecf{z} + \vecf{h})
-= f(\vecf{z})
-+ \tp{\paren{\evalAt{\deriv{\vx} f(\vx)}{\vx = \vecf{z}}}} \vecf{h}
-+ \frac{1}{2}\,\tp{\vecf{h}}\,\matr{H}_f(\vecf{z} + \midpt \vecf{h})\,\vecf{h}.
-$$
+\optfnf{\vbasept + \vdisp}
+= \optfnf{\vbasept}
++ \tp{\paren{\evalAt{\deriv{\vx} \optfnf{\vx}}{\vx = \vbasept}}} \vdisp
++ \frac{1}{2}\,\tp{\vdisp}\,\hessmatf{\optfn}{\vbasept + \midpt \vdisp}\,\vdisp.
+$$ {#eq-taylor-mv}
 
 :::
 
@@ -29,13 +29,13 @@ the inner function $\vy(t) = \vecf{z} + t \vecf{h}$, and the [outer function](ht
 $$
 \ba
 g'(t)
-&= \tp{\vecf{h}}\,\evalAt{\deriv{\vx} f(\vx)}{\vx = \vecf{z} + t \vecf{h}}
+&= \tp{\vdisp}\,\evalAt{\deriv{\vx} \optfnf{\vx}}{\vx = \vbasept + \lineparam \vdisp}
 && \text{(vector chain rule)}
 \\
-&= \sumjp h_j\,\evalAt{\deriv{x_j} f(\vx)}{\vx = \vecf{z} + t \vecf{h}}.
+&= \sumjp \vdispentry{\coordidxalt}\,\evalAt{\deriv{\vxentry{\coordidxalt}} \optfnf{\vx}}{\vx = \vbasept + \lineparam \vdisp}.
 && \text{(matrix product)}
 \ea
-$$
+$$ {#eq-taylor-mv-first-derivative}
 
 The second step writes out the [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult).
 $g'$ is [continuous](vector-calculus-hessian.qmd#def-continuous-several):
@@ -46,7 +46,7 @@ Each $\deriv{x_j} f$ has continuous partial derivatives, the second partial deri
 so the same chain-rule computation applies to it:
 
 $$
-\deriv{t} \sb{\evalAt{\deriv{x_j} f(\vx)}{\vx = \vecf{z} + t \vecf{h}}} = \sumip h_i\,\evalAt{\deriv{x_i} \paren{\deriv{x_j} f(\vx)}}{\vx = \vecf{z} + t \vecf{h}}.
+\deriv{\lineparam} \sb{\evalAt{\deriv{\vxentry{\coordidxalt}} \optfnf{\vx}}{\vx = \vbasept + \lineparam \vdisp}} = \sumip \vdispentry{\coordidx}\,\evalAt{\deriv{\vxentry{\coordidx}} \paren{\deriv{\vxentry{\coordidxalt}} \optfnf{\vx}}}{\vx = \vbasept + \lineparam \vdisp}.
 $$ {#eq-taylor-mv-partial-chain}
 
 So
@@ -54,7 +54,7 @@ So
 $$
 \ba
 g''(t)
-&= \sumjp h_j \sumip h_i\,\evalAt{\deriv{x_i} \paren{\deriv{x_j} f(\vx)}}{\vx = \vecf{z} + t \vecf{h}}
+&= \sumjp \vdispentry{\coordidxalt} \sumip \vdispentry{\coordidx}\,\evalAt{\deriv{\vxentry{\coordidx}} \paren{\deriv{\vxentry{\coordidxalt}} \optfnf{\vx}}}{\vx = \vbasept + \lineparam \vdisp}
 && \text{(differentiate each term of } g'(t) \text{)}
 \\
 &= \sumip \sumjp h_i\,\sb{\matr{H}_f(\vecf{z} + t \vecf{h})}_{ij}\,h_j
@@ -63,7 +63,7 @@ g''(t)
 &= \tp{\vecf{h}}\,\matr{H}_f(\vecf{z} + t \vecf{h})\,\vecf{h}.
 && \text{(matrix product)}
 \ea
-$$
+$$ {#eq-taylor-mv-second-derivative}
 
 The last step is again the [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult).
 Now apply @thm-taylor-1d to $g$ on $[0, 1]$:
@@ -81,12 +81,12 @@ f(\vecf{z} + \vecf{h})
 &= g(0) + g'(0) + \frac{1}{2}\,g''(\midpt)
 && \text{(} 1 - 0 = 1 \text{)}
 \\
-&= f(\vecf{z}) + \tp{\vecf{h}}\,\evalAt{\deriv{\vx} f(\vx)}{\vx = \vecf{z}} +\frac{1}{2}\,\tp{\vecf{h}}\,\matr{H}_f(\vecf{z} + \midpt \vecf{h})\,\vecf{h}
+&= \optfnf{\vbasept} + \tp{\vdisp}\,\evalAt{\deriv{\vx} \optfnf{\vx}}{\vx = \vbasept} + \frac{1}{2}\,\tp{\vdisp}\,\hessmatf{\optfn}{\vbasept + \midpt \vdisp}\,\vdisp
 && \text{(substitute } g(0), g'(0), g''(\midpt) \text{)}
 \\
-&= f(\vecf{z}) + \tp{\paren{\evalAt{\deriv{\vx} f(\vx)}{\vx = \vecf{z}}}} \vecf{h} + \frac{1}{2}\,\tp{\vecf{h}}\,\matr{H}_f(\vecf{z} + \midpt \vecf{h})\,\vecf{h}.
+&= \optfnf{\vbasept} + \tp{\paren{\evalAt{\deriv{\vx} \optfnf{\vx}}{\vx = \vbasept}}} \vdisp + \frac{1}{2}\,\tp{\vdisp}\,\hessmatf{\optfn}{\vbasept + \midpt \vdisp}\,\vdisp.
 && \text{(a } 1 \times 1 \text{ matrix equals its transpose)}
 \ea
-$$
+$$ {#eq-taylor-mv-apply-1d}
 
 :::
