@@ -9,6 +9,6 @@ $$
 \evalAt{\deriv{\vx} \optfnf{\vx}}{\vx = \vbasept} = \vzero_{\coorddim \times 1}
 $$ {#eq-stationary-point}
 
-is a **stationary point** of $\optfn$.
+is a **stationary point** of $\optfn$ [@wiktionary_stationary_point].
 
 :::
