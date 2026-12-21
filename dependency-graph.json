@@ -3350,6 +3350,22 @@
    "vcods/optimization-optimality#def-stationary-point"
   ],
   [
+   "vcods/optimization-optimality#def-stationary-point",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "vcods/optimization-optimality#def-stationary-point",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-optimality#def-stationary-point",
+   "lads/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "vcods/optimization-optimality#def-stationary-point",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
    "vcods/optimization-optimality#def-strict-local-minimizer",
    "vcods/vector-calculus-hessian#def-ball"
   ],
@@ -3424,6 +3440,10 @@
   [
    "vcods/optimization-optimality#thm-first-order-condition",
    "vcods/optimization-optimality#thm-fermat"
+  ],
+  [
+   "vcods/optimization-optimality#thm-first-order-condition",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
   ],
   [
    "vcods/optimization-optimality#thm-first-order-condition",
