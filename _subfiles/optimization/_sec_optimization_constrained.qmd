@@ -30,6 +30,22 @@
 
 {{< slidebreak >}}
 
+{{< include /vcods/_subfiles/vector-calc/_def-dual-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-dual-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-dual-problem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-dual-problem.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /vcods/_subfiles/vector-calc/_def-quadratic-program.qmd >}}
 
 {{< slidebreak >}}

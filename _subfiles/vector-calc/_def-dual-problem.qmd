@@ -1,0 +1,14 @@
+:::{#def-dual-problem}
+#### Dual problem, Lagrange dual problem
+
+For a [minimization problem](#def-minimization-problem) with equality [constraints](#def-constraints) and [dual function](#def-dual-function) $\dualobj$,
+the **dual problem** (or **Lagrange dual problem**)
+[@boyd2004convex, Section 5.2;
+@wiktionary_lagrange; @wikipedia_dual_problem]
+is to find [Lagrange multipliers](#def-lagrange-multipliers) $\vlagmult^*$ at which $\dualobj$ reaches its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum):
+
+$$
+\dualobjf{\vlagmult^*} = \max_{\vlagmult} \dualobjf{\vlagmult}.
+$$ {#eq-dual-problem}
+
+:::

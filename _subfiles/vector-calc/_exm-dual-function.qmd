@@ -1,0 +1,140 @@
+::::{#exm-dual-function}
+#### The dual function of a one-variable problem
+
+Minimize $\decvar^2$ over $\decvar \in \reals$ subject to the single constraint $\decvar = 1$.
+The [Lagrangian](#def-lagrangian) has one [Lagrange multiplier](#def-lagrange-multipliers) $\lagmult$:
+
+$$
+\lagrf{\decvar, \lagmult} = \decvar^2 + \lagmult \devof{\decvar}{1}.
+$$ {#eq-dual-function-exm-lagrangian}
+
+Expanding a completed square gives the same function:
+
+$$
+\ba
+\paren{\decvar + \tfrac{\lagmult}{2}}^2 - \tfrac{\lagmult^2}{4} - \lagmult
+&= \decvar^2 + \lagmult \decvar + \tfrac{\lagmult^2}{4} - \tfrac{\lagmult^2}{4} - \lagmult
+&& \text{(square of a sum)}
+\\
+&= \decvar^2 + \lagmult \decvar - \lagmult
+&& \text{(} \tfrac{\lagmult^2}{4} - \tfrac{\lagmult^2}{4} = 0 \text{)}
+\\
+&= \decvar^2 + \lagmult \devof{\decvar}{1}.
+&& \text{(factor out } \lagmult \text{)}
+\ea
+$$ {#eq-dual-function-exm-square}
+
+With $\lagmult$ held fixed, the square $\paren{\decvar + \tfrac{\lagmult}{2}}^2$ is never negative and equals $0$ at $\decvar = -\tfrac{\lagmult}{2}$,
+so the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) over $\decvar$ exists for every $\lagmult$,
+and the [dual function](#def-dual-function) is
+
+$$
+\dualobjf{\lagmult} = -\tfrac{\lagmult^2}{4} - \lagmult.
+$$ {#eq-dual-function-exm}
+
+@fig-dual-function-lagrangian shows the Lagrangian as a function of $\decvar$ for four values of $\lagmult$,
+with the lowest value of each curve marked:
+the height of each mark is $\dualobjf{\lagmult}$.
+
+::: {#fig-dual-function-lagrangian}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: dual-function-lagrangian-fig-r
+#| fig-alt: >-
+#|   Four upward-opening parabolas, the Lagrangian x squared plus lambda times
+#|   x minus 1, against x from -3 to 3, one for each of lambda equal to -4,
+#|   -2, 0 and 2. Each curve's lowest point is marked: at x equal to 2 with
+#|   height 0 for lambda equal to -4, at x equal to 1 with height 1 for
+#|   lambda equal to -2, at x equal to 0 with height 0 for lambda equal to
+#|   0, and at x equal to -1 with height -3 for lambda equal to 2. The mark
+#|   for lambda equal to -2 is the highest.
+#| fig-height: 3.5
+#| fig-width: 5.5
+lagr_multipliers <- c(-4, -2, 0, 2)
+lagr_curves <- tidyr::expand_grid(
+  multiplier = lagr_multipliers,
+  decision = seq(-3, 3, length.out = 201)
+) |>
+  dplyr::mutate(
+    lagrangian = decision^2 + multiplier * (decision - 1),
+    multiplier = factor(multiplier)
+  )
+lagr_minima <- tibble::tibble(
+  multiplier = lagr_multipliers,
+  decision = -lagr_multipliers / 2,
+  lagrangian = -lagr_multipliers^2 / 4 - lagr_multipliers
+) |>
+  dplyr::mutate(multiplier = factor(multiplier))
+ggplot2::ggplot(
+  lagr_curves,
+  ggplot2::aes(decision, lagrangian, colour = multiplier)
+) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(data = lagr_minima, size = 2) +
+  ggplot2::scale_colour_manual(
+    values = c("#E69F00", "#0072B2", "#009E73", "#CC79A7")
+  ) +
+  ggplot2::labs(
+    x = "decision variable (x)",
+    y = "Lagrangian value L(x, lambda)",
+    colour = "Lagrange multiplier (lambda)"
+  )
+```
+
+### Python
+
+```{python}
+#| label: dual-function-lagrangian-fig-python
+#| fig-alt: >-
+#|   Four upward-opening parabolas, the Lagrangian x squared plus lambda times
+#|   x minus 1, against x from -3 to 3, one for each of lambda equal to -4,
+#|   -2, 0 and 2. Each curve's lowest point is marked: at x equal to 2 with
+#|   height 0 for lambda equal to -4, at x equal to 1 with height 1 for
+#|   lambda equal to -2, at x equal to 0 with height 0 for lambda equal to
+#|   0, and at x equal to -1 with height -3 for lambda equal to 2. The mark
+#|   for lambda equal to -2 is the highest.
+#| fig-height: 3.5
+#| fig-width: 5.5
+import matplotlib.pyplot as plt
+import numpy as np
+
+lagr_decision = np.linspace(-3, 3, 201)
+lagr_colours = ["#E69F00", "#0072B2", "#009E73", "#CC79A7"]
+fig, ax = plt.subplots(figsize=(5.5, 3.5), layout="constrained")
+for lagr_multiplier, lagr_colour in zip([-4, -2, 0, 2], lagr_colours):
+    ax.plot(
+        lagr_decision,
+        lagr_decision**2 + lagr_multiplier * (lagr_decision - 1),
+        color=lagr_colour,
+        label=str(lagr_multiplier),
+    )
+    ax.plot(
+        [-lagr_multiplier / 2],
+        [-lagr_multiplier**2 / 4 - lagr_multiplier],
+        "o",
+        color=lagr_colour,
+    )
+ax.set_xlabel("decision variable (x)")
+ax.set_ylabel("Lagrangian value L(x, lambda)")
+ax.legend(title="Lagrange multiplier (lambda)")
+plt.show();
+```
+
+:::
+
+The [Lagrangian](#def-lagrangian) of @exm-dual-function, $\lagrf{\decvar, \lagmult} = \decvar^2 + \lagmult \devof{\decvar}{1}$,
+as a function of $\decvar$ for four values of the [Lagrange multiplier](#def-lagrange-multipliers) $\lagmult$.
+The dot on each curve marks its [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum),
+whose height is the [dual function](#def-dual-function) value $\dualobjf{\lagmult}$.
+Every curve passes through the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(1, 1)$:
+at $\decvar = 1$, the only value the constraint allows, the term $\lagmult \devof{\decvar}{1}$ is $0$ whatever $\lagmult$ is,
+so no dot is higher than $1$.
+The highest dot, at $\lagmult = -2$, has height $1$.
+
+:::
+
+::::
