@@ -1,5 +1,6 @@
 :::{#def-stationary-point}
 #### Stationary point
+<!-- local-definition-ok: this is the several-variable form, with the gradient; def-flat-point is the one-variable case -->
 
 Let $f$ be a scalar-valued function of a $p \times 1$ vector $\vx$.
 A point $\vecf{z}$ at which the gradient exists and

@@ -36,7 +36,7 @@ $$
 
 $0$ is a local minimizer of $g_i$.
 Moving $\vx$ from $\vx^*$ along $\vecf{e}_i$ changes only $x_i$,
-so $g_i'(0)$ is the partial derivative $\evalAt{\deriv{x_i} f(\vx)}{\vx = \vx^*}$,
+so $g_i'(0)$ is the [partial derivative](vector-calculus-gradients.qmd#def-partial-derivative) $\evalAt{\deriv{x_i} f(\vx)}{\vx = \vx^*}$,
 which exists because the gradient does.
 By @thm-fermat,
 

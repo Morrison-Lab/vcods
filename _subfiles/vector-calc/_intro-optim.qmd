@@ -3,6 +3,6 @@ is a flat point (@def-flat-point),
 and, at a flat point, a positive [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) guarantees a [strict local minimum](optimization-optimality.qmd#def-strict-local-minimizer).
 This section extends both facts to a function $f$ of a $p \times 1$ vector $\vx$:
 the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) $\deriv{\vx} f(\vx)$ takes the place of the first [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative),
-and a $p \times p$ matrix of second partial derivatives takes the place of the second;
-both facts are proved in this section, for every $p \ge 1$.
-The gradient evaluated at a point $\vecf{z}$ is written with an evaluation bar, $\evalAt{\deriv{\vx} f(\vx)}{\vx = \vecf{z}}$.
+and a $p \times p$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) of [second partial derivatives](vector-calculus-hessian.qmd#def-second-partial-derivative) takes the place of the second.
+Both facts are proved in this section, for every $p \ge 1$.
+The gradient evaluated at a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\vecf{z}$ is written with an evaluation bar, $\evalAt{\deriv{\vx} f(\vx)}{\vx = \vecf{z}}$.

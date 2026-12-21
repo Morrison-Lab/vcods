@@ -44,7 +44,11 @@ each $\deriv{x_j} f$ is continuous by assumption,
 and compositions, sums and constant multiples of continuous functions are continuous.
 Each $\deriv{x_j} f$ has continuous partial derivatives, the second partial derivatives of $f$,
 so the same chain-rule computation applies to it:
-$\deriv{t} \sb{\evalAt{\deriv{x_j} f(\vx)}{\vx = \vecf{z} + t \vecf{h}}} = \sumip h_i\,\evalAt{\deriv{x_i} \paren{\deriv{x_j} f(\vx)}}{\vx = \vecf{z} + t \vecf{h}}$.
+
+$$
+\deriv{t} \sb{\evalAt{\deriv{x_j} f(\vx)}{\vx = \vecf{z} + t \vecf{h}}} = \sumip h_i\,\evalAt{\deriv{x_i} \paren{\deriv{x_j} f(\vx)}}{\vx = \vecf{z} + t \vecf{h}}.
+$$ {#eq-taylor-mv-partial-chain}
+
 So
 
 $$
