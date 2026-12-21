@@ -3,12 +3,11 @@
 <!-- local-definition-ok: this is the several-variable form, with the gradient; def-flat-point is the one-variable case -->
 
 Let $\optfn$ be a scalar-valued function of a $\coorddim \times 1$ [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\vx$.
-A [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\vbasept$ at which the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) $\deriv{\vx} \optfnf{\vx}$ exists and
+A [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\vbasept$ at which the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) of $\optfn$ exists and equals the [zero vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector) is a **stationary point** of $\optfn$ [@wiktionary_stationary_point].
+In symbols, $\vbasept$ is a stationary point of $\optfn$ when
 
 $$
-\evalAt{\deriv{\vx} \optfnf{\vx}}{\vx = \vbasept} = \vzero_{\coorddim \times 1}
+\evalAt{\deriv{\vx} \optfnf{\vx}}{\vx = \vbasept} = \vzero_{\coorddim \times 1}.
 $$ {#eq-stationary-point}
-
-is a **stationary point** of $\optfn$ [@wiktionary_stationary_point].
 
 :::
