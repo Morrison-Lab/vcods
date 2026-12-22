@@ -12,9 +12,10 @@
 #|   paths start at the point (4, 1) in the same direction, down and to the
 #|   left. The blue path with circles, exact line search, goes on until it
 #|   touches a level curve at (2.4, -0.6), and turns by a right angle there
-#|   and at every later point. The vermilion path with triangles, a fixed
-#|   step length of 0.3, stops sooner, at (2.8, -0.2), and then bends by less
-#|   than a right angle toward the origin.
+#|   and at every later point. The first step of the vermilion path with
+#|   triangles, a fixed step length of 0.3, ends at (2.8, -0.2), before it
+#|   touches a level curve, and the path bends there by less than a right
+#|   angle.
 #| fig-height: 3.5
 #| fig-width: 7
 steps_lo <- 0:4
@@ -65,9 +66,10 @@ grid_lo |>
 #|   paths start at the point (4, 1) in the same direction, down and to the
 #|   left. The blue path with circles, exact line search, goes on until it
 #|   touches a level curve at (2.4, -0.6), and turns by a right angle there
-#|   and at every later point. The vermilion path with triangles, a fixed
-#|   step length of 0.3, stops sooner, at (2.8, -0.2), and then bends by less
-#|   than a right angle toward the origin.
+#|   and at every later point. The first step of the vermilion path with
+#|   triangles, a fixed step length of 0.3, ends at (2.8, -0.2), before it
+#|   touches a level curve, and the path bends there by less than a right
+#|   angle.
 #| fig-height: 3.5
 #| fig-width: 7
 import matplotlib.pyplot as plt
