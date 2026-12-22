@@ -2,9 +2,8 @@
 #
 # It replaces five single-check callers (junk files, secrets, non-standard
 # characters, workflow lint, bibliography DOIs) and adds the suite's other
-# checks (typos, YAML and Markdown lint, orphaned images, typed output,
-# informal definitions), so a site made from this template gets every check
-# gha adds to the suite through the @v3 tag.
+# checks (typos, YAML and Markdown lint), so a site made from this template
+# gets every check gha adds to the suite through the @v3 tag.
 #
 # Four checks stay in their own callers, and are off in the suite, because
 # the suite does not pass through the options they use
@@ -42,6 +41,11 @@ jobs:
       check-quarto-links: false
       check-new-line-breaks: false
       check-ai-tells: false
+      # content-checks.yml runs these three on the lines and images a pull
+      # request adds (gha#2503).
+      check-informal-definitions: false
+      check-orphaned-images: false
+      check-typed-output: false
       # Scan only the lines added since the base: the PR base on pull requests,
       # the previous main commit on pushes. With no base (schedule, manual
       # runs) the typos check skips itself silently.
@@ -55,13 +59,6 @@ jobs:
       # it warns, and the annotation gate fails on the warning, so schedule
       # and manual runs diff against their own commit, which adds no lines.
       markdown-base-ref: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
-      # Report informal definitions only on lines a change adds:
-      # the text moved from mds carries known findings, tracked in vcods#1.
-      # Schedule and manual runs diff against their own commit, which adds no lines.
-      informal-definitions-diff-scoped: true
-      informal-definitions-base-ref: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
-      # PR screenshots are linked from PR bodies by URL, not from source files.
-      orphaned-images-paths-ignore: 'assets/pr-screenshots/**'
       # lint-qmd's defaults (80-column lines, one H1 per file) contradict
       # semantic line breaks and Quarto page structure, and the suite has
       # no per-check fail input to make it warn-only; off until gha has one.

@@ -2,13 +2,15 @@
 # content check in one job (gha#1848; reference page:
 # https://morrison-lab.github.io/gha/reference/content-checks.html).
 # The checks this repository already runs through its own caller workflows
-# (check-quarto-website.yml runs informal definitions, line breaks, orphaned
-# images and typed output) are off here; the bundle runs the rest, and any
-# check gha adds later, with no change to this repository (gha#2440).
+# (check-new-line-breaks.yml, for example) are off here; the bundle runs the
+# rest, and any check gha adds later, with no change to this repository
+# (gha#2440). Informal definitions, orphaned images and typed output run here
+# and are off in check-quarto-website.yml (gha#2503).
 defaults:
   # `**`, not `*`: gha's matcher stops a single `*` at a `/`.
   # `vcods/**` is the self-referential symlink.
-  paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**,vcods/**'
+  # PR screenshots are linked from PR bodies by URL, not from source files.
+  paths-ignore: '_extensions/**,**/outtakes/**,latex-macros/**,vcods/**,assets/pr-screenshots/**'
 checks:
   check-avoided-words: false
   check-citation-authors: false
@@ -20,17 +22,14 @@ checks:
   check-fform-paren: false
   check-heading-siblings: false
   check-index-parens: false
-  check-informal-definitions: false
   check-local-macros: false
   check-lone-subfloats: false
   check-merge-drops: false
   check-new-line-breaks: false
   check-number-sets: false
-  check-orphaned-images: false
   check-precedence-parens: false
   check-result-titles: false
   check-self-credits: false
   check-swallowed-citations: false
   check-tautological-equations: false
   check-title-references: false
-  check-typed-output: false
