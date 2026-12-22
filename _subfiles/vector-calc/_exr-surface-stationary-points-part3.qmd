@@ -1,6 +1,6 @@
 ::: {#exr-surface-stationary-points-part3}
 
-#### Mark every zero-gradient point on a surface (part 3)
+#### Find the starting points that lead to no minimizer
 
 [Gradient descent](#def-gradient-descent) runs on the function in @eq-four-wells
 with a fixed [step length](#def-gradient-descent) $\steplen$.

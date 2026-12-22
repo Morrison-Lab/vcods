@@ -16,7 +16,7 @@
   Only the outer curve is left.
 
 The number of pieces changes only at the heights of stationary points.
-For a small $\levelval$, it counts the local minimizers,
-so each piece lies near the center of a different [basin of attraction](#def-basin-of-attraction).
+For a small $\levelval$, each piece surrounds one local minimizer,
+so the number of pieces is the number of local minimizers.
 
 :::

@@ -1,6 +1,6 @@
 ::: {#exr-surface-stationary-points-part2}
 
-#### Mark every zero-gradient point on a surface (part 2)
+#### Classify every zero-gradient point on a surface
 
 Classify each [stationary point](#def-stationary-point) in @sol-surface-stationary-points
 as a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer),

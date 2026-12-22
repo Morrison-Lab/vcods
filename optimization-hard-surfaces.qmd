@@ -18,6 +18,7 @@ py_packages <- c("numpy", "pandas", "matplotlib", "plotly")
 reticulate::py_require(py_packages)
 ```
 
+<!-- Old links to the section on the Gradient Descent page land here. -->
 []{#sec-gd-hard-surfaces}
 
 # Crossing a narrow valley {#sec-gd-hard-valley}

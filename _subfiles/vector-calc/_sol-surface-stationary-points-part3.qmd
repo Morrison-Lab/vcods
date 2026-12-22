@@ -1,6 +1,7 @@
 ::: {#sol-surface-stationary-points-part3}
 
-Only from starting [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) for which $\decvar_1$ or $\decvar_2$ is $0$ at some [iterate](#def-iterate).
+The [iterates](#def-iterate) can [converge](#def-vector-sequence-limit) to such a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space)
+only from a start for which $\decvar_1$ or $\decvar_2$ is $0$ at some step.
 
 By @eq-surface-partials, one step of [gradient descent](#def-gradient-descent) changes $\decvar_1$ and $\decvar_2$ separately:
 
@@ -33,7 +34,8 @@ From the origin they never move.
 
 A start away from the axes gets there only if a step lands exactly on $0$.
 By @eq-surface-step, that needs $\powf{\iterpoint{\decvar_{\coordidx}}{\iter}}{2} = 1 + 1 / (4 \steplen)$ at some step.
-So gradient descent rarely stops at a saddle point,
+From every other start,
+gradient descent does not converge to a saddle point,
 though it can be slow near one,
 where the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) is small.
 
