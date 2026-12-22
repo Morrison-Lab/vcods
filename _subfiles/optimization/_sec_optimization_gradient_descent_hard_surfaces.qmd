@@ -36,6 +36,38 @@
 
 {{< slidebreak >}}
 
+{{< include /vcods/_subfiles/vector-calc/_exr-surface-stationary-points.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-surface-stationary-points.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-surface-stationary-points-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-surface-stationary-points-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-surface-stationary-points-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-surface-stationary-points-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-surface-level-sets.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-surface-level-sets.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /vcods/_subfiles/vector-calc/_def-plateau.qmd >}}
 
 {{< slidebreak >}}

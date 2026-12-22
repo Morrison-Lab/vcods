@@ -1,0 +1,20 @@
+::: {#exr-surface-stationary-points}
+
+#### Mark every zero-gradient point on a surface
+
+Let
+
+$$
+\optfnf{\vx} = \powf{x_1^2 - 1}{2} + \powf{x_2^2 - 1}{2}.
+$$ {#eq-four-wells}
+
+Find every [stationary point](#def-stationary-point) of $\optfn$.
+
+::: {.callout-note collapse="true"}
+#### Source
+
+Adapted in structure from the optimization-challenges question
+in Logan Sizemore's Spring 2025 course.
+:::
+
+:::

@@ -1,0 +1,23 @@
+::: {#exr-surface-level-sets}
+
+#### Count the pieces of each level set
+
+Let $\optfn$ be the function in @eq-four-wells.
+
+Sketch the [level set](vector-calculus-gradients.qmd#def-level-set) $\levelsetof{c}{\optfn}$ for
+
+- a small positive value of $c$,
+- $c = 1$,
+- a value of $c$ between $1$ and $2$, and
+- a value of $c$ above $2$.
+
+How many separate pieces does each one have?
+
+::: {.callout-note collapse="true"}
+#### Source
+
+Adapted in structure from the optimization-challenges question
+in Logan Sizemore's Spring 2025 course.
+:::
+
+:::

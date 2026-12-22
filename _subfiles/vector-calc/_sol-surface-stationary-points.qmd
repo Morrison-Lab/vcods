@@ -1,0 +1,26 @@
+::: {#sol-surface-stationary-points}
+
+Each term of $\optfn$ involves one coordinate,
+so for $j = 1, 2$
+
+$$
+\ba
+\deriv{x_j} \optfnf{\vx}
+&= \deriv{x_j} \powf{x_j^2 - 1}{2}
+&& \text{(the other term does not involve } x_j \text{)}
+\\
+&= 4 x_j \paren{x_j^2 - 1}.
+&& \text{(chain rule)}
+\ea
+$$ {#eq-surface-partials}
+
+This [partial derivative](vector-calculus-gradients.qmd#def-partial-derivative) is $0$ exactly when $x_j \in \cb{-1, 0, 1}$.
+The two partial derivatives are the entries of the [gradient](vector-calculus-gradients.qmd#def-vector-derivative),
+so $\gradf{\optfn}(\vx) = \vzero$ exactly when both are $0$,
+so there are $3 \times 3 = 9$ [stationary points](#def-stationary-point),
+one for each choice of $x_1$ and $x_2$ from those three values.
+@fig-surface-stationary-points marks them.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-surface-stationary-points.qmd >}}
+
+:::

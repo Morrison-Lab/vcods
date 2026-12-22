@@ -1,0 +1,11 @@
+::: {#exr-surface-stationary-points-part3}
+
+#### Mark every zero-gradient point on a surface (part 3)
+
+[Gradient descent](#def-gradient-descent) runs on the function in @eq-four-wells
+with a fixed [step length](#def-gradient-descent) $\steplen$.
+
+From which starting [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) can the [iterates](#def-iterate) [converge](#def-vector-sequence-limit)
+to a point that is not a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer)?
+
+:::

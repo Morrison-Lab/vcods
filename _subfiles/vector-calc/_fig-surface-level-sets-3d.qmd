@@ -1,0 +1,202 @@
+::: {#fig-surface-level-sets-3d}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: surface-level-sets-3d-r
+#| echo: !expr knitr::is_html_output()
+#| eval: !expr knitr::is_html_output()
+#| fig-alt: >-
+#|   Surface plot of the function over the two coordinates, each from -2 to 2.
+#|   The surface has four wells and rises steeply toward the edges.
+#|   Blue circles mark the four local minimizers, at the bottoms of the wells
+#|   at height 0. Orange diamonds mark the four saddle points, at height 1,
+#|   on the ridges between neighboring wells. A black cross marks the local
+#|   maximizer, at height 2 above the origin.
+sls_axis_sf <- seq(-2, 2, length.out = 101)
+sls_grid_sf <- tidyr::expand_grid(x1 = sls_axis_sf, x2 = sls_axis_sf)
+sls_value_sf <- (sls_grid_sf$x1^2 - 1)^2 + (sls_grid_sf$x2^2 - 1)^2
+sls_z_sf <- matrix(sls_value_sf, nrow = 101)
+sls_type_sf <- c("local minimizer", "saddle point", "local maximizer")
+sls_color_sf <- c("#0072B2", "#D55E00", "#000000")
+sls_symbol_sf <- c("circle", "diamond", "cross")
+sls_roots_sf <- c(-1, 0, 1)
+sls_pts_sf <- tidyr::expand_grid(x1 = sls_roots_sf, x2 = sls_roots_sf)
+# The number of coordinates equal to 0 decides the type.
+sls_kind_sf <- 1 + (sls_pts_sf$x1 == 0) + (sls_pts_sf$x2 == 0)
+sls_pts_sf$type <- sls_type_sf[sls_kind_sf]
+sls_pts_sf$color <- sls_color_sf[sls_kind_sf]
+sls_pts_sf$symbol <- sls_symbol_sf[sls_kind_sf]
+# Lift the markers slightly so that the surface does not hide them.
+sls_pts_sf$z <- (sls_pts_sf$x1^2 - 1)^2 + (sls_pts_sf$x2^2 - 1)^2 + 0.15
+sls_marker_sf <- list(color = ~color, size = 5, symbol = ~symbol)
+sls_stops_sf <- c(0, 1)
+sls_cols_sf <- c("#E5E5E5", "#808080")
+sls_scale_sf <- list(sls_stops_sf, sls_cols_sf)
+sls_eye_sf <- list(x = 1.2, y = -1.2, z = 1.6)
+sls_camera_sf <- list(eye = sls_eye_sf)
+sls_x_title_sf <- list(text = "first coordinate, x1")
+sls_y_title_sf <- list(text = "second coordinate, x2")
+sls_z_title_sf <- list(text = "function value, f(x)")
+sls_xaxis_sf <- list(title = sls_x_title_sf)
+sls_yaxis_sf <- list(title = sls_y_title_sf)
+sls_zaxis_sf <- list(title = sls_z_title_sf)
+sls_scene_sf <- list(
+  aspectmode = "cube",
+  xaxis = sls_xaxis_sf,
+  yaxis = sls_yaxis_sf,
+  zaxis = sls_zaxis_sf,
+  camera = sls_camera_sf
+)
+plotly::plot_ly() |>
+  plotly::add_surface(
+    x = sls_axis_sf,
+    y = sls_axis_sf,
+    z = sls_z_sf,
+    colorscale = sls_scale_sf,
+    showscale = FALSE,
+    opacity = 0.7
+  ) |>
+  plotly::add_markers(
+    data = sls_pts_sf,
+    x = ~x1,
+    y = ~x2,
+    z = ~z,
+    text = ~type,
+    hoverinfo = "text",
+    showlegend = FALSE,
+    marker = sls_marker_sf
+  ) |>
+  plotly::layout(scene = sls_scene_sf)
+```
+
+```{r}
+#| echo: false
+#| eval: !expr isFALSE(knitr::is_html_output())
+#| results: asis
+cat(
+  "*(This 3D surface is interactive; see the HTML or slide version",
+  "of this page to view it.)*"
+)
+```
+
+### Python
+
+```{python}
+#| label: surface-level-sets-3d-python
+#| echo: !expr knitr::is_html_output()
+#| eval: !expr knitr::is_html_output()
+#| results: asis
+#| fig-alt: >-
+#|   Surface plot of the function over the two coordinates, each from -2 to 2.
+#|   The surface has four wells and rises steeply toward the edges.
+#|   Blue circles mark the four local minimizers, at the bottoms of the wells
+#|   at height 0. Orange diamonds mark the four saddle points, at height 1,
+#|   on the ridges between neighboring wells. A black cross marks the local
+#|   maximizer, at height 2 above the origin.
+import html
+import numpy as np
+import plotly.graph_objects as go
+
+fig_alt = (
+    "Surface plot of the function over the two coordinates, each from -2 to 2. "
+    "The surface has four wells and rises steeply toward the edges. "
+    "Blue circles mark the four local minimizers, at the bottoms of the wells "
+    "at height 0. Orange diamonds mark the four saddle points, at height 1, "
+    "on the ridges between neighboring wells. A black cross marks the local "
+    "maximizer, at height 2 above the origin."
+)
+
+
+def sls_f_3d(x1, x2):
+    return (x1**2 - 1) ** 2 + (x2**2 - 1) ** 2
+
+
+sls_axis_3d = np.linspace(-2, 2, 101)
+sls_x1_3d, sls_x2_3d = np.meshgrid(sls_axis_3d, sls_axis_3d)
+sls_points_3d = {
+    "local minimizer": ("#0072B2", "circle", [(-1, -1), (-1, 1), (1, -1), (1, 1)]),
+    "saddle point": ("#D55E00", "diamond", [(0, -1), (0, 1), (-1, 0), (1, 0)]),
+    "local maximizer": ("#000000", "cross", [(0, 0)]),
+}
+fig = go.Figure(go.Surface(
+    x=sls_axis_3d, y=sls_axis_3d, z=sls_f_3d(sls_x1_3d, sls_x2_3d),
+    colorscale=[[0, "#E5E5E5"], [1, "#808080"]],
+    showscale=False, opacity=0.6, showlegend=False))
+for name, (color, symbol, pts) in sls_points_3d.items():
+    p1, p2 = np.array(pts).T
+    # Lift the markers slightly so that the surface does not hide them.
+    fig.add_trace(go.Scatter3d(
+        x=p1, y=p2, z=sls_f_3d(p1, p2) + 0.15, mode="markers",
+        marker=dict(color=color, size=4, symbol=symbol), name=name));
+fig.update_layout(
+    scene=dict(aspectmode="cube", xaxis_title="first coordinate, x1",
+               yaxis_title="second coordinate, x2",
+               zaxis_title="function value, f(x)",
+               camera=dict(eye=dict(x=1.2, y=-1.2, z=1.6))),
+    legend=dict(orientation="h"),
+);
+print(
+    "```{=html}\n"
+    + f'<div role="img" aria-label="{html.escape(fig_alt)}">\n'
+    + fig.to_html(full_html=False, include_plotlyjs="cdn")
+    + "\n</div>\n```"
+)
+```
+
+```{python}
+#| label: surface-level-sets-3d-python-static
+#| echo: !expr isFALSE(knitr::is_html_output())
+#| eval: !expr isFALSE(knitr::is_html_output())
+#| fig-alt: >-
+#|   Surface plot of the function over the two coordinates, each from -2 to 2.
+#|   The surface has four wells and rises steeply toward the edges.
+#|   Blue circles mark the four local minimizers, at the bottoms of the wells
+#|   at height 0. Orange diamonds mark the four saddle points, at height 1,
+#|   on the ridges between neighboring wells. A black cross marks the local
+#|   maximizer, at height 2 above the origin.
+#| fig-height: 4.5
+#| fig-width: 6
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+def sls_f_3d(x1, x2):
+    return (x1**2 - 1) ** 2 + (x2**2 - 1) ** 2
+
+
+sls_axis_3d = np.linspace(-2, 2, 101)
+sls_x1_3d, sls_x2_3d = np.meshgrid(sls_axis_3d, sls_axis_3d)
+sls_points_3d = {
+    "local minimizer": ("#0072B2", "o", [(-1, -1), (-1, 1), (1, -1), (1, 1)]),
+    "saddle point": ("#D55E00", "D", [(0, -1), (0, 1), (-1, 0), (1, 0)]),
+    "local maximizer": ("#000000", "P", [(0, 0)]),
+}
+fig = plt.figure(figsize=(6, 4.5))
+ax = fig.add_subplot(projection="3d")
+ax.plot_surface(sls_x1_3d, sls_x2_3d, sls_f_3d(sls_x1_3d, sls_x2_3d),
+                color="grey", alpha=0.4)
+for name, (color, marker, pts) in sls_points_3d.items():
+    p1, p2 = np.array(pts).T
+    # Lift the markers slightly so that the surface does not hide them.
+    ax.scatter(p1, p2, sls_f_3d(p1, p2) + 0.15, color=color, marker=marker,
+               s=40, depthshade=False, label=name)
+ax.set_xlabel("first coordinate, x1")
+ax.set_ylabel("second coordinate, x2")
+ax.set_zlabel("function value, f(x)")
+ax.view_init(elev=40, azim=-60)
+fig.legend(loc="upper center", ncol=3)
+plt.show();
+```
+
+:::
+
+The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in @eq-four-wells,
+with its [stationary points](#def-stationary-point) marked by type:
+[circles](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) for the four [local minimizers](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer),
+diamonds for the four [saddle points](#def-saddle-point),
+and a cross for the [local maximizer](#def-local-maximizer). <!-- static-version: the Python tab draws a static version in the PDF and Word formats -->
+
+:::
