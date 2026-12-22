@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21 19:20:18 (PST)
+Last modified: 2026-12-21 19:28:41 (PST)
 
 The optimization notes are split across these pages:
 

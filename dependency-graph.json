@@ -1871,7 +1871,7 @@
    "kind": "cor",
    "title": "Vector chain rule for quadratic forms",
    "external": false,
-   "position": 20
+   "position": 21
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#cor-deriv-lincom-tp",
@@ -1881,7 +1881,7 @@
    "kind": "cor",
    "title": "Derivative of a dot product, transpose-product form",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#cor-deriv-normsq",
@@ -1891,7 +1891,7 @@
    "kind": "cor",
    "title": "Derivative of a simple quadratic form",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#cor-quadratic-form-symmetric",
@@ -1901,7 +1901,7 @@
    "kind": "cor",
    "title": "Derivative of a quadratic form with a symmetric matrix",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#def-constant-wrt-vector",
@@ -1911,7 +1911,7 @@
    "kind": "def",
    "title": "Constant",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#def-denominator-layout",
@@ -1941,7 +1941,7 @@
    "kind": "def",
    "title": "Matrix derivative (gradient)",
    "external": false,
-   "position": 21
+   "position": 22
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#def-numerator-layout",
@@ -1961,7 +1961,7 @@
    "kind": "def",
    "title": "Residual vector and residuals",
    "external": false,
-   "position": 16
+   "position": 17
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#def-residual-sum-of-squares",
@@ -1971,7 +1971,7 @@
    "kind": "def",
    "title": "Residual sum of squares",
    "external": false,
-   "position": 18
+   "position": 19
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#def-row-vector-derivative",
@@ -1984,6 +1984,16 @@
    "position": 0
   },
   {
+   "id": "vcods/vector-calculus-derivative-rules#def-row-vector-derivative-vector",
+   "site": "vcods",
+   "page": "vector-calculus-derivative-rules",
+   "div": "def-row-vector-derivative-vector",
+   "kind": "def",
+   "title": "Row-vector derivative of a vector-valued function",
+   "external": false,
+   "position": 6
+  },
+  {
    "id": "vcods/vector-calculus-derivative-rules#def-squared-error",
    "site": "vcods",
    "page": "vector-calculus-derivative-rules",
@@ -1991,7 +2001,7 @@
    "kind": "def",
    "title": "Squared error",
    "external": false,
-   "position": 17
+   "position": 18
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative",
@@ -2011,7 +2021,7 @@
    "kind": "thm",
    "title": "Vector chain rule",
    "external": false,
-   "position": 19
+   "position": 20
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#thm-deriv-dot-product",
@@ -2021,7 +2031,7 @@
    "kind": "thm",
    "title": "Product rule for dot-products",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#thm-deriv-lincom",
@@ -2031,7 +2041,7 @@
    "kind": "thm",
    "title": "Derivative of a dot product",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#thm-deriv-linear-map",
@@ -2041,7 +2051,7 @@
    "kind": "thm",
    "title": "Derivative of a linear map",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#thm-deriv-matrix-product-matrix",
@@ -2051,7 +2061,7 @@
    "kind": "thm",
    "title": "Matrix derivative of the trace of a matrix product",
    "external": false,
-   "position": 22
+   "position": 23
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#thm-deriv-matrix-product-vector",
@@ -2061,7 +2071,7 @@
    "kind": "thm",
    "title": "Vector-derivative of a product of matrices",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#thm-deriv-matrix-vector",
@@ -2071,7 +2081,7 @@
    "kind": "thm",
    "title": "Vector-derivative of a matrix-vector product",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#thm-gradient-of-linear",
@@ -2081,7 +2091,7 @@
    "kind": "thm",
    "title": "Gradient of an entrywise inner product with a fixed matrix",
    "external": false,
-   "position": 23
+   "position": 24
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#thm-quadratic-form",
@@ -2091,7 +2101,7 @@
    "kind": "thm",
    "title": "Derivative of a quadratic form",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#thm-row-deriv-tp-col-deriv",
@@ -3748,6 +3758,26 @@
   [
    "vcods/vector-calculus-derivative-rules#def-row-vector-derivative",
    "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#def-row-vector-derivative-vector",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#def-row-vector-derivative-vector",
+   "lads/linear-algebra-vectors#def-vector-valued"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#def-row-vector-derivative-vector",
+   "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#def-row-vector-derivative-vector",
+   "vcods/vector-calculus-derivative-rules#def-row-vector-derivative"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#def-row-vector-derivative-vector",
+   "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
   ],
   [
    "vcods/vector-calculus-derivative-rules#def-squared-error",

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21 19:20:18 (PST)
+Last modified: 2026-12-21 19:28:41 (PST)
 
 # 1 Second partial derivatives and the Hessian
 
@@ -456,7 +456,7 @@ The proof applies the one-variable mean value theorem twice, which these notes d
 
 > **NOTE:**
 >
-> **Example 11 (The Hessian of a** $2 \times 2$ quadratic form) For $\mathbf{S} = \begin{bmatrix} 3 & 1 \\ 1 & 2 \end{bmatrix}$ as in [Example 12 in Jacobians and Derivative Rules](vector-calculus-derivative-rules.llms.md#exm-deriv-quadratic-form), [Theorem 4](#thm-hessian-quadratic) gives $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \begin{bmatrix} 6 & 2 \\ 2 & 4 \end{bmatrix}$. Directly, the gradient found there, with $\beta_{i}$ renamed $x_i$, is ${(6 x_1 + 2 x_2,\ 2 x_1 + 4 x_2)}^{\top}$, and differentiating its entries by $x_1$ and by $x_2$ ([Definition 6](#def-hessian)) gives
+> **Example 11 (The Hessian of a** $2 \times 2$ quadratic form) For $\mathbf{S} = \begin{bmatrix} 3 & 1 \\ 1 & 2 \end{bmatrix}$ as in [Example 13 in Jacobians and Derivative Rules](vector-calculus-derivative-rules.llms.md#exm-deriv-quadratic-form), [Theorem 4](#thm-hessian-quadratic) gives $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \begin{bmatrix} 6 & 2 \\ 2 & 4 \end{bmatrix}$. Directly, the gradient found there, with $\beta_{i}$ renamed $x_i$, is ${(6 x_1 + 2 x_2,\ 2 x_1 + 4 x_2)}^{\top}$, and differentiating its entries by $x_1$ and by $x_2$ ([Definition 6](#def-hessian)) gives
 >
 > $$\begin{aligned}
 > \mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})

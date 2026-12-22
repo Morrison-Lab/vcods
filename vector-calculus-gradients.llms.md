@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21 19:20:18 (PST)
+Last modified: 2026-12-21 19:28:41 (PST)
 
 (adapted from Fieller [\[1\]](#ref-fieller2018basics), [Section 7.2](https://www.taylorfrancis.com/chapters/mono/10.1201/9781315370200-7/vector-matrix-calculus-nick-fieller?context=ubx&refId=c310b723-786a-4f33-ae56-720a6cccd3a1))
 
