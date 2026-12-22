@@ -1,0 +1,91 @@
+::: {#fig-scaled-function-step}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: scaled-function-step-r
+#| fig-alt: >-
+#|   Line plot of the distance from the minimizer, on a log scale, against the
+#|   iteration, from 0 to 4. All three series start at 3. The average with
+#|   step length 0.4, drawn as large open blue circles, and the sum with step
+#|   length 0.4/3, drawn as small green points inside them, fall together in a
+#|   straight line to about 0.005. The sum with step length 0.4, drawn as
+#|   vermilion triangles, rises in a straight line to about 11.5.
+#| fig-height: 3.5
+#| fig-width: 7
+iteration_sf <- 0:4
+average_sf <- tibble::tibble(
+  iteration = iteration_sf,
+  `distance from the minimizer` = 3 * 0.2^iteration_sf,
+  run = "average, 0.4"
+)
+sum_short_sf <- dplyr::mutate(average_sf, run = "sum, 0.4/3")
+sum_long_sf <- tibble::tibble(
+  iteration = iteration_sf,
+  `distance from the minimizer` = 3 * 1.4^iteration_sf,
+  run = "sum, 0.4"
+)
+runs_sf <- dplyr::bind_rows(average_sf, sum_short_sf, sum_long_sf)
+colours_sf <- c(
+  "average, 0.4" = "#0072B2", "sum, 0.4/3" = "#009E73", "sum, 0.4" = "#D55E00"
+)
+shapes_sf <- c("average, 0.4" = 1, "sum, 0.4/3" = 16, "sum, 0.4" = 17)
+sizes_sf <- c("average, 0.4" = 5, "sum, 0.4/3" = 2, "sum, 0.4" = 2.5)
+runs_sf |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = iteration, y = `distance from the minimizer`) +
+  ggplot2::aes(colour = run, shape = run, size = run) +
+  ggplot2::geom_line(linewidth = 0.6) +
+  ggplot2::geom_point() +
+  ggplot2::scale_y_log10() +
+  ggplot2::scale_colour_manual(values = colours_sf) +
+  ggplot2::scale_shape_manual(values = shapes_sf) +
+  ggplot2::scale_size_manual(values = sizes_sf) +
+  ggplot2::labs(colour = NULL, shape = NULL, size = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: scaled-function-step-python
+#| fig-alt: >-
+#|   Line plot of the distance from the minimizer, on a log scale, against the
+#|   iteration, from 0 to 4. All three series start at 3. The average with
+#|   step length 0.4, drawn as large open blue circles, and the sum with step
+#|   length 0.4/3, drawn as small green points inside them, fall together in a
+#|   straight line to about 0.005. The sum with step length 0.4, drawn as
+#|   vermilion triangles, rises in a straight line to about 11.5.
+#| fig-height: 3.5
+#| fig-width: 7
+import matplotlib.pyplot as plt
+import numpy as np
+
+iteration_sf = np.arange(5)
+shrinking_sf = 3 * 0.2**iteration_sf
+growing_sf = 3 * 1.4**iteration_sf
+fig, ax = plt.subplots(figsize=(7, 3.5), layout="constrained")
+ax.plot(iteration_sf, shrinking_sf, "o-", color="#0072B2", markersize=11,
+        markerfacecolor="none", label="average, 0.4")
+ax.plot(iteration_sf, shrinking_sf, "o-", color="#009E73", markersize=5,
+        label="sum, 0.4/3")
+ax.plot(iteration_sf, growing_sf, "^-", color="#D55E00", label="sum, 0.4")
+ax.set_yscale("log")
+ax.set_xticks(iteration_sf)
+ax.set_xlabel("iteration")
+ax.set_ylabel("distance from the minimizer")
+fig.legend(loc="outside lower center", ncol=3)
+plt.show()
+```
+
+:::
+
+Four steps of [gradient descent](#def-gradient-descent) from $\iterpoint{\decvar}{0} = 0$
+on the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) and on the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the squared differences in @exm-scaled-function-step.
+The legend gives the function and the [step length](#def-gradient-descent).
+The average with $0.4$ (large open blue markers) and the sum with $0.4/3$ (small green markers) are at the same distance from the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) at every step.
+The sum with $0.4$ (vermilion triangles) moves away from it.
+
+:::

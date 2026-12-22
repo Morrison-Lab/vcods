@@ -1,0 +1,45 @@
+::: {#exm-scaled-function-step}
+
+#### A sum needs a shorter step than an average
+
+Let $\optfn$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the squared differences between $\decvar$ and the numbers $1$, $3$, and $5$:
+
+$$
+\optfnf{\decvar} \eqdef \tfrac{1}{3} \paren{\devof{\decvar}{1}^2 + \devof{\decvar}{3}^2 + \devof{\decvar}{5}^2}
+$$ {#eq-average-squares}
+
+The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the squared differences is $3 \optfn$.
+The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the average is:
+
+$$
+\ba
+\optfn'\paren{\decvar}
+&= \tfrac{1}{3} \paren{2 \devof{\decvar}{1} + 2 \devof{\decvar}{3} + 2 \devof{\decvar}{5}}
+&& \text{(differentiate each term)}
+\\
+&= \tfrac{1}{3} \paren{6 \decvar - 18}
+&& \text{(collect terms)}
+\\
+&= 2 \devof{\decvar}{3}
+&& \text{(factor)}
+\ea
+$$ {#eq-average-squares-derivative}
+
+It is negative for $\decvar < 3$ and positive for $\decvar > 3$,
+so the average has its [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) at $3$,
+and so does the sum, which is a positive multiple of it.
+
+A step of [gradient descent](#def-gradient-descent) on $\optfn$ with [step length](#def-gradient-descent) $0.4$ multiplies the difference from the minimizer by $1 - 0.8 = 0.2$.
+
+By @thm-scaled-function-step with $\fnscale = 3$:
+
+- The step length $0.4 / 3$ on the sum gives the same [iterates](#def-iterate) as $0.4$ on the average.
+- The step length $0.4$ on the sum gives the same iterates as $1.2$ on the average.
+  Each step multiplies the difference from the minimizer by $1 - 2.4 = -1.4$,
+  so the iterates move away from it.
+
+@fig-scaled-function-step plots all three.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-scaled-function-step.qmd >}}
+
+:::
