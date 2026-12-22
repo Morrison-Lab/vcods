@@ -1,0 +1,40 @@
+::: {#thm-scaled-function-step}
+
+#### Scaling a function has the same effect as scaling its step lengths
+
+Let $\optfn : \reals^{\coorddim} \to \reals$ have first [partial derivatives](vector-calculus-gradients.qmd#def-partial-derivative),
+and let $\fnscale$ be a positive number.
+Let $\iterpoint{\vx}{0}, \iterpoint{\vx}{1}, \ldots$ be the [iterates](#def-iterate) of [gradient descent](#def-gradient-descent) on $\fnscale \optfn$
+with [step lengths](#def-gradient-descent) $\iterpoint{\steplen}{0}, \iterpoint{\steplen}{1}, \ldots$.
+Then the same [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) are the iterates of gradient descent on $\optfn$ from $\iterpoint{\vx}{0}$
+with step lengths $\fnscale \iterpoint{\steplen}{0}, \fnscale \iterpoint{\steplen}{1}, \ldots$:
+
+$$
+\iterpoint{\vx}{\iter+1} = \iterpoint{\vx}{\iter} - \paren{\fnscale \iterpoint{\steplen}{\iter}} \deriv{\vx} \optfnf{\iterpoint{\vx}{\iter}}
+$$ {#eq-scaled-function-step-update}
+
+:::
+
+::: proof
+
+Each [step length](#def-gradient-descent) $\fnscale \iterpoint{\steplen}{\iter}$ is positive,
+because $\fnscale$ and $\iterpoint{\steplen}{\iter}$ are.
+For every $\iter$:
+
+$$
+\ba
+\iterpoint{\vx}{\iter+1}
+&= \iterpoint{\vx}{\iter} - \iterpoint{\steplen}{\iter} \, \deriv{\vx} \paren{\fnscale \optfn}\paren{\iterpoint{\vx}{\iter}}
+&& \text{(gradient descent on } \fnscale \optfn \text{)}
+\\
+&= \iterpoint{\vx}{\iter} - \iterpoint{\steplen}{\iter} \paren{\fnscale \, \deriv{\vx} \optfnf{\iterpoint{\vx}{\iter}}}
+&& \text{(constant multiple rule for each partial derivative)}
+\\
+&= \iterpoint{\vx}{\iter} - \paren{\fnscale \iterpoint{\steplen}{\iter}} \deriv{\vx} \optfnf{\iterpoint{\vx}{\iter}}
+&& \text{(regroup the scalar factors)}
+\ea
+$$ {#eq-scaled-function-step-proof}
+
+The last line is the update of [gradient descent](#def-gradient-descent) on $\optfn$ with step length $\fnscale \iterpoint{\steplen}{\iter}$.
+
+:::

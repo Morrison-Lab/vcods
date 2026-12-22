@@ -1,0 +1,35 @@
+::: {#sol-scaled-function-step}
+
+The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $3 \optfn$ is $6 \decvar$, which is $12$ at $\decvar = 2$.
+So the step on $3 \optfn$ goes to:
+
+$$
+\ba
+\iterpoint{\decvar}{1}
+&= 2 - 0.1 \cd 12
+&& \text{(definition of gradient descent)}
+\\
+&= 0.8
+&& \text{(subtract)}
+\ea
+$$ {#eq-scaled-function-step}
+
+The derivative of $\optfn$ is $2 \decvar$, which is $4$ at $\decvar = 2$.
+A step on $\optfn$ with [step length](#def-gradient-descent) $\steplen$ goes to the same [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) when:
+
+$$
+\ba
+2 - 4 \steplen &= 0.8
+&& \text{(set the two points equal)}
+\\
+4 \steplen &= 1.2
+&& \text{(add } 4 \steplen - 0.8 \text{ to both sides)}
+\\
+\steplen &= 0.3
+&& \text{(divide by } 4 \text{)}
+\ea
+$$ {#eq-matching-step-length}
+
+The matching step length is $3$ times the first one.
+
+:::

@@ -1,0 +1,14 @@
+::: {#exr-scaled-function-step}
+
+#### Match a step on a scaled function
+
+Let $\optfnf{\decvar} = \decvar^2$.
+One step of [gradient descent](#def-gradient-descent) on $3 \optfn$,
+from $\iterpoint{\decvar}{0} = 2$ with [step length](#def-gradient-descent) $0.1$,
+goes to some [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\iterpoint{\decvar}{1}$.
+
+Which step length takes gradient descent on $\optfn$ itself from $\iterpoint{\decvar}{0}$ to the same point?
+
+<!-- no-figure: the example after the theorem plots matching and non-matching paths, and a drawing here would show the answer -->
+
+:::

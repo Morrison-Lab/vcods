@@ -1,3 +1,19 @@
+{{< include /vcods/_subfiles/vector-calc/_exr-scaled-function-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-scaled-function-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-scaled-function-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-scaled-function-step.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /vcods/_subfiles/vector-calc/_def-armijo-condition.qmd >}}
 
 {{< slidebreak >}}
