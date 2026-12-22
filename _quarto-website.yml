@@ -53,19 +53,17 @@ website:
   repo-actions: [edit, issue, source]
   navbar:
     left:
-      # One "Modules" menu with a header and a separator per module, as in
-      # Morrison-Lab/ifp; it mirrors the sidebar's sections below one-for-one
-      # (same modules, names, order and pages): edit the two together.
-      - text: "Modules"
+      # One menu per module. The menus mirror the sidebar's sections below
+      # one-for-one (same modules, order and pages): edit the two together.
+      - text: "Vector calculus"
         menu:
-          - text: "1. Vector calculus"
           - text: "Overview"
             href: vector-calculus.qmd
           - href: vector-calculus-gradients.qmd
           - href: vector-calculus-derivative-rules.qmd
           - href: vector-calculus-hessian.qmd
-          - text: "---"
-          - text: "2. Optimization"
+      - text: "Optimization"
+        menu:
           - text: "Overview"
             href: optimization.qmd
           - href: optimization-critical-points.qmd
@@ -88,7 +86,7 @@ website:
   # order for the previous/next links. Add each new page to both, in its module.
   # The modules keep the pages in reading order, each after what it builds on.
   # Every navbar link is also in the sidebar, which on its own makes Quarto
-  # highlight the first navbar link ("Modules") on every page;
+  # highlight the first navbar link ("Vector calculus") on every page;
   # page-navigation.html (included under format.html) corrects that.
   sidebar:
     style: docked
