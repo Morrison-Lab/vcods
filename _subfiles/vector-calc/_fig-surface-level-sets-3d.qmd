@@ -35,7 +35,7 @@ sls_marker_sf <- list(color = ~color, size = 5, symbol = ~symbol)
 sls_stops_sf <- c(0, 1)
 sls_cols_sf <- c("#E5E5E5", "#808080")
 sls_scale_sf <- list(sls_stops_sf, sls_cols_sf)
-sls_eye_sf <- list(x = 1.2, y = -1.2, z = 1.6)
+sls_eye_sf <- list(x = 1.6, y = -1.6, z = 1.8)
 sls_camera_sf <- list(eye = sls_eye_sf)
 sls_x_title_sf <- list(text = "first coordinate, x1")
 sls_y_title_sf <- list(text = "second coordinate, x2")
@@ -121,23 +121,29 @@ sls_points_3d = {
     "saddle point": ("#D55E00", "diamond", [(0, -1), (0, 1), (-1, 0), (1, 0)]),
     "local maximizer": ("#000000", "cross", [(0, 0)]),
 }
-fig = go.Figure(go.Surface(
-    x=sls_axis_3d, y=sls_axis_3d, z=sls_f_3d(sls_x1_3d, sls_x2_3d),
+sls_value_3d = sls_f_3d(sls_x1_3d, sls_x2_3d)
+sls_surface_3d = go.Surface(
+    x=sls_axis_3d, y=sls_axis_3d, z=sls_value_3d,
     colorscale=[[0, "#E5E5E5"], [1, "#808080"]],
-    showscale=False, opacity=0.6, showlegend=False))
+    showscale=False, opacity=0.6, showlegend=False)
+fig = go.Figure(sls_surface_3d)
 for name, (color, symbol, pts) in sls_points_3d.items():
     p1, p2 = np.array(pts).T
     # Lift the markers slightly so that the surface does not hide them.
-    fig.add_trace(go.Scatter3d(
-        x=p1, y=p2, z=sls_f_3d(p1, p2) + 0.15, mode="markers",
-        marker=dict(color=color, size=4, symbol=symbol), name=name));
-fig.update_layout(
-    scene=dict(aspectmode="cube", xaxis_title="first coordinate, x1",
-               yaxis_title="second coordinate, x2",
-               zaxis_title="function value, f(x)",
-               camera=dict(eye=dict(x=1.2, y=-1.2, z=1.6))),
-    legend=dict(orientation="h"),
-);
+    sls_lifted_3d = sls_f_3d(p1, p2) + 0.15
+    sls_marker_3d = {"color": color, "size": 4, "symbol": symbol}
+    sls_trace_3d = go.Scatter3d(
+        x=p1, y=p2, z=sls_lifted_3d, mode="markers",
+        marker=sls_marker_3d, name=name)
+    fig.add_trace(sls_trace_3d);
+sls_scene_3d = {
+    "aspectmode": "cube",
+    "xaxis_title": "first coordinate, x1",
+    "yaxis_title": "second coordinate, x2",
+    "zaxis_title": "function value, f(x)",
+    "camera": {"eye": {"x": 1.6, "y": -1.6, "z": 1.8}},
+}
+fig.update_layout(scene=sls_scene_3d, legend={"orientation": "h"});
 print(
     "```{=html}\n"
     + f'<div role="img" aria-label="{html.escape(fig_alt)}">\n'
@@ -176,12 +182,13 @@ sls_points_3d = {
 }
 fig = plt.figure(figsize=(6, 4.5))
 ax = fig.add_subplot(projection="3d")
-ax.plot_surface(sls_x1_3d, sls_x2_3d, sls_f_3d(sls_x1_3d, sls_x2_3d),
-                color="grey", alpha=0.4)
+sls_value_3d = sls_f_3d(sls_x1_3d, sls_x2_3d)
+ax.plot_surface(sls_x1_3d, sls_x2_3d, sls_value_3d, color="grey", alpha=0.4)
 for name, (color, marker, pts) in sls_points_3d.items():
     p1, p2 = np.array(pts).T
     # Lift the markers slightly so that the surface does not hide them.
-    ax.scatter(p1, p2, sls_f_3d(p1, p2) + 0.15, color=color, marker=marker,
+    sls_lifted_3d = sls_f_3d(p1, p2) + 0.15
+    ax.scatter(p1, p2, sls_lifted_3d, color=color, marker=marker,
                s=40, depthshade=False, label=name)
 ax.set_xlabel("first coordinate, x1")
 ax.set_ylabel("second coordinate, x2")

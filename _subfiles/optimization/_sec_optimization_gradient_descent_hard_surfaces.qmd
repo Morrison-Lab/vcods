@@ -1,111 +1,17 @@
-{{< include /vcods/_subfiles/vector-calc/_def-rosenbrock-function.qmd >}}
+{{< include /vcods/_subfiles/optimization/_sec_optimization_gradient_descent_hard_surfaces_valley.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /vcods/_subfiles/vector-calc/_exm-rosenbrock-function.qmd >}}
+{{< include /vcods/_subfiles/optimization/_sec_optimization_gradient_descent_hard_surfaces_basins.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /vcods/_subfiles/vector-calc/_fig-rosenbrock-function.qmd >}}
-
-{{< include /vcods/_subfiles/vector-calc/_fig-rosenbrock-function-3d.qmd >}}
+{{< include /vcods/_subfiles/optimization/_sec_optimization_gradient_descent_hard_surfaces_plateau.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /vcods/_subfiles/vector-calc/_def-basin-of-attraction.qmd >}}
+{{< include /vcods/_subfiles/optimization/_sec_optimization_gradient_descent_hard_surfaces_cliff.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /vcods/_subfiles/vector-calc/_exm-basin-of-attraction.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_fig-basin-of-attraction.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_prp-double-well-divergence.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_cor-double-well-basin-bound.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_exm-double-well-divergence.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_exr-surface-stationary-points.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_sol-surface-stationary-points.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_exr-surface-stationary-points-part2.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_sol-surface-stationary-points-part2.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_exr-surface-stationary-points-part3.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_sol-surface-stationary-points-part3.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_exr-surface-level-sets.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_sol-surface-level-sets.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_def-plateau.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_exm-plateau.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_fig-plateau.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_exr-cliff-step.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_sol-cliff-step.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_def-cliff.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_exm-cliff.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_exr-mountain-side.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_sol-mountain-side.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_def-mountain.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_exm-mountain.qmd >}}
+{{< include /vcods/_subfiles/optimization/_sec_optimization_gradient_descent_hard_surfaces_mountain.qmd >}}

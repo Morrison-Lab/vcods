@@ -1,38 +1,38 @@
 ::: {#sol-surface-stationary-points-part3}
 
-Only from starting [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) for which $x_1$ or $x_2$ is $0$ at some [iterate](#def-iterate).
+Only from starting [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) for which $\decvar_1$ or $\decvar_2$ is $0$ at some [iterate](#def-iterate).
 
-By @eq-surface-partials, one step of [gradient descent](#def-gradient-descent) changes $x_1$ and $x_2$ separately:
+By @eq-surface-partials, one step of [gradient descent](#def-gradient-descent) changes $\decvar_1$ and $\decvar_2$ separately:
 
 $$
 \ba
-\iterpoint{x_j}{t + 1}
-&= \iterpoint{x_j}{t} - 4 \steplen \iterpoint{x_j}{t} \paren{\powf{\iterpoint{x_j}{t}}{2} - 1}
-&& \text{(@def-gradient-descent, @eq-surface-partials)}
+\iterpoint{\decvar_{\coordidx}}{\iter + 1}
+&= \iterpoint{\decvar_{\coordidx}}{\iter} - 4 \steplen \iterpoint{\decvar_{\coordidx}}{\iter} \devof{\powf{\iterpoint{\decvar_{\coordidx}}{\iter}}{2}}{1}
+&& \text{(@eq-surface-partials)}
 \\
-&= \iterpoint{x_j}{t} \paren{1 + 4 \steplen \paren{1 - \powf{\iterpoint{x_j}{t}}{2}}}.
-&& \text{(factor out } \iterpoint{x_j}{t} \text{)}
+&= \iterpoint{\decvar_{\coordidx}}{\iter} \paren{1 + 4 \steplen \devof{1}{\powf{\iterpoint{\decvar_{\coordidx}}{\iter}}{2}}}.
+&& \text{(factor out } \iterpoint{\decvar_{\coordidx}}{\iter} \text{)}
 \ea
 $$ {#eq-surface-step}
 
-- If $\iterpoint{x_j}{t} = 0$,
-  then $\iterpoint{x_j}{t + 1} = 0$.
-- If $\iterpoint{x_j}{t} \ne 0$ and $\abs{\iterpoint{x_j}{t}} < 1$,
-  then $\abs{\iterpoint{x_j}{t + 1}} > \abs{\iterpoint{x_j}{t}}$:
-  the step moves $x_j$ away from $0$.
-  So $\iterpoint{x_j}{t}$ cannot [converge](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) to $0$
+- If $\iterpoint{\decvar_{\coordidx}}{\iter} = 0$,
+  then $\iterpoint{\decvar_{\coordidx}}{\iter + 1} = 0$.
+- If $\iterpoint{\decvar_{\coordidx}}{\iter} \ne 0$ and $\abs{\iterpoint{\decvar_{\coordidx}}{\iter}} < 1$,
+  then $\abs{\iterpoint{\decvar_{\coordidx}}{\iter + 1}} > \abs{\iterpoint{\decvar_{\coordidx}}{\iter}}$:
+  the step moves $\decvar_{\coordidx}$ away from $0$.
+  So $\iterpoint{\decvar_{\coordidx}}{\iter}$ cannot [converge](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) to $0$
   unless it is exactly $0$ at some step.
 
 Every [stationary point](#def-stationary-point) that is not a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer)
-has $x_1 = 0$ or $x_2 = 0$.
-So the iterates converge to one of them only if $x_1$ or $x_2$ is exactly $0$ at some step.
+has $\decvar_1 = 0$ or $\decvar_2 = 0$.
+So the iterates converge to one of them only if $\decvar_1$ or $\decvar_2$ is exactly $0$ at some step.
 A start on an axis does this:
-from $\tp{(0, 0.5)}$, $x_1$ stays $0$,
+from $\tp{(0, 0.5)}$, $\decvar_1$ stays $0$,
 and with a short enough step the iterates converge to the [saddle point](#def-saddle-point) $\tp{(0, 1)}$.
 From the origin they never move.
 
 A start away from the axes gets there only if a step lands exactly on $0$.
-By @eq-surface-step, that needs $\powf{\iterpoint{x_j}{t}}{2} = 1 + 1 / (4 \steplen)$ at some step.
+By @eq-surface-step, that needs $\powf{\iterpoint{\decvar_{\coordidx}}{\iter}}{2} = 1 + 1 / (4 \steplen)$ at some step.
 So gradient descent rarely stops at a saddle point,
 though it can be slow near one,
 where the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) is small.

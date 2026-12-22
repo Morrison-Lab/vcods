@@ -1,0 +1,14 @@
+{{< include /vcods/_subfiles/vector-calc/_def-rosenbrock-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-rosenbrock-function.qmd >}}
+
+{{< slidebreak >}}
+
+@fig-rosenbrock-function shows the valley from above,
+and @fig-rosenbrock-function-3d shows how steep its sides are.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-rosenbrock-function.qmd >}}
+
+{{< include /vcods/_subfiles/vector-calc/_fig-rosenbrock-function-3d.qmd >}}

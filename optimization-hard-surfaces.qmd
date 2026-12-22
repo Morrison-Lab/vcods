@@ -1,0 +1,41 @@
+---
+title: "Hard Cost Surfaces"
+format:
+  html: default
+  revealjs:
+    output-file: optimization-hard-surfaces-slides.html
+  pdf:
+    output-file: optimization-hard-surfaces-handout.pdf
+  docx:
+    output-file: optimization-hard-surfaces.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- c("numpy", "pandas", "matplotlib", "plotly")
+reticulate::py_require(py_packages)
+```
+
+[]{#sec-gd-hard-surfaces}
+
+# Crossing a narrow valley {#sec-gd-hard-valley}
+
+{{< include vcods/_subfiles/optimization/_sec_optimization_gradient_descent_hard_surfaces_valley.qmd >}}
+
+# Ending in one of several wells {#sec-gd-hard-basins}
+
+{{< include vcods/_subfiles/optimization/_sec_optimization_gradient_descent_hard_surfaces_basins.qmd >}}
+
+# Slowing down on a plateau {#sec-gd-hard-plateau}
+
+{{< include vcods/_subfiles/optimization/_sec_optimization_gradient_descent_hard_surfaces_plateau.qmd >}}
+
+# Overshooting at a cliff {#sec-gd-hard-cliff}
+
+{{< include vcods/_subfiles/optimization/_sec_optimization_gradient_descent_hard_surfaces_cliff.qmd >}}
+
+# Starting on the wrong side of a mountain {#sec-gd-hard-mountain}
+
+{{< include vcods/_subfiles/optimization/_sec_optimization_gradient_descent_hard_surfaces_mountain.qmd >}}

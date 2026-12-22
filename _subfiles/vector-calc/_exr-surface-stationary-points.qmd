@@ -5,7 +5,7 @@
 Let
 
 $$
-\optfnf{\vx} = \powf{x_1^2 - 1}{2} + \powf{x_2^2 - 1}{2}.
+\optfnf{\vx} = \powf{\decvar_1^2 - 1}{2} + \powf{\decvar_2^2 - 1}{2}.
 $$ {#eq-four-wells}
 
 Find every [stationary point](#def-stationary-point) of $\optfn$.

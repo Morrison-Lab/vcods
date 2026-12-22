@@ -25,9 +25,10 @@ The optimization notes are split across these pages:
 - [Newton's Method](optimization-newton.qmd):
   iterative methods, the quadratic approximation, and quadratic convergence. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
 - The [Gradient Descent](optimization-gradient-descent.qmd) page:
-  descent directions, gradient flow, stopping rules, and the failure modes <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
-  of gradient descent on the Rosenbrock function, double wells, plateaus, <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
-  cliffs, and mountains. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
+  descent directions, gradient flow, and stopping rules. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
+- The [Hard Cost Surfaces](optimization-hard-surfaces.qmd) page:
+  the failure modes of gradient descent on the Rosenbrock function, <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
+  surfaces with several wells, plateaus, cliffs, and mountains. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
 - The [Step Length and Momentum](optimization-step-length.qmd) page:
   line search, step lengths, momentum, adaptive steps, and step-length schedules. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
 - [Quasi-Newton Methods](optimization-quasi-newton.qmd):

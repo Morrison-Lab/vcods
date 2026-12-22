@@ -1,0 +1,55 @@
+{{< include /vcods/_subfiles/vector-calc/_def-basin-of-attraction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-basin-of-attraction.qmd >}}
+
+{{< slidebreak >}}
+
+@fig-basin-of-attraction shows the runs that stay on their own side of $0$.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-basin-of-attraction.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_prp-double-well-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_cor-double-well-basin-bound.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-double-well-divergence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-surface-stationary-points.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-surface-stationary-points.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-surface-stationary-points-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-surface-stationary-points-part2.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-surface-stationary-points-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-surface-stationary-points-part3.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-surface-level-sets.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-surface-level-sets.qmd >}}

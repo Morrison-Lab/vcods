@@ -4,37 +4,37 @@ Differentiating @eq-surface-partials again gives the [second partial derivatives
 
 $$
 \ba
-\deriv{x_j} \paren{\deriv{x_j} \optfnf{\vx}}
-&= \deriv{x_j} \paren{4 x_j^3 - 4 x_j}
+\deriv{\decvar_{\coordidx}} \paren{\deriv{\decvar_{\coordidx}} \optfnf{\vx}}
+&= \deriv{\decvar_{\coordidx}} \paren{4 \decvar_{\coordidx}^3 - 4 \decvar_{\coordidx}}
 && \text{(expand @eq-surface-partials)}
 \\
-&= 12 x_j^2 - 4.
+&= 12 \decvar_{\coordidx}^2 - 4.
 && \text{(power rule)}
 \ea
 $$ {#eq-surface-second-partials}
 
 The mixed second partial derivatives are $0$,
-because $\deriv{x_1} \optfnf{\vx}$ does not involve $x_2$.
+because $\deriv{\decvar_1} \optfnf{\vx}$ does not involve $\decvar_2$.
 So the [Hessian matrix](vector-calculus-hessian.qmd#def-hessian) is diagonal,
-with entry $8$ where $x_j$ is $-1$ or $1$
-and entry $-4$ where $x_j$ is $0$.
+with entry $8$ where $\decvar_{\coordidx}$ is $-1$ or $1$
+and entry $-4$ where $\decvar_{\coordidx}$ is $0$.
 
-- **Neither $x_1$ nor $x_2$ is $0$ (four cases).**
+- **Neither $\decvar_1$ nor $\decvar_2$ is $0$ (four cases).**
   The Hessian matrix is $8 \idmat$,
   which is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
   so by @thm-second-order-condition
   each is a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer).
   Here $\optfnf{\vx} = 0$.
-- **Both $x_1$ and $x_2$ are $0$ (one case).**
+- **Both $\decvar_1$ and $\decvar_2$ are $0$ (one case).**
   The Hessian matrix is $-4 \idmat$,
   so @thm-second-order-condition applies to $-\optfn$,
   and the origin is a [local maximizer](#def-local-maximizer) of $\optfn$.
   Here $\optfnf{\vx} = 2$.
-- **Exactly one of $x_1$ and $x_2$ is $0$ (four cases).**
+- **Exactly one of $\decvar_1$ and $\decvar_2$ is $0$ (four cases).**
   Moving that one a little way makes $\optfn$ smaller than $1$,
-  since $\powf{t^2 - 1}{2} < 1$ for $t \ne 0$ with $\abs{t} < 1$.
+  since $\powf{\decvar_{\coordidx}^2 - 1}{2} < 1$ for $\decvar_{\coordidx} \ne 0$ with $\abs{\decvar_{\coordidx}} < 1$.
   Moving the other a little way makes $\optfn$ larger than $1$,
-  since $\powf{t^2 - 1}{2} > 0$ for $t$ near $-1$ or $1$ but at neither.
+  since $\powf{\decvar_{\coordidx}^2 - 1}{2} > 0$ for $\decvar_{\coordidx}$ near $-1$ or $1$ but at neither.
   So each is a [saddle point](#def-saddle-point).
   Here $\optfnf{\vx} = 1$.
 
