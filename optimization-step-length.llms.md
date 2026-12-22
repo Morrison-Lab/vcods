@@ -4,9 +4,174 @@ Code
 
 Published
 
-Last modified: 2026-12-22 11:41:26 (PST)
+Last modified: 2026-12-22 14:24:02 (PST)
 
 # 1 Choosing the step length
+
+> **NOTE:**
+>
+> **Exercise 1 (Match a step on a scaled function)** Let ${f\mathopen{}\left(x\right)\mathclose{}} = x^2$. One step of [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) on $3 f$, from ${{x}^{(0)}} = 2$ with [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $0.1$, goes to some [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) ${{x}^{(1)}}$.
+>
+> Which step length takes gradient descent on $f$ itself from ${{x}^{(0)}}$ to the same point?
+
+> **NOTE:**
+>
+> *Solution 1*. The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $3 f$ is $6 x$, which is $12$ at $x= 2$. So the step on $3 f$ goes to:
+>
+> $$\begin{aligned}
+> {{x}^{(1)}}
+> &= 2 - 0.1 \cdot 12
+> && \text{(definition of gradient descent)}
+> \\
+> &= 0.8
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{1}$$
+>
+> The derivative of $f$ is $2 x$, which is $4$ at $x= 2$. A step on $f$ with [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $s$ goes to the same [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) when:
+>
+> $$\begin{aligned}
+> 2 - 4 s&= 0.8
+> && \text{(set the two points equal)}
+> \\
+> 4 s&= 1.2
+> && \text{(add } 4 s- 0.8 \text{ to both sides)}
+> \\
+> s&= 0.3
+> && \text{(divide by } 4 \text{)}
+> \end{aligned}
+> \tag{2}$$
+>
+> The matching step length is $3$ times the first one.
+
+> **NOTE:**
+>
+> **Theorem 1 (Scaling a function has the same effect as scaling its step lengths)** Let $f: \mathbb{R}^{p} \to \mathbb{R}$ have first [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative), and let $c$ be a positive number. Let ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}, {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(1)}}, \ldots$ be the [iterates](optimization-newton.llms.md#def-iterate) of [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) on $cf$ with [step lengths](optimization-gradient-descent.llms.md#def-gradient-descent) ${{s}^{(0)}}, {{s}^{(1)}}, \ldots$. Then the same [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) are the iterates of gradient descent on $f$ from ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}$ with step lengths $c{{s}^{(0)}}, c{{s}^{(1)}}, \ldots$:
+>
+> $${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+1)}} = {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathopen{}\left(c{{s}^{(t)}}\right)\mathclose{} \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}}
+> \tag{3}$$
+
+> **NOTE:**
+>
+> *Proof*. Each [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $c{{s}^{(t)}}$ is positive, because $c$ and ${{s}^{(t)}}$ are. For every $t$:
+>
+> $$\begin{aligned}
+> {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+1)}}
+> &= {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - {{s}^{(t)}} \, \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} \mathopen{}\left(cf\right)\mathclose{}\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}
+> && \text{(gradient descent on } cf\text{)}
+> \\
+> &= {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - {{s}^{(t)}} \mathopen{}\left(c\, \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}}\right)\mathclose{}
+> && \text{(constant multiple rule for each partial derivative)}
+> \\
+> &= {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathopen{}\left(c{{s}^{(t)}}\right)\mathclose{} \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}}
+> && \text{(regroup the scalar factors)}
+> \end{aligned}
+> \tag{4}$$
+>
+> The last line is the update of [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) on $f$ with step length $c{{s}^{(t)}}$.
+
+> **NOTE:**
+>
+> **Example 1 (A sum needs a shorter step than an average)** Let $f$ be the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) of the squared differences between $x$ and the numbers $1$, $3$, and $5$:
+>
+> $${f\mathopen{}\left(x\right)\mathclose{}} \stackrel{\text{def}}{=}\tfrac{1}{3} \mathopen{}\left({\mathopen{}\left(x - 1\right)\mathclose{}}^2 + {\mathopen{}\left(x - 3\right)\mathclose{}}^2 + {\mathopen{}\left(x - 5\right)\mathclose{}}^2\right)\mathclose{}
+> \tag{5}$$
+>
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the squared differences is $3 f$. The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the average is:
+>
+> $$\begin{aligned}
+> f'\mathopen{}\left(x\right)\mathclose{}
+> &= \tfrac{1}{3} \mathopen{}\left(2 {\mathopen{}\left(x - 1\right)\mathclose{}} + 2 {\mathopen{}\left(x - 3\right)\mathclose{}} + 2 {\mathopen{}\left(x - 5\right)\mathclose{}}\right)\mathclose{}
+> && \text{(differentiate each term)}
+> \\
+> &= \tfrac{1}{3} \mathopen{}\left(6 x- 18\right)\mathclose{}
+> && \text{(collect terms)}
+> \\
+> &= 2 {\mathopen{}\left(x - 3\right)\mathclose{}}
+> && \text{(factor)}
+> \end{aligned}
+> \tag{6}$$
+>
+> It is negative for $x< 3$ and positive for $x> 3$, so the average has its [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) at $3$, and so does the sum, which is a positive multiple of it.
+>
+> A step of [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) on $f$ with [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $0.4$ multiplies the difference from the minimizer by $1 - 0.8 = 0.2$.
+>
+> By [Theorem 1](#thm-scaled-function-step) with $c= 3$:
+>
+> - The step length $0.4 / 3$ on the sum gives the same [iterates](optimization-newton.llms.md#def-iterate) as $0.4$ on the average.
+> - The step length $0.4$ on the sum gives the same iterates as $1.2$ on the average. Each step multiplies the difference from the minimizer by $1 - 2.4 = -1.4$, so the iterates move away from it.
+>
+> [Figure 1](#fig-scaled-function-step) plots all three.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > iteration_sf <- 0:4
+> > average_sf <- tibble::tibble(
+> >   iteration = iteration_sf,
+> >   `distance from the minimizer` = 3 * 0.2^iteration_sf,
+> >   run = "average, 0.4"
+> > )
+> > sum_short_sf <- dplyr::mutate(average_sf, run = "sum, 0.4/3")
+> > sum_long_sf <- tibble::tibble(
+> >   iteration = iteration_sf,
+> >   `distance from the minimizer` = 3 * 1.4^iteration_sf,
+> >   run = "sum, 0.4"
+> > )
+> > runs_sf <- dplyr::bind_rows(average_sf, sum_short_sf, sum_long_sf)
+> > colours_sf <- c(
+> >   "average, 0.4" = "#0072B2", "sum, 0.4/3" = "#009E73", "sum, 0.4" = "#D55E00"
+> > )
+> > shapes_sf <- c("average, 0.4" = 1, "sum, 0.4/3" = 16, "sum, 0.4" = 17)
+> > sizes_sf <- c("average, 0.4" = 5, "sum, 0.4/3" = 2, "sum, 0.4" = 2.5)
+> > runs_sf |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = iteration, y = `distance from the minimizer`) +
+> >   ggplot2::aes(colour = run, shape = run, size = run) +
+> >   ggplot2::geom_line(linewidth = 0.6) +
+> >   ggplot2::geom_point() +
+> >   ggplot2::scale_y_log10() +
+> >   ggplot2::scale_colour_manual(values = colours_sf) +
+> >   ggplot2::scale_shape_manual(values = shapes_sf) +
+> >   ggplot2::scale_size_manual(values = sizes_sf) +
+> >   ggplot2::labs(colour = NULL, shape = NULL, size = NULL) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > iteration_sf = np.arange(5)
+> > shrinking_sf = 3 * 0.2**iteration_sf
+> > growing_sf = 3 * 1.4**iteration_sf
+> > fig, ax = plt.subplots(figsize=(7, 3.5), layout="constrained")
+> > ax.plot(iteration_sf, shrinking_sf, "o-", color="#0072B2", markersize=11,
+> >         markerfacecolor="none", label="average, 0.4")
+> > ax.plot(iteration_sf, shrinking_sf, "o-", color="#009E73", markersize=5,
+> >         label="sum, 0.4/3")
+> > ax.plot(iteration_sf, growing_sf, "^-", color="#D55E00", label="sum, 0.4")
+> > ax.set_yscale("log")
+> > ax.set_xticks(iteration_sf)
+> > ax.set_xlabel("iteration")
+> > ax.set_ylabel("distance from the minimizer")
+> > fig.legend(loc="outside lower center", ncol=3)
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Line plot of the distance from the minimizer, on a log scale, against the iteration, from 0 to 4. All three series start at 3. The average with step length 0.4, drawn as large open blue circles, and the sum with step length 0.4/3, drawn as small green points inside them, fall together in a straight line to about 0.005. The sum with step length 0.4, drawn as vermilion triangles, rises in a straight line to about 11.5.](optimization-step-length_files/figure-html/scaled-function-step-r-1.png)](optimization-step-length_files/figure-html/scaled-function-step-r-1.png "Figure 1: Four steps of gradient descent from {{x}^{(0)}} = 0 on the average and on the sum of the squared differences in Example 1. The legend gives the function and the step length. The average with 0.4 (large open blue markers) and the sum with 0.4/3 (small green markers) are at the same distance from the minimizer at every step. The sum with 0.4 (vermilion triangles) moves away from it.")
+> >
+> > ## Python
+> >
+> > [![Line plot of the distance from the minimizer, on a log scale, against the iteration, from 0 to 4. All three series start at 3. The average with step length 0.4, drawn as large open blue circles, and the sum with step length 0.4/3, drawn as small green points inside them, fall together in a straight line to about 0.005. The sum with step length 0.4, drawn as vermilion triangles, rises in a straight line to about 11.5.](optimization-step-length_files/figure-html/scaled-function-step-python-1.png)](optimization-step-length_files/figure-html/scaled-function-step-python-1.png "Figure 1: Four steps of gradient descent from {{x}^{(0)}} = 0 on the average and on the sum of the squared differences in Example 1. The legend gives the function and the step length. The average with 0.4 (large open blue markers) and the sum with 0.4/3 (small green markers) are at the same distance from the minimizer at every step. The sum with 0.4 (vermilion triangles) moves away from it.")
+> >
+> > Figure 1: Four steps of [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) from ${{x}^{(0)}} = 0$ on the [average](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean) and on the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the squared differences in [Example 1](#exm-scaled-function-step). The legend gives the function and the [step length](optimization-gradient-descent.llms.md#def-gradient-descent). The average with $0.4$ (large open blue markers) and the sum with $0.4/3$ (small green markers) are at the same distance from the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) at every step. The sum with $0.4$ (vermilion triangles) moves away from it.
 
 > **NOTE:**
 >
@@ -16,7 +181,7 @@ Last modified: 2026-12-22 11:41:26 (PST)
 
 > **NOTE:**
 >
-> **Example 1 (The Armijo condition on a parabola)** Let $f(x) = x^2$ and $x = 2$, so $g = f'(2) = 4$ and $\mathopen{}\left\lVert g\right\rVert\mathclose{}^2 = 16$. With $c = 1/4$, the condition on a step length $s > 0$ is
+> **Example 2 (The Armijo condition on a parabola)** Let $f(x) = x^2$ and $x = 2$, so $g = f'(2) = 4$ and $\mathopen{}\left\lVert g\right\rVert\mathclose{}^2 = 16$. With $c = 1/4$, the condition on a step length $s > 0$ is
 >
 > $$\begin{aligned}
 > (2 - 4s)^2 &\le 4 - 4s
@@ -40,11 +205,11 @@ Last modified: 2026-12-22 11:41:26 (PST)
 
 > **NOTE:**
 >
-> **Example 2 (Backtracking on a parabola)** For $f(x) = x^2$ at $x = 2$ with $c = 1/4$, the Armijo condition holds exactly when $s \le 3/4$ ([Example 1](#exm-armijo-condition)). With $s_0 = 1$ and $\beta = 1/2$, the trial step lengths are $1, 1/2, 1/4, \ldots$. The first, $s = 1$, exceeds $3/4$ and is rejected. The second, $s = 1/2$, is at most $3/4$ and is accepted. So backtracking chooses $s^{(0)} = 1/2$, after two evaluations of $f$.
+> **Example 3 (Backtracking on a parabola)** For $f(x) = x^2$ at $x = 2$ with $c = 1/4$, the Armijo condition holds exactly when $s \le 3/4$ ([Example 2](#exm-armijo-condition)). With $s_0 = 1$ and $\beta = 1/2$, the trial step lengths are $1, 1/2, 1/4, \ldots$. The first, $s = 1$, exceeds $3/4$ and is rejected. The second, $s = 1/2$, is at most $3/4$ and is accepted. So backtracking chooses $s^{(0)} = 1/2$, after two evaluations of $f$.
 
 > **NOTE:**
 >
-> **Theorem 1 (A bound on the error of gradient descent on a quadratic)** Let $\mathbf{S}$ be a $p \times p$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) with [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $\lambda_1, \ldots, \lambda_p$, let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \in \mathbb{R}^p$, and let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, whose unique [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* = \mathbf{S}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}$ ([Theorem 3 in Newton’s Method](optimization-newton.llms.md#thm-newton-quadratic)). [Gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) with a fixed [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $s> 0$ from any ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}$ has [errors](optimization-newton.llms.md#def-iterate-error) satisfying, for $t = 1, 2, \ldots$,
+> **Theorem 2 (A bound on the error of gradient descent on a quadratic)** Let $\mathbf{S}$ be a $p \times p$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) with [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $\lambda_1, \ldots, \lambda_p$, let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \in \mathbb{R}^p$, and let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, whose unique [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* = \mathbf{S}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}$ ([Theorem 3 in Newton’s Method](optimization-newton.llms.md#thm-newton-quadratic)). [Gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) with a fixed [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $s> 0$ from any ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}$ has [errors](optimization-newton.llms.md#def-iterate-error) satisfying, for $t = 1, 2, \ldots$,
 >
 > $$\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{} \le \rho(s)^t\,\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{},
 > \qquad
@@ -87,7 +252,7 @@ Last modified: 2026-12-22 11:41:26 (PST)
 
 > **NOTE:**
 >
-> **Example 3 (The error multiplier for a step length of one quarter)** Let $\mathbf{S} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ with [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $3$ and $1$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}$. With $s= 0.25$, the factors $1 - s\,\lambda_i$ are $0.25$ and $0.75$, so $\rho(s) = 0.75$ and
+> **Example 4 (The error multiplier for a step length of one quarter)** Let $\mathbf{S} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ with [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $3$ and $1$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}$. With $s= 0.25$, the factors $1 - s\,\lambda_i$ are $0.25$ and $0.75$, so $\rho(s) = 0.75$ and
 >
 > $$\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right\rVert\mathclose{} \le 0.75^t\,\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\right\rVert\mathclose{}.$$
 >
@@ -95,7 +260,7 @@ Last modified: 2026-12-22 11:41:26 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (The best constant step length)** In the setting of [Theorem 1](#thm-gd-quadratic-error), let $\lambda_{\min}$ and $\lambda_{\max}$ be the smallest and largest [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) of $\mathbf{S}$. The factor $\rho(s) = \max_i \mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{}$ of [Theorem 1](#thm-gd-quadratic-error) is smallest over $s> 0$ at
+> **Theorem 3 (The best constant step length)** In the setting of [Theorem 2](#thm-gd-quadratic-error), let $\lambda_{\min}$ and $\lambda_{\max}$ be the smallest and largest [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) of $\mathbf{S}$. The factor $\rho(s) = \max_i \mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{}$ of [Theorem 2](#thm-gd-quadratic-error) is smallest over $s> 0$ at
 >
 > $$s^* = \frac{2}{\lambda_{\min} + \lambda_{\max}},$$
 >
@@ -142,7 +307,7 @@ Last modified: 2026-12-22 11:41:26 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (The best step length for eigenvalues 3 and 1)** For $\mathbf{S} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ with [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $3$ and $1$, [Theorem 2](#thm-best-constant-step) gives $s^* = 2 / (3 + 1) = 0.5$, the [condition number](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number) $\kappa= 3$, and $\rho(s^*) = (3 - 1) / (3 + 1) = 0.5$. A grid search over $s= 0.01, 0.02, \ldots, 1$ finds the smallest $\rho(s)$ at $s= 0.5$, the same [step length](optimization-gradient-descent.llms.md#def-gradient-descent). Each step then multiplies the [error](optimization-newton.llms.md#def-iterate-error) by at most $0.5$.
+> **Example 5 (The best step length for eigenvalues 3 and 1)** For $\mathbf{S} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ with [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $3$ and $1$, [Theorem 3](#thm-best-constant-step) gives $s^* = 2 / (3 + 1) = 0.5$, the [condition number](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number) $\kappa= 3$, and $\rho(s^*) = (3 - 1) / (3 + 1) = 0.5$. A grid search over $s= 0.01, 0.02, \ldots, 1$ finds the smallest $\rho(s)$ at $s= 0.5$, the same [step length](optimization-gradient-descent.llms.md#def-gradient-descent). Each step then multiplies the [error](optimization-newton.llms.md#def-iterate-error) by at most $0.5$.
 
 > **NOTE:**
 >
@@ -183,53 +348,53 @@ Last modified: 2026-12-22 11:41:26 (PST)
 >
 > ## R
 >
-> [![Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5.](optimization-step-length_files/figure-html/best-constant-step-plot-r-1.png)](optimization-step-length_files/figure-html/best-constant-step-plot-r-1.png "Figure 1: The factor \rho(s) of Example 4 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted).")
+> [![Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5.](optimization-step-length_files/figure-html/best-constant-step-plot-r-1.png)](optimization-step-length_files/figure-html/best-constant-step-plot-r-1.png "Figure 2: The factor \rho(s) of Example 5 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted).")
 >
 > ## Python
 >
-> [![Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5.](optimization-step-length_files/figure-html/best-constant-step-plot-python-1.png)](optimization-step-length_files/figure-html/best-constant-step-plot-python-1.png "Figure 1: The factor \rho(s) of Example 4 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted).")
+> [![Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5.](optimization-step-length_files/figure-html/best-constant-step-plot-python-1.png)](optimization-step-length_files/figure-html/best-constant-step-plot-python-1.png "Figure 2: The factor \rho(s) of Example 5 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted).")
 >
-> Figure 1: The factor $\rho(s)$ of [Example 4](#exm-best-constant-step) against the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $s$ (solid). The best step length (dashed) is where the curve is lowest, and the [bound](https://morrison-lab.github.io/mcs/sets.html#def-bound) on the [error](optimization-newton.llms.md#def-iterate-error) shrinks only where the curve is below $1$ (dotted).
+> Figure 2: The factor $\rho(s)$ of [Example 5](#exm-best-constant-step) against the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $s$ (solid). The best step length (dashed) is where the curve is lowest, and the [bound](https://morrison-lab.github.io/mcs/sets.html#def-bound) on the [error](optimization-newton.llms.md#def-iterate-error) shrinks only where the curve is below $1$ (dotted).
 
 > **NOTE:**
 >
-> **Exercise 1 (Which step lengths shrink the error bound)** In the setting of [Theorem 1](#thm-gd-quadratic-error), find all $s> 0$ with $\rho(s) < 1$, and write the answer as a condition on $s$ that involves $\lambda_{\max}$.
+> **Exercise 2 (Which step lengths shrink the error bound)** In the setting of [Theorem 2](#thm-gd-quadratic-error), find all $s> 0$ with $\rho(s) < 1$, and write the answer as a condition on $s$ that involves $\lambda_{\max}$.
 
 > **NOTE:**
 >
-> *Solution 1*. $\rho(s) < 1$ says that $\mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{} < 1$ for every $i$, which is $-1 < 1 - s\,\lambda_i < 1$. The right [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) holds for every $s> 0$ because $\lambda_i > 0$. The left inequality is $s\,\lambda_i < 2$, that is, $s< 2 / \lambda_i$. These $p$ [inequalities](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality), one for each [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue), all hold exactly when the inequality for the largest eigenvalue holds, since it is the most restrictive:
+> *Solution 2*. $\rho(s) < 1$ says that $\mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{} < 1$ for every $i$, which is $-1 < 1 - s\,\lambda_i < 1$. The right [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) holds for every $s> 0$ because $\lambda_i > 0$. The left inequality is $s\,\lambda_i < 2$, that is, $s< 2 / \lambda_i$. These $p$ [inequalities](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality), one for each [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue), all hold exactly when the inequality for the largest eigenvalue holds, since it is the most restrictive:
 >
 > $$0 < s< \frac{2}{\lambda_{\max}}.$$
 
 > **NOTE:**
 >
-> **Exercise 2 (The best step length for eigenvalues 1 and 9)** In [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent), a fixed [step length](optimization-gradient-descent.llms.md#def-gradient-descent) that is too short [converges](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) slowly, and one that is too long [diverges](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-divergent-sequence). [Theorem 2](#thm-best-constant-step) gives the best one from the [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) of $\mathbf{S}$.
+> **Exercise 3 (The best step length for eigenvalues 1 and 9)** In [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent), a fixed [step length](optimization-gradient-descent.llms.md#def-gradient-descent) that is too short [converges](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) slowly, and one that is too long [diverges](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-divergent-sequence). [Theorem 3](#thm-best-constant-step) gives the best one from the [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) of $\mathbf{S}$.
 >
-> Let $\mathbf{S} = \begin{bmatrix} 1 & 0 \\ 0 & 9 \end{bmatrix}$. Using [Theorem 2](#thm-best-constant-step), find $s^*$.
+> Let $\mathbf{S} = \begin{bmatrix} 1 & 0 \\ 0 & 9 \end{bmatrix}$. Using [Theorem 3](#thm-best-constant-step), find $s^*$.
 
 > **NOTE:**
 >
-> *Solution 2*. $\mathbf{S}$ is diagonal, so its [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) are its [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-main-diagonal) $1$ and $9$. Then
+> *Solution 3*. $\mathbf{S}$ is diagonal, so its [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) are its [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-main-diagonal) $1$ and $9$. Then
 >
 > $$s^* = \frac{2}{1 + 9} = 0.2.$$
 
 > **NOTE:**
 >
-> **Exercise 3 (The best error factor for eigenvalues 1 and 9)** In the setting of [Exercise 2](#exr-best-step-length), find $\rho(s^*)$.
+> **Exercise 4 (The best error factor for eigenvalues 1 and 9)** In the setting of [Exercise 3](#exr-best-step-length), find $\rho(s^*)$.
 
 > **NOTE:**
 >
-> *Solution 3*. The [condition number](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number) is $\kappa(\mathbf{S}) = 9 / 1 = 9$, so by [Theorem 2](#thm-best-constant-step)
+> *Solution 4*. The [condition number](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number) is $\kappa(\mathbf{S}) = 9 / 1 = 9$, so by [Theorem 3](#thm-best-constant-step)
 >
 > $$\rho(s^*) = \frac{9 - 1}{9 + 1} = 0.8.$$
 
 > **NOTE:**
 >
-> **Exercise 4 (Steps to cut the error bound by a factor of ten)** In the setting of [Exercise 2](#exr-best-step-length) and [Exercise 3](#exr-best-step-factor), find the smallest $t = 1, 2, \ldots$ with $\rho(s^*)^t \le 0.1$.
+> **Exercise 5 (Steps to cut the error bound by a factor of ten)** In the setting of [Exercise 3](#exr-best-step-length) and [Exercise 4](#exr-best-step-factor), find the smallest $t = 1, 2, \ldots$ with $\rho(s^*)^t \le 0.1$.
 
 > **NOTE:**
 >
-> *Solution 4*. From [Solution 3](#sol-best-step-factor), $\rho(s^*) = 0.8$. Taking logarithms, $\rho(s^*)^t \le 0.1$ becomes $t \ln \rho(s^*) \le \ln 0.1$. Here $\ln \rho(s^*) < 0$, so dividing by it flips the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality): $t \ge \ln 0.1 / \ln \rho(s^*) \approx 10.32$. The smallest such $t$ is $11$.
+> *Solution 5*. From [Solution 4](#sol-best-step-factor), $\rho(s^*) = 0.8$. Taking logarithms, $\rho(s^*)^t \le 0.1$ becomes $t \ln \rho(s^*) \le \ln 0.1$. Here $\ln \rho(s^*) < 0$, so dividing by it flips the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality): $t \ge \ln 0.1 / \ln \rho(s^*) \approx 10.32$. The smallest such $t$ is $11$.
 
 # 2 Adding momentum and adaptive steps
 
@@ -243,7 +408,7 @@ Last modified: 2026-12-22 11:41:26 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (How far back the velocity remembers)** Unrolling the recursion, the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t-k)}$ enters $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)}$ with factor $\beta^k$, for $k < t$. These factors add up to at most $\sum_{k=0}^{\infty} \beta^k = 1 / (1 - \beta)$. As a rule of thumb, the [velocity](#def-momentum-coefficient) is therefore dominated by the last $1 / (1 - \beta)$ vectors.
+> **Example 6 (How far back the velocity remembers)** Unrolling the recursion, the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t-k)}$ enters $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)}$ with factor $\beta^k$, for $k < t$. These factors add up to at most $\sum_{k=0}^{\infty} \beta^k = 1 / (1 - \beta)$. As a rule of thumb, the [velocity](#def-momentum-coefficient) is therefore dominated by the last $1 / (1 - \beta)$ vectors.
 >
 > ## R
 >
@@ -290,7 +455,7 @@ Last modified: 2026-12-22 11:41:26 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (Momentum on a one-dimensional quadratic)** Let $f(x) = \tfrac{1}{2} x^2$, so $\frac{\partial}{\partial x} f(x) = x$. Start at $x^{(0)} = 1$ with $s= 0.1$, and take $20$ updates with $\beta = 0$, which is plain [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent), and with $\beta = 0.9$:
+> **Example 7 (Momentum on a one-dimensional quadratic)** Let $f(x) = \tfrac{1}{2} x^2$, so $\frac{\partial}{\partial x} f(x) = x$. Start at $x^{(0)} = 1$ with $s= 0.1$, and take $20$ updates with $\beta = 0$, which is plain [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent), and with $\beta = 0.9$:
 >
 > ## R
 >
@@ -348,7 +513,7 @@ Last modified: 2026-12-22 11:41:26 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Two coordinates on very different scales)** Suppose the two coordinates of the gradient start at $g_1^{(1)} = 100$ and $g_2^{(1)} = 0.01$, and both shrink by a factor of $0.5$ at each update. Take $\rho = 0.9$, and look at the first $5$ updates. Dividing by the root of the running average gives the factor $g_j^{(t)} / \sqrt{u_j^{(t)}}$ that multiplies $s$ in the update of each coordinate:
+> **Example 8 (Two coordinates on very different scales)** Suppose the two coordinates of the gradient start at $g_1^{(1)} = 100$ and $g_2^{(1)} = 0.01$, and both shrink by a factor of $0.5$ at each update. Take $\rho = 0.9$, and look at the first $5$ updates. Dividing by the root of the running average gives the factor $g_j^{(t)} / \sqrt{u_j^{(t)}}$ that multiplies $s$ in the update of each coordinate:
 >
 > ## R
 >
@@ -417,7 +582,7 @@ Last modified: 2026-12-22 11:41:26 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (The first Adam step ignores the size of the gradient)** Let $f(x) = \tfrac{1}{2} x^2$, so $\frac{\partial}{\partial x} f(x) = x$, and take $s= 0.1$, $\beta_1 = 0.9$, $\beta_2 = 0.999$ and $\epsilon = 10^{-8}$. At $t = 1$ the corrections for the zero start of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ and $u_j$ cancel the factors $1 - \beta_1$ and $1 - \beta_2$, so $\hat{m}^{(1)} = g^{(1)}$ and $\hat{u}^{(1)} = \mathopen{}\left(g^{(1)}\right)\mathclose{}^2$. The first step is then $s\, g^{(1)} / (|g^{(1)}| + \epsilon)$, which is about $s$ in size. Start at $x^{(0)} = 2$ and at $x^{(0)} = 2000$:
+> **Example 9 (The first Adam step ignores the size of the gradient)** Let $f(x) = \tfrac{1}{2} x^2$, so $\frac{\partial}{\partial x} f(x) = x$, and take $s= 0.1$, $\beta_1 = 0.9$, $\beta_2 = 0.999$ and $\epsilon = 10^{-8}$. At $t = 1$ the corrections for the zero start of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ and $u_j$ cancel the factors $1 - \beta_1$ and $1 - \beta_2$, so $\hat{m}^{(1)} = g^{(1)}$ and $\hat{u}^{(1)} = \mathopen{}\left(g^{(1)}\right)\mathclose{}^2$. The first step is then $s\, g^{(1)} / (|g^{(1)}| + \epsilon)$, which is about $s$ in size. Start at $x^{(0)} = 2$ and at $x^{(0)} = 2000$:
 >
 > ## R
 >
@@ -464,7 +629,7 @@ Last modified: 2026-12-22 11:41:26 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (A ten-fold drop twice)** Take ${{s}^{(0)}} = 0.1$ and $\gamma= 0.1$, with drops at $t_1 = 30$ and $t_2 = 60$. The [step length](#def-piecewise-constant-schedule) just before and at each drop is:
+> **Example 10 (A ten-fold drop twice)** Take ${{s}^{(0)}} = 0.1$ and $\gamma= 0.1$, with drops at $t_1 = 30$ and $t_2 = 60$. The [step length](#def-piecewise-constant-schedule) just before and at each drop is:
 >
 > ## R
 >
@@ -506,7 +671,7 @@ Last modified: 2026-12-22 11:41:26 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Linear decay between two step lengths)** Take ${{s}^{(0)}} = 0.1$, ${{s}^{(\tau)}} = 0.001$ and $\tau= 90$. The [step length](#def-linear-decay) at $t = 0, 45, 90, 120$ is:
+> **Example 11 (Linear decay between two step lengths)** Take ${{s}^{(0)}} = 0.1$, ${{s}^{(\tau)}} = 0.001$ and $\tau= 90$. The [step length](#def-linear-decay) at $t = 0, 45, 90, 120$ is:
 >
 > ## R
 >
@@ -543,7 +708,7 @@ Last modified: 2026-12-22 11:41:26 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (The same factor over two run lengths)** Take ${{s}^{(0)}} = 0.1$ and $\gamma= 0.99$. The [step length](#def-exponential-decay) at $t = 1000$ and at $t = 100000$ is:
+> **Example 12 (The same factor over two run lengths)** Take ${{s}^{(0)}} = 0.1$ and $\gamma= 0.99$. The [step length](#def-exponential-decay) at $t = 1000$ and at $t = 100000$ is:
 >
 > ## R
 >
@@ -577,7 +742,7 @@ Last modified: 2026-12-22 11:41:26 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (Cosine decay over a fixed run)** Take ${{s}^{(0)}} = 0.1$ and $\tau= 90$. The [step length](#def-cosine-decay) at $t = 0, 15, 45, 75, 90$ is:
+> **Example 13 (Cosine decay over a fixed run)** Take ${{s}^{(0)}} = 0.1$ and $\tau= 90$. The [step length](#def-cosine-decay) at $t = 0, 15, 45, 75, 90$ is:
 >
 > ## R
 >

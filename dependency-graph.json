@@ -1791,7 +1791,7 @@
    "kind": "def",
    "title": "Adam",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "vcods/optimization-step-length#def-adaptive-method",
@@ -1801,7 +1801,7 @@
    "kind": "def",
    "title": "Adaptive method",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "vcods/optimization-step-length#def-armijo-condition",
@@ -1811,7 +1811,7 @@
    "kind": "def",
    "title": "Armijo condition",
    "external": false,
-   "position": 0
+   "position": 1
   },
   {
    "id": "vcods/optimization-step-length#def-backtracking-line-search",
@@ -1821,7 +1821,7 @@
    "kind": "def",
    "title": "Backtracking line search",
    "external": false,
-   "position": 1
+   "position": 2
   },
   {
    "id": "vcods/optimization-step-length#def-cosine-decay",
@@ -1831,7 +1831,7 @@
    "kind": "def",
    "title": "Cosine decay",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "vcods/optimization-step-length#def-exponential-decay",
@@ -1841,7 +1841,7 @@
    "kind": "def",
    "title": "Exponential decay",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "vcods/optimization-step-length#def-linear-decay",
@@ -1851,7 +1851,7 @@
    "kind": "def",
    "title": "Linear decay",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "vcods/optimization-step-length#def-momentum",
@@ -1861,7 +1861,7 @@
    "kind": "def",
    "title": "Momentum (heavy-ball method)",
    "external": false,
-   "position": 5
+   "position": 6
   },
   {
    "id": "vcods/optimization-step-length#def-momentum-coefficient",
@@ -1871,7 +1871,7 @@
    "kind": "def",
    "title": "Momentum coefficient",
    "external": false,
-   "position": 4
+   "position": 5
   },
   {
    "id": "vcods/optimization-step-length#def-piecewise-constant-schedule",
@@ -1881,7 +1881,7 @@
    "kind": "def",
    "title": "Piecewise constant schedule",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "vcods/optimization-step-length#thm-best-constant-step",
@@ -1891,7 +1891,7 @@
    "kind": "thm",
    "title": "The best constant step length",
    "external": false,
-   "position": 3
+   "position": 4
   },
   {
    "id": "vcods/optimization-step-length#thm-gd-quadratic-error",
@@ -1901,7 +1901,17 @@
    "kind": "thm",
    "title": "A bound on the error of gradient descent on a quadratic",
    "external": false,
-   "position": 2
+   "position": 3
+  },
+  {
+   "id": "vcods/optimization-step-length#thm-scaled-function-step",
+   "site": "vcods",
+   "page": "optimization-step-length",
+   "div": "thm-scaled-function-step",
+   "kind": "thm",
+   "title": "Scaling a function has the same effect as scaling its step lengths",
+   "external": false,
+   "position": 0
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#cor-chain-qf",
@@ -3810,6 +3820,14 @@
   [
    "vcods/optimization-step-length#thm-gd-quadratic-error",
    "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-step-length#thm-scaled-function-step",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-step-length#thm-scaled-function-step",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
   ],
   [
    "vcods/vector-calculus-derivative-rules#cor-chain-qf",
