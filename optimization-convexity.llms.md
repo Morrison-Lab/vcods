@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-21 04:19:47 (PST)
+Last modified: 2026-12-21 19:20:18 (PST)
 
 > **NOTE:**
 >
@@ -288,12 +288,19 @@ Last modified: 2026-12-21 04:19:47 (PST)
 
 > **NOTE:**
 >
-> **Theorem 2 (Second-derivative test for convexity)**  
+> **Theorem 2 (Second-derivative test for convexity)** Let $f : \mathbb{R}^p \to \mathbb{R}$ have first and second partial derivatives that are [continuous on](vector-calculus-hessian.llms.md#def-continuous-on) $\mathbb{R}^p$.
 >
-> Let $f : \mathbb{R}^p \to \mathbb{R}$ have first and second partial derivatives that are [continuous on](vector-calculus-hessian.llms.md#def-continuous-on) $\mathbb{R}^p$.
+> 1.  If $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, then $f$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function). In symbols, the hypothesis holds when
 >
-> 1.  If $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive semidefinite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, then $f$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function).
-> 2.  If $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, then $f$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex).
+>     $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} {\mathbf{H}_{f}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ge 0
+>     \qquad \text{for all } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\in \mathbb{R}^{p}.
+>     \tag{4}$$
+>
+> 2.  If $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, then $f$ is [strictly convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex). In symbols, the hypothesis holds when
+>
+>     $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} {\mathbf{H}_{f}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} > 0
+>     \qquad \text{for all } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^{p} \text{ and all nonzero } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\in \mathbb{R}^{p}.
+>     \tag{5}$$
 
 > **NOTE:**
 >
@@ -583,14 +590,14 @@ Last modified: 2026-12-21 04:19:47 (PST)
 >
 > $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ge 0
 > \quad \text{for every } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathbb{R}^p.
-> \tag{4}$$
+> \tag{6}$$
 
 > **NOTE:**
 >
 > *Proof*. Let $r > 0$ be a radius for which $f$ is [convex on](optimization-convex-sets.llms.md#def-convex-on) the [open ball](vector-calculus-hessian.llms.md#def-ball) $B$ of radius $r$ around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$, and fix $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \in \mathbb{R}^p$ with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. For $h \in \mathopen{}\left(0, r / \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}\right)\mathclose{}$, the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + h \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 - h \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ are in $B$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ is their midpoint, so convexity on $B$ gives
 >
 > $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0) \le \tfrac{1}{2} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 + h \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}) + \tfrac{1}{2} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 - h \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}).
-> \tag{5}$$
+> \tag{7}$$
 >
 > The proof of [Theorem 3](#thm-convex-hessian-converse) uses convexity only through this midpoint [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality), and only for $h$ near $0$. That proof, with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$ and $h < r / \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}$, gives ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top}\,\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \ge 0$. For $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, the [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form) is $0$.
 
@@ -610,7 +617,7 @@ Last modified: 2026-12-21 04:19:47 (PST)
 >   &= 0,
 >   && \text{(} \tfrac{2}{3} \cdot \tfrac{1}{2} = \tfrac{1}{3} \text{)}
 >   \end{aligned}
->   \tag{6}$$
+>   \tag{8}$$
 >
 >   where $f(0) = 0$. The [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) is lower:
 >
@@ -625,7 +632,7 @@ Last modified: 2026-12-21 04:19:47 (PST)
 >   &< 0.
 >   && \text{(} \varepsilon> 0 \text{)}
 >   \end{aligned}
->   \tag{7}$$
+>   \tag{9}$$
 >
 >   So the [converse](https://morrison-lab.github.io/mcs/proof-writing.html#def-converse) of [Theorem 4](#thm-convex-at-hessian) is false: a positive semidefinite Hessian at a point does not make $f$ [convex at](optimization-convex-sets.llms.md#def-convex-at) that point.
 >
@@ -812,41 +819,41 @@ Last modified: 2026-12-21 04:19:47 (PST)
 > $$\mathopen{}\left(f'_-(c) \le 0 \text{ and } f'_+(c) \ge 0\right)\mathclose{}
 > \implies
 > f(c) \le f(x) \text{ for every } x \in \mathbb{R}.
-> \tag{8}$$
+> \tag{10}$$
 
 > **NOTE:**
 >
 > *Proof*. Fix $h \ne 0$ and $t$ in $(0, 1]$. Convexity at the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $c + h$ and $c$, with [weight](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weight) $t$ on $c + h$, gives
 >
 > $$f(c + th) \le t f(c + h) + (1 - t) f(c),
-> \tag{9}$$
+> \tag{11}$$
 >
 > and subtracting $f(c)$ from both sides gives
 >
 > $$f(c + th) - f(c) \le t \mathopen{}\left(f(c + h) - f(c)\right)\mathclose{}.
-> \tag{10}$$
+> \tag{12}$$
 >
-> Suppose $h > 0$. Dividing [Equation 10](#eq-one-sided-derivative-convex-chord) by the positive number $th$ gives
+> Suppose $h > 0$. Dividing [Equation 12](#eq-one-sided-derivative-convex-chord) by the positive number $th$ gives
 >
 > $$\frac{f(c + th) - f(c)}{th} \le \frac{f(c + h) - f(c)}{h}.
-> \tag{11}$$
+> \tag{13}$$
 >
 > As $t \to 0^+$, the left side is the [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) at the step $th \to 0^+$, so its [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) is $f'_+(c)$, and
 >
 > $$f'_+(c) \le \frac{f(c + h) - f(c)}{h}.
-> \tag{12}$$
+> \tag{14}$$
 >
 > Multiplying by $h > 0$ gives $f(c + h) - f(c) \ge h f'_+(c)$, and $h f'_+(c) \ge 0$, so $f(c + h) - f(c) \ge 0$.
 >
-> Suppose $h < 0$. Dividing [Equation 10](#eq-one-sided-derivative-convex-chord) by the negative number $th$ reverses the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality):
+> Suppose $h < 0$. Dividing [Equation 12](#eq-one-sided-derivative-convex-chord) by the negative number $th$ reverses the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality):
 >
 > $$\frac{f(c + th) - f(c)}{th} \ge \frac{f(c + h) - f(c)}{h}.
-> \tag{13}$$
+> \tag{15}$$
 >
 > As $t \to 0^+$, the step $th \to 0^-$, so the left side tends to $f'_-(c)$, and
 >
 > $$f'_-(c) \ge \frac{f(c + h) - f(c)}{h}.
-> \tag{14}$$
+> \tag{16}$$
 >
 > Multiplying by $h < 0$ reverses the inequality again: $f(c + h) - f(c) \ge h f'_-(c)$, which is at least $0$, because $h < 0$ and $f'_-(c) \le 0$.
 >
@@ -860,7 +867,7 @@ Last modified: 2026-12-21 04:19:47 (PST)
 > f'_+(0) &= 1, \\
 > f'_-(0) &= 0.
 > \end{aligned}
-> \tag{15}$$
+> \tag{17}$$
 >
 > The [left-hand derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-left-hand-derivative) is $0$, not negative, so the [strict one-sided derivative test](optimization-critical-points.llms.md#thm-one-sided-derivative-strict) does not apply. [Theorem 6](#thm-one-sided-derivative-convex) does: $f'_-(0) = 0 \le 0$ and $f'_+(0) = 1 \ge 0$, so $0$ is a [global minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of $f$. The right panel of [the one-sided derivative figure](optimization-critical-points.llms.md#fig-one-sided-derivative-test) draws $f$.
 
@@ -886,7 +893,7 @@ Last modified: 2026-12-21 04:19:47 (PST)
 > g'_+(0) &= 0, \\
 > g'_-(0) &= -1.
 > \end{aligned}
-> \tag{16}$$
+> \tag{18}$$
 >
 > $g'_-(0) = -1 \le 0$ and $g'_+(0) = 0 \ge 0$, so [Theorem 6](#thm-one-sided-derivative-convex) says that $0$ is a global minimizer of $g$.
 
