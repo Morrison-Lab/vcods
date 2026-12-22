@@ -256,6 +256,11 @@ format:
     number-depth: 3
     df-print: tibble
     prefer-html: true
+    # Pandoc has no macro definitions for Word, so it prints each formula
+    # as raw TeX and warns; these expand the macros first (macros#495, pds#582).
+    filters:
+      - latex-macros/expand-macros.lua
+      - latex-macros/docx-vecf.lua
   revealjs:
     search: false  # decks duplicate the HTML pages, so the search indexes only the HTML format
     theme: [simple, styles-reveal.scss]
