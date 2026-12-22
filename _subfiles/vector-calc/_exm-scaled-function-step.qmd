@@ -26,8 +26,8 @@ $$
 $$ {#eq-average-squares-derivative}
 
 It is negative for $\decvar < 3$ and positive for $\decvar > 3$,
-so both [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) have their [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) at $3$,
-the average of the three numbers.
+so the average has its [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) at $3$,
+and so does the sum, which is a positive multiple of it.
 
 A step of [gradient descent](#def-gradient-descent) on $\optfn$ with [step length](#def-gradient-descent) $0.4$ multiplies the difference from the minimizer by $1 - 0.8 = 0.2$.
 
