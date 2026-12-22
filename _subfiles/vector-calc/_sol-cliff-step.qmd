@@ -1,0 +1,46 @@
+::: {#sol-cliff-step}
+
+```{r}
+#| include: false
+cliff_grad_start_cs <- -10 * exp(5) + 2 * (-0.5)
+cliff_next_cs <- -0.5 - 0.01 * cliff_grad_start_cs
+cliff_value_start_cs <- exp(5) + 0.5^2
+cliff_value_next_cs <- exp(-10 * cliff_next_cs) + cliff_next_cs^2
+```
+
+No: the step makes $\optfn$ larger.
+The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is
+
+$$
+\deriv{\decvar} \optfnf{\decvar} = -10 \e{-10 \decvar} + 2\decvar,
+$$ {#eq-cliff-derivative}
+
+which is $`{r} round(cliff_grad_start_cs, 1)`$ at $\decvar = -0.5$.
+So the step lands at
+
+$$
+\ba
+\iterpoint{\decvar}{1}
+&= \iterpoint{\decvar}{0} - \steplen \evalAt{\deriv{\decvar} \optfnf{\decvar}}{\decvar = \iterpoint{\decvar}{0}}
+&& \text{(@def-gradient-descent)}
+\\
+&\approx -0.5 - 0.01 \times \paren{`{r} round(cliff_grad_start_cs, 1)`}
+&& \text{(@eq-cliff-derivative)}
+\\
+&\approx `{r} round(cliff_next_cs, 2)`.
+&& \text{(arithmetic)}
+\ea
+$$ {#eq-cliff-next}
+
+The value of $\optfn$ rises
+from $\optfnf{\iterpoint{\decvar}{0}} \approx `{r} round(cliff_value_start_cs, 1)`$
+to $\optfnf{\iterpoint{\decvar}{1}} \approx `{r} round(cliff_value_next_cs, 1)`$
+(@fig-cliff-step).
+The [step length](#def-gradient-descent) is small,
+but the derivative is so large
+that the step passes the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer)
+and climbs the other side.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-cliff-step.qmd >}}
+
+:::

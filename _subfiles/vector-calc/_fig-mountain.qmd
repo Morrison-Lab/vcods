@@ -1,0 +1,64 @@
+::: {#fig-mountain}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: mountain-region-r
+#| fig-alt: >-
+#|   Plot of the function 3 over 1 plus x squared, plus 1 over 1 plus e to
+#|   the x, for x from -8 to 8. The curve has one peak, of height about 3.5,
+#|   just left of 0. The interval from -1 to 1, under the peak, is shaded,
+#|   and the curve is above 1.7 on it. The curve falls toward 1 on the left
+#|   and toward 0 on the right.
+#| fig-height: 4
+#| fig-width: 5
+mtn_x_mr <- seq(-8, 8, length.out = 801)
+mtn_curve_mr <- tibble::tibble(x = mtn_x_mr)
+mtn_curve_mr <- dplyr::mutate(
+  mtn_curve_mr, f = 3 / (1 + x^2) + 1 / (1 + exp(x))
+)
+mtn_aes_mr <- ggplot2::aes(x, f)
+ggplot2::ggplot(mtn_curve_mr, mtn_aes_mr) +
+  ggplot2::annotate(
+    "rect", xmin = -1, xmax = 1, ymin = 0, ymax = Inf,
+    fill = "#D55E00", alpha = 0.25
+  ) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::labs(x = "input, x", y = "function value, f(x)")
+```
+
+### Python
+
+```{python}
+#| label: mountain-region-python
+#| fig-alt: >-
+#|   Plot of the function 3 over 1 plus x squared, plus 1 over 1 plus e to
+#|   the x, for x from -8 to 8. The curve has one peak, of height about 3.5,
+#|   just left of 0. The interval from -1 to 1, under the peak, is shaded,
+#|   and the curve is above 1.7 on it. The curve falls toward 1 on the left
+#|   and toward 0 on the right.
+#| fig-height: 4
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+mtn_x_mr = np.linspace(-8, 8, 801)
+mtn_f_mr = 3 / (1 + mtn_x_mr**2) + 1 / (1 + np.exp(mtn_x_mr))
+fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
+ax.axvspan(-1, 1, color="#D55E00", alpha=0.25)
+ax.plot(mtn_x_mr, mtn_f_mr, color="black")
+ax.set_xlabel("input, x")
+ax.set_ylabel("function value, f(x)")
+ax.set_ylim(bottom=0)
+plt.show()
+```
+
+:::
+
+The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of @eq-mountain-function,
+which has one peak between two regions of smaller values.
+The shaded [interval](https://morrison-lab.github.io/mcs/sets.html#def-closed-interval) is the [mountain](#def-mountain).
+
+:::

@@ -1,0 +1,106 @@
+::: {#fig-mountain-side}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: mountain-side-r
+#| fig-alt: >-
+#|   Plot of the function 3 over 1 plus x squared, plus 1 over 1 plus e to
+#|   the x, for x from -8 to 8. The curve has one peak, of height about 3.5,
+#|   just left of 0. It falls toward 0 on the right and toward a dashed
+#|   horizontal line at height 1 on the left. A blue circle marks the start
+#|   at x of -1, on the left side of the peak. Vermilion triangles mark the
+#|   30 iterates after it, which move left and get closer together, and stay
+#|   above the dashed line.
+#| fig-height: 4
+#| fig-width: 5
+mtn_steps_mf <- 30
+mtn_x_mf <- numeric(mtn_steps_mf + 1)
+mtn_x_mf[1] <- -1
+for (i in 1:mtn_steps_mf) {
+  mtn_now_mf <- mtn_x_mf[i]
+  mtn_exp_mf <- exp(mtn_now_mf)
+  mtn_slope_mf <- -6 * mtn_now_mf / (1 + mtn_now_mf^2)^2
+  mtn_slope_mf <- mtn_slope_mf - mtn_exp_mf / (1 + mtn_exp_mf)^2
+  mtn_x_mf[i + 1] <- mtn_now_mf - 0.5 * mtn_slope_mf
+}
+mtn_later_mf <- rep("later iterates", mtn_steps_mf)
+mtn_name_mf <- c("start", mtn_later_mf)
+mtn_pts_mf <- tibble::tibble(x = mtn_x_mf, name = mtn_name_mf)
+mtn_pts_mf <- dplyr::mutate(mtn_pts_mf, f = 3 / (1 + x^2) + 1 / (1 + exp(x)))
+mtn_grid_mf <- seq(-8, 8, length.out = 801)
+mtn_curve_mf <- tibble::tibble(x = mtn_grid_mf)
+mtn_curve_mf <- dplyr::mutate(
+  mtn_curve_mf, f = 3 / (1 + x^2) + 1 / (1 + exp(x))
+)
+mtn_aes_mf <- ggplot2::aes(x, f)
+mtn_pt_aes_mf <- ggplot2::aes(colour = name, shape = name)
+mtn_colours_mf <- c("start" = "#0072B2", "later iterates" = "#D55E00")
+mtn_shapes_mf <- c("start" = 16, "later iterates" = 17)
+ggplot2::ggplot(mtn_curve_mf, mtn_aes_mf) +
+  ggplot2::geom_line(colour = "grey40") +
+  ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
+  ggplot2::geom_point(mtn_pt_aes_mf, data = mtn_pts_mf, size = 2) +
+  ggplot2::scale_colour_manual(values = mtn_colours_mf) +
+  ggplot2::scale_shape_manual(values = mtn_shapes_mf) +
+  ggplot2::labs(
+    x = "input, x", y = "function value, f(x)",
+    colour = NULL, shape = NULL
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: mountain-side-python
+#| fig-alt: >-
+#|   Plot of the function 3 over 1 plus x squared, plus 1 over 1 plus e to
+#|   the x, for x from -8 to 8. The curve has one peak, of height about 3.5,
+#|   just left of 0. It falls toward 0 on the right and toward a dashed
+#|   horizontal line at height 1 on the left. A blue circle marks the start
+#|   at x of -1, on the left side of the peak. Vermilion triangles mark the
+#|   30 iterates after it, which move left and get closer together, and stay
+#|   above the dashed line.
+#| fig-height: 4
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+def mtn_f_mf(x):
+    return 3 / (1 + x**2) + 1 / (1 + np.exp(x))
+
+
+def mtn_slope_mf(x):
+    return -6 * x / (1 + x**2) ** 2 - np.exp(x) / (1 + np.exp(x)) ** 2
+
+
+mtn_x_mf = [-1.0]
+for _ in range(30):
+    mtn_x_mf.append(mtn_x_mf[-1] - 0.5 * mtn_slope_mf(mtn_x_mf[-1]))
+mtn_x_mf = np.array(mtn_x_mf)
+mtn_grid_mf = np.linspace(-8, 8, 801)
+fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
+ax.plot(mtn_grid_mf, mtn_f_mf(mtn_grid_mf), color="grey")
+ax.axhline(1, color="black", linestyle="--")
+ax.plot(mtn_x_mf[1:], mtn_f_mf(mtn_x_mf[1:]), "^", color="#D55E00",
+        label="later iterates")
+ax.plot(mtn_x_mf[0], mtn_f_mf(mtn_x_mf[0]), "o", color="#0072B2",
+        label="start")
+ax.set_xlabel("input, x")
+ax.set_ylabel("function value, f(x)")
+fig.legend(loc="outside lower center", ncol=2)
+plt.show()
+```
+
+:::
+
+The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of @eq-mountain-function,
+with the starting [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) and the first 30 later [iterates](#def-iterate) of [gradient descent](#def-gradient-descent) from $-1$
+with [step length](#def-gradient-descent) $0.5$.
+The dashed line is at height $1$.
+
+:::

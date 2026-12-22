@@ -1,0 +1,12 @@
+::: {#def-mountain}
+
+#### Mountain
+
+Let $\optfn : \reals^{\coorddim} \to \reals$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function).
+A **mountain** of $\optfn$
+is a region of $\reals^{\coorddim}$
+where the values of $\optfn$ are much larger than in the regions around it
+[@goodfellow2016deep, section 8.2.7;
+@wiktionary_mountain].
+
+:::
