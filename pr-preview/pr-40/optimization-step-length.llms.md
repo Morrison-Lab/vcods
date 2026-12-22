@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 12:04:51 (PST)
+Last modified: 2026-12-22 12:27:50 (PST)
 
 # 1 Choosing the step length
 
@@ -92,7 +92,7 @@ Last modified: 2026-12-22 12:04:51 (PST)
 > \end{aligned}
 > \tag{6}$$
 >
-> It is negative for $x< 3$ and positive for $x> 3$, so both [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) have their [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) at $3$, the average of the three numbers.
+> It is negative for $x< 3$ and positive for $x> 3$, so the average has its [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) at $3$, and so does the sum, which is a positive multiple of it.
 >
 > A step of [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) on $f$ with [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $0.4$ multiplies the difference from the minimizer by $1 - 0.8 = 0.2$.
 >
