@@ -1,0 +1,16 @@
+::: {#def-cliff}
+
+#### Cliff, wall
+
+Let $\optfn : \reals^{\coorddim} \to \reals$ have first [partial derivatives](vector-calculus-gradients.qmd#def-partial-derivative).
+A **cliff** (also called a **wall**) of $\optfn$
+is a region of $\reals^{\coorddim}$
+where the [Euclidean norm](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-norm)
+of the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) of $\optfn$
+is much larger than in the region around it
+[@goodfellow2016deep, section 8.2.4;
+@pascanu2013difficulty, section 2.3;
+@wiktionary_cliff;
+@wiktionary_wall].
+
+:::

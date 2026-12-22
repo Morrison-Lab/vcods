@@ -1,0 +1,18 @@
+::: {#exr-mountain-side}
+
+#### Starting on the wrong side
+
+Let
+
+$$
+\optfnf{\decvar} = \frac{3}{1 + \decvar^2} + \frac{1}{1 + \e{\decvar}}.
+$$ {#eq-mountain-function}
+
+As $\decvar \to \infty$, $\optfnf{\decvar}$ falls toward $0$,
+and as $\decvar \to -\infty$, $\optfnf{\decvar}$ falls toward $1$.
+
+Can [gradient descent](#def-gradient-descent) from $\iterpoint{\decvar}{0} = -1$
+reach a value of $\optfn$ below $1$?
+Find the sign of the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\optfn$ on $\decvar \le -1$ first.
+
+:::

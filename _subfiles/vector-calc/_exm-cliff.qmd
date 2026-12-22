@@ -1,0 +1,25 @@
+::: {#exm-cliff}
+
+#### The cliff of $\e{-10 \decvar} + \decvar^2$
+
+```{r}
+#| include: false
+cliff_size_left_ec <- 10 * exp(2) + 0.4
+cliff_grid_ec <- seq(0, 5, by = 0.001)
+cliff_exp_ec <- exp(-10 * cliff_grid_ec)
+cliff_size_ec <- abs(-10 * cliff_exp_ec + 2 * cliff_grid_ec)
+cliff_size_right_ec <- max(cliff_size_ec)
+```
+
+For the function $\optfnf{\decvar} = \e{-10 \decvar} + \decvar^2$ of @exr-cliff-step,
+the region $\decvar < -0.2$ is a [cliff](#def-cliff).
+Both terms of the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) in @eq-cliff-derivative are negative there,
+and both grow in size as $\decvar$ falls,
+so the derivative has size more than $`{r} round(cliff_size_left_ec, 1)`$ at every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of the region.
+On the [interval](https://morrison-lab.github.io/mcs/sets.html#def-closed-interval) $\sb{0, 5}$ to its right,
+the size of the derivative is at most $`{r} round(cliff_size_right_ec, 1)`$.
+@fig-cliff shades the region.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-cliff.qmd >}}
+
+:::

@@ -1,0 +1,100 @@
+::: {#fig-cliff-step}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: cliff-step-r
+#| fig-alt: >-
+#|   Plot of the function e to the minus 10 x plus x squared, for x from
+#|   -0.52 to 15. The curve falls almost straight down from above 150 at the
+#|   left edge to near 0, then rises slowly as a parabola to 225 at x of 15.
+#|   A blue circle marks the start at x of -0.5, at height about 149.
+#|   A dashed arrow runs from it to a vermilion triangle, the next iterate, at
+#|   x of about 14.4 and height about 206.
+#| fig-height: 4
+#| fig-width: 5
+cliff_x_cs <- seq(-0.52, 15, length.out = 2001)
+cliff_exp_cs <- exp(-10 * cliff_x_cs)
+cliff_curve_cs <- tibble::tibble(
+  x = cliff_x_cs,
+  f = cliff_exp_cs + cliff_x_cs^2
+)
+cliff_pts_x_cs <- c(-0.5, 0)
+cliff_pts_x_cs[2] <- -0.5 + 0.01 * (10 * exp(5) + 1)
+cliff_pts_exp_cs <- exp(-10 * cliff_pts_x_cs)
+cliff_names_cs <- c("start", "next iterate")
+cliff_pts_cs <- tibble::tibble(
+  x = cliff_pts_x_cs,
+  f = cliff_pts_exp_cs + cliff_pts_x_cs^2,
+  name = cliff_names_cs
+)
+cliff_aes_cs <- ggplot2::aes(x, f)
+cliff_pt_aes_cs <- ggplot2::aes(colour = name, shape = name)
+cliff_colours_cs <- c("start" = "#0072B2", "next iterate" = "#D55E00")
+cliff_shapes_cs <- c("start" = 16, "next iterate" = 17)
+cliff_unit_cs <- grid::unit(3, "mm")
+cliff_arrow_cs <- grid::arrow(length = cliff_unit_cs)
+ggplot2::ggplot(cliff_curve_cs, cliff_aes_cs) +
+  ggplot2::geom_line(colour = "grey40") +
+  ggplot2::geom_path(
+    data = cliff_pts_cs, linetype = "dashed", arrow = cliff_arrow_cs
+  ) +
+  ggplot2::geom_point(cliff_pt_aes_cs, data = cliff_pts_cs, size = 3) +
+  ggplot2::scale_colour_manual(values = cliff_colours_cs) +
+  ggplot2::scale_shape_manual(values = cliff_shapes_cs) +
+  ggplot2::labs(
+    x = "input, x", y = "function value, f(x)",
+    colour = NULL, shape = NULL
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: cliff-step-python
+#| fig-alt: >-
+#|   Plot of the function e to the minus 10 x plus x squared, for x from
+#|   -0.52 to 15. The curve falls almost straight down from above 150 at the
+#|   left edge to near 0, then rises slowly as a parabola to 225 at x of 15.
+#|   A blue circle marks the start at x of -0.5, at height about 149.
+#|   A dashed arrow runs from it to a vermilion triangle, the next iterate, at
+#|   x of about 14.4 and height about 206.
+#| fig-height: 4
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+def cliff_f_cs(x):
+    return np.exp(-10 * x) + x**2
+
+
+cliff_x_cs = np.linspace(-0.52, 15, 2001)
+cliff_start_cs = -0.5
+cliff_next_cs = cliff_start_cs + 0.01 * (10 * np.exp(5) + 1)
+fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
+ax.plot(cliff_x_cs, cliff_f_cs(cliff_x_cs), color="grey")
+ax.annotate("", xy=(cliff_next_cs, cliff_f_cs(cliff_next_cs)),
+            xytext=(cliff_start_cs, cliff_f_cs(cliff_start_cs)),
+            arrowprops=dict(arrowstyle="->", linestyle="--"))
+ax.plot(cliff_start_cs, cliff_f_cs(cliff_start_cs), "o", color="#0072B2",
+        markersize=8, label="start")
+ax.plot(cliff_next_cs, cliff_f_cs(cliff_next_cs), "^", color="#D55E00",
+        markersize=8, label="next iterate")
+ax.set_xlabel("input, x")
+ax.set_ylabel("function value, f(x)")
+fig.legend(loc="outside lower center", ncol=2)
+plt.show()
+```
+
+:::
+
+The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of @exr-cliff-step,
+with the starting [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) and the first [iterate](#def-iterate) of [gradient descent](#def-gradient-descent).
+The step (dashed arrow) starts on the steep part at the left
+and lands higher than it began.
+
+:::

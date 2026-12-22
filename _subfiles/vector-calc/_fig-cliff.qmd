@@ -1,0 +1,60 @@
+::: {#fig-cliff}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: cliff-size-r
+#| fig-alt: >-
+#|   Plot of the size of the derivative against x, for x from -0.5 to 5. The
+#|   curve starts near 1500 at x of -0.5, falls steeply to about 70 at x of
+#|   -0.2, and stays at or below 10 from x of 0 to x of 5, which looks flat
+#|   on this scale. The part of the plot left of -0.2 is shaded.
+#| fig-height: 4
+#| fig-width: 5
+cliff_x_cf <- seq(-0.5, 5, length.out = 1101)
+cliff_curve_cf <- tibble::tibble(x = cliff_x_cf)
+cliff_curve_cf <- dplyr::mutate(
+  cliff_curve_cf, size = abs(-10 * exp(-10 * x) + 2 * x)
+)
+cliff_aes_cf <- ggplot2::aes(x, size)
+ggplot2::ggplot(cliff_curve_cf, cliff_aes_cf) +
+  ggplot2::annotate(
+    "rect", xmin = -0.5, xmax = -0.2, ymin = 0, ymax = Inf,
+    fill = "#D55E00", alpha = 0.25
+  ) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::labs(x = "input, x", y = "size of the derivative")
+```
+
+### Python
+
+```{python}
+#| label: cliff-size-python
+#| fig-alt: >-
+#|   Plot of the size of the derivative against x, for x from -0.5 to 5. The
+#|   curve starts near 1500 at x of -0.5, falls steeply to about 70 at x of
+#|   -0.2, and stays at or below 10 from x of 0 to x of 5, which looks flat
+#|   on this scale. The part of the plot left of -0.2 is shaded.
+#| fig-height: 4
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+cliff_x_cf = np.linspace(-0.5, 5, 1101)
+cliff_size_cf = np.abs(-10 * np.exp(-10 * cliff_x_cf) + 2 * cliff_x_cf)
+fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
+ax.axvspan(-0.5, -0.2, color="#D55E00", alpha=0.25)
+ax.plot(cliff_x_cf, cliff_size_cf, color="black")
+ax.set_xlabel("input, x")
+ax.set_ylabel("size of the derivative")
+plt.show()
+```
+
+:::
+
+The size of the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) in @eq-cliff-derivative.
+The shaded region is the [cliff](#def-cliff).
+
+:::

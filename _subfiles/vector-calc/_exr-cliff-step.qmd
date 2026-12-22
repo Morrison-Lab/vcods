@@ -1,0 +1,11 @@
+::: {#exr-cliff-step}
+
+#### One step where the function is steep
+
+Let $\optfnf{\decvar} = \e{-10 \decvar} + \decvar^2$.
+One step of [gradient descent](#def-gradient-descent) starts from $\iterpoint{\decvar}{0} = -0.5$,
+with [step length](#def-gradient-descent) $\steplen = 0.01$.
+
+Is $\optfnf{\iterpoint{\decvar}{1}}$ smaller than $\optfnf{\iterpoint{\decvar}{0}}$?
+
+:::
