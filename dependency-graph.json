@@ -1354,6 +1354,16 @@
    "position": 9
   },
   {
+   "id": "vcods/optimization-gradient-descent#def-cliff",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-cliff",
+   "kind": "def",
+   "title": "Cliff, wall",
+   "external": false,
+   "position": 13
+  },
+  {
    "id": "vcods/optimization-gradient-descent#def-descent-direction",
    "site": "vcods",
    "page": "optimization-gradient-descent",
@@ -1412,6 +1422,16 @@
    "title": "Line search",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#def-mountain",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "def-mountain",
+   "kind": "def",
+   "title": "Mountain",
+   "external": false,
+   "position": 14
   },
   {
    "id": "vcods/optimization-gradient-descent#def-plateau",
@@ -3092,6 +3112,18 @@
    "vcods/optimization-gradient-descent#def-gradient-descent"
   ],
   [
+   "vcods/optimization-gradient-descent#def-cliff",
+   "lads/linear-algebra-vectors#def-euclidean-norm"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-cliff",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-cliff",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
    "vcods/optimization-gradient-descent#def-descent-direction",
    "vcods/vector-calculus-gradients#def-direction"
   ],
@@ -3118,6 +3150,10 @@
   [
    "vcods/optimization-gradient-descent#def-line-search",
    "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-gradient-descent#def-mountain",
+   "mcs/functions#def-function"
   ],
   [
    "vcods/optimization-gradient-descent#def-plateau",

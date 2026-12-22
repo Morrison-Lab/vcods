@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 07:07:02 (PST)
+Last modified: 2026-12-22 08:40:14 (PST)
 
 # 1 Defining gradient descent
 
@@ -953,7 +953,7 @@ Last modified: 2026-12-22 07:07:02 (PST)
 > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > grid_bf = np.linspace(-1.6, 1.6, 321)
 > ax.plot(grid_bf, basin_cost_bf(grid_bf), color="grey")
-> #> [<matplotlib.lines.Line2D object at 0x7fce1d2d6e90>]
+> #> [<matplotlib.lines.Line2D object at 0x7f266e1cae90>]
 > for start in sorted(basin_starts_bs[:6], reverse=True):
 >     x = [start]
 >     for _ in range(30):
@@ -965,18 +965,18 @@ Last modified: 2026-12-22 07:07:02 (PST)
 >             marker="o" if above else "^",
 >             label=("start above 0" if above else "start below 0")
 >             if abs(start) == 0.1 else None)
-> #> [<matplotlib.lines.Line2D object at 0x7fce1d2d6fd0>]
-> #> [<matplotlib.lines.Line2D object at 0x7fce1d2d7110>]
-> #> [<matplotlib.lines.Line2D object at 0x7fce1d2d7250>]
-> #> [<matplotlib.lines.Line2D object at 0x7fce1d2d7390>]
-> #> [<matplotlib.lines.Line2D object at 0x7fce1d2d74d0>]
-> #> [<matplotlib.lines.Line2D object at 0x7fce1d2d7610>]
+> #> [<matplotlib.lines.Line2D object at 0x7f266e1cafd0>]
+> #> [<matplotlib.lines.Line2D object at 0x7f266e1cb110>]
+> #> [<matplotlib.lines.Line2D object at 0x7f266e1cb250>]
+> #> [<matplotlib.lines.Line2D object at 0x7f266e1cb390>]
+> #> [<matplotlib.lines.Line2D object at 0x7f266e1cb4d0>]
+> #> [<matplotlib.lines.Line2D object at 0x7f266e1cb610>]
 > ax.set_xlabel("x")
 > #> Text(0.5, 0, 'x')
 > ax.set_ylabel("f(x)")
 > #> Text(0, 0.5, 'f(x)')
 > fig.legend(loc="outside lower center", ncol=2)
-> #> <matplotlib.legend.Legend object at 0x7fce1d2d7750>
+> #> <matplotlib.legend.Legend object at 0x7f266e1cb750>
 > plt.show()
 > ```
 >
@@ -1066,19 +1066,19 @@ Last modified: 2026-12-22 07:07:02 (PST)
 > >             solid_capstyle="butt")
 > >     ax.plot([dwf_cut_py, 8], [dwf_i_py] * 2, color="#D55E00", lw=8,
 > >             solid_capstyle="butt")
-> > #> [<matplotlib.lines.Line2D object at 0x7fce1d167390>]
-> > #> [<matplotlib.lines.Line2D object at 0x7fce1d1674d0>]
-> > #> [<matplotlib.lines.Line2D object at 0x7fce1d167610>]
-> > #> [<matplotlib.lines.Line2D object at 0x7fce1d167750>]
-> > #> [<matplotlib.lines.Line2D object at 0x7fce1d167890>]
-> > #> [<matplotlib.lines.Line2D object at 0x7fce1d1679d0>]
-> > #> [<matplotlib.lines.Line2D object at 0x7fce1d167b10>]
-> > #> [<matplotlib.lines.Line2D object at 0x7fce1d167c50>]
-> > #> [<matplotlib.lines.Line2D object at 0x7fce1d167d90>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f266e057390>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f266e0574d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f266e057610>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f266e057750>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f266e057890>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f266e0579d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f266e057b10>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f266e057c50>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f266e057d90>]
 > > ax.axvline(4, linestyle=":", color="black")
-> > #> <matplotlib.lines.Line2D object at 0x7fce1d167ed0>
+> > #> <matplotlib.lines.Line2D object at 0x7f266e057ed0>
 > > ax.set_yticks(range(3), [str(s) for s in dwf_step_py])
-> > #> [<matplotlib.axis.YTick object at 0x7fce1d165810>, <matplotlib.axis.YTick object at 0x7fce1d19c190>, <matplotlib.axis.YTick object at 0x7fce1d19c910>]
+> > #> [<matplotlib.axis.YTick object at 0x7f266e055810>, <matplotlib.axis.YTick object at 0x7f266e088190>, <matplotlib.axis.YTick object at 0x7f266e088910>]
 > > ax.set_xlabel("starting point")
 > > #> Text(0.5, 0, 'starting point')
 > > ax.set_ylabel("step length")
@@ -1147,10 +1147,10 @@ Last modified: 2026-12-22 07:07:02 (PST)
 > plateau_marks_pf = np.array([0, 10])
 > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > ax.plot(plateau_grid_pf, 1 / (1 + np.exp(plateau_grid_pf)), color="#0072B2")
-> #> [<matplotlib.lines.Line2D object at 0x7fce1d256fd0>]
+> #> [<matplotlib.lines.Line2D object at 0x7f266e147250>]
 > ax.plot(plateau_marks_pf, 1 / (1 + np.exp(plateau_marks_pf)),
 >         color="#D55E00", marker="^", markersize=8, linestyle="")
-> #> [<matplotlib.lines.Line2D object at 0x7fce1d256d50>]
+> #> [<matplotlib.lines.Line2D object at 0x7f266e146fd0>]
 > ax.set_yscale("log")
 > ax.set_xlabel("x")
 > #> Text(0.5, 0, 'x')
@@ -1169,6 +1169,382 @@ Last modified: 2026-12-22 07:07:02 (PST)
 >
 > Figure 8: The size of the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) of the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 12](#exm-plateau), with $x = 0$ and $x = 10$ marked. The size shrinks toward $0$ as $x$ grows but is never $0$, which is why descent slows down on a [plateau](#def-plateau) without stopping at a [stationary point](optimization-optimality.llms.md#def-stationary-point).
 
+> **NOTE:**
+>
+> **Exercise 1 (One step where the function is steep)** Let ${f\mathopen{}\left(x\right)\mathclose{}} = \text{e}^{-10 x} + x^2$. One step of [gradient descent](#def-gradient-descent) starts from ${{x}^{(0)}} = -0.5$, with [step length](#def-gradient-descent) $s= 0.01$.
+>
+> Is ${f\mathopen{}\left({{x}^{(1)}}\right)\mathclose{}}$ smaller than ${f\mathopen{}\left({{x}^{(0)}}\right)\mathclose{}}$?
+
+> **NOTE:**
+>
+> *Solution 1*. No: the step makes $f$ larger. The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is
+>
+> $$\frac{\partial}{\partial x} {f\mathopen{}\left(x\right)\mathclose{}} = -10 \text{e}^{-10 x} + 2x,
+> \tag{1}$$
+>
+> which is $-1485.1$ at $x= -0.5$. So the step lands at
+>
+> $$\begin{aligned}
+> {{x}^{(1)}}
+> &= {{x}^{(0)}} - s\left.{\frac{\partial}{\partial x} {f\mathopen{}\left(x\right)\mathclose{}}}\right|_{x= {{x}^{(0)}}}
+> && \text{(}\href{#def-gradient-descent}{\text{Definition~1}}\text{)}
+> \\
+> &\approx -0.5 - 0.01 \times \mathopen{}\left(-1485.1\right)\mathclose{}
+> && \text{(}\href{#eq-cliff-derivative}{\text{Equation~1}}\text{)}
+> \\
+> &\approx 14.35.
+> && \text{(arithmetic)}
+> \end{aligned}
+> \tag{2}$$
+>
+> The value of $f$ rises from ${f\mathopen{}\left({{x}^{(0)}}\right)\mathclose{}} \approx 148.7$ to ${f\mathopen{}\left({{x}^{(1)}}\right)\mathclose{}} \approx 206$ ([Figure 9](#fig-cliff-step)). The [step length](#def-gradient-descent) is small, but the derivative is so large that the step passes the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) and climbs the other side.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > cliff_x_cs <- seq(-0.52, 15, length.out = 2001)
+> > cliff_exp_cs <- exp(-10 * cliff_x_cs)
+> > cliff_curve_cs <- tibble::tibble(
+> >   x = cliff_x_cs,
+> >   f = cliff_exp_cs + cliff_x_cs^2
+> > )
+> > cliff_pts_x_cs <- c(-0.5, 0)
+> > cliff_pts_x_cs[2] <- -0.5 + 0.01 * (10 * exp(5) + 1)
+> > cliff_pts_exp_cs <- exp(-10 * cliff_pts_x_cs)
+> > cliff_names_cs <- c("start", "next iterate")
+> > cliff_pts_cs <- tibble::tibble(
+> >   x = cliff_pts_x_cs,
+> >   f = cliff_pts_exp_cs + cliff_pts_x_cs^2,
+> >   name = cliff_names_cs
+> > )
+> > cliff_aes_cs <- ggplot2::aes(x, f)
+> > cliff_pt_aes_cs <- ggplot2::aes(colour = name, shape = name)
+> > cliff_colours_cs <- c("start" = "#0072B2", "next iterate" = "#D55E00")
+> > cliff_shapes_cs <- c("start" = 16, "next iterate" = 17)
+> > cliff_unit_cs <- grid::unit(3, "mm")
+> > cliff_arrow_cs <- grid::arrow(length = cliff_unit_cs)
+> > ggplot2::ggplot(cliff_curve_cs, cliff_aes_cs) +
+> >   ggplot2::geom_line(colour = "grey40") +
+> >   ggplot2::geom_path(
+> >     data = cliff_pts_cs, linetype = "dashed", arrow = cliff_arrow_cs
+> >   ) +
+> >   ggplot2::geom_point(cliff_pt_aes_cs, data = cliff_pts_cs, size = 3) +
+> >   ggplot2::scale_colour_manual(values = cliff_colours_cs) +
+> >   ggplot2::scale_shape_manual(values = cliff_shapes_cs) +
+> >   ggplot2::labs(
+> >     x = "input, x", y = "function value, f(x)",
+> >     colour = NULL, shape = NULL
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> >
+> > def cliff_f_cs(x):
+> >     return np.exp(-10 * x) + x**2
+> >
+> >
+> > cliff_x_cs = np.linspace(-0.52, 15, 2001)
+> > cliff_start_cs = -0.5
+> > cliff_next_cs = cliff_start_cs + 0.01 * (10 * np.exp(5) + 1)
+> > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
+> > ax.plot(cliff_x_cs, cliff_f_cs(cliff_x_cs), color="grey")
+> > #> [<matplotlib.lines.Line2D object at 0x7f266dd53250>]
+> > ax.annotate("", xy=(cliff_next_cs, cliff_f_cs(cliff_next_cs)),
+> >             xytext=(cliff_start_cs, cliff_f_cs(cliff_start_cs)),
+> >             arrowprops=dict(arrowstyle="->", linestyle="--"))
+> > #> Text(-0.5, 148.6631591025766, '')
+> > ax.plot(cliff_start_cs, cliff_f_cs(cliff_start_cs), "o", color="#0072B2",
+> >         markersize=8, label="start")
+> > #> [<matplotlib.lines.Line2D object at 0x7f266dd53390>]
+> > ax.plot(cliff_next_cs, cliff_f_cs(cliff_next_cs), "^", color="#D55E00",
+> >         markersize=8, label="next iterate")
+> > #> [<matplotlib.lines.Line2D object at 0x7f266dd534d0>]
+> > ax.set_xlabel("input, x")
+> > #> Text(0.5, 0, 'input, x')
+> > ax.set_ylabel("function value, f(x)")
+> > #> Text(0, 0.5, 'function value, f(x)')
+> > fig.legend(loc="outside lower center", ncol=2)
+> > #> <matplotlib.legend.Legend object at 0x7f266dd53610>
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Plot of the function e to the minus 10 x plus x squared, for x from -0.52 to 15. The curve falls almost straight down from above 150 at the left edge to near 0, then rises slowly as a parabola to 225 at x of 15. A blue circle marks the start at x of -0.5, at height about 149. A dashed arrow runs from it to a vermilion triangle, the next iterate, at x of about 14.4 and height about 206.](optimization-gradient-descent_files/figure-html/cliff-step-r-1.png)](optimization-gradient-descent_files/figure-html/cliff-step-r-1.png "Figure 9: The function of Exercise 1, with the starting point and the first iterate of gradient descent. The step (dashed arrow) starts on the steep part at the left and lands higher than it began.")
+> >
+> > ## Python
+> >
+> > [![Plot of the function e to the minus 10 x plus x squared, for x from -0.52 to 15. The curve falls almost straight down from above 150 at the left edge to near 0, then rises slowly as a parabola to 225 at x of 15. A blue circle marks the start at x of -0.5, at height about 149. A dashed arrow runs from it to a vermilion triangle, the next iterate, at x of about 14.4 and height about 206.](optimization-gradient-descent_files/figure-html/cliff-step-python-1.png)](optimization-gradient-descent_files/figure-html/cliff-step-python-1.png "Figure 9: The function of Exercise 1, with the starting point and the first iterate of gradient descent. The step (dashed arrow) starts on the steep part at the left and lands higher than it began.")
+> >
+> > Figure 9: The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Exercise 1](#exr-cliff-step), with the starting [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) and the first [iterate](optimization-newton.llms.md#def-iterate) of [gradient descent](#def-gradient-descent). The step (dashed arrow) starts on the steep part at the left and lands higher than it began.
+
+> **NOTE:**
+>
+> **Definition 11 (Cliff, wall)** Let $f: \mathbb{R}^{p} \to \mathbb{R}$ have first [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative). A **cliff** (also called a **wall**) of $f$ is a region of $\mathbb{R}^{p}$ where the [Euclidean norm](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-norm) of the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) of $f$ is much larger than in the region around it [\[5, Sec. 8.2.4\]](#ref-goodfellow2016deep), [\[6, Sec. 2.3\]](#ref-pascanu2013difficulty), [\[7\]](#ref-wiktionary_cliff), [\[8\]](#ref-wiktionary_wall).
+
+> **NOTE:**
+>
+> **Example 13 (The cliff of** $\text{e}^{-10 x} + x^2$) For the function ${f\mathopen{}\left(x\right)\mathclose{}} = \text{e}^{-10 x} + x^2$ of [Exercise 1](#exr-cliff-step), the region $x< -0.2$ is a [cliff](#def-cliff). Both terms of the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) in [Equation 1](#eq-cliff-derivative) are negative there, and both grow in size as $x$ falls, so the derivative has size more than $74.3$ at every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of the region. On the [interval](https://morrison-lab.github.io/mcs/sets.html#def-closed-interval) $\mathopen{}\left[0, 5\right]\mathclose{}$ to its right, the size of the derivative is at most $10$. [Figure 10](#fig-cliff) shades the region.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > cliff_x_cf <- seq(-0.5, 5, length.out = 1101)
+> > cliff_curve_cf <- tibble::tibble(x = cliff_x_cf)
+> > cliff_curve_cf <- dplyr::mutate(
+> >   cliff_curve_cf, size = abs(-10 * exp(-10 * x) + 2 * x)
+> > )
+> > cliff_aes_cf <- ggplot2::aes(x, size)
+> > ggplot2::ggplot(cliff_curve_cf, cliff_aes_cf) +
+> >   ggplot2::annotate(
+> >     "rect", xmin = -0.5, xmax = -0.2, ymin = 0, ymax = Inf,
+> >     fill = "#D55E00", alpha = 0.25
+> >   ) +
+> >   ggplot2::geom_line(linewidth = 1) +
+> >   ggplot2::labs(x = "input, x", y = "size of the derivative")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > cliff_x_cf = np.linspace(-0.5, 5, 1101)
+> > cliff_size_cf = np.abs(-10 * np.exp(-10 * cliff_x_cf) + 2 * cliff_x_cf)
+> > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
+> > ax.axvspan(-0.5, -0.2, color="#D55E00", alpha=0.25)
+> > #> <matplotlib.patches.Rectangle object at 0x7f266ddbb250>
+> > ax.plot(cliff_x_cf, cliff_size_cf, color="black")
+> > #> [<matplotlib.lines.Line2D object at 0x7f266ddbb390>]
+> > ax.set_xlabel("input, x")
+> > #> Text(0.5, 0, 'input, x')
+> > ax.set_ylabel("size of the derivative")
+> > #> Text(0, 0.5, 'size of the derivative')
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Plot of the size of the derivative against x, for x from -0.5 to 5. The curve starts near 1500 at x of -0.5, falls steeply to about 70 at x of -0.2, and stays at or below 10 from x of 0 to x of 5, which looks flat on this scale. The part of the plot left of -0.2 is shaded.](optimization-gradient-descent_files/figure-html/cliff-size-r-1.png)](optimization-gradient-descent_files/figure-html/cliff-size-r-1.png "Figure 10: The size of the derivative in Equation 1. The shaded region is the cliff.")
+> >
+> > ## Python
+> >
+> > [![Plot of the size of the derivative against x, for x from -0.5 to 5. The curve starts near 1500 at x of -0.5, falls steeply to about 70 at x of -0.2, and stays at or below 10 from x of 0 to x of 5, which looks flat on this scale. The part of the plot left of -0.2 is shaded.](optimization-gradient-descent_files/figure-html/cliff-size-python-1.png)](optimization-gradient-descent_files/figure-html/cliff-size-python-1.png "Figure 10: The size of the derivative in Equation 1. The shaded region is the cliff.")
+> >
+> > Figure 10: The size of the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) in [Equation 1](#eq-cliff-derivative). The shaded region is the [cliff](#def-cliff).
+
+> **NOTE:**
+>
+> **Exercise 2 (Starting on the wrong side)** Let
+>
+> $${f\mathopen{}\left(x\right)\mathclose{}} = \frac{3}{1 + x^2} + \frac{1}{1 + \text{e}^{x}}.
+> \tag{3}$$
+>
+> As $x\to \infty$, ${f\mathopen{}\left(x\right)\mathclose{}}$ falls toward $0$, and as $x\to -\infty$, ${f\mathopen{}\left(x\right)\mathclose{}}$ falls toward $1$.
+>
+> Can [gradient descent](#def-gradient-descent) from ${{x}^{(0)}} = -1$ reach a value of $f$ below $1$? Find the sign of the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $f$ on $x\le -1$ first.
+
+> **NOTE:**
+>
+> *Solution 2*. No, whatever the [step lengths](#def-gradient-descent) are.
+>
+> Let $x\le -1$, and let $u = \mathopen{}\left|x\right|\mathclose{}$, so that $u \ge 1$ and $x= -u$. Then
+>
+> $$\begin{aligned}
+> \frac{\partial}{\partial x} {f\mathopen{}\left(x\right)\mathclose{}}
+> &= -\frac{6x}{\mathopen{}\left(1 + x^2\right)\mathclose{}^2} - \frac{\text{e}^{x}}{\mathopen{}\left(1 + \text{e}^{x}\right)\mathclose{}^2}
+> && \text{(differentiate }\href{#eq-mountain-function}{\text{Equation~3}}\text{)}
+> \\
+> &= \frac{6u}{\mathopen{}\left(1 + u^2\right)\mathclose{}^2} - \frac{\text{e}^{-u}}{\mathopen{}\left(1 + \text{e}^{-u}\right)\mathclose{}^2}
+> && \text{(} x= -u \text{)}
+> \\
+> &> \frac{6u}{\mathopen{}\left(1 + u^2\right)\mathclose{}^2} - \text{e}^{-u}
+> && \text{(} 1 + \text{e}^{-u} > 1 \text{)}
+> \\
+> &\ge \frac{6u}{\mathopen{}\left(2 u^2\right)\mathclose{}^2} - \text{e}^{-u}
+> && \text{(} 1 \le u^2 \text{)}
+> \\
+> &= \frac{1}{u^3} \mathopen{}\left(\frac{3}{2} - u^3 \text{e}^{-u}\right)\mathclose{}
+> && \text{(factor out } 1 / u^3 \text{)}
+> \\
+> &\ge \frac{1}{u^3} \mathopen{}\left(\frac{3}{2} - 27 \text{e}^{-3}\right)\mathclose{}
+> && \text{(} u^3 \text{e}^{-u} \text{ is largest at } u = 3 \text{)}
+> \\
+> &> 0.
+> && \text{(} 27 \text{e}^{-3} \approx 1.34 \text{)}
+> \end{aligned}
+> \tag{4}$$
+>
+> [Gradient descent](#def-gradient-descent) subtracts a positive multiple of the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), so a step from any $x\le -1$ moves left. By [induction](https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction), every [iterate](optimization-newton.llms.md#def-iterate) is at most $-1$.
+>
+> By [Equation 4](#eq-mountain-slope), $f$ is increasing on $x\le -1$, and ${f\mathopen{}\left(x\right)\mathclose{}} \to 1$ as $x\to -\infty$, so ${f\mathopen{}\left(x\right)\mathclose{}} > 1$ at every $x\le -1$. No iterate reaches a value below $1$.
+>
+> [Figure 11](#fig-mountain-side) shows the first 30 steps with step length $s= 0.5$. After 1000 steps the iterate is $-10.3$, where $f$ is about $1.028$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > mtn_steps_mf <- 30
+> > mtn_x_mf <- numeric(mtn_steps_mf + 1)
+> > mtn_x_mf[1] <- -1
+> > for (i in 1:mtn_steps_mf) {
+> >   mtn_now_mf <- mtn_x_mf[i]
+> >   mtn_exp_mf <- exp(mtn_now_mf)
+> >   mtn_slope_mf <- -6 * mtn_now_mf / (1 + mtn_now_mf^2)^2
+> >   mtn_slope_mf <- mtn_slope_mf - mtn_exp_mf / (1 + mtn_exp_mf)^2
+> >   mtn_x_mf[i + 1] <- mtn_now_mf - 0.5 * mtn_slope_mf
+> > }
+> > mtn_later_mf <- rep("later iterates", mtn_steps_mf)
+> > mtn_name_mf <- c("start", mtn_later_mf)
+> > mtn_pts_mf <- tibble::tibble(x = mtn_x_mf, name = mtn_name_mf)
+> > mtn_pts_mf <- dplyr::mutate(mtn_pts_mf, f = 3 / (1 + x^2) + 1 / (1 + exp(x)))
+> > mtn_grid_mf <- seq(-8, 8, length.out = 801)
+> > mtn_curve_mf <- tibble::tibble(x = mtn_grid_mf)
+> > mtn_curve_mf <- dplyr::mutate(
+> >   mtn_curve_mf, f = 3 / (1 + x^2) + 1 / (1 + exp(x))
+> > )
+> > mtn_aes_mf <- ggplot2::aes(x, f)
+> > mtn_pt_aes_mf <- ggplot2::aes(colour = name, shape = name)
+> > mtn_colours_mf <- c("start" = "#0072B2", "later iterates" = "#D55E00")
+> > mtn_shapes_mf <- c("start" = 16, "later iterates" = 17)
+> > ggplot2::ggplot(mtn_curve_mf, mtn_aes_mf) +
+> >   ggplot2::geom_line(colour = "grey40") +
+> >   ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
+> >   ggplot2::geom_point(mtn_pt_aes_mf, data = mtn_pts_mf, size = 2) +
+> >   ggplot2::scale_colour_manual(values = mtn_colours_mf) +
+> >   ggplot2::scale_shape_manual(values = mtn_shapes_mf) +
+> >   ggplot2::labs(
+> >     x = "input, x", y = "function value, f(x)",
+> >     colour = NULL, shape = NULL
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> >
+> > def mtn_f_mf(x):
+> >     return 3 / (1 + x**2) + 1 / (1 + np.exp(x))
+> >
+> >
+> > def mtn_slope_mf(x):
+> >     return -6 * x / (1 + x**2) ** 2 - np.exp(x) / (1 + np.exp(x)) ** 2
+> >
+> >
+> > mtn_x_mf = [-1.0]
+> > for _ in range(30):
+> >     mtn_x_mf.append(mtn_x_mf[-1] - 0.5 * mtn_slope_mf(mtn_x_mf[-1]))
+> > mtn_x_mf = np.array(mtn_x_mf)
+> > mtn_grid_mf = np.linspace(-8, 8, 801)
+> > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
+> > ax.plot(mtn_grid_mf, mtn_f_mf(mtn_grid_mf), color="grey")
+> > #> [<matplotlib.lines.Line2D object at 0x7f266ddfe210>]
+> > ax.axhline(1, color="black", linestyle="--")
+> > #> <matplotlib.lines.Line2D object at 0x7f266ddfe350>
+> > ax.plot(mtn_x_mf[1:], mtn_f_mf(mtn_x_mf[1:]), "^", color="#D55E00",
+> >         label="later iterates")
+> > #> [<matplotlib.lines.Line2D object at 0x7f266ddfe490>]
+> > ax.plot(mtn_x_mf[0], mtn_f_mf(mtn_x_mf[0]), "o", color="#0072B2",
+> >         label="start")
+> > #> [<matplotlib.lines.Line2D object at 0x7f266ddfe5d0>]
+> > ax.set_xlabel("input, x")
+> > #> Text(0.5, 0, 'input, x')
+> > ax.set_ylabel("function value, f(x)")
+> > #> Text(0, 0.5, 'function value, f(x)')
+> > fig.legend(loc="outside lower center", ncol=2)
+> > #> <matplotlib.legend.Legend object at 0x7f266ddfe710>
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Plot of the function 3 over 1 plus x squared, plus 1 over 1 plus e to the x, for x from -8 to 8. The curve has one peak, of height about 3.5, just left of 0. It falls toward 0 on the right and toward a dashed horizontal line at height 1 on the left. A blue circle marks the start at x of -1, on the left side of the peak. Vermilion triangles mark the 30 iterates after it, which move left and get closer together, and stay above the dashed line.](optimization-gradient-descent_files/figure-html/mountain-side-r-1.png)](optimization-gradient-descent_files/figure-html/mountain-side-r-1.png "Figure 11: The function of Equation 3, with the starting point and the first 30 later iterates of gradient descent from -1 with step length 0.5. The dashed line is at height 1.")
+> >
+> > ## Python
+> >
+> > [![Plot of the function 3 over 1 plus x squared, plus 1 over 1 plus e to the x, for x from -8 to 8. The curve has one peak, of height about 3.5, just left of 0. It falls toward 0 on the right and toward a dashed horizontal line at height 1 on the left. A blue circle marks the start at x of -1, on the left side of the peak. Vermilion triangles mark the 30 iterates after it, which move left and get closer together, and stay above the dashed line.](optimization-gradient-descent_files/figure-html/mountain-side-python-1.png)](optimization-gradient-descent_files/figure-html/mountain-side-python-1.png "Figure 11: The function of Equation 3, with the starting point and the first 30 later iterates of gradient descent from -1 with step length 0.5. The dashed line is at height 1.")
+> >
+> > Figure 11: The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Equation 3](#eq-mountain-function), with the starting [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) and the first 30 later [iterates](optimization-newton.llms.md#def-iterate) of [gradient descent](#def-gradient-descent) from $-1$ with [step length](#def-gradient-descent) $0.5$. The dashed line is at height $1$.
+
+> **NOTE:**
+>
+> **Definition 12 (Mountain)** Let $f: \mathbb{R}^{p} \to \mathbb{R}$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function). A **mountain** of $f$ is a region of $\mathbb{R}^{p}$ where the values of $f$ are much larger than in the regions around it [\[5, Sec. 8.2.7\]](#ref-goodfellow2016deep), [\[9\]](#ref-wiktionary_mountain).
+
+> **NOTE:**
+>
+> **Example 14 (A mountain between two low regions)** For the function $f$ of [Equation 3](#eq-mountain-function), the [interval](https://morrison-lab.github.io/mcs/sets.html#def-closed-interval) $\mathopen{}\left[-1, 1\right]\mathclose{}$ is a [mountain](#def-mountain). Each term of ${f\mathopen{}\left(x\right)\mathclose{}}$ is at least its value at $x= 1$ on that interval, so ${f\mathopen{}\left(x\right)\mathclose{}} \ge {f\mathopen{}\left(1\right)\mathclose{}} \approx 1.77$ there. Where $\mathopen{}\left|x\right|\mathclose{} \ge 5$, the first term is at most $3 / 26$ and the second is less than $1$, so ${f\mathopen{}\left(x\right)\mathclose{}} < 1.12$.
+>
+> The mountain separates the low values on its left from the smaller ones on its right. The values on its left stay above $1$. By [Solution 2](#sol-mountain-side), [gradient descent](#def-gradient-descent) from $x= -1$ never crosses it. [Figure 12](#fig-mountain) shades the interval.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > mtn_x_mr <- seq(-8, 8, length.out = 801)
+> > mtn_curve_mr <- tibble::tibble(x = mtn_x_mr)
+> > mtn_curve_mr <- dplyr::mutate(
+> >   mtn_curve_mr, f = 3 / (1 + x^2) + 1 / (1 + exp(x))
+> > )
+> > mtn_aes_mr <- ggplot2::aes(x, f)
+> > ggplot2::ggplot(mtn_curve_mr, mtn_aes_mr) +
+> >   ggplot2::annotate(
+> >     "rect", xmin = -1, xmax = 1, ymin = 0, ymax = Inf,
+> >     fill = "#D55E00", alpha = 0.25
+> >   ) +
+> >   ggplot2::geom_line(linewidth = 1) +
+> >   ggplot2::labs(x = "input, x", y = "function value, f(x)")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > mtn_x_mr = np.linspace(-8, 8, 801)
+> > mtn_f_mr = 3 / (1 + mtn_x_mr**2) + 1 / (1 + np.exp(mtn_x_mr))
+> > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
+> > ax.axvspan(-1, 1, color="#D55E00", alpha=0.25)
+> > #> <matplotlib.patches.Rectangle object at 0x7f266dd07ed0>
+> > ax.plot(mtn_x_mr, mtn_f_mr, color="black")
+> > #> [<matplotlib.lines.Line2D object at 0x7f266dedc050>]
+> > ax.set_xlabel("input, x")
+> > #> Text(0.5, 0, 'input, x')
+> > ax.set_ylabel("function value, f(x)")
+> > #> Text(0, 0.5, 'function value, f(x)')
+> > ax.set_ylim(bottom=0)
+> > #> (0.0, 3.6781421915279586)
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Plot of the function 3 over 1 plus x squared, plus 1 over 1 plus e to the x, for x from -8 to 8. The curve has one peak, of height about 3.5, just left of 0. The interval from -1 to 1, under the peak, is shaded, and the curve is above 1.7 on it. The curve falls toward 1 on the left and toward 0 on the right.](optimization-gradient-descent_files/figure-html/mountain-region-r-1.png)](optimization-gradient-descent_files/figure-html/mountain-region-r-1.png "Figure 12: The function of Equation 3, which has one peak between two regions of smaller values. The shaded interval is the mountain.")
+> >
+> > ## Python
+> >
+> > [![Plot of the function 3 over 1 plus x squared, plus 1 over 1 plus e to the x, for x from -8 to 8. The curve has one peak, of height about 3.5, just left of 0. The interval from -1 to 1, under the peak, is shaded, and the curve is above 1.7 on it. The curve falls toward 1 on the left and toward 0 on the right.](optimization-gradient-descent_files/figure-html/mountain-region-python-1.png)](optimization-gradient-descent_files/figure-html/mountain-region-python-1.png "Figure 12: The function of Equation 3, which has one peak between two regions of smaller values. The shaded interval is the mountain.")
+> >
+> > Figure 12: The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Equation 3](#eq-mountain-function), which has one peak between two regions of smaller values. The shaded [interval](https://morrison-lab.github.io/mcs/sets.html#def-closed-interval) is the [mountain](#def-mountain).
+
 # Definitions on this page
 
 - [Definition 1 (Gradient descent)](#def-gradient-descent)
@@ -1181,6 +1557,8 @@ Last modified: 2026-12-22 07:07:02 (PST)
 - [Definition 8 (Rosenbrock function)](#def-rosenbrock-function)
 - [Definition 9 (Basin of attraction)](#def-basin-of-attraction)
 - [Definition 10 (Plateau)](#def-plateau)
+- [Definition 11 (Cliff, wall)](#def-cliff)
+- [Definition 12 (Mountain)](#def-mountain)
 
 Back to top
 
@@ -1201,3 +1579,23 @@ Wikipedia contributors, “Rosenbrock function — Wikipedia, the free encyclope
 \[4\]
 
 Wikipedia contributors, “Attractor — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Attractor>
+
+\[5\]
+
+I. Goodfellow, Y. Bengio, and A. Courville, *Deep learning*. MIT Press, 2016. Available: <https://www.deeplearningbook.org/>
+
+\[6\]
+
+R. Pascanu, T. Mikolov, and Y. Bengio, “On the difficulty of training recurrent neural networks,” in *Proceedings of the 30th international conference on machine learning*, 2013, pp. 1310–1318. Available: <https://arxiv.org/abs/1211.5063>
+
+\[7\]
+
+Wiktionary contributors, “Cliff — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/cliff>
+
+\[8\]
+
+Wiktionary contributors, “Wall — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/wall>
+
+\[9\]
+
+Wiktionary contributors, “Mountain — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/mountain>
