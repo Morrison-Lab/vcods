@@ -37,3 +37,19 @@
 {{< include /vcods/_subfiles/vector-calc/_fig-gd-zigzag.qmd >}}
 
 {{< include /vcods/_subfiles/vector-calc/_fig-gd-zigzag-3d.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-line-search-gradients.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-line-search-gradients.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-line-search-orthogonal.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-line-search-orthogonal.qmd >}}

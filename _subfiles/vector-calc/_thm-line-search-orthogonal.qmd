@@ -1,0 +1,50 @@
+::: {#thm-line-search-orthogonal}
+
+#### Consecutive gradients of exact line search are orthogonal
+
+Let $\optfn$ have [partial derivatives](vector-calculus-gradients.qmd#def-partial-derivative)
+that are [continuous on](vector-calculus-hessian.qmd#def-continuous-on) $\reals^{\coorddim}$.
+Suppose that [exact line search](#def-exact-line-search) goes from $\iterpoint{\vx}{\iter}$ to $\iterpoint{\vx}{\iter+1}$.
+Then the [gradients](vector-calculus-gradients.qmd#def-gradient) of $\optfn$ at the two [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) are [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors):
+
+$$
+\dprod{\deriv{\vx} \optfnf{\iterpoint{\vx}{\iter}}}{\deriv{\vx} \optfnf{\iterpoint{\vx}{\iter+1}}} = 0
+$$ {#eq-line-search-orthogonal}
+
+:::
+
+::: proof
+
+Let $\linefn$ give the value of $\optfn$ after a step with [step length](#def-gradient-descent) $\steplen$ from $\iterpoint{\vx}{\iter}$:
+
+$$
+\linefn\paren{\steplen} \eqdef \optfnf{\iterpoint{\vx}{\iter} - \steplen \, \deriv{\vx} \optfnf{\iterpoint{\vx}{\iter}}}
+$$ {#eq-line-search-value}
+
+The [inner function](https://morrison-lab.github.io/mcs/functions.html#def-inner-function) of $\steplen$ has the [derivative](vector-calculus-derivative-rules.qmd#def-vector-valued-derivative) $-\tp{\paren{\deriv{\vx} \optfnf{\iterpoint{\vx}{\iter}}}}$.
+By the [vector chain rule](vector-calculus-derivative-rules.qmd#thm-chain-vec):
+
+$$
+\linefn'\paren{\steplen}
+= -\dprod{\deriv{\vx} \optfnf{\iterpoint{\vx}{\iter}}}{\deriv{\vx} \optfnf{\iterpoint{\vx}{\iter} - \steplen \, \deriv{\vx} \optfnf{\iterpoint{\vx}{\iter}}}}
+$$ {#eq-line-search-slope}
+
+[Exact line search](#def-exact-line-search) chooses the step length $\iterpoint{\steplen}{\iter} > 0$ at which $\linefn$ is smallest.
+So $\iterpoint{\steplen}{\iter}$ is a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer) of $\linefn$ on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval),
+where [the derivative of $\linefn$ is zero](optimization-optimality.qmd#thm-fermat).
+For $\steplen = \iterpoint{\steplen}{\iter}$, the second [gradient](vector-calculus-gradients.qmd#def-gradient) in @eq-line-search-slope is the gradient at $\iterpoint{\vx}{\iter+1}$:
+
+$$
+\ba
+0
+&= \linefn'\paren{\iterpoint{\steplen}{\iter}}
+&& \text{(minimizer)}
+\\
+&= -\dprod{\deriv{\vx} \optfnf{\iterpoint{\vx}{\iter}}}{\deriv{\vx} \optfnf{\iterpoint{\vx}{\iter+1}}}
+&& \text{(} \iterpoint{\vx}{\iter+1} = \iterpoint{\vx}{\iter} - \iterpoint{\steplen}{\iter} \, \deriv{\vx} \optfnf{\iterpoint{\vx}{\iter}} \text{)}
+\ea
+$$ {#eq-line-search-zero-slope}
+
+Multiply both sides by $-1$.
+
+:::
