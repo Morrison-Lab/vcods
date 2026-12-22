@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 08:40:14 (PST)
+Last modified: 2026-12-22 11:41:26 (PST)
 
 # 1 Defining gradient descent
 
@@ -441,6 +441,155 @@ Last modified: 2026-12-22 08:40:14 (PST)
 >
 > Figure 3: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2} (x_1^2 + 3 x_2^2)$, the surface whose [level curves](vector-calculus-gradients.llms.md#def-level-curve) are in [Figure 2](#fig-gd-zigzag), with the same four [iterates](optimization-newton.llms.md#def-iterate) of [gradient descent](#def-gradient-descent) lifted onto it. The surface is steeper along the $x_2$ axis than along the $x_1$ axis, so each step overshoots the bottom of the valley and the path zigzags down toward the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ (diamond).
 
+> **NOTE:**
+>
+> **Exercise 1 (The gradient before and after an exact step)** Let ${f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \tfrac{1}{2} x_1^2 + 2 x_2^2$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(x_1, x_2\right)\mathclose{}}^{\top}$. [Exact line search](#def-exact-line-search) from ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} = {\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}$ goes to ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(1)}} = {\mathopen{}\left(2.4, -0.6\right)\mathclose{}}^{\top}$ ([Example 6](#exm-gd-zigzag) with a factor of $4$).
+>
+> What is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of the [gradients](vector-calculus-gradients.llms.md#def-gradient) at these two [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space)?
+
+> **NOTE:**
+>
+> *Solution 1*. Differentiate $f$ in each input:
+>
+> $$\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = {\mathopen{}\left(x_1, 4 x_2\right)\mathclose{}}^{\top}
+> \tag{1}$$
+>
+> So:
+>
+> $$\begin{aligned}
+> &\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\right)\mathclose{}} \cdot \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(1)}}\right)\mathclose{}}
+> \\
+> &= {\mathopen{}\left(4, 4\right)\mathclose{}}^{\top} \cdot {\mathopen{}\left(2.4, -2.4\right)\mathclose{}}^{\top}
+> && \text{(gradients at the two points)}
+> \\
+> &= 9.6 - 9.6
+> && \text{(definition of the dot product)}
+> \\
+> &= 0
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{2}$$
+>
+> The two [gradients](vector-calculus-gradients.llms.md#def-gradient) are [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors).
+
+> **NOTE:**
+>
+> **Theorem 2 (Consecutive gradients of exact line search are orthogonal)** Let $f$ have [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative) that are [continuous on](vector-calculus-hessian.llms.md#def-continuous-on) $\mathbb{R}^{p}$. Suppose that [exact line search](#def-exact-line-search) goes from ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}$ to ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+1)}}$. Then the [gradients](vector-calculus-gradients.llms.md#def-gradient) of $f$ at the two [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) are [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors):
+>
+> $$\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} \cdot \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+1)}}\right)\mathclose{}} = 0
+> \tag{3}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\phi$ give the value of $f$ after a step with [step length](#def-gradient-descent) $s$ from ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}$:
+>
+> $$\phi\mathopen{}\left(s\right)\mathclose{} \stackrel{\text{def}}{=}{f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\, \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}}\right)\mathclose{}}
+> \tag{4}$$
+>
+> The [inner function](https://morrison-lab.github.io/mcs/functions.html#def-inner-function) of $s$ has the [derivative](vector-calculus-derivative-rules.llms.md#def-vector-valued-derivative) $-{\mathopen{}\left(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}}\right)\mathclose{}}^{\top}$. By the [vector chain rule](vector-calculus-derivative-rules.llms.md#thm-chain-vec):
+>
+> $$\phi'\mathopen{}\left(s\right)\mathclose{}
+> = -\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} \cdot \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\, \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}}\right)\mathclose{}}
+> \tag{5}$$
+>
+> [Exact line search](#def-exact-line-search) chooses the step length ${{s}^{(t)}} > 0$ at which $\phi$ is smallest. So ${{s}^{(t)}}$ is a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer) of $\phi$ on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval), where [the derivative of](optimization-optimality.llms.md#thm-fermat) $\phi$ is zero. For $s= {{s}^{(t)}}$, the second [gradient](vector-calculus-gradients.llms.md#def-gradient) in [Equation 5](#eq-line-search-slope) is the gradient at ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+1)}}$:
+>
+> $$\begin{aligned}
+> 0
+> &= \phi'\mathopen{}\left({{s}^{(t)}}\right)\mathclose{}
+> && \text{(minimizer)}
+> \\
+> &= -\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} \cdot \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+1)}}\right)\mathclose{}}
+> && \text{(} {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+1)}} = {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - {{s}^{(t)}} \, \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} \text{)}
+> \end{aligned}
+> \tag{6}$$
+>
+> Multiply both sides by $-1$.
+
+> **NOTE:**
+>
+> **Example 7 (Right-angle turns, with and without exact line search)** Each step of [gradient descent](#def-gradient-descent) goes in the [direction](vector-calculus-gradients.llms.md#def-direction) of a negative [gradient](vector-calculus-gradients.llms.md#def-gradient). So by [Theorem 2](#thm-line-search-orthogonal), a path of [exact line search](#def-exact-line-search) turns by a right [angle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-angle) at every [iterate](optimization-newton.llms.md#def-iterate).
+>
+> A path with a fixed [step length](#def-gradient-descent) need not. For the function of [Exercise 1](#exr-line-search-gradients), the fixed value $s= 0.3$ takes ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} = {\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}$ to ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(1)}} = {\mathopen{}\left(2.8, -0.2\right)\mathclose{}}^{\top}$. There, $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(1)}}\right)\mathclose{}} = {\mathopen{}\left(2.8, -0.8\right)\mathclose{}}^{\top}$. Its [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) with the first gradient, ${\mathopen{}\left(4, 4\right)\mathclose{}}^{\top}$, is $11.2 - 3.2 = 8$, not $0$. [Figure 4](#fig-line-search-orthogonal) draws both paths.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > steps_lo <- 0:4
+> > exact_lo <- tibble::tibble(
+> >   `first input, x1` = 4 * 0.6^steps_lo,
+> >   `second input, x2` = (-0.6)^steps_lo,
+> >   rule = "exact line search"
+> > )
+> > fixed_lo <- tibble::tibble(
+> >   `first input, x1` = 4 * 0.7^steps_lo,
+> >   `second input, x2` = (-0.2)^steps_lo,
+> >   rule = "fixed length 0.3"
+> > )
+> > paths_lo <- dplyr::bind_rows(exact_lo, fixed_lo)
+> > x1_lo <- seq(-0.3, 4.3, length.out = 201)
+> > x2_lo <- seq(-0.9, 1.2, length.out = 201)
+> > grid_lo <- tidyr::expand_grid(
+> >   `first input, x1` = x1_lo, `second input, x2` = x2_lo
+> > )
+> > grid_lo <- dplyr::mutate(
+> >   grid_lo, f = (`first input, x1`^2 + 4 * `second input, x2`^2) / 2
+> > )
+> > levels_lo <- 10 * 0.36^steps_lo
+> > colours_lo <- c("#0072B2", "#D55E00")
+> > grid_lo |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `first input, x1`, y = `second input, x2`) +
+> >   ggplot2::geom_contour(
+> >     ggplot2::aes(z = f), colour = "grey60", breaks = levels_lo
+> >   ) +
+> >   ggplot2::geom_path(ggplot2::aes(colour = rule), data = paths_lo) +
+> >   ggplot2::geom_point(
+> >     ggplot2::aes(colour = rule, shape = rule), data = paths_lo, size = 2.5
+> >   ) +
+> >   ggplot2::scale_colour_manual(values = colours_lo) +
+> >   ggplot2::labs(colour = NULL, shape = NULL) +
+> >   ggplot2::coord_equal() +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > steps_lo = np.arange(5)
+> > x1_lo = np.linspace(-0.3, 4.3, 201)
+> > x2_lo = np.linspace(-0.9, 1.2, 201)
+> > grid1_lo, grid2_lo = np.meshgrid(x1_lo, x2_lo)
+> > f_lo = (grid1_lo**2 + 4 * grid2_lo**2) / 2
+> > fig, ax = plt.subplots(figsize=(7, 3.5), layout="constrained")
+> > levels_lo = np.sort(10 * 0.36**steps_lo)
+> > ax.contour(x1_lo, x2_lo, f_lo, levels=levels_lo, colors="grey")
+> > ax.plot(4 * 0.6**steps_lo, (-0.6) ** steps_lo, "o-", color="#0072B2",
+> >         label="exact line search")
+> > ax.plot(4 * 0.7**steps_lo, (-0.2) ** steps_lo, "^-", color="#D55E00",
+> >         label="fixed length 0.3")
+> > ax.set_aspect("equal")
+> > ax.set_xlabel("first input, x1")
+> > ax.set_ylabel("second input, x2")
+> > fig.legend(loc="outside lower center", ncol=2)
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Plot over the plane of nested elliptical level curves of one half of x1 squared plus 4 x2 squared, in grey, elongated along the x1 axis. Two paths start at the point (4, 1) in the same direction, down and to the left. The blue path with circles, exact line search, goes on until it touches a level curve at (2.4, -0.6), and turns by a right angle there and at every later point. The first step of the vermilion path with triangles, a fixed step length of 0.3, ends at (2.8, -0.2), before it touches a level curve, and the path bends there by less than a right angle.](optimization-gradient-descent_files/figure-html/line-search-orthogonal-r-1.png)](optimization-gradient-descent_files/figure-html/line-search-orthogonal-r-1.png "Figure 4: Four steps of gradient descent from {\mathopen{}\left(4, 1\right)\mathclose{}}^{\top} on the function of Exercise 1, over the level curves chosen to pass through the iterates of exact line search. Each step of exact line search (blue, round markers) ends where it touches a level curve, and the next step is at a right angle to it. The other path (vermilion, triangles) uses s= 0.3 at every step. It starts along the same line, and then bends by less than a right angle.")
+> >
+> > ## Python
+> >
+> > [![Plot over the plane of nested elliptical level curves of one half of x1 squared plus 4 x2 squared, in grey, elongated along the x1 axis. Two paths start at the point (4, 1) in the same direction, down and to the left. The blue path with circles, exact line search, goes on until it touches a level curve at (2.4, -0.6), and turns by a right angle there and at every later point. The first step of the vermilion path with triangles, a fixed step length of 0.3, ends at (2.8, -0.2), before it touches a level curve, and the path bends there by less than a right angle.](optimization-gradient-descent_files/figure-html/line-search-orthogonal-python-1.png)](optimization-gradient-descent_files/figure-html/line-search-orthogonal-python-1.png "Figure 4: Four steps of gradient descent from {\mathopen{}\left(4, 1\right)\mathclose{}}^{\top} on the function of Exercise 1, over the level curves chosen to pass through the iterates of exact line search. Each step of exact line search (blue, round markers) ends where it touches a level curve, and the next step is at a right angle to it. The other path (vermilion, triangles) uses s= 0.3 at every step. It starts along the same line, and then bends by less than a right angle.")
+> >
+> > Figure 4: Four steps of [gradient descent](#def-gradient-descent) from ${\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}$ on the function of [Exercise 1](#exr-line-search-gradients), over the [level curves](vector-calculus-gradients.llms.md#def-level-curve) chosen to pass through the [iterates](optimization-newton.llms.md#def-iterate) of [exact line search](#def-exact-line-search). Each step of exact line search (blue, round markers) ends where it touches a level curve, and the next step is at a right [angle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-angle) to it. The other path (vermilion, triangles) uses $s= 0.3$ at every step. It starts along the same line, and then bends by less than a right angle.
+
 # 2 Following the gradient flow
 
 > **NOTE:**
@@ -451,7 +600,7 @@ Last modified: 2026-12-22 08:40:14 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Gradient descent follows the gradient flow)** Let $f(x) = \tfrac{1}{2} x^2$ on $\mathbb{R}$, so $\frac{\partial}{\partial x} f(x) = x$. The gradient flow ([Definition 6](#def-gradient-flow)) from $x(0) = x_0$ solves $\frac{d x(t)}{d t} = -x(t)$, whose solution is
+> **Example 8 (Gradient descent follows the gradient flow)** Let $f(x) = \tfrac{1}{2} x^2$ on $\mathbb{R}$, so $\frac{\partial}{\partial x} f(x) = x$. The gradient flow ([Definition 6](#def-gradient-flow)) from $x(0) = x_0$ solves $\frac{d x(t)}{d t} = -x(t)$, whose solution is
 >
 > $$x(t) = x_0\,{\operatorname{exp}\mathopen{}\left\{-t\right\}\mathclose{}}.$$
 >
@@ -508,7 +657,7 @@ Last modified: 2026-12-22 08:40:14 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Stopping a descent on** $f(x) = x^2 + 1$) Let $f(x) = x^2 + 1$. Run [gradient descent](#def-gradient-descent) on $f$ from ${{x}^{(0)}} = 2$ with [step length](#def-gradient-descent) $s= 0.25$, and stop at tolerance $\epsilon = 0.01$. Each step [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $x$ to $x - 0.25 \cdot 2x = x/2$:
+> **Example 9 (Stopping a descent on** $f(x) = x^2 + 1$) Let $f(x) = x^2 + 1$. Run [gradient descent](#def-gradient-descent) on $f$ from ${{x}^{(0)}} = 2$ with [step length](#def-gradient-descent) $s= 0.25$, and stop at tolerance $\epsilon = 0.01$. Each step [maps](https://morrison-lab.github.io/mcs/functions.html#def-function) $x$ to $x - 0.25 \cdot 2x = x/2$:
 >
 > ## R
 >
@@ -560,7 +709,7 @@ Last modified: 2026-12-22 08:40:14 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (Values of the Rosenbrock function)** We evaluate the [Rosenbrock function](#def-rosenbrock-function) at the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) $(1, 1)$, at the origin, and at the standard starting point $(-1.2, 1)$. Then we evaluate it along the curve $x_2 = x_1^2$, which is the floor of a narrow, curved valley.
+> **Example 10 (Values of the Rosenbrock function)** We evaluate the [Rosenbrock function](#def-rosenbrock-function) at the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) $(1, 1)$, at the origin, and at the standard starting point $(-1.2, 1)$. Then we evaluate it along the curve $x_2 = x_1^2$, which is the floor of a narrow, curved valley.
 >
 > ## R
 >
@@ -666,13 +815,13 @@ Last modified: 2026-12-22 08:40:14 (PST)
 >
 > ## R
 >
-> [![Contour plot of the Rosenbrock function over first coordinates from -2 to 2 and second coordinates from -1 to 3. The contours are nested curved bands around a narrow parabola-shaped valley along the dashed curve x2 equals x1 squared, with steep walls on both sides. Three marked points, each with its own colour and shape: the minimizer at (1, 1) on the valley floor, a blue circle, the origin on the valley floor, a green square, and the standard starting point (-1.2, 1), an orange triangle, on the left, just outside the dashed curve.](optimization-gradient-descent_files/figure-html/rosenbrock-contours-r-1.png)](optimization-gradient-descent_files/figure-html/rosenbrock-contours-r-1.png "Figure 4: Level curves of the Rosenbrock function, with the curve x_2 = x_1^2 (dashed) along the floor of the valley. The minimizer, the origin and the starting point are marked.")
+> [![Contour plot of the Rosenbrock function over first coordinates from -2 to 2 and second coordinates from -1 to 3. The contours are nested curved bands around a narrow parabola-shaped valley along the dashed curve x2 equals x1 squared, with steep walls on both sides. Three marked points, each with its own colour and shape: the minimizer at (1, 1) on the valley floor, a blue circle, the origin on the valley floor, a green square, and the standard starting point (-1.2, 1), an orange triangle, on the left, just outside the dashed curve.](optimization-gradient-descent_files/figure-html/rosenbrock-contours-r-1.png)](optimization-gradient-descent_files/figure-html/rosenbrock-contours-r-1.png "Figure 5: Level curves of the Rosenbrock function, with the curve x_2 = x_1^2 (dashed) along the floor of the valley. The minimizer, the origin and the starting point are marked.")
 >
 > ## Python
 >
-> [![Contour plot of the Rosenbrock function over first coordinates from -2 to 2 and second coordinates from -1 to 3. The contours are nested curved bands around a narrow parabola-shaped valley along the dashed curve x2 equals x1 squared, with steep walls on both sides. Three marked points, each with its own colour and shape: the minimizer at (1, 1) on the valley floor, a blue circle, the origin on the valley floor, a green square, and the standard starting point (-1.2, 1), an orange triangle, on the left, just outside the dashed curve.](optimization-gradient-descent_files/figure-html/rosenbrock-contours-python-1.png)](optimization-gradient-descent_files/figure-html/rosenbrock-contours-python-1.png "Figure 4: Level curves of the Rosenbrock function, with the curve x_2 = x_1^2 (dashed) along the floor of the valley. The minimizer, the origin and the starting point are marked.")
+> [![Contour plot of the Rosenbrock function over first coordinates from -2 to 2 and second coordinates from -1 to 3. The contours are nested curved bands around a narrow parabola-shaped valley along the dashed curve x2 equals x1 squared, with steep walls on both sides. Three marked points, each with its own colour and shape: the minimizer at (1, 1) on the valley floor, a blue circle, the origin on the valley floor, a green square, and the standard starting point (-1.2, 1), an orange triangle, on the left, just outside the dashed curve.](optimization-gradient-descent_files/figure-html/rosenbrock-contours-python-1.png)](optimization-gradient-descent_files/figure-html/rosenbrock-contours-python-1.png "Figure 5: Level curves of the Rosenbrock function, with the curve x_2 = x_1^2 (dashed) along the floor of the valley. The minimizer, the origin and the starting point are marked.")
 >
-> Figure 4: [Level curves](vector-calculus-gradients.llms.md#def-level-curve) of the [Rosenbrock function](#def-rosenbrock-function), with the curve $x_2 = x_1^2$ (dashed) along the floor of the valley. The [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer), the origin and the starting point are marked.
+> Figure 5: [Level curves](vector-calculus-gradients.llms.md#def-level-curve) of the [Rosenbrock function](#def-rosenbrock-function), with the curve $x_2 = x_1^2$ (dashed) along the floor of the valley. The [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer), the origin and the starting point are marked.
 
 > **NOTE:**
 >
@@ -828,7 +977,7 @@ Last modified: 2026-12-22 08:40:14 (PST)
 >
 > ## Python
 >
-> Figure 5: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [Rosenbrock function](#def-rosenbrock-function), the surface whose [level curves](vector-calculus-gradients.llms.md#def-level-curve) are in [Figure 4](#fig-rosenbrock-function), with the curve $x_2 = x_1^2$ (dashed) along the bottom of the valley. The [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer), the origin and the starting point are marked.
+> Figure 6: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [Rosenbrock function](#def-rosenbrock-function), the surface whose [level curves](vector-calculus-gradients.llms.md#def-level-curve) are in [Figure 5](#fig-rosenbrock-function), with the curve $x_2 = x_1^2$ (dashed) along the bottom of the valley. The [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer), the origin and the starting point are marked.
 
 > **NOTE:**
 >
@@ -836,7 +985,7 @@ Last modified: 2026-12-22 08:40:14 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Basins of a double-well function)** Let $f(x) = x^4 - 2x^2$, so $\frac{\partial}{\partial x} f(x) = 4x(x - 1)(x + 1)$ and the [stationary points](optimization-optimality.llms.md#def-stationary-point) are $-1$, $0$ and $1$. Both $-1$ and $1$ are [local minimizers](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer), with $f(\pm 1) = -1$, and $0$ is a [local maximizer](optimization-optimality.llms.md#def-local-maximizer). We run [gradient descent](#def-gradient-descent) with the fixed [step length](#def-gradient-descent) $s= 0.05$ for 200 steps from the starting points $-1.5$, $-0.5$, $-0.1$, $0.1$, $0.5$, $1.5$ and $3$, and for three steps from ${{x}^{(0)}} = 4$.
+> **Example 11 (Basins of a double-well function)** Let $f(x) = x^4 - 2x^2$, so $\frac{\partial}{\partial x} f(x) = 4x(x - 1)(x + 1)$ and the [stationary points](optimization-optimality.llms.md#def-stationary-point) are $-1$, $0$ and $1$. Both $-1$ and $1$ are [local minimizers](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer), with $f(\pm 1) = -1$, and $0$ is a [local maximizer](optimization-optimality.llms.md#def-local-maximizer). We run [gradient descent](#def-gradient-descent) with the fixed [step length](#def-gradient-descent) $s= 0.05$ for 200 steps from the starting points $-1.5$, $-0.5$, $-0.1$, $0.1$, $0.5$, $1.5$ and $3$, and for three steps from ${{x}^{(0)}} = 4$.
 >
 > ## R
 >
@@ -953,7 +1102,7 @@ Last modified: 2026-12-22 08:40:14 (PST)
 > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > grid_bf = np.linspace(-1.6, 1.6, 321)
 > ax.plot(grid_bf, basin_cost_bf(grid_bf), color="grey")
-> #> [<matplotlib.lines.Line2D object at 0x7f266e1cae90>]
+> #> [<matplotlib.lines.Line2D object at 0x7f4e2fc96fd0>]
 > for start in sorted(basin_starts_bs[:6], reverse=True):
 >     x = [start]
 >     for _ in range(30):
@@ -965,30 +1114,30 @@ Last modified: 2026-12-22 08:40:14 (PST)
 >             marker="o" if above else "^",
 >             label=("start above 0" if above else "start below 0")
 >             if abs(start) == 0.1 else None)
-> #> [<matplotlib.lines.Line2D object at 0x7f266e1cafd0>]
-> #> [<matplotlib.lines.Line2D object at 0x7f266e1cb110>]
-> #> [<matplotlib.lines.Line2D object at 0x7f266e1cb250>]
-> #> [<matplotlib.lines.Line2D object at 0x7f266e1cb390>]
-> #> [<matplotlib.lines.Line2D object at 0x7f266e1cb4d0>]
-> #> [<matplotlib.lines.Line2D object at 0x7f266e1cb610>]
+> #> [<matplotlib.lines.Line2D object at 0x7f4e2fc97110>]
+> #> [<matplotlib.lines.Line2D object at 0x7f4e2fc97250>]
+> #> [<matplotlib.lines.Line2D object at 0x7f4e2fc97390>]
+> #> [<matplotlib.lines.Line2D object at 0x7f4e2fc974d0>]
+> #> [<matplotlib.lines.Line2D object at 0x7f4e2fc97610>]
+> #> [<matplotlib.lines.Line2D object at 0x7f4e2fc97750>]
 > ax.set_xlabel("x")
 > #> Text(0.5, 0, 'x')
 > ax.set_ylabel("f(x)")
 > #> Text(0, 0.5, 'f(x)')
 > fig.legend(loc="outside lower center", ncol=2)
-> #> <matplotlib.legend.Legend object at 0x7f266e1cb750>
+> #> <matplotlib.legend.Legend object at 0x7f4e2fc97890>
 > plt.show()
 > ```
 >
 > ## R
 >
-> [![Plot of the double-well function x to the fourth minus 2 x squared for x from -1.6 to 1.6, a grey W-shaped curve with minima of -1 at x of -1 and 1 and a local maximum of 0 at x of 0. Points mark the gradient descent iterates from six starting values, three positive and three negative. Positive starts, drawn as blue circles, slide down the right well to 1. Negative starts, drawn as orange triangles, slide down the left well to -1.](optimization-gradient-descent_files/figure-html/basin-iterates-r-1.png)](optimization-gradient-descent_files/figure-html/basin-iterates-r-1.png "Figure 6: Gradient descent with step length 0.05 on the double-well function of Example 10, from six starting points between -1.5 and 1.5. Each run settles at the local minimizer on its own side of the local maximizer at 0.")
+> [![Plot of the double-well function x to the fourth minus 2 x squared for x from -1.6 to 1.6, a grey W-shaped curve with minima of -1 at x of -1 and 1 and a local maximum of 0 at x of 0. Points mark the gradient descent iterates from six starting values, three positive and three negative. Positive starts, drawn as blue circles, slide down the right well to 1. Negative starts, drawn as orange triangles, slide down the left well to -1.](optimization-gradient-descent_files/figure-html/basin-iterates-r-1.png)](optimization-gradient-descent_files/figure-html/basin-iterates-r-1.png "Figure 7: Gradient descent with step length 0.05 on the double-well function of Example 11, from six starting points between -1.5 and 1.5. Each run settles at the local minimizer on its own side of the local maximizer at 0.")
 >
 > ## Python
 >
-> [![Plot of the double-well function x to the fourth minus 2 x squared for x from -1.6 to 1.6, a grey W-shaped curve with minima of -1 at x of -1 and 1 and a local maximum of 0 at x of 0. Points mark the gradient descent iterates from six starting values, three positive and three negative. Positive starts, drawn as blue circles, slide down the right well to 1. Negative starts, drawn as orange triangles, slide down the left well to -1.](optimization-gradient-descent_files/figure-html/basin-iterates-python-1.png)](optimization-gradient-descent_files/figure-html/basin-iterates-python-1.png "Figure 6: Gradient descent with step length 0.05 on the double-well function of Example 10, from six starting points between -1.5 and 1.5. Each run settles at the local minimizer on its own side of the local maximizer at 0.")
+> [![Plot of the double-well function x to the fourth minus 2 x squared for x from -1.6 to 1.6, a grey W-shaped curve with minima of -1 at x of -1 and 1 and a local maximum of 0 at x of 0. Points mark the gradient descent iterates from six starting values, three positive and three negative. Positive starts, drawn as blue circles, slide down the right well to 1. Negative starts, drawn as orange triangles, slide down the left well to -1.](optimization-gradient-descent_files/figure-html/basin-iterates-python-1.png)](optimization-gradient-descent_files/figure-html/basin-iterates-python-1.png "Figure 7: Gradient descent with step length 0.05 on the double-well function of Example 11, from six starting points between -1.5 and 1.5. Each run settles at the local minimizer on its own side of the local maximizer at 0.")
 >
-> Figure 6: [Gradient descent](#def-gradient-descent) with [step length](#def-gradient-descent) $0.05$ on the double-well [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Example 10](#exm-basin-of-attraction), from six starting points between $-1.5$ and $1.5$. Each run settles at the [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer) on its own side of the [local maximizer](optimization-optimality.llms.md#def-local-maximizer) at $0$.
+> Figure 7: [Gradient descent](#def-gradient-descent) with [step length](#def-gradient-descent) $0.05$ on the double-well [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Example 11](#exm-basin-of-attraction), from six starting points between $-1.5$ and $1.5$. Each run settles at the [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer) on its own side of the [local maximizer](optimization-optimality.llms.md#def-local-maximizer) at $0$.
 
 > **NOTE:**
 >
@@ -1025,7 +1174,7 @@ Last modified: 2026-12-22 08:40:14 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Divergent starts on the double-well function for three step lengths)** For $f(x) = x^4 - 2x^2$, [Proposition 1](#prp-double-well-divergence) says that [gradient descent](#def-gradient-descent) [diverges to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-diverges-to-infinity) $\infty$ from every start with $\mathopen{}\left|{{x}^{(0)}}\right|\mathclose{}$ above $\sqrt{1 + 1 / (2s)}$. This [bound](https://morrison-lab.github.io/mcs/sets.html#def-bound) is $7.14$ for $s= 0.01$, $3.32$ for $s= 0.05$, and $2.45$ for $s= 0.1$. The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $4x^3 - 4x$ is unbounded, as is the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $12x^2 - 4$, so the step $s\frac{\partial}{\partial x} f(x)$ grows without bound with $x$, and a far start overshoots. By [Proposition 1](#prp-double-well-divergence), every fixed [step length](#def-gradient-descent) fails to [converge](optimization-newton.llms.md#def-vector-sequence-limit) from some starts. A larger step length lowers the bound, so more starts are guaranteed to diverge. By [Corollary 1](#cor-double-well-basin-bound), each [basin of attraction](#def-basin-of-attraction) lies within the same [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval), which narrows as $s$ grows. In the earlier [basin example](#exm-basin-of-attraction), $s= 0.05$, and the start $4$ lies above the bound $3.32$, which is why its [iterates](optimization-newton.llms.md#def-iterate) grow. [Figure 7](#fig-double-well-divergence) shows the three bounds.
+> **Example 12 (Divergent starts on the double-well function for three step lengths)** For $f(x) = x^4 - 2x^2$, [Proposition 1](#prp-double-well-divergence) says that [gradient descent](#def-gradient-descent) [diverges to](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-diverges-to-infinity) $\infty$ from every start with $\mathopen{}\left|{{x}^{(0)}}\right|\mathclose{}$ above $\sqrt{1 + 1 / (2s)}$. This [bound](https://morrison-lab.github.io/mcs/sets.html#def-bound) is $7.14$ for $s= 0.01$, $3.32$ for $s= 0.05$, and $2.45$ for $s= 0.1$. The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $4x^3 - 4x$ is unbounded, as is the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $12x^2 - 4$, so the step $s\frac{\partial}{\partial x} f(x)$ grows without bound with $x$, and a far start overshoots. By [Proposition 1](#prp-double-well-divergence), every fixed [step length](#def-gradient-descent) fails to [converge](optimization-newton.llms.md#def-vector-sequence-limit) from some starts. A larger step length lowers the bound, so more starts are guaranteed to diverge. By [Corollary 1](#cor-double-well-basin-bound), each [basin of attraction](#def-basin-of-attraction) lies within the same [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval), which narrows as $s$ grows. In the earlier [basin example](#exm-basin-of-attraction), $s= 0.05$, and the start $4$ lies above the bound $3.32$, which is why its [iterates](optimization-newton.llms.md#def-iterate) grow. [Figure 8](#fig-double-well-divergence) shows the three bounds.
 >
 > > **NOTE:**
 > >
@@ -1066,19 +1215,19 @@ Last modified: 2026-12-22 08:40:14 (PST)
 > >             solid_capstyle="butt")
 > >     ax.plot([dwf_cut_py, 8], [dwf_i_py] * 2, color="#D55E00", lw=8,
 > >             solid_capstyle="butt")
-> > #> [<matplotlib.lines.Line2D object at 0x7f266e057390>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f266e0574d0>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f266e057610>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f266e057750>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f266e057890>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f266e0579d0>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f266e057b10>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f266e057c50>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f266e057d90>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2fc19bd0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2fc1a210>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2fc1a850>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2fc1a710>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2fc1a5d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2fc1a490>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2fc1a350>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2fd5a490>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2fd5afd0>]
 > > ax.axvline(4, linestyle=":", color="black")
-> > #> <matplotlib.lines.Line2D object at 0x7f266e057ed0>
+> > #> <matplotlib.lines.Line2D object at 0x7f4e2fd5b610>
 > > ax.set_yticks(range(3), [str(s) for s in dwf_step_py])
-> > #> [<matplotlib.axis.YTick object at 0x7f266e055810>, <matplotlib.axis.YTick object at 0x7f266e088190>, <matplotlib.axis.YTick object at 0x7f266e088910>]
+> > #> [<matplotlib.axis.YTick object at 0x7f4e2fc18a50>, <matplotlib.axis.YTick object at 0x7f4e2fd5b390>, <matplotlib.axis.YTick object at 0x7f4e2fd5bc50>]
 > > ax.set_xlabel("starting point")
 > > #> Text(0.5, 0, 'starting point')
 > > ax.set_ylabel("step length")
@@ -1088,13 +1237,13 @@ Last modified: 2026-12-22 08:40:14 (PST)
 > >
 > > ## R
 > >
-> > [![Three horizontal bars on a number line from -8 to 8, one for each step length 0.01, 0.05 and 0.1. Each bar has a blue middle part, where the result gives no guarantee, and vermilion end parts beyond plus and minus the bound, where divergence is guaranteed. The bound is about 7.1 for 0.01, 3.3 for 0.05 and 2.5 for 0.1, so the vermilion parts grow as the step length grows. A vertical dotted line at 4 lies in the vermilion part for 0.05 and 0.1 and in the blue part for 0.01.](optimization-gradient-descent_files/figure-html/double-well-divergence-fig-r-1.png)](optimization-gradient-descent_files/figure-html/double-well-divergence-fig-r-1.png "Figure 7: For each step length, the vermilion parts mark the starting points x with \mathopen{}\left|x\right|\mathclose{} > \sqrt{1 + 1 / (2s)}, from which Proposition 1 guarantees divergence; the blue part is the rest, where it gives no guarantee. The dotted line is the start 4 of the earlier basin example.")
+> > [![Three horizontal bars on a number line from -8 to 8, one for each step length 0.01, 0.05 and 0.1. Each bar has a blue middle part, where the result gives no guarantee, and vermilion end parts beyond plus and minus the bound, where divergence is guaranteed. The bound is about 7.1 for 0.01, 3.3 for 0.05 and 2.5 for 0.1, so the vermilion parts grow as the step length grows. A vertical dotted line at 4 lies in the vermilion part for 0.05 and 0.1 and in the blue part for 0.01.](optimization-gradient-descent_files/figure-html/double-well-divergence-fig-r-1.png)](optimization-gradient-descent_files/figure-html/double-well-divergence-fig-r-1.png "Figure 8: For each step length, the vermilion parts mark the starting points x with \mathopen{}\left|x\right|\mathclose{} > \sqrt{1 + 1 / (2s)}, from which Proposition 1 guarantees divergence; the blue part is the rest, where it gives no guarantee. The dotted line is the start 4 of the earlier basin example.")
 > >
 > > ## Python
 > >
-> > [![Three horizontal bars on a number line from -8 to 8, one for each step length 0.01, 0.05 and 0.1. Each bar has a blue middle part, where the result gives no guarantee, and vermilion end parts beyond plus and minus the bound, where divergence is guaranteed. The bound is about 7.1 for 0.01, 3.3 for 0.05 and 2.5 for 0.1, so the vermilion parts grow as the step length grows. A vertical dotted line at 4 lies in the vermilion part for 0.05 and 0.1 and in the blue part for 0.01.](optimization-gradient-descent_files/figure-html/double-well-divergence-fig-python-1.png)](optimization-gradient-descent_files/figure-html/double-well-divergence-fig-python-1.png "Figure 7: For each step length, the vermilion parts mark the starting points x with \mathopen{}\left|x\right|\mathclose{} > \sqrt{1 + 1 / (2s)}, from which Proposition 1 guarantees divergence; the blue part is the rest, where it gives no guarantee. The dotted line is the start 4 of the earlier basin example.")
+> > [![Three horizontal bars on a number line from -8 to 8, one for each step length 0.01, 0.05 and 0.1. Each bar has a blue middle part, where the result gives no guarantee, and vermilion end parts beyond plus and minus the bound, where divergence is guaranteed. The bound is about 7.1 for 0.01, 3.3 for 0.05 and 2.5 for 0.1, so the vermilion parts grow as the step length grows. A vertical dotted line at 4 lies in the vermilion part for 0.05 and 0.1 and in the blue part for 0.01.](optimization-gradient-descent_files/figure-html/double-well-divergence-fig-python-1.png)](optimization-gradient-descent_files/figure-html/double-well-divergence-fig-python-1.png "Figure 8: For each step length, the vermilion parts mark the starting points x with \mathopen{}\left|x\right|\mathclose{} > \sqrt{1 + 1 / (2s)}, from which Proposition 1 guarantees divergence; the blue part is the rest, where it gives no guarantee. The dotted line is the start 4 of the earlier basin example.")
 > >
-> > Figure 7: For each [step length](#def-gradient-descent), the vermilion parts mark the starting points $x$ with $\mathopen{}\left|x\right|\mathclose{} > \sqrt{1 + 1 / (2s)}$, from which [Proposition 1](#prp-double-well-divergence) guarantees divergence; the blue part is the rest, where it gives no guarantee. The dotted line is the start $4$ of the earlier [basin example](#exm-basin-of-attraction).
+> > Figure 8: For each [step length](#def-gradient-descent), the vermilion parts mark the starting points $x$ with $\mathopen{}\left|x\right|\mathclose{} > \sqrt{1 + 1 / (2s)}$, from which [Proposition 1](#prp-double-well-divergence) guarantees divergence; the blue part is the rest, where it gives no guarantee. The dotted line is the start $4$ of the earlier [basin example](#exm-basin-of-attraction).
 
 > **NOTE:**
 >
@@ -1106,7 +1255,7 @@ Last modified: 2026-12-22 08:40:14 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (A cost with no stationary point)**  
+> **Example 13 (A cost with no stationary point)**  
 >
 > Let $f(x) = \log\mathopen{}\left(1 + \text{e}^{-x}\right)\mathclose{}$. Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is $\frac{\partial}{\partial x} f(x) = -1 / (1 + \text{e}^{x})$, which is negative for every $x$, so $f$ has no [stationary point](optimization-optimality.llms.md#def-stationary-point) at all.
 >
@@ -1147,10 +1296,10 @@ Last modified: 2026-12-22 08:40:14 (PST)
 > plateau_marks_pf = np.array([0, 10])
 > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > ax.plot(plateau_grid_pf, 1 / (1 + np.exp(plateau_grid_pf)), color="#0072B2")
-> #> [<matplotlib.lines.Line2D object at 0x7f266e147250>]
+> #> [<matplotlib.lines.Line2D object at 0x7f4e2fb16ad0>]
 > ax.plot(plateau_marks_pf, 1 / (1 + np.exp(plateau_marks_pf)),
 >         color="#D55E00", marker="^", markersize=8, linestyle="")
-> #> [<matplotlib.lines.Line2D object at 0x7f266e146fd0>]
+> #> [<matplotlib.lines.Line2D object at 0x7f4e2fb16c10>]
 > ax.set_yscale("log")
 > ax.set_xlabel("x")
 > #> Text(0.5, 0, 'x')
@@ -1161,26 +1310,26 @@ Last modified: 2026-12-22 08:40:14 (PST)
 >
 > ## R
 >
-> [![Plot of the size of the gradient of the function log of 1 plus e to the minus x, against x from -5 to 15, on a logarithmic vertical axis. A solid blue curve falls from about 0.99 at x of -5 to about 0.0000003 at x of 15. It is always positive and never reaches 0. Two vermilion triangles mark x of 0, where the size is 0.5, and x of 10, where it is about 0.00005.](optimization-gradient-descent_files/figure-html/plateau-size-r-1.png)](optimization-gradient-descent_files/figure-html/plateau-size-r-1.png "Figure 8: The size of the gradient of the function in Example 12, with x = 0 and x = 10 marked. The size shrinks toward 0 as x grows but is never 0, which is why descent slows down on a plateau without stopping at a stationary point.")
+> [![Plot of the size of the gradient of the function log of 1 plus e to the minus x, against x from -5 to 15, on a logarithmic vertical axis. A solid blue curve falls from about 0.99 at x of -5 to about 0.0000003 at x of 15. It is always positive and never reaches 0. Two vermilion triangles mark x of 0, where the size is 0.5, and x of 10, where it is about 0.00005.](optimization-gradient-descent_files/figure-html/plateau-size-r-1.png)](optimization-gradient-descent_files/figure-html/plateau-size-r-1.png "Figure 9: The size of the gradient of the function in Example 13, with x = 0 and x = 10 marked. The size shrinks toward 0 as x grows but is never 0, which is why descent slows down on a plateau without stopping at a stationary point.")
 >
 > ## Python
 >
-> [![Plot of the size of the gradient of the function log of 1 plus e to the minus x, against x from -5 to 15, on a logarithmic vertical axis. A solid blue curve falls from about 0.99 at x of -5 to about 0.0000003 at x of 15. It is always positive and never reaches 0. Two vermilion triangles mark x of 0, where the size is 0.5, and x of 10, where it is about 0.00005.](optimization-gradient-descent_files/figure-html/plateau-size-python-1.png)](optimization-gradient-descent_files/figure-html/plateau-size-python-1.png "Figure 8: The size of the gradient of the function in Example 12, with x = 0 and x = 10 marked. The size shrinks toward 0 as x grows but is never 0, which is why descent slows down on a plateau without stopping at a stationary point.")
+> [![Plot of the size of the gradient of the function log of 1 plus e to the minus x, against x from -5 to 15, on a logarithmic vertical axis. A solid blue curve falls from about 0.99 at x of -5 to about 0.0000003 at x of 15. It is always positive and never reaches 0. Two vermilion triangles mark x of 0, where the size is 0.5, and x of 10, where it is about 0.00005.](optimization-gradient-descent_files/figure-html/plateau-size-python-1.png)](optimization-gradient-descent_files/figure-html/plateau-size-python-1.png "Figure 9: The size of the gradient of the function in Example 13, with x = 0 and x = 10 marked. The size shrinks toward 0 as x grows but is never 0, which is why descent slows down on a plateau without stopping at a stationary point.")
 >
-> Figure 8: The size of the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) of the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 12](#exm-plateau), with $x = 0$ and $x = 10$ marked. The size shrinks toward $0$ as $x$ grows but is never $0$, which is why descent slows down on a [plateau](#def-plateau) without stopping at a [stationary point](optimization-optimality.llms.md#def-stationary-point).
+> Figure 9: The size of the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) of the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 13](#exm-plateau), with $x = 0$ and $x = 10$ marked. The size shrinks toward $0$ as $x$ grows but is never $0$, which is why descent slows down on a [plateau](#def-plateau) without stopping at a [stationary point](optimization-optimality.llms.md#def-stationary-point).
 
 > **NOTE:**
 >
-> **Exercise 1 (One step where the function is steep)** Let ${f\mathopen{}\left(x\right)\mathclose{}} = \text{e}^{-10 x} + x^2$. One step of [gradient descent](#def-gradient-descent) starts from ${{x}^{(0)}} = -0.5$, with [step length](#def-gradient-descent) $s= 0.01$.
+> **Exercise 2 (One step where the function is steep)** Let ${f\mathopen{}\left(x\right)\mathclose{}} = \text{e}^{-10 x} + x^2$. One step of [gradient descent](#def-gradient-descent) starts from ${{x}^{(0)}} = -0.5$, with [step length](#def-gradient-descent) $s= 0.01$.
 >
 > Is ${f\mathopen{}\left({{x}^{(1)}}\right)\mathclose{}}$ smaller than ${f\mathopen{}\left({{x}^{(0)}}\right)\mathclose{}}$?
 
 > **NOTE:**
 >
-> *Solution 1*. No: the step makes $f$ larger. The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is
+> *Solution 2*. No: the step makes $f$ larger. The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is
 >
 > $$\frac{\partial}{\partial x} {f\mathopen{}\left(x\right)\mathclose{}} = -10 \text{e}^{-10 x} + 2x,
-> \tag{1}$$
+> \tag{7}$$
 >
 > which is $-1485.1$ at $x= -0.5$. So the step lands at
 >
@@ -1190,14 +1339,14 @@ Last modified: 2026-12-22 08:40:14 (PST)
 > && \text{(}\href{#def-gradient-descent}{\text{Definition~1}}\text{)}
 > \\
 > &\approx -0.5 - 0.01 \times \mathopen{}\left(-1485.1\right)\mathclose{}
-> && \text{(}\href{#eq-cliff-derivative}{\text{Equation~1}}\text{)}
+> && \text{(}\href{#eq-cliff-derivative}{\text{Equation~7}}\text{)}
 > \\
 > &\approx 14.35.
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{8}$$
 >
-> The value of $f$ rises from ${f\mathopen{}\left({{x}^{(0)}}\right)\mathclose{}} \approx 148.7$ to ${f\mathopen{}\left({{x}^{(1)}}\right)\mathclose{}} \approx 206$ ([Figure 9](#fig-cliff-step)). The [step length](#def-gradient-descent) is small, but the derivative is so large that the step passes the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) and climbs the other side.
+> The value of $f$ rises from ${f\mathopen{}\left({{x}^{(0)}}\right)\mathclose{}} \approx 148.7$ to ${f\mathopen{}\left({{x}^{(1)}}\right)\mathclose{}} \approx 206$ ([Figure 10](#fig-cliff-step)). The [step length](#def-gradient-descent) is small, but the derivative is so large that the step passes the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) and climbs the other side.
 >
 > > **NOTE:**
 > >
@@ -1256,35 +1405,35 @@ Last modified: 2026-12-22 08:40:14 (PST)
 > > cliff_next_cs = cliff_start_cs + 0.01 * (10 * np.exp(5) + 1)
 > > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > > ax.plot(cliff_x_cs, cliff_f_cs(cliff_x_cs), color="grey")
-> > #> [<matplotlib.lines.Line2D object at 0x7f266dd53250>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2fcf20d0>]
 > > ax.annotate("", xy=(cliff_next_cs, cliff_f_cs(cliff_next_cs)),
 > >             xytext=(cliff_start_cs, cliff_f_cs(cliff_start_cs)),
 > >             arrowprops=dict(arrowstyle="->", linestyle="--"))
 > > #> Text(-0.5, 148.6631591025766, '')
 > > ax.plot(cliff_start_cs, cliff_f_cs(cliff_start_cs), "o", color="#0072B2",
 > >         markersize=8, label="start")
-> > #> [<matplotlib.lines.Line2D object at 0x7f266dd53390>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2fcf1f90>]
 > > ax.plot(cliff_next_cs, cliff_f_cs(cliff_next_cs), "^", color="#D55E00",
 > >         markersize=8, label="next iterate")
-> > #> [<matplotlib.lines.Line2D object at 0x7f266dd534d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2fcf1e50>]
 > > ax.set_xlabel("input, x")
 > > #> Text(0.5, 0, 'input, x')
 > > ax.set_ylabel("function value, f(x)")
 > > #> Text(0, 0.5, 'function value, f(x)')
 > > fig.legend(loc="outside lower center", ncol=2)
-> > #> <matplotlib.legend.Legend object at 0x7f266dd53610>
+> > #> <matplotlib.legend.Legend object at 0x7f4e2fcf1d10>
 > > plt.show()
 > > ```
 > >
 > > ## R
 > >
-> > [![Plot of the function e to the minus 10 x plus x squared, for x from -0.52 to 15. The curve falls almost straight down from above 150 at the left edge to near 0, then rises slowly as a parabola to 225 at x of 15. A blue circle marks the start at x of -0.5, at height about 149. A dashed arrow runs from it to a vermilion triangle, the next iterate, at x of about 14.4 and height about 206.](optimization-gradient-descent_files/figure-html/cliff-step-r-1.png)](optimization-gradient-descent_files/figure-html/cliff-step-r-1.png "Figure 9: The function of Exercise 1, with the starting point and the first iterate of gradient descent. The step (dashed arrow) starts on the steep part at the left and lands higher than it began.")
+> > [![Plot of the function e to the minus 10 x plus x squared, for x from -0.52 to 15. The curve falls almost straight down from above 150 at the left edge to near 0, then rises slowly as a parabola to 225 at x of 15. A blue circle marks the start at x of -0.5, at height about 149. A dashed arrow runs from it to a vermilion triangle, the next iterate, at x of about 14.4 and height about 206.](optimization-gradient-descent_files/figure-html/cliff-step-r-1.png)](optimization-gradient-descent_files/figure-html/cliff-step-r-1.png "Figure 10: The function of Exercise 2, with the starting point and the first iterate of gradient descent. The step (dashed arrow) starts on the steep part at the left and lands higher than it began.")
 > >
 > > ## Python
 > >
-> > [![Plot of the function e to the minus 10 x plus x squared, for x from -0.52 to 15. The curve falls almost straight down from above 150 at the left edge to near 0, then rises slowly as a parabola to 225 at x of 15. A blue circle marks the start at x of -0.5, at height about 149. A dashed arrow runs from it to a vermilion triangle, the next iterate, at x of about 14.4 and height about 206.](optimization-gradient-descent_files/figure-html/cliff-step-python-1.png)](optimization-gradient-descent_files/figure-html/cliff-step-python-1.png "Figure 9: The function of Exercise 1, with the starting point and the first iterate of gradient descent. The step (dashed arrow) starts on the steep part at the left and lands higher than it began.")
+> > [![Plot of the function e to the minus 10 x plus x squared, for x from -0.52 to 15. The curve falls almost straight down from above 150 at the left edge to near 0, then rises slowly as a parabola to 225 at x of 15. A blue circle marks the start at x of -0.5, at height about 149. A dashed arrow runs from it to a vermilion triangle, the next iterate, at x of about 14.4 and height about 206.](optimization-gradient-descent_files/figure-html/cliff-step-python-1.png)](optimization-gradient-descent_files/figure-html/cliff-step-python-1.png "Figure 10: The function of Exercise 2, with the starting point and the first iterate of gradient descent. The step (dashed arrow) starts on the steep part at the left and lands higher than it began.")
 > >
-> > Figure 9: The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Exercise 1](#exr-cliff-step), with the starting [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) and the first [iterate](optimization-newton.llms.md#def-iterate) of [gradient descent](#def-gradient-descent). The step (dashed arrow) starts on the steep part at the left and lands higher than it began.
+> > Figure 10: The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Exercise 2](#exr-cliff-step), with the starting [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) and the first [iterate](optimization-newton.llms.md#def-iterate) of [gradient descent](#def-gradient-descent). The step (dashed arrow) starts on the steep part at the left and lands higher than it began.
 
 > **NOTE:**
 >
@@ -1292,7 +1441,7 @@ Last modified: 2026-12-22 08:40:14 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (The cliff of** $\text{e}^{-10 x} + x^2$) For the function ${f\mathopen{}\left(x\right)\mathclose{}} = \text{e}^{-10 x} + x^2$ of [Exercise 1](#exr-cliff-step), the region $x< -0.2$ is a [cliff](#def-cliff). Both terms of the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) in [Equation 1](#eq-cliff-derivative) are negative there, and both grow in size as $x$ falls, so the derivative has size more than $74.3$ at every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of the region. On the [interval](https://morrison-lab.github.io/mcs/sets.html#def-closed-interval) $\mathopen{}\left[0, 5\right]\mathclose{}$ to its right, the size of the derivative is at most $10$. [Figure 10](#fig-cliff) shades the region.
+> **Example 14 (The cliff of** $\text{e}^{-10 x} + x^2$) For the function ${f\mathopen{}\left(x\right)\mathclose{}} = \text{e}^{-10 x} + x^2$ of [Exercise 2](#exr-cliff-step), the region $x< -0.2$ is a [cliff](#def-cliff). Both terms of the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) in [Equation 7](#eq-cliff-derivative) are negative there, and both grow in size as $x$ falls, so the derivative has size more than $74.3$ at every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of the region. On the [interval](https://morrison-lab.github.io/mcs/sets.html#def-closed-interval) $\mathopen{}\left[0, 5\right]\mathclose{}$ to its right, the size of the derivative is at most $10$. [Figure 11](#fig-cliff) shades the region.
 >
 > > **NOTE:**
 > >
@@ -1324,9 +1473,9 @@ Last modified: 2026-12-22 08:40:14 (PST)
 > > cliff_size_cf = np.abs(-10 * np.exp(-10 * cliff_x_cf) + 2 * cliff_x_cf)
 > > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > > ax.axvspan(-0.5, -0.2, color="#D55E00", alpha=0.25)
-> > #> <matplotlib.patches.Rectangle object at 0x7f266ddbb250>
+> > #> <matplotlib.patches.Rectangle object at 0x7f4e2faf8a50>
 > > ax.plot(cliff_x_cf, cliff_size_cf, color="black")
-> > #> [<matplotlib.lines.Line2D object at 0x7f266ddbb390>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2faf8b90>]
 > > ax.set_xlabel("input, x")
 > > #> Text(0.5, 0, 'input, x')
 > > ax.set_ylabel("size of the derivative")
@@ -1336,20 +1485,20 @@ Last modified: 2026-12-22 08:40:14 (PST)
 > >
 > > ## R
 > >
-> > [![Plot of the size of the derivative against x, for x from -0.5 to 5. The curve starts near 1500 at x of -0.5, falls steeply to about 70 at x of -0.2, and stays at or below 10 from x of 0 to x of 5, which looks flat on this scale. The part of the plot left of -0.2 is shaded.](optimization-gradient-descent_files/figure-html/cliff-size-r-1.png)](optimization-gradient-descent_files/figure-html/cliff-size-r-1.png "Figure 10: The size of the derivative in Equation 1. The shaded region is the cliff.")
+> > [![Plot of the size of the derivative against x, for x from -0.5 to 5. The curve starts near 1500 at x of -0.5, falls steeply to about 70 at x of -0.2, and stays at or below 10 from x of 0 to x of 5, which looks flat on this scale. The part of the plot left of -0.2 is shaded.](optimization-gradient-descent_files/figure-html/cliff-size-r-1.png)](optimization-gradient-descent_files/figure-html/cliff-size-r-1.png "Figure 11: The size of the derivative in Equation 7. The shaded region is the cliff.")
 > >
 > > ## Python
 > >
-> > [![Plot of the size of the derivative against x, for x from -0.5 to 5. The curve starts near 1500 at x of -0.5, falls steeply to about 70 at x of -0.2, and stays at or below 10 from x of 0 to x of 5, which looks flat on this scale. The part of the plot left of -0.2 is shaded.](optimization-gradient-descent_files/figure-html/cliff-size-python-1.png)](optimization-gradient-descent_files/figure-html/cliff-size-python-1.png "Figure 10: The size of the derivative in Equation 1. The shaded region is the cliff.")
+> > [![Plot of the size of the derivative against x, for x from -0.5 to 5. The curve starts near 1500 at x of -0.5, falls steeply to about 70 at x of -0.2, and stays at or below 10 from x of 0 to x of 5, which looks flat on this scale. The part of the plot left of -0.2 is shaded.](optimization-gradient-descent_files/figure-html/cliff-size-python-1.png)](optimization-gradient-descent_files/figure-html/cliff-size-python-1.png "Figure 11: The size of the derivative in Equation 7. The shaded region is the cliff.")
 > >
-> > Figure 10: The size of the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) in [Equation 1](#eq-cliff-derivative). The shaded region is the [cliff](#def-cliff).
+> > Figure 11: The size of the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) in [Equation 7](#eq-cliff-derivative). The shaded region is the [cliff](#def-cliff).
 
 > **NOTE:**
 >
-> **Exercise 2 (Starting on the wrong side)** Let
+> **Exercise 3 (Starting on the wrong side)** Let
 >
 > $${f\mathopen{}\left(x\right)\mathclose{}} = \frac{3}{1 + x^2} + \frac{1}{1 + \text{e}^{x}}.
-> \tag{3}$$
+> \tag{9}$$
 >
 > As $x\to \infty$, ${f\mathopen{}\left(x\right)\mathclose{}}$ falls toward $0$, and as $x\to -\infty$, ${f\mathopen{}\left(x\right)\mathclose{}}$ falls toward $1$.
 >
@@ -1357,40 +1506,40 @@ Last modified: 2026-12-22 08:40:14 (PST)
 
 > **NOTE:**
 >
-> *Solution 2*. No, whatever the [step lengths](#def-gradient-descent) are.
+> *Solution 3*. No, whatever the [step lengths](#def-gradient-descent) are.
 >
-> Let $x\le -1$, and let $u = \mathopen{}\left|x\right|\mathclose{}$, so that $u \ge 1$ and $x= -u$. Then
+> Let $x\le -1$, so that $\mathopen{}\left|x\right|\mathclose{} \ge 1$ and $x= -\mathopen{}\left|x\right|\mathclose{}$. Then
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial x} {f\mathopen{}\left(x\right)\mathclose{}}
 > &= -\frac{6x}{\mathopen{}\left(1 + x^2\right)\mathclose{}^2} - \frac{\text{e}^{x}}{\mathopen{}\left(1 + \text{e}^{x}\right)\mathclose{}^2}
-> && \text{(differentiate }\href{#eq-mountain-function}{\text{Equation~3}}\text{)}
+> && \text{(differentiate }\href{#eq-mountain-function}{\text{Equation~9}}\text{)}
 > \\
-> &= \frac{6u}{\mathopen{}\left(1 + u^2\right)\mathclose{}^2} - \frac{\text{e}^{-u}}{\mathopen{}\left(1 + \text{e}^{-u}\right)\mathclose{}^2}
-> && \text{(} x= -u \text{)}
+> &= \frac{6\mathopen{}\left|x\right|\mathclose{}}{\mathopen{}\left(1 + \mathopen{}\left|x\right|\mathclose{}^2\right)\mathclose{}^2} - \frac{\text{e}^{-\mathopen{}\left|x\right|\mathclose{}}}{\mathopen{}\left(1 + \text{e}^{-\mathopen{}\left|x\right|\mathclose{}}\right)\mathclose{}^2}
+> && \text{(} x= -\mathopen{}\left|x\right|\mathclose{} \text{)}
 > \\
-> &> \frac{6u}{\mathopen{}\left(1 + u^2\right)\mathclose{}^2} - \text{e}^{-u}
-> && \text{(} 1 + \text{e}^{-u} > 1 \text{)}
+> &> \frac{6\mathopen{}\left|x\right|\mathclose{}}{\mathopen{}\left(1 + \mathopen{}\left|x\right|\mathclose{}^2\right)\mathclose{}^2} - \text{e}^{-\mathopen{}\left|x\right|\mathclose{}}
+> && \text{(} 1 + \text{e}^{-\mathopen{}\left|x\right|\mathclose{}} > 1 \text{)}
 > \\
-> &\ge \frac{6u}{\mathopen{}\left(2 u^2\right)\mathclose{}^2} - \text{e}^{-u}
-> && \text{(} 1 \le u^2 \text{)}
+> &\ge \frac{6\mathopen{}\left|x\right|\mathclose{}}{\mathopen{}\left(2 \mathopen{}\left|x\right|\mathclose{}^2\right)\mathclose{}^2} - \text{e}^{-\mathopen{}\left|x\right|\mathclose{}}
+> && \text{(} 1 \le \mathopen{}\left|x\right|\mathclose{}^2 \text{)}
 > \\
-> &= \frac{1}{u^3} \mathopen{}\left(\frac{3}{2} - u^3 \text{e}^{-u}\right)\mathclose{}
-> && \text{(factor out } 1 / u^3 \text{)}
+> &= \frac{1}{\mathopen{}\left|x\right|\mathclose{}^3} \mathopen{}\left(\frac{3}{2} - \mathopen{}\left|x\right|\mathclose{}^3 \text{e}^{-\mathopen{}\left|x\right|\mathclose{}}\right)\mathclose{}
+> && \text{(factor out } 1 / \mathopen{}\left|x\right|\mathclose{}^3 \text{)}
 > \\
-> &\ge \frac{1}{u^3} \mathopen{}\left(\frac{3}{2} - 27 \text{e}^{-3}\right)\mathclose{}
-> && \text{(} u^3 \text{e}^{-u} \text{ is largest at } u = 3 \text{)}
+> &\ge \frac{1}{\mathopen{}\left|x\right|\mathclose{}^3} \mathopen{}\left(\frac{3}{2} - 27 \text{e}^{-3}\right)\mathclose{}
+> && \text{(} \mathopen{}\left|x\right|\mathclose{}^3 \text{e}^{-\mathopen{}\left|x\right|\mathclose{}} \text{ is largest at } \mathopen{}\left|x\right|\mathclose{} = 3 \text{)}
 > \\
 > &> 0.
 > && \text{(} 27 \text{e}^{-3} \approx 1.34 \text{)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{10}$$
 >
 > [Gradient descent](#def-gradient-descent) subtracts a positive multiple of the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), so a step from any $x\le -1$ moves left. By [induction](https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction), every [iterate](optimization-newton.llms.md#def-iterate) is at most $-1$.
 >
-> By [Equation 4](#eq-mountain-slope), $f$ is increasing on $x\le -1$, and ${f\mathopen{}\left(x\right)\mathclose{}} \to 1$ as $x\to -\infty$, so ${f\mathopen{}\left(x\right)\mathclose{}} > 1$ at every $x\le -1$. No iterate reaches a value below $1$.
+> By [Equation 10](#eq-mountain-slope), $f$ is increasing on $x\le -1$, and ${f\mathopen{}\left(x\right)\mathclose{}} \to 1$ as $x\to -\infty$, so ${f\mathopen{}\left(x\right)\mathclose{}} > 1$ at every $x\le -1$. No iterate reaches a value below $1$.
 >
-> [Figure 11](#fig-mountain-side) shows the first 30 steps with step length $s= 0.5$. After 1000 steps the iterate is $-10.3$, where $f$ is about $1.028$.
+> [Figure 12](#fig-mountain-side) shows the first 30 steps with step length $s= 0.5$. After 1000 steps the iterate is $-10.3$, where $f$ is about $1.028$.
 >
 > > **NOTE:**
 > >
@@ -1455,33 +1604,33 @@ Last modified: 2026-12-22 08:40:14 (PST)
 > > mtn_grid_mf = np.linspace(-8, 8, 801)
 > > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > > ax.plot(mtn_grid_mf, mtn_f_mf(mtn_grid_mf), color="grey")
-> > #> [<matplotlib.lines.Line2D object at 0x7f266ddfe210>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2f94b9d0>]
 > > ax.axhline(1, color="black", linestyle="--")
-> > #> <matplotlib.lines.Line2D object at 0x7f266ddfe350>
+> > #> <matplotlib.lines.Line2D object at 0x7f4e2f94bb10>
 > > ax.plot(mtn_x_mf[1:], mtn_f_mf(mtn_x_mf[1:]), "^", color="#D55E00",
 > >         label="later iterates")
-> > #> [<matplotlib.lines.Line2D object at 0x7f266ddfe490>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2f94bc50>]
 > > ax.plot(mtn_x_mf[0], mtn_f_mf(mtn_x_mf[0]), "o", color="#0072B2",
 > >         label="start")
-> > #> [<matplotlib.lines.Line2D object at 0x7f266ddfe5d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2f94bd90>]
 > > ax.set_xlabel("input, x")
 > > #> Text(0.5, 0, 'input, x')
 > > ax.set_ylabel("function value, f(x)")
 > > #> Text(0, 0.5, 'function value, f(x)')
 > > fig.legend(loc="outside lower center", ncol=2)
-> > #> <matplotlib.legend.Legend object at 0x7f266ddfe710>
+> > #> <matplotlib.legend.Legend object at 0x7f4e2f94bed0>
 > > plt.show()
 > > ```
 > >
 > > ## R
 > >
-> > [![Plot of the function 3 over 1 plus x squared, plus 1 over 1 plus e to the x, for x from -8 to 8. The curve has one peak, of height about 3.5, just left of 0. It falls toward 0 on the right and toward a dashed horizontal line at height 1 on the left. A blue circle marks the start at x of -1, on the left side of the peak. Vermilion triangles mark the 30 iterates after it, which move left and get closer together, and stay above the dashed line.](optimization-gradient-descent_files/figure-html/mountain-side-r-1.png)](optimization-gradient-descent_files/figure-html/mountain-side-r-1.png "Figure 11: The function of Equation 3, with the starting point and the first 30 later iterates of gradient descent from -1 with step length 0.5. The dashed line is at height 1.")
+> > [![Plot of the function 3 over 1 plus x squared, plus 1 over 1 plus e to the x, for x from -8 to 8. The curve has one peak, of height about 3.5, just left of 0. It falls toward 0 on the right and toward a dashed horizontal line at height 1 on the left. A blue circle marks the start at x of -1, on the left side of the peak. Vermilion triangles mark the 30 iterates after it, which move left and get closer together, and stay above the dashed line.](optimization-gradient-descent_files/figure-html/mountain-side-r-1.png)](optimization-gradient-descent_files/figure-html/mountain-side-r-1.png "Figure 12: The function of Equation 9, with the starting point and the first 30 later iterates of gradient descent from -1 with step length 0.5. The dashed line is at height 1.")
 > >
 > > ## Python
 > >
-> > [![Plot of the function 3 over 1 plus x squared, plus 1 over 1 plus e to the x, for x from -8 to 8. The curve has one peak, of height about 3.5, just left of 0. It falls toward 0 on the right and toward a dashed horizontal line at height 1 on the left. A blue circle marks the start at x of -1, on the left side of the peak. Vermilion triangles mark the 30 iterates after it, which move left and get closer together, and stay above the dashed line.](optimization-gradient-descent_files/figure-html/mountain-side-python-1.png)](optimization-gradient-descent_files/figure-html/mountain-side-python-1.png "Figure 11: The function of Equation 3, with the starting point and the first 30 later iterates of gradient descent from -1 with step length 0.5. The dashed line is at height 1.")
+> > [![Plot of the function 3 over 1 plus x squared, plus 1 over 1 plus e to the x, for x from -8 to 8. The curve has one peak, of height about 3.5, just left of 0. It falls toward 0 on the right and toward a dashed horizontal line at height 1 on the left. A blue circle marks the start at x of -1, on the left side of the peak. Vermilion triangles mark the 30 iterates after it, which move left and get closer together, and stay above the dashed line.](optimization-gradient-descent_files/figure-html/mountain-side-python-1.png)](optimization-gradient-descent_files/figure-html/mountain-side-python-1.png "Figure 12: The function of Equation 9, with the starting point and the first 30 later iterates of gradient descent from -1 with step length 0.5. The dashed line is at height 1.")
 > >
-> > Figure 11: The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Equation 3](#eq-mountain-function), with the starting [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) and the first 30 later [iterates](optimization-newton.llms.md#def-iterate) of [gradient descent](#def-gradient-descent) from $-1$ with [step length](#def-gradient-descent) $0.5$. The dashed line is at height $1$.
+> > Figure 12: The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Equation 9](#eq-mountain-function), with the starting [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) and the first 30 later [iterates](optimization-newton.llms.md#def-iterate) of [gradient descent](#def-gradient-descent) from $-1$ with [step length](#def-gradient-descent) $0.5$. The dashed line is at height $1$.
 
 > **NOTE:**
 >
@@ -1489,9 +1638,9 @@ Last modified: 2026-12-22 08:40:14 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (A mountain between two low regions)** For the function $f$ of [Equation 3](#eq-mountain-function), the [interval](https://morrison-lab.github.io/mcs/sets.html#def-closed-interval) $\mathopen{}\left[-1, 1\right]\mathclose{}$ is a [mountain](#def-mountain). Each term of ${f\mathopen{}\left(x\right)\mathclose{}}$ is at least its value at $x= 1$ on that interval, so ${f\mathopen{}\left(x\right)\mathclose{}} \ge {f\mathopen{}\left(1\right)\mathclose{}} \approx 1.77$ there. Where $\mathopen{}\left|x\right|\mathclose{} \ge 5$, the first term is at most $3 / 26$ and the second is less than $1$, so ${f\mathopen{}\left(x\right)\mathclose{}} < 1.12$.
+> **Example 15 (A mountain between two low regions)** For the function $f$ of [Equation 9](#eq-mountain-function), the [interval](https://morrison-lab.github.io/mcs/sets.html#def-closed-interval) $\mathopen{}\left[-1, 1\right]\mathclose{}$ is a [mountain](#def-mountain). Each term of ${f\mathopen{}\left(x\right)\mathclose{}}$ is at least its value at $x= 1$ on that interval, so ${f\mathopen{}\left(x\right)\mathclose{}} \ge {f\mathopen{}\left(1\right)\mathclose{}} \approx 1.77$ there. Where $\mathopen{}\left|x\right|\mathclose{} \ge 5$, the first term is at most $3 / 26$ and the second is less than $1$, so ${f\mathopen{}\left(x\right)\mathclose{}} < 1.12$.
 >
-> The mountain separates the low values on its left from the smaller ones on its right. The values on its left stay above $1$. By [Solution 2](#sol-mountain-side), [gradient descent](#def-gradient-descent) from $x= -1$ never crosses it. [Figure 12](#fig-mountain) shades the interval.
+> The mountain separates the low values on its left from the smaller ones on its right. The values on its left stay above $1$. By [Solution 3](#sol-mountain-side), [gradient descent](#def-gradient-descent) from $x= -1$ never crosses it. [Figure 13](#fig-mountain) shades the interval.
 >
 > > **NOTE:**
 > >
@@ -1523,9 +1672,9 @@ Last modified: 2026-12-22 08:40:14 (PST)
 > > mtn_f_mr = 3 / (1 + mtn_x_mr**2) + 1 / (1 + np.exp(mtn_x_mr))
 > > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > > ax.axvspan(-1, 1, color="#D55E00", alpha=0.25)
-> > #> <matplotlib.patches.Rectangle object at 0x7f266dd07ed0>
+> > #> <matplotlib.patches.Rectangle object at 0x7f4e2f8316d0>
 > > ax.plot(mtn_x_mr, mtn_f_mr, color="black")
-> > #> [<matplotlib.lines.Line2D object at 0x7f266dedc050>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f4e2f831810>]
 > > ax.set_xlabel("input, x")
 > > #> Text(0.5, 0, 'input, x')
 > > ax.set_ylabel("function value, f(x)")
@@ -1537,13 +1686,13 @@ Last modified: 2026-12-22 08:40:14 (PST)
 > >
 > > ## R
 > >
-> > [![Plot of the function 3 over 1 plus x squared, plus 1 over 1 plus e to the x, for x from -8 to 8. The curve has one peak, of height about 3.5, just left of 0. The interval from -1 to 1, under the peak, is shaded, and the curve is above 1.7 on it. The curve falls toward 1 on the left and toward 0 on the right.](optimization-gradient-descent_files/figure-html/mountain-region-r-1.png)](optimization-gradient-descent_files/figure-html/mountain-region-r-1.png "Figure 12: The function of Equation 3, which has one peak between two regions of smaller values. The shaded interval is the mountain.")
+> > [![Plot of the function 3 over 1 plus x squared, plus 1 over 1 plus e to the x, for x from -8 to 8. The curve has one peak, of height about 3.5, just left of 0. The interval from -1 to 1, under the peak, is shaded, and the curve is above 1.7 on it. The curve falls toward 1 on the left and toward 0 on the right.](optimization-gradient-descent_files/figure-html/mountain-region-r-1.png)](optimization-gradient-descent_files/figure-html/mountain-region-r-1.png "Figure 13: The function of Equation 9, which has one peak between two regions of smaller values. The shaded interval is the mountain.")
 > >
 > > ## Python
 > >
-> > [![Plot of the function 3 over 1 plus x squared, plus 1 over 1 plus e to the x, for x from -8 to 8. The curve has one peak, of height about 3.5, just left of 0. The interval from -1 to 1, under the peak, is shaded, and the curve is above 1.7 on it. The curve falls toward 1 on the left and toward 0 on the right.](optimization-gradient-descent_files/figure-html/mountain-region-python-1.png)](optimization-gradient-descent_files/figure-html/mountain-region-python-1.png "Figure 12: The function of Equation 3, which has one peak between two regions of smaller values. The shaded interval is the mountain.")
+> > [![Plot of the function 3 over 1 plus x squared, plus 1 over 1 plus e to the x, for x from -8 to 8. The curve has one peak, of height about 3.5, just left of 0. The interval from -1 to 1, under the peak, is shaded, and the curve is above 1.7 on it. The curve falls toward 1 on the left and toward 0 on the right.](optimization-gradient-descent_files/figure-html/mountain-region-python-1.png)](optimization-gradient-descent_files/figure-html/mountain-region-python-1.png "Figure 13: The function of Equation 9, which has one peak between two regions of smaller values. The shaded interval is the mountain.")
 > >
-> > Figure 12: The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Equation 3](#eq-mountain-function), which has one peak between two regions of smaller values. The shaded [interval](https://morrison-lab.github.io/mcs/sets.html#def-closed-interval) is the [mountain](#def-mountain).
+> > Figure 13: The [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Equation 9](#eq-mountain-function), which has one peak between two regions of smaller values. The shaded [interval](https://morrison-lab.github.io/mcs/sets.html#def-closed-interval) is the [mountain](#def-mountain).
 
 # Definitions on this page
 

@@ -384,6 +384,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-norm"
   },
   {
+   "id": "lads/linear-algebra-vectors#def-orthogonal-vectors",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-orthogonal-vectors",
+   "kind": "def",
+   "title": "orthogonal vectors",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors"
+  },
+  {
    "id": "lads/linear-algebra-vectors#def-real-coordinate-space",
    "site": "lads",
    "page": "linear-algebra-vectors",
@@ -1341,7 +1351,7 @@
    "kind": "cor",
    "title": "Basins of the double-well function are bounded",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "vcods/optimization-gradient-descent#def-basin-of-attraction",
@@ -1351,7 +1361,7 @@
    "kind": "def",
    "title": "Basin of attraction",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "vcods/optimization-gradient-descent#def-cliff",
@@ -1361,7 +1371,7 @@
    "kind": "def",
    "title": "Cliff, wall",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "vcods/optimization-gradient-descent#def-descent-direction",
@@ -1411,7 +1421,7 @@
    "kind": "def",
    "title": "Gradient flow",
    "external": false,
-   "position": 6
+   "position": 7
   },
   {
    "id": "vcods/optimization-gradient-descent#def-line-search",
@@ -1431,7 +1441,7 @@
    "kind": "def",
    "title": "Mountain",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "vcods/optimization-gradient-descent#def-plateau",
@@ -1441,7 +1451,7 @@
    "kind": "def",
    "title": "Plateau",
    "external": false,
-   "position": 12
+   "position": 13
   },
   {
    "id": "vcods/optimization-gradient-descent#def-relative-change-stopping-criterion",
@@ -1451,7 +1461,7 @@
    "kind": "def",
    "title": "Relative change stopping criterion",
    "external": false,
-   "position": 7
+   "position": 8
   },
   {
    "id": "vcods/optimization-gradient-descent#def-rosenbrock-function",
@@ -1461,7 +1471,7 @@
    "kind": "def",
    "title": "Rosenbrock function",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "vcods/optimization-gradient-descent#prp-double-well-divergence",
@@ -1471,7 +1481,7 @@
    "kind": "prp",
    "title": "Divergence of gradient descent on the double-well function",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "vcods/optimization-gradient-descent#thm-descent-direction",
@@ -1482,6 +1492,16 @@
    "title": "A short enough step downhill decreases the function",
    "external": false,
    "position": 5
+  },
+  {
+   "id": "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
+   "site": "vcods",
+   "page": "optimization-gradient-descent",
+   "div": "thm-line-search-orthogonal",
+   "kind": "thm",
+   "title": "Consecutive gradients of exact line search are orthogonal",
+   "external": false,
+   "position": 6
   },
   {
    "id": "vcods/optimization-newton#def-gradient-linear-approximation",
@@ -3201,6 +3221,54 @@
   ],
   [
    "vcods/optimization-gradient-descent#thm-descent-direction",
+   "vcods/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
+   "lads/linear-algebra-vectors#def-orthogonal-vectors"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
+   "mcs/functions#def-inner-function"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
+   "mcs/sets#def-open-interval"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
+   "vcods/optimization-gradient-descent#def-exact-line-search"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
+   "vcods/optimization-optimality#thm-fermat"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
+   "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
+   "vcods/vector-calculus-derivative-rules#thm-chain-vec"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
    "vcods/vector-calculus-hessian#def-continuous-on"
   ],
   [
