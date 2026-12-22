@@ -9,8 +9,8 @@
 #| fig-alt: >-
 #|   Plot of the size of the derivative against x, for x from -0.5 to 5. The
 #|   curve starts near 1500 at x of -0.5, falls steeply to about 70 at x of
-#|   -0.2, and stays close to 0 from there to x of 5. The part of the plot
-#|   left of -0.2 is shaded.
+#|   -0.2, and stays at or below 10 from x of 0 to x of 5, which looks flat
+#|   on this scale. The part of the plot left of -0.2 is shaded.
 #| fig-height: 4
 #| fig-width: 5
 cliff_x_cf <- seq(-0.5, 5, length.out = 1101)
@@ -35,8 +35,8 @@ ggplot2::ggplot(cliff_curve_cf, cliff_aes_cf) +
 #| fig-alt: >-
 #|   Plot of the size of the derivative against x, for x from -0.5 to 5. The
 #|   curve starts near 1500 at x of -0.5, falls steeply to about 70 at x of
-#|   -0.2, and stays close to 0 from there to x of 5. The part of the plot
-#|   left of -0.2 is shaded.
+#|   -0.2, and stays at or below 10 from x of 0 to x of 5, which looks flat
+#|   on this scale. The part of the plot left of -0.2 is shaded.
 #| fig-height: 4
 #| fig-width: 5
 import matplotlib.pyplot as plt

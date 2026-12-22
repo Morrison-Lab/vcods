@@ -18,7 +18,9 @@ mtn_end_value_ms <- 3 / (1 + mtn_end_ms^2) + 1 / (1 + mtn_end_exp_ms)
 
 No, whatever the [step lengths](#def-gradient-descent) are.
 
-Let $\decvar \le -1$, and let $u = \abs{\decvar}$, so that $u \ge 1$ and $\decvar = -u$.
+Let $\decvar \le -1$,
+and let $u = \abs{\decvar}$,
+so that $u \ge 1$ and $\decvar = -u$.
 Then
 
 $$

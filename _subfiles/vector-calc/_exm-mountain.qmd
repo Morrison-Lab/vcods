@@ -13,11 +13,13 @@ For the function $\optfn$ of @eq-mountain-function,
 the [interval](https://morrison-lab.github.io/mcs/sets.html#def-closed-interval) $\sb{-1, 1}$ is a [mountain](#def-mountain).
 Each term of $\optfnf{\decvar}$ is at least its value at $\decvar = 1$ on that interval,
 so $\optfnf{\decvar} \ge \optfnf{1} \approx `{r} round(mtn_low_em, 2)`$ there.
-Where $\abs{\decvar} \ge 5$, the first term is at most $3 / 26$ and the second is less than $1$,
+Where $\abs{\decvar} \ge 5$,
+the first term is at most $3 / 26$
+and the second is less than $1$,
 so $\optfnf{\decvar} < `{r} round(mtn_far_em, 2)`$.
 
-The mountain separates the low values on its left, which stay above $1$ for $\decvar \le -1$,
-from the smaller ones on its right.
+The mountain separates the low values on its left from the smaller ones on its right.
+The values on its left stay above $1$.
 By @sol-mountain-side,
 [gradient descent](#def-gradient-descent) from $\decvar = -1$ never crosses it.
 @fig-mountain shades the interval.
