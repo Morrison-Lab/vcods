@@ -1,0 +1,108 @@
+::: {#fig-line-search-orthogonal}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: line-search-orthogonal-r
+#| fig-alt: >-
+#|   Plot over the plane of nested elliptical level curves of one half of x1
+#|   squared plus 4 x2 squared, in grey, elongated along the x1 axis. Two
+#|   paths start at the point (4, 1) in the same direction, down and to the
+#|   left. The blue path with circles, exact line search, goes on until it
+#|   touches a level curve at (2.4, -0.6), and turns by a right angle there
+#|   and at every later point. The vermilion path with triangles, a fixed
+#|   step length of 0.3, stops sooner, at (2.8, -0.2), and then bends by less
+#|   than a right angle toward the origin.
+#| fig-height: 3.5
+#| fig-width: 7
+steps_lo <- 0:4
+exact_lo <- tibble::tibble(
+  `first input, x1` = 4 * 0.6^steps_lo,
+  `second input, x2` = (-0.6)^steps_lo,
+  rule = "exact line search"
+)
+fixed_lo <- tibble::tibble(
+  `first input, x1` = 4 * 0.7^steps_lo,
+  `second input, x2` = (-0.2)^steps_lo,
+  rule = "fixed length 0.3"
+)
+paths_lo <- dplyr::bind_rows(exact_lo, fixed_lo)
+x1_lo <- seq(-0.3, 4.3, length.out = 201)
+x2_lo <- seq(-0.9, 1.2, length.out = 201)
+grid_lo <- tidyr::expand_grid(
+  `first input, x1` = x1_lo, `second input, x2` = x2_lo
+)
+grid_lo <- dplyr::mutate(
+  grid_lo, f = (`first input, x1`^2 + 4 * `second input, x2`^2) / 2
+)
+levels_lo <- 10 * 0.36^steps_lo
+colours_lo <- c("#0072B2", "#D55E00")
+grid_lo |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `first input, x1`, y = `second input, x2`) +
+  ggplot2::geom_contour(
+    ggplot2::aes(z = f), colour = "grey60", breaks = levels_lo
+  ) +
+  ggplot2::geom_path(ggplot2::aes(colour = rule), data = paths_lo) +
+  ggplot2::geom_point(
+    ggplot2::aes(colour = rule, shape = rule), data = paths_lo, size = 2.5
+  ) +
+  ggplot2::scale_colour_manual(values = colours_lo) +
+  ggplot2::labs(colour = NULL, shape = NULL) +
+  ggplot2::coord_equal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: line-search-orthogonal-python
+#| fig-alt: >-
+#|   Plot over the plane of nested elliptical level curves of one half of x1
+#|   squared plus 4 x2 squared, in grey, elongated along the x1 axis. Two
+#|   paths start at the point (4, 1) in the same direction, down and to the
+#|   left. The blue path with circles, exact line search, goes on until it
+#|   touches a level curve at (2.4, -0.6), and turns by a right angle there
+#|   and at every later point. The vermilion path with triangles, a fixed
+#|   step length of 0.3, stops sooner, at (2.8, -0.2), and then bends by less
+#|   than a right angle toward the origin.
+#| fig-height: 3.5
+#| fig-width: 7
+import matplotlib.pyplot as plt
+import numpy as np
+
+steps_lo = np.arange(5)
+x1_lo = np.linspace(-0.3, 4.3, 201)
+x2_lo = np.linspace(-0.9, 1.2, 201)
+grid1_lo, grid2_lo = np.meshgrid(x1_lo, x2_lo)
+f_lo = (grid1_lo**2 + 4 * grid2_lo**2) / 2
+fig, ax = plt.subplots(figsize=(7, 3.5), layout="constrained")
+levels_lo = np.sort(10 * 0.36**steps_lo)
+ax.contour(x1_lo, x2_lo, f_lo, levels=levels_lo, colors="grey")
+ax.plot(4 * 0.6**steps_lo, (-0.6) ** steps_lo, "o-", color="#0072B2",
+        label="exact line search")
+ax.plot(4 * 0.7**steps_lo, (-0.2) ** steps_lo, "^-", color="#D55E00",
+        label="fixed length 0.3")
+ax.set_aspect("equal")
+ax.set_xlabel("first input, x1")
+ax.set_ylabel("second input, x2")
+fig.legend(loc="outside lower center", ncol=2)
+plt.show()
+```
+
+:::
+
+Four steps of [gradient descent](#def-gradient-descent) from $\tp{\paren{4, 1}}$ on the function of @exr-line-search-gradients,
+over the [level curves](vector-calculus-gradients.qmd#def-level-curve) chosen to pass through the [iterates](#def-iterate) of [exact line search](#def-exact-line-search).
+Each step of exact line search (blue, round markers) ends where it touches a level curve,
+and the next step is at a right [angle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-angle) to it.
+The other path (vermilion, triangles) uses $\steplen = 0.3$ at every step.
+It starts along the same line,
+and then bends by less than a right angle.
+
+
+:::
+
+<!-- no-3d: the 3D figure of the zigzag above shows a path of exact line search on a surface of this shape, and angles between steps are visible only from above -->

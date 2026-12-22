@@ -1,0 +1,28 @@
+::: {#sol-line-search-gradients}
+
+Differentiate $\optfn$ in each input:
+
+$$
+\deriv{\vx} \optfnf{\vx} = \tp{\paren{\decvar_1, 4 \decvar_2}}
+$$ {#eq-line-search-exercise-gradient}
+
+So:
+
+$$
+\ba
+&\dprod{\deriv{\vx} \optfnf{\iterpoint{\vx}{0}}}{\deriv{\vx} \optfnf{\iterpoint{\vx}{1}}}
+\\
+&= \dprod{\tp{\paren{4, 4}}}{\tp{\paren{2.4, -2.4}}}
+&& \text{(gradients at the two points)}
+\\
+&= 9.6 - 9.6
+&& \text{(definition of the dot product)}
+\\
+&= 0
+&& \text{(subtract)}
+\ea
+$$ {#eq-line-search-gradients}
+
+The two [gradients](vector-calculus-gradients.qmd#def-gradient) are [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors).
+
+:::
