@@ -1,0 +1,71 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#thm-instability-one-variable}
+
+#### No other solution is near an equilibrium in one variable forever when the derivative there is positive
+
+Let $x^*$ be an [equilibrium](#def-equilibrium) of $\dif{x(t)}{t} = g\paren{x(t)}$,
+where $g : \reals \to \reals$ is [differentiable at](@mds:def-differentiable) $x^*$.
+If the [derivative](@mds:def-derivative) $g'(x^*)$ is positive,
+then there is a radius $r > 0$ such that every [solution](#def-ode-solution) $x$ with $x(0) \ne x^*$ is farther than $r$ from $x^*$ at some time $t$:
+
+$$
+\abs{x(t) - x^*} > r.
+$$ {#eq-instability-one-variable}
+
+:::
+
+::: proof
+
+Let $m \eqdef g'(x^*) / 2$, a positive number. <!-- inline-ok -->
+Since $g(x^*) = 0$,
+the [ratio](@mds:def-ratio) $g(x^* + u) / u$ goes to $g'(x^*) = 2m$ as $u$ goes to $0$.
+So there is a radius $r > 0$ such that, for every nonzero $u \in [-r, r]$,
+
+$$
+\frac{g(x^* + u)}{u} \ge m.
+$$ {#eq-instability-one-variable-ratio}
+
+Let $x$ be a [solution](#def-ode-solution) that starts at another [point](@lads:def-real-coordinate-space),
+and let $u(t) \eqdef x(t) - x^*$.
+Suppose, for a [contradiction](@mcs:def-proof-by-contradiction), that $u(t) \in [-r, r]$ at every time $t \ge 0$.
+Then its [square](@mds:def-square) grows at least in [proportion](@mds:def-proportional) to itself,
+where both sides of the last step are $0$ if $u(t) = 0$:
+
+$$
+\ba
+\dif{}{t} u(t)^2
+&= 2\,u(t) \dif{u(t)}{t}
+&& \text{(chain rule)}
+\\
+&= 2\,u(t)\,g\paren{x^* + u(t)}
+&& \text{(differential equation)}
+\\
+&\ge 2m\,u(t)^2.
+&& \text{(multiply @eq-instability-one-variable-ratio by } 2u(t)^2 \text{)}
+\ea
+$$ {#eq-instability-one-variable-growth}
+
+So the product $\expf{-2mt} u(t)^2$ does not decrease:
+
+$$
+\ba
+\dif{}{t} \cb{\expf{-2mt} u(t)^2}
+&= \expf{-2mt} \cb{\dif{}{t} u(t)^2 - 2m\,u(t)^2}
+&& \text{(product rule)}
+\\
+&\ge 0.
+&& \text{(@eq-instability-one-variable-growth)}
+\ea
+$$ {#eq-instability-one-variable-product}
+
+Its value at time $t$ is therefore at least its value at time $0$:
+
+$$
+u(t)^2 \ge \expf{2mt} u(0)^2.
+$$ {#eq-instability-one-variable-square}
+
+Since $u(0) \ne 0$,
+the right side grows past $r^2$,
+which contradicts $u(t) \in [-r, r]$.
+
+:::

@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#exm-no-solution}
+
+#### Some starting points have no solution
+
+<!-- no-figure: the example is a short argument by algebra -->
+
+The [differential equation](#def-differential-equation) $\dif{x(t)}{t} = x(t)^2$ has no [solution](#def-ode-solution) that starts at $1$.
+Suppose, for a [contradiction](@mcs:def-proof-by-contradiction), that $x$ is one.
+Its [rate of change](@mds:def-rate) is never negative,
+so $x(t) \ge 1$ at every time $t$.
+Its [reciprocal](@mcs:def-reciprocal) then has [derivative](@mds:def-derivative) $-1$:
+
+$$
+\ba
+\dif{}{t} \frac{1}{x(t)}
+&= -\frac{1}{x(t)^2} \dif{x(t)}{t}
+&& \text{(chain rule)}
+\\
+&= -1.
+&& \text{(differential equation)}
+\ea
+$$ {#eq-no-solution-rate}
+
+So $1 / x(t) = 1 - t$, which is $0$ at time $1$. <!-- inline-ok -->
+But a reciprocal is never $0$.
+
+:::

@@ -1,0 +1,36 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#exm-asymptotically-stable-equilibrium}
+
+#### A quantity that decays to zero
+
+<!-- no-figure: the example takes one limit -->
+
+Zero is an [equilibrium](#def-equilibrium) of the [differential equation](#def-differential-equation) $\dif{x(t)}{t} = -2\,x(t)$.
+For any [solution](#def-ode-solution) $x$, the product $\expf{2t} x(t)$ is [constant](@mcs:def-constant):
+
+$$
+\ba
+\dif{}{t} \cb{\expf{2t} x(t)}
+&= \expf{2t} \cb{2\,x(t) + \dif{x(t)}{t}}
+&& \text{(product rule)}
+\\
+&= 0.
+&& \text{(differential equation)}
+\ea
+$$ {#eq-decay-constant}
+
+So the solution that starts at $x_0$ is
+
+$$
+x(t) = x_0 \expf{-2t}.
+$$ {#eq-decay-solution}
+
+The [derivative](@mds:def-derivative) of this product is $-2\,x(t)$,
+so it is a solution for every $x_0$.
+
+It is never farther from $0$ than $x_0$ is,
+so $0$ is [stable](#def-stable-equilibrium), with $\tolin = \tolout$.
+It also goes to $0$ as $t$ grows,
+so $0$ is [asymptotically stable](#def-asymptotically-stable-equilibrium).
+
+:::

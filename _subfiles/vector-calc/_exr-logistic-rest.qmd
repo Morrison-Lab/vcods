@@ -1,0 +1,10 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#exr-logistic-rest}
+
+#### Find the sizes where a population stops changing
+
+In the [logistic equation](#def-logistic-equation), a population of size $x \ge 0$ has [rate of change](@mds:def-rate) $x\,(1 - x)$.
+
+What is the sign of the rate of change at each size $x \ge 0$?
+
+:::

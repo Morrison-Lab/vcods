@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#exm-stable-equilibrium}
+
+#### A population leaves zero
+
+<!-- no-figure: the example compares one limit with a radius -->
+
+The [denominator](@mds:def-denominator) in @eq-logistic-solution goes to $x_0$ as $t$ grows,
+so that [solution](#def-ode-solution) goes to $1$ from every $x_0 > 0$.
+Therefore the [equilibrium](#def-equilibrium) $0$ of the [logistic equation](#def-logistic-equation) is not [stable](#def-stable-equilibrium).
+However small the starting radius $\tolin \in (0, 1)$ is,
+that solution goes to $1$ from $x_0 = \tolin / 2$,
+so it does not stay within $\tolout = 1/2$ of $0$.
+
+:::

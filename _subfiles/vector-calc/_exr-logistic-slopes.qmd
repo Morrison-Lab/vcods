@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#exr-logistic-slopes}
+
+#### Read stability from a derivative
+
+<!-- no-figure: a figure would give away the answer -->
+
+In the [logistic equation](#def-logistic-equation), a population of size $x$ has [rate of change](@mds:def-rate) $g(x) = x\,(1 - x)$.
+Near an [equilibrium](#def-equilibrium) $x^*$, the [tangent line](@mds:def-tangent-line) to $g$ gives $g(x) \approx g'(x^*)\,(x - x^*)$.
+
+What does the [derivative](@mds:def-derivative) $g'(x^*)$ at each equilibrium
+say about which way a nearby population moves?
+
+:::

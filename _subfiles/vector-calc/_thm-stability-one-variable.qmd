@@ -1,0 +1,78 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#thm-stability-one-variable}
+
+#### An equilibrium in one variable is asymptotically stable when the derivative there is negative
+
+<!-- check-example-placement: allow: the example after the next theorem applies both -->
+
+Let $x^*$ be an [equilibrium](#def-equilibrium) of $\dif{x(t)}{t} = g\paren{x(t)}$,
+where $g : \reals \to \reals$ is [differentiable at](@mds:def-differentiable) $x^*$.
+Suppose that a [solution](#def-ode-solution) starts at every [point](@lads:def-real-coordinate-space) close enough to $x^*$.
+If the [derivative](@mds:def-derivative) $g'(x^*)$ is negative,
+then $x^*$ is [asymptotically stable](#def-asymptotically-stable-equilibrium):
+every solution $x$ that starts close enough to $x^*$ satisfies
+
+$$
+\lim_{t \to \infty} x(t) = x^*.
+$$ {#eq-stability-one-variable}
+
+:::
+
+::: proof
+
+Let $u(t) \eqdef x(t) - x^*$ for a [solution](#def-ode-solution) $x$.
+Its [square](@mds:def-square) changes at the [rate of change](@mds:def-rate)
+
+$$
+\ba
+\dif{}{t} u(t)^2
+&= 2\,u(t) \dif{u(t)}{t}
+&& \text{(chain rule)}
+\\
+&= 2\,u(t)\,g\paren{x^* + u(t)}.
+&& \text{(differential equation)}
+\ea
+$$ {#eq-stability-one-variable-square}
+
+Since $g(x^*) = 0$,
+the [derivative](@mds:def-derivative) of $g$ at $x^*$ is
+
+$$
+g'(x^*) = \lim_{u \to 0} \frac{g(x^* + u)}{u}.
+$$ {#eq-stability-one-variable-quotient}
+
+Let $m \eqdef -g'(x^*) / 2$, a positive number. <!-- inline-ok -->
+The [limit](@mds:def-limit) is $-2m$, which is below $-m$,
+so there is a radius $r > 0$ such that a solution starts at every [point](@lads:def-real-coordinate-space) closer than $r$ to $x^*$,
+and, for every nonzero $u \in [-r, r]$,
+
+$$
+\frac{g(x^* + u)}{u} \le -m.
+$$ {#eq-stability-one-variable-ratio}
+
+So at every time when $u(t) \in [-r, r]$,
+where both sides are $0$ if $u(t) = 0$,
+
+$$
+\ba
+\dif{}{t} u(t)^2
+&= 2\,u(t)\,g\paren{x^* + u(t)}
+&& \text{(@eq-stability-one-variable-square)}
+\\
+&\le -2m\,u(t)^2.
+&& \text{(multiply @eq-stability-one-variable-ratio by } 2u(t)^2 \text{)}
+\ea
+$$ {#eq-stability-one-variable-decay}
+
+By @lem-distance-decay, every such solution that starts closer than $r$ to $x^*$ then satisfies
+
+$$
+\abs{u(t)} \le \expf{-mt} \abs{u(0)}.
+$$ {#eq-stability-one-variable-bound}
+
+So $x^*$ is [stable](#def-stable-equilibrium):
+for a radius $\tolout > 0$, take $\tolin = \min\cb{\tolout, r}$. <!-- inline-ok -->
+The right side of @eq-stability-one-variable-bound also goes to $0$ as $t$ grows,
+so $x^*$ is [asymptotically stable](#def-asymptotically-stable-equilibrium).
+
+:::

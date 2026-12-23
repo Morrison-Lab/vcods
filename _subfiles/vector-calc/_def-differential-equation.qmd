@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#def-differential-equation}
+
+#### Autonomous differential equation
+
+Let $\vg : \reals^{\coorddim} \to \reals^{\coorddim}$ be a [function](@mcs:def-function).
+An **autonomous differential equation** for an unknown function $\vx$ of time $t$ is an equation
+
+$$
+\dif{\vx(t)}{t} = \vg\paren{\vx(t)}
+$$ {#eq-differential-equation}
+
+[@wikipedia_autonomous_system].
+
+:::

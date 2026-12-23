@@ -6,4 +6,4 @@
 
 {{< slidebreak >}}
 
-{{< include /vcods/_subfiles/vector-calc/_rem-gradient-flow-euler.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_rem-gradient-flow-level-sets.qmd >}}

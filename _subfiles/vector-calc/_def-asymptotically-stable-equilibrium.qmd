@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#def-asymptotically-stable-equilibrium}
+
+#### Asymptotically stable equilibrium
+
+An [equilibrium](#def-equilibrium) $\vx^*$ of a [differential equation](#def-differential-equation) is **asymptotically stable**
+if it is [stable](#def-stable-equilibrium)
+and there is a radius $\tolin > 0$
+such that every [solution](#def-ode-solution) $\vx$ that starts in the [ball](vector-calculus-hessian.qmd#def-ball) $\ball{\vx^*}{\tolin}$ satisfies
+
+$$
+\lim_{t \to \infty} \vx(t) = \vx^*
+$$ {#eq-asymptotically-stable}
+
+[@wikipedia_lyapunov_stability].
+
+:::

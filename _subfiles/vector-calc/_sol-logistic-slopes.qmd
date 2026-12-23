@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#sol-logistic-slopes}
+
+##### Read stability from a derivative
+
+Since $g(x) = x - x^2$,
+its [derivative](@mds:def-derivative) is
+
+$$
+g'(x) = 1 - 2x.
+$$ {#eq-logistic-slopes}
+
+- Near $0$, $g'(0) = 1$,
+  so $g(x) \approx x$.
+  This [rate of change](@mds:def-rate) is positive above $0$ and negative below it,
+  so the population moves away from $0$ on both sides.
+- Near $1$, $g'(1) = -1$,
+  so $g(x) \approx -(x - 1)$.
+  This rate of change is negative above $1$ and positive below it,
+  so the population moves toward $1$ from both sides.
+
+:::
