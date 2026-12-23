@@ -31,7 +31,3 @@ reticulate::py_require(py_packages)
 # Stopping the descent {#sec-gd-stopping}
 
 {{< include vcods/_subfiles/optimization/_sec_optimization_gradient_descent_stopping.qmd >}}
-
-# Recognizing hard cost surfaces {#sec-gd-hard-surfaces}
-
-{{< include vcods/_subfiles/optimization/_sec_optimization_gradient_descent_hard_surfaces.qmd >}}

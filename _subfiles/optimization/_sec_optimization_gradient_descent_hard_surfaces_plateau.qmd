@@ -1,0 +1,11 @@
+{{< include /vcods/_subfiles/vector-calc/_def-plateau.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-plateau.qmd >}}
+
+{{< slidebreak >}}
+
+@fig-plateau shows how the size of the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) falls.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-plateau.qmd >}}

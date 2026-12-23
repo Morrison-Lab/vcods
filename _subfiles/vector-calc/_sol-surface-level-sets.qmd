@@ -1,0 +1,22 @@
+::: {#sol-surface-level-sets}
+
+@fig-surface-stationary-points draws one [level set](vector-calculus-gradients.qmd#def-level-set) of each kind.
+
+- **Small positive $\levelval$: four pieces.**
+  Each is a small loop around one of the four [local minimizers](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer).
+- **$\levelval = 1$: one piece.**
+  The four loops have grown until neighboring ones touch,
+  and they touch at the four [saddle points](#def-saddle-point),
+  where $\optfnf{\vx} = 1$.
+- **$\levelval$ between $1$ and $2$: two pieces.**
+  The loops have merged into one outer curve around all nine [stationary points](#def-stationary-point),
+  and a small inner loop surrounds the [local maximizer](#def-local-maximizer) at the origin,
+  where $\optfnf{\vx} = 2$.
+- **$\levelval > 2$: one piece.**
+  Only the outer curve is left.
+
+The number of pieces changes only at the heights of stationary points.
+For a small $\levelval$, each piece surrounds one local minimizer,
+so the number of pieces is the number of local minimizers.
+
+:::

@@ -1,0 +1,13 @@
+{{< include /vcods/_subfiles/vector-calc/_exr-cliff-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-cliff-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-cliff.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-cliff.qmd >}}

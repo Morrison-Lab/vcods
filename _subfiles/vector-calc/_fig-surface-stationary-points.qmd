@@ -1,0 +1,86 @@
+::: {#fig-surface-stationary-points}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: surface-stationary-points-r
+#| fig-alt: >-
+#|   Contour plot of the function over the two coordinates, each from -2 to
+#|   2, with contour lines at heights 0.25, 1, 1.5 and 4. Nine vermilion
+#|   dots form a three by three grid at -1, 0 and 1 in each coordinate. The
+#|   lines at height 0.25 are four small loops, one around each corner dot.
+#|   The line at height 1 passes through the four dots at the middles of the
+#|   grid's edges. The line at height 1.5 has an outer loop around all nine
+#|   dots and a small inner loop around the center dot. The line at height 4
+#|   is one closed curve around all nine dots.
+#| fig-height: 5
+#| fig-width: 5
+ssp_axis_sp <- seq(-2, 2, length.out = 201)
+ssp_grid_sp <- tidyr::expand_grid(x1 = ssp_axis_sp, x2 = ssp_axis_sp)
+ssp_grid_sp <- dplyr::mutate(ssp_grid_sp, f = (x1^2 - 1)^2 + (x2^2 - 1)^2)
+ssp_roots_sp <- c(-1, 0, 1)
+ssp_points_sp <- tidyr::expand_grid(x1 = ssp_roots_sp, x2 = ssp_roots_sp)
+ssp_levels_sp <- c(0.25, 1, 1.5, 4)
+ssp_aes_sp <- ggplot2::aes(x1, x2)
+ssp_z_sp <- ggplot2::aes(
+  z = f,
+  colour = factor(ggplot2::after_stat(level))
+)
+ggplot2::ggplot(ssp_grid_sp, ssp_aes_sp) +
+  ggplot2::geom_contour(ssp_z_sp, breaks = ssp_levels_sp) +
+  ggplot2::geom_point(data = ssp_points_sp, colour = "#D55E00", size = 2.5) +
+  ggplot2::scale_colour_viridis_d(name = "f(x)", end = 0.85) +
+  ggplot2::coord_fixed(expand = FALSE) +
+  ggplot2::labs(x = "first coordinate, x1", y = "second coordinate, x2") +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: surface-stationary-points-python
+#| fig-alt: >-
+#|   Contour plot of the function over the two coordinates, each from -2 to
+#|   2, with contour lines at heights 0.25, 1, 1.5 and 4. Nine vermilion
+#|   dots form a three by three grid at -1, 0 and 1 in each coordinate. The
+#|   lines at height 0.25 are four small loops, one around each corner dot.
+#|   The line at height 1 passes through the four dots at the middles of the
+#|   grid's edges. The line at height 1.5 has an outer loop around all nine
+#|   dots and a small inner loop around the center dot. The line at height 4
+#|   is one closed curve around all nine dots.
+#| fig-height: 5
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+ssp_axis_sp = np.linspace(-2, 2, 201)
+ssp_x1_sp, ssp_x2_sp = np.meshgrid(ssp_axis_sp, ssp_axis_sp)
+ssp_f_sp = (ssp_x1_sp**2 - 1) ** 2 + (ssp_x2_sp**2 - 1) ** 2
+ssp_p1_sp, ssp_p2_sp = np.meshgrid([-1, 0, 1], [-1, 0, 1])
+fig, ax = plt.subplots(figsize=(5, 5), layout="constrained")
+lines = ax.contour(ssp_x1_sp, ssp_x2_sp, ssp_f_sp, levels=[0.25, 1, 1.5, 4],
+                   cmap="viridis", vmax=5)
+ax.clabel(lines, fmt="%g")
+ssp_flat1_sp = ssp_p1_sp.ravel()
+ssp_flat2_sp = ssp_p2_sp.ravel()
+ax.plot(ssp_flat1_sp, ssp_flat2_sp, "o", color="#D55E00")
+ax.set_aspect("equal")
+ax.set_xlabel("first coordinate, x1")
+ax.set_ylabel("second coordinate, x2")
+plt.show()
+```
+
+:::
+
+[Level curves](vector-calculus-gradients.qmd#def-level-curve) of the [function](https://morrison-lab.github.io/mcs/functions.html#def-function) in @eq-four-wells
+at the heights $0.25$, $1$, $1.5$, and $4$.
+The heights are chosen so that each kind of level curve appears:
+the marked [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) are at the heights $0$, $1$, and $2$,
+so the figure shows one level at $1$,
+one between each two neighboring heights,
+and one above all three.
+Dots mark its nine [stationary points](#def-stationary-point). <!-- no-3d: @fig-surface-level-sets-3d draws this surface with its points marked, after the exercise that classifies them -->
+
+:::
