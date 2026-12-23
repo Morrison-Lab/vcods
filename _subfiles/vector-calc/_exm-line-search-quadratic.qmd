@@ -1,0 +1,19 @@
+::: {#exm-line-search-quadratic}
+
+#### Exact line search from the point (4, 1)
+
+The function of @exr-line-search-values has $\quadmat = \sbmat{ 1 & 0 \\ 0 & 4 }$ and $\vconst = \vzero$.
+At $\iterpoint{\vx}{0} = \tp{\paren{4, 1}}$:
+
+- the [value](https://morrison-lab.github.io/mcs/functions.html#def-value) is $\optfnf{\iterpoint{\vx}{0}} = 8 + 2 = 10$,
+- $\vg = \tp{\paren{4, 4}}$, so $\norm{\vg}^2 = 16 + 16 = 32$, and
+- $\qform{\quadmat}{\vg} = 1 \cdot 16 + 4 \cdot 16 = 80$.
+
+By @thm-line-search-quadratic, the values along the line are $10 - 32 \steplen + 40 \steplen^2$,
+as @sol-line-search-values found,
+and [exact line search](#def-exact-line-search) chooses $\iterpoint{\steplen}{0} = 32 / 80 = 0.4$.
+@fig-line-search-quadratic draws them.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-line-search-quadratic.qmd >}}
+
+:::

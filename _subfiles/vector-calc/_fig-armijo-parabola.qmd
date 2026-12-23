@@ -1,0 +1,80 @@
+::: {#fig-armijo-parabola}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: armijo-parabola-r
+#| fig-alt: >-
+#|   Plot of the function value against the step length, from 0 to 1.
+#|   A blue parabola opens upward, from the value 4 at a step length of 0
+#|   down to 0 at 0.5 and back up to 4 at 1. A dashed grey line starts at the
+#|   same point and falls to 0 at a step length of 1. The parabola is below
+#|   the line up to a step length of 0.75, where they cross. A green dot marks
+#|   the parabola at 0.5, below the line. A vermilion triangle marks it at 1,
+#|   above the line.
+#| fig-height: 3.5
+#| fig-width: 6
+s_arp <- seq(0, 1, length.out = 101)
+curve_arp <- tibble::tibble(
+  `step length, s` = s_arp,
+  `function value` = (2 - 4 * s_arp)^2,
+  limit = 4 - 4 * s_arp
+)
+steps_arp <- tibble::tibble(
+  `step length, s` = c(0.5, 1),
+  `function value` = c(0, 4),
+  step = c("accepted", "rejected")
+)
+curve_arp |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `step length, s`, y = `function value`) +
+  ggplot2::geom_line(colour = "#0072B2", linewidth = 1) +
+  ggplot2::geom_line(
+    ggplot2::aes(y = limit), colour = "grey40", linetype = "dashed"
+  ) +
+  ggplot2::geom_point(
+    ggplot2::aes(colour = step, shape = step), data = steps_arp, size = 3
+  ) +
+  ggplot2::scale_colour_manual(values = c("#009E73", "#D55E00")) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: armijo-parabola-python
+#| fig-alt: >-
+#|   Plot of the function value against the step length, from 0 to 1.
+#|   A blue parabola opens upward, from the value 4 at a step length of 0
+#|   down to 0 at 0.5 and back up to 4 at 1. A dashed grey line starts at the
+#|   same point and falls to 0 at a step length of 1. The parabola is below
+#|   the line up to a step length of 0.75, where they cross. A green dot marks
+#|   the parabola at 0.5, below the line. A vermilion triangle marks it at 1,
+#|   above the line.
+#| fig-height: 3.5
+#| fig-width: 6
+import matplotlib.pyplot as plt
+import numpy as np
+
+s_arp = np.linspace(0, 1, 101)
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.plot(s_arp, (2 - 4 * s_arp)**2, color="#0072B2", linewidth=2)
+ax.plot(s_arp, 4 - 4 * s_arp, "--", color="dimgrey")
+ax.plot(0.5, 0, "o", color="#009E73", markersize=8, label="accepted")
+ax.plot(1, 4, "^", color="#D55E00", markersize=8, label="rejected")
+ax.set_xlabel("step length, s")
+ax.set_ylabel("function value")
+fig.legend(loc="outside lower center", ncol=2)
+plt.show()
+```
+
+:::
+
+The values of $\decvar^2$ after a step from $\decvar = 2$ (blue [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola)), against the [step length](#def-gradient-descent) $\steplen$.
+The dashed line, $4 - 4 \steplen$, is the right side of the [Armijo condition](#def-armijo-condition) with $\armijo = \tfrac{1}{4}$.
+The condition accepts $\steplen = 0.5$ (green dot), where the parabola is below the line,
+and rejects $\steplen = 1$ (vermilion triangle).
+
+:::

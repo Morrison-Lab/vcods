@@ -1,24 +1,19 @@
-:::{#def-backtracking-line-search}
+::: {#def-backtracking-line-search}
+
 #### Backtracking line search
 
-Let $s_0 > 0$ be an initial step length, $\beta \in (0, 1)$ a shrink factor, and $c \in (0, 1)$.
-**Backtracking line search**
-[@wikipedia_backtracking_line_search]
-is the [line search](#def-line-search)
-that chooses $s^{(t)}$ to be the largest of $s_0, \beta s_0, \beta^2 s_0, \ldots$
-that satisfies the [Armijo condition](#def-armijo-condition) with constant $c$ at $\vx^{(t)}$.
+Let $\steplen_0 > 0$ be an initial [step length](#def-gradient-descent),
+$\shrinkfac \in (0, 1)$ a shrink factor,
+and $\armijo \in (0, 1)$.
+Let $\vg \eqdef \deriv{\vx} \optfnf{\iterpoint{\vx}{\iter}}$. <!-- inline-ok -->
+**Backtracking line search** is the [line search](#def-line-search)
+that chooses $\iterpoint{\steplen}{\iter}$ to be the largest of $\steplen_0, \shrinkfac \steplen_0, \shrinkfac^2 \steplen_0, \ldots$
+that satisfies the [Armijo condition](#def-armijo-condition) with $\armijo$ at $\iterpoint{\vx}{\iter}$
+[@wikipedia_backtracking_line_search]:
 
-:::
-
-{{< slidebreak >}}
-
-:::{#exm-backtracking-line-search}
-#### Backtracking on a parabola
-
-For $f(x) = x^2$ at $x = 2$ with $c = 1/4$, the Armijo condition holds exactly when $s \le 3/4$ (@exm-armijo-condition).
-With $s_0 = 1$ and $\beta = 1/2$, the trial step lengths are $1, 1/2, 1/4, \ldots$.
-The first, $s = 1$, exceeds $3/4$ and is rejected.
-The second, $s = 1/2$, is at most $3/4$ and is accepted.
-So backtracking chooses $s^{(0)} = 1/2$, after two evaluations of $f$.
+$$
+\iterpoint{\steplen}{\iter} \eqdef \max \cb{\steplen \in \cb{\steplen_0, \shrinkfac \steplen_0, \shrinkfac^2 \steplen_0, \ldots} :
+\optfnf{\iterpoint{\vx}{\iter} - \steplen \vg} \le \optfnf{\iterpoint{\vx}{\iter}} - \armijo \, \steplen \, \norm{\vg}^2}
+$$ {#eq-backtracking-line-search}
 
 :::

@@ -1,0 +1,27 @@
+::: {#exm-armijo-quadratic}
+
+#### Three constants for the Armijo condition
+
+[Exact line search](#def-exact-line-search) chooses $\iterpoint{\steplen}{0} = 0.4$ in @exm-line-search-quadratic.
+@tbl-armijo-quadratic gives the longest [step length](#def-gradient-descent) that satisfies the [Armijo condition](#def-armijo-condition)
+for three choices of $\armijo$, by @thm-armijo-quadratic.
+
+| $\armijo$ | $2 \devof{1}{\armijo} \iterpoint{\steplen}{0}$ | longest step length |
+|---|---|---|
+| $0.1$ | $2 \cdot 0.9 \cdot 0.4$ | $0.72$ |
+| $0.25$ | $2 \cdot 0.75 \cdot 0.4$ | $0.6$, as @sol-armijo-range found |
+| $0.5$ | $2 \cdot 0.5 \cdot 0.4$ | $0.4$, the choice of exact line search |
+
+: The longest step length that the Armijo condition accepts from $\tp{\paren{4, 1}}$. {#tbl-armijo-quadratic}
+
+If $\armijo$ is above $0.5$,
+the condition rejects the step length that exact line search chooses,
+on every quadratic in the setting of @thm-armijo-quadratic.
+If $\armijo$ is near $0$,
+the condition accepts step lengths up to nearly twice that one,
+where the function value is close to its starting value.
+@fig-armijo-quadratic draws the three conditions.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-armijo-quadratic.qmd >}}
+
+:::

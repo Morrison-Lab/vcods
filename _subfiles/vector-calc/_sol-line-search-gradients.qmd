@@ -23,6 +23,6 @@ $$
 \ea
 $$ {#eq-line-search-gradients}
 
-The two [gradients](vector-calculus-gradients.qmd#def-gradient) are [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors).
+The two [gradients](vector-calculus-gradients.qmd#def-vector-derivative) are [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors).
 
 :::

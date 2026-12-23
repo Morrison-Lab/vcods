@@ -1,0 +1,39 @@
+::: {#thm-armijo-quadratic}
+
+#### The Armijo condition is an upper limit on the step length of a quadratic
+
+In the setting of @thm-line-search-quadratic,
+let $\iterpoint{\steplen}{\iter}$ be the [step length](#def-gradient-descent) that [exact line search](#def-exact-line-search) chooses at $\iterpoint{\vx}{\iter}$.
+A step length $\steplen > 0$ satisfies the [Armijo condition](#def-armijo-condition) with $\armijo \in (0, 1)$ at $\iterpoint{\vx}{\iter}$
+[if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff)
+
+$$
+\steplen \le 2 \devof{1}{\armijo} \iterpoint{\steplen}{\iter}.
+$$ {#eq-armijo-quadratic}
+
+:::
+
+::: proof
+
+Each line is equivalent to the one before it:
+
+$$
+\ba
+\optfnf{\iterpoint{\vx}{\iter} - \steplen \vg} &\le \optfnf{\iterpoint{\vx}{\iter}} - \armijo \, \steplen \, \norm{\vg}^2
+&& \text{(@eq-armijo-condition)}
+\\
+- \steplen \, \norm{\vg}^2 + \tfrac{1}{2} \steplen^2 \, \qform{\quadmat}{\vg} &\le - \armijo \, \steplen \, \norm{\vg}^2
+&& \text{(@eq-line-search-parabola; subtract } \optfnf{\iterpoint{\vx}{\iter}} \text{)}
+\\
+\tfrac{1}{2} \steplen^2 \, \qform{\quadmat}{\vg} &\le \devof{1}{\armijo} \steplen \, \norm{\vg}^2
+&& \text{(add } \steplen \, \norm{\vg}^2 \text{ to both sides)}
+\\
+\steplen &\le 2 \devof{1}{\armijo} \frac{\norm{\vg}^2}{\qform{\quadmat}{\vg}}
+&& \text{(divide by } \tfrac{1}{2} \steplen \, \qform{\quadmat}{\vg} > 0 \text{)}
+\\
+\steplen &\le 2 \devof{1}{\armijo} \iterpoint{\steplen}{\iter}
+&& \text{(@eq-exact-step-quadratic)}
+\ea
+$$ {#eq-armijo-quadratic-steps}
+
+:::

@@ -1,0 +1,99 @@
+::: {#fig-armijo-quadratic}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: armijo-quadratic-r
+#| fig-alt: >-
+#|   Plot of the function value against the step length, from 0 to 0.8.
+#|   A black parabola opens upward, from the value 10 at a step length of 0
+#|   down to 3.6 at 0.4 and back up to 10 at 0.8. Three straight lines start
+#|   at the same point as the parabola and slope down. The steeper the line,
+#|   the sooner it meets the parabola again: the line for the constant 0.1 at
+#|   a step length of 0.72, the line for 0.25 at 0.6, and the line for 0.5 at
+#|   0.4, the lowest point of the parabola. A dot marks each meeting point.
+#| fig-height: 4
+#| fig-width: 6.5
+s_arq <- seq(0, 0.8, length.out = 161)
+curve_arq <- tibble::tibble(
+  `step length, s` = s_arq,
+  `function value` = 10 - 32 * s_arq + 40 * s_arq^2
+)
+consts_arq <- c(0.1, 0.25, 0.5)
+lines_arq <- tidyr::expand_grid(
+  `step length, s` = s_arq, constant = consts_arq
+)
+lines_arq <- dplyr::mutate(
+  lines_arq,
+  `function value` = 10 - 32 * constant * `step length, s`,
+  constant = factor(constant)
+)
+last_arq <- 0.8 * (1 - consts_arq)
+ends_arq <- tibble::tibble(
+  `step length, s` = last_arq,
+  `function value` = 10 - 32 * consts_arq * last_arq,
+  constant = factor(consts_arq)
+)
+colours_arq <- c("#0072B2", "#D55E00", "#009E73")
+types_arq <- c("solid", "dashed", "dotted")
+curve_arq |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = `step length, s`, y = `function value`) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_line(
+    ggplot2::aes(colour = constant, linetype = constant),
+    data = lines_arq, linewidth = 1
+  ) +
+  ggplot2::geom_point(
+    ggplot2::aes(colour = constant), data = ends_arq, size = 3
+  ) +
+  ggplot2::scale_colour_manual(values = colours_arq) +
+  ggplot2::scale_linetype_manual(values = types_arq) +
+  ggplot2::coord_cartesian(ylim = c(0, 10)) +
+  ggplot2::labs(colour = quote(c[1]), linetype = quote(c[1])) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: armijo-quadratic-python
+#| fig-alt: >-
+#|   Plot of the function value against the step length, from 0 to 0.8.
+#|   A black parabola opens upward, from the value 10 at a step length of 0
+#|   down to 3.6 at 0.4 and back up to 10 at 0.8. Three straight lines start
+#|   at the same point as the parabola and slope down. The steeper the line,
+#|   the sooner it meets the parabola again: the line for the constant 0.1 at
+#|   a step length of 0.72, the line for 0.25 at 0.6, and the line for 0.5 at
+#|   0.4, the lowest point of the parabola. A dot marks each meeting point.
+#| fig-height: 4
+#| fig-width: 6.5
+import matplotlib.pyplot as plt
+import numpy as np
+
+s_arq = np.linspace(0, 0.8, 161)
+fig, ax = plt.subplots(figsize=(6.5, 4), layout="constrained")
+ax.plot(s_arq, 10 - 32 * s_arq + 40 * s_arq**2, color="black", linewidth=2)
+styles_arq = [(0.1, "#0072B2", "-"), (0.25, "#D55E00", "--"), (0.5, "#009E73", ":")]
+for const, colour, style in styles_arq:
+    last = 0.8 * (1 - const)
+    ax.plot(s_arq, 10 - 32 * const * s_arq, style, color=colour,
+            linewidth=2, label=f"$c_1$ = {const}")
+    ax.plot(last, 10 - 32 * const * last, "o", color=colour, markersize=8)
+ax.set_ylim(bottom=0)
+ax.set_xlabel("step length, s")
+ax.set_ylabel("function value")
+fig.legend(loc="outside lower center", ncol=3)
+plt.show()
+```
+
+:::
+
+The values along the negative [gradient](vector-calculus-gradients.qmd#def-vector-derivative) in @exm-line-search-quadratic (black),
+and the right side of the [Armijo condition](#def-armijo-condition), $10 - 32 \armijo \steplen$, for three choices of $\armijo$.
+A [step length](#def-gradient-descent) satisfies the condition where the black curve is on or below the line for that choice.
+The dot on each line marks the longest one.
+
+:::

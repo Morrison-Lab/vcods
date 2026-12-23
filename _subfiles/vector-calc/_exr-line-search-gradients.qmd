@@ -8,7 +8,7 @@ for $\vx = \tp{\paren{\decvar_1, \decvar_2}}$.
 goes to $\iterpoint{\vx}{1} = \tp{\paren{2.4, -0.6}}$
 (@exm-gd-zigzag with a factor of $4$).
 
-What is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of the [gradients](vector-calculus-gradients.qmd#def-gradient) at these two [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space)?
+What is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of the [gradients](vector-calculus-gradients.qmd#def-vector-derivative) at these two [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space)?
 
 <!-- no-figure: the example after the theorem draws this path, and a drawing here would show the answer -->
 

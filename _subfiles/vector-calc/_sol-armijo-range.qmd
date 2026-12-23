@@ -1,0 +1,18 @@
+::: {#sol-armijo-range}
+
+$$
+\ba
+10 - 32 \steplen + 40 \steplen^2 &\le 10 - \tfrac{1}{4} \cdot \steplen \cdot 32
+&& \text{(definition of the Armijo condition, @eq-armijo-condition)}
+\\
+40 \steplen^2 &\le 24 \steplen
+&& \text{(add } 32 \steplen - 10 \text{)}
+\\
+\steplen &\le 0.6
+&& \text{(divide by } 40 \steplen > 0 \text{)}
+\ea
+$$ {#eq-armijo-range}
+
+Each step can be reversed, so the condition holds exactly for $\steplen \in (0, 0.6]$.
+
+:::
