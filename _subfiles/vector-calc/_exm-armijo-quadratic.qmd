@@ -15,10 +15,11 @@ for three choices of $\armijo$, by @thm-armijo-quadratic.
 : The longest step length that the Armijo condition accepts from $\tp{\paren{4, 1}}$. {#tbl-armijo-quadratic}
 
 If $\armijo$ is above $0.5$,
-the condition rejects the best step length on every quadratic in the setting of @thm-armijo-quadratic.
+the condition rejects the step length that exact line search chooses,
+on every quadratic in the setting of @thm-armijo-quadratic.
 If $\armijo$ is near $0$,
-the condition accepts step lengths up to nearly twice the best one,
-where the function has hardly decreased.
+the condition accepts step lengths up to nearly twice that one,
+where the function value is close to its starting value.
 @fig-armijo-quadratic draws the three conditions.
 
 {{< include /vcods/_subfiles/vector-calc/_fig-armijo-quadratic.qmd >}}

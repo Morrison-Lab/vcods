@@ -2,6 +2,8 @@
 
 #### Armijo condition
 
+<!-- wiktionary-link: allow: Wikipedia sends "Armijo condition" to the article cited here -->
+
 Let $\optfn : \reals^{\coorddim} \to \reals$ have first [partial derivatives](vector-calculus-gradients.qmd#def-partial-derivative),
 let $\vx \in \reals^{\coorddim}$,
 and let $\vg \eqdef \deriv{\vx} \optfnf{\vx}$. <!-- inline-ok -->
