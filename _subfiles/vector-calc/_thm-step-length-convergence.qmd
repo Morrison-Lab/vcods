@@ -55,7 +55,7 @@ $$
 \iterpoint{\ve}{\iter + 1} = (\idmat - \steplen \quadmat) \iterpoint{\ve}{\iter}.
 $$ {#eq-step-length-convergence-recursion}
 
-Write $\coordfactor \eqdef 1 - \steplen \eigval_{\max}$. <!-- inline-ok -->
+Let $\coordfactor \eqdef 1 - \steplen \eigval_{\max}$. <!-- inline-ok -->
 That matrix multiplies $\vv$ by $\coordfactor$:
 
 $$
@@ -78,8 +78,10 @@ $$
 \iterpoint{\ve}{\iter} = \coordfactor^{\iter} \, \vv.
 $$ {#eq-step-length-convergence-error}
 
-Its [length](@lads:def-euclidean-norm) is $\abs{\coordfactor}^{\iter}$, because $\norm{\vv} = 1$.
+Its [length](@lads:def-euclidean-norm) is $\abs{\coordfactor}^{\iter}$,
+because $\norm{\vv} = 1$.
 Since $\steplen \eigval_{\max} \ge 2$, the multiplier $\coordfactor$ is at most $-1$,
-so that length is at least $1$ at every step, and $\iterpoint{\vx}{\iter}$ does not converge to $\vx^*$.
+so that length is at least $1$ at every step,
+and $\iterpoint{\vx}{\iter}$ does not converge to $\vx^*$.
 
 :::
