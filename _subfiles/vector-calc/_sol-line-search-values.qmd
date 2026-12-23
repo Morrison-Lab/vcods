@@ -1,0 +1,20 @@
+::: {#sol-line-search-values}
+
+$$
+\ba
+\linefn\paren{\steplen}
+&= \optfnf{\tp{\paren{4 \devof{1}{\steplen}, \; 1 - 4 \steplen}}}
+&& \text{(subtract in each entry)}
+\\
+&= \tfrac{1}{2} \devof{4}{4 \steplen}^2 + 2 \devof{1}{4 \steplen}^2
+&& \text{(definition of } \optfn \text{)}
+\\
+&= 8 - 16 \steplen + 8 \steplen^2 + 2 - 16 \steplen + 32 \steplen^2
+&& \text{(expand the squares)}
+\\
+&= 10 - 32 \steplen + 40 \steplen^2
+&& \text{(collect powers of } \steplen \text{)}
+\ea
+$$ {#eq-line-search-values}
+
+:::

@@ -1,0 +1,17 @@
+::: {#exm-backtracking-line-search}
+
+#### Backtracking on a parabola
+
+For $\optfnf{\decvar} = \decvar^2$ at $\decvar = 2$ with $\armijo = \tfrac{1}{4}$,
+the [Armijo condition](#def-armijo-condition) holds exactly when $\steplen \le \tfrac{3}{4}$ (@exm-armijo-condition).
+With $\steplen_0 = 1$ and $\shrinkfac = \tfrac{1}{2}$,
+the trial [step lengths](#def-gradient-descent) are $1, \tfrac{1}{2}, \tfrac{1}{4}, \ldots$.
+The first, $\steplen = 1$, exceeds $\tfrac{3}{4}$, so it is rejected.
+The second, $\steplen = \tfrac{1}{2}$, is at most $\tfrac{3}{4}$, so it is accepted.
+So backtracking chooses $\iterpoint{\steplen}{0} = \tfrac{1}{2}$,
+after two evaluations of $\optfn$.
+@fig-armijo-parabola marks the two trial steps.
+
+<!-- no-figure: @fig-armijo-parabola, in the example of the Armijo condition, already draws both trial steps -->
+
+:::

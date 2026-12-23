@@ -1,0 +1,66 @@
+::: {#thm-line-search-quadratic}
+
+#### A quadratic is a parabola along its negative gradient
+
+Let $\quadmat$ be a $\coorddim \times \coorddim$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite),
+let $\vconst, \iterpoint{\vx}{\iter} \in \reals^{\coorddim}$,
+and let $\optfnf{\vx} = \tfrac{1}{2}\,\qform{\quadmat}{\vx} - \dprod{\vconst}{\vx}$.
+Suppose that the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) $\vg \eqdef \deriv{\vx} \optfnf{\iterpoint{\vx}{\iter}}$ is not $\vzero$. <!-- inline-ok -->
+Then for every $\steplen$:
+
+$$
+\optfnf{\iterpoint{\vx}{\iter} - \steplen \vg}
+= \optfnf{\iterpoint{\vx}{\iter}} - \steplen \, \norm{\vg}^2 + \tfrac{1}{2} \steplen^2 \, \qform{\quadmat}{\vg},
+$$ {#eq-line-search-parabola}
+
+which is a [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola) in $\steplen$ that opens upward,
+and [exact line search](#def-exact-line-search) chooses
+
+$$
+\iterpoint{\steplen}{\iter} = \frac{\norm{\vg}^2}{\qform{\quadmat}{\vg}}.
+$$ {#eq-exact-step-quadratic}
+
+:::
+
+::: proof
+
+As in the proof of @thm-newton-quadratic, $\vg = \quadmat \iterpoint{\vx}{\iter} - \vconst$. <!-- inline-ok -->
+So:
+
+$$
+\ba
+&\optfnf{\iterpoint{\vx}{\iter} - \steplen \vg}
+\\
+&= \tfrac{1}{2}\,\qform{\quadmat}{\paren{\iterpoint{\vx}{\iter} - \steplen \vg}} - \dprod{\vconst}{\paren{\iterpoint{\vx}{\iter} - \steplen \vg}}
+&& \text{(definition of } \optfn \text{)}
+\\
+&= \optfnf{\iterpoint{\vx}{\iter}} - \steplen \, \dprod{\vg}{\quadmat \iterpoint{\vx}{\iter}} + \steplen \, \dprod{\vconst}{\vg} + \tfrac{1}{2} \steplen^2 \, \qform{\quadmat}{\vg}
+&& \text{(expand; } \quadmat \text{ is symmetric)}
+\\
+&= \optfnf{\iterpoint{\vx}{\iter}} - \steplen \, \dprod{\vg}{\paren{\quadmat \iterpoint{\vx}{\iter} - \vconst}} + \tfrac{1}{2} \steplen^2 \, \qform{\quadmat}{\vg}
+&& \text{(factor out } \steplen \vg \text{)}
+\\
+&= \optfnf{\iterpoint{\vx}{\iter}} - \steplen \, \norm{\vg}^2 + \tfrac{1}{2} \steplen^2 \, \qform{\quadmat}{\vg}
+&& \text{(} \quadmat \iterpoint{\vx}{\iter} - \vconst = \vg \text{)}
+\ea
+$$ {#eq-line-search-parabola-steps}
+
+Because $\quadmat$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) and $\vg$ is not zero,
+$\steplen^2$ is multiplied by a positive number,
+and the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola) opens upward.
+Its lowest [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) is where its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) in $\steplen$ is zero:
+
+$$
+\ba
+- \norm{\vg}^2 + \steplen \, \qform{\quadmat}{\vg} &= 0
+&& \text{(differentiate @eq-line-search-parabola)}
+\\
+\steplen &= \frac{\norm{\vg}^2}{\qform{\quadmat}{\vg}}
+&& \text{(solve for } \steplen \text{)}
+\ea
+$$ {#eq-exact-step-quadratic-steps}
+
+This $\steplen$ is positive, because it divides one positive number by another.
+So [exact line search](#def-exact-line-search) chooses it.
+
+:::

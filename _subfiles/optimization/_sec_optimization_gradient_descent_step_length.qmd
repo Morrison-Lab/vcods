@@ -14,11 +14,51 @@
 
 {{< slidebreak >}}
 
+{{< include /vcods/_subfiles/vector-calc/_exr-line-search-values.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-line-search-values.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-line-search-quadratic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-line-search-quadratic.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /vcods/_subfiles/vector-calc/_def-armijo-condition.qmd >}}
 
 {{< slidebreak >}}
 
+{{< include /vcods/_subfiles/vector-calc/_exm-armijo-condition.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-armijo-range.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-armijo-range.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-armijo-quadratic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-armijo-quadratic.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /vcods/_subfiles/vector-calc/_def-backtracking-line-search.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-backtracking-line-search.qmd >}}
 
 {{< slidebreak >}}
 

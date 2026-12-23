@@ -1,0 +1,31 @@
+::: {#exm-armijo-condition}
+
+#### The Armijo condition on a parabola
+
+Let $\optfnf{\decvar} = \decvar^2$.
+Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $\decvar = 2$ is $4$.
+With $\armijo = \tfrac{1}{4}$ and $\norm{\vg}^2 = 4^2$, the [Armijo condition](#def-armijo-condition) on a [step length](#def-gradient-descent) $\steplen > 0$ is
+
+$$
+\ba
+\devof{2}{4 \steplen}^2 &\le 4 - 4 \steplen
+&& \text{(@eq-armijo-condition)}
+\\
+4 - 16 \steplen + 16 \steplen^2 &\le 4 - 4 \steplen
+&& \text{(expand the square)}
+\\
+16 \steplen^2 &\le 12 \steplen
+&& \text{(add } 16 \steplen - 4 \text{ to both sides)}
+\\
+\steplen &\le \tfrac{3}{4}
+&& \text{(divide by } 16 \steplen > 0 \text{)}
+\ea
+$$ {#eq-armijo-parabola}
+
+So $\steplen = \tfrac{1}{2}$ satisfies the condition: $\optfnf{0} = 0 \le 4 - 2 = 2$.
+And $\steplen = 1$ does not: $\optfnf{-2} = 4 > 4 - 4 = 0$.
+@fig-armijo-parabola draws both.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-armijo-parabola.qmd >}}
+
+:::

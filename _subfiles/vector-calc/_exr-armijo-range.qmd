@@ -1,0 +1,13 @@
+::: {#exr-armijo-range}
+
+#### The step lengths that pass the Armijo test
+
+By @sol-line-search-values, a step of $\steplen$ from $\iterpoint{\vx}{0} = \tp{\paren{4, 1}}$ in @exr-line-search-values
+reaches the [value](https://morrison-lab.github.io/mcs/functions.html#def-value) $\linefn\paren{\steplen} = 10 - 32 \steplen + 40 \steplen^2$.
+At $\iterpoint{\vx}{0}$, $\norm{\deriv{\vx} \optfnf{\iterpoint{\vx}{0}}}^2 = 32$. <!-- inline-ok -->
+
+Find every [step length](#def-gradient-descent) $\steplen > 0$ that satisfies the [Armijo condition](#def-armijo-condition) with $\armijo = \tfrac{1}{4}$.
+
+<!-- no-figure: the example after the theorem draws the condition, and a drawing here would show the answer -->
+
+:::

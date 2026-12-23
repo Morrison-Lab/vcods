@@ -2,7 +2,7 @@
 
 #### Right-angle turns, with and without exact line search
 
-Each step of [gradient descent](#def-gradient-descent) goes in the [direction](vector-calculus-gradients.qmd#def-direction) of a negative [gradient](vector-calculus-gradients.qmd#def-gradient).
+Each step of [gradient descent](#def-gradient-descent) goes in the [direction](vector-calculus-gradients.qmd#def-direction) of a negative [gradient](vector-calculus-gradients.qmd#def-vector-derivative).
 So by @thm-line-search-orthogonal,
 a path of [exact line search](#def-exact-line-search) turns by a right [angle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-angle) at every [iterate](#def-iterate).
 
