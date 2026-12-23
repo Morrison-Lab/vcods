@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:01:59 (PST)
+Last modified: 2026-12-23 13:32:21 (PST)
 
 # 1 Defining gradient descent
 
@@ -445,7 +445,7 @@ Last modified: 2026-12-23 06:01:59 (PST)
 >
 > **Exercise 1 (The gradient before and after an exact step)** Let ${f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \tfrac{1}{2} x_1^2 + 2 x_2^2$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(x_1, x_2\right)\mathclose{}}^{\top}$. [Exact line search](#def-exact-line-search) from ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} = {\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}$ goes to ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(1)}} = {\mathopen{}\left(2.4, -0.6\right)\mathclose{}}^{\top}$ ([Example 6](#exm-gd-zigzag) with a factor of $4$).
 >
-> What is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of the [gradients](vector-calculus-gradients.llms.md#def-gradient) at these two [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space)?
+> What is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of the [gradients](vector-calculus-gradients.llms.md#def-vector-derivative) at these two [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space)?
 
 > **NOTE:**
 >
@@ -470,11 +470,11 @@ Last modified: 2026-12-23 06:01:59 (PST)
 > \end{aligned}
 > \tag{2}$$
 >
-> The two [gradients](vector-calculus-gradients.llms.md#def-gradient) are [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors).
+> The two [gradients](vector-calculus-gradients.llms.md#def-vector-derivative) are [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors).
 
 > **NOTE:**
 >
-> **Theorem 2 (Consecutive gradients of exact line search are orthogonal)** Let $f$ have [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative) that are [continuous on](vector-calculus-hessian.llms.md#def-continuous-on) $\mathbb{R}^{p}$. Suppose that [exact line search](#def-exact-line-search) goes from ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}$ to ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+1)}}$. Then the [gradients](vector-calculus-gradients.llms.md#def-gradient) of $f$ at the two [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) are [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors):
+> **Theorem 2 (Consecutive gradients of exact line search are orthogonal)** Let $f$ have [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative) that are [continuous on](vector-calculus-hessian.llms.md#def-continuous-on) $\mathbb{R}^{p}$. Suppose that [exact line search](#def-exact-line-search) goes from ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}$ to ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+1)}}$. Then the [gradients](vector-calculus-gradients.llms.md#def-vector-derivative) of $f$ at the two [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) are [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors):
 >
 > $$\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} \cdot \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+1)}}\right)\mathclose{}} = 0
 > \tag{3}$$
@@ -492,7 +492,7 @@ Last modified: 2026-12-23 06:01:59 (PST)
 > = -\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} \cdot \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\, \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}}\right)\mathclose{}}
 > \tag{5}$$
 >
-> [Exact line search](#def-exact-line-search) chooses the step length ${{s}^{(t)}} > 0$ at which $\phi$ is smallest. So ${{s}^{(t)}}$ is a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer) of $\phi$ on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval), where [the derivative of](optimization-optimality.llms.md#thm-fermat) $\phi$ is zero. For $s= {{s}^{(t)}}$, the second [gradient](vector-calculus-gradients.llms.md#def-gradient) in [Equation 5](#eq-line-search-slope) is the gradient at ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+1)}}$:
+> [Exact line search](#def-exact-line-search) chooses the step length ${{s}^{(t)}} > 0$ at which $\phi$ is smallest. So ${{s}^{(t)}}$ is a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer) of $\phi$ on an [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval), where [the derivative of](optimization-optimality.llms.md#thm-fermat) $\phi$ is zero. For $s= {{s}^{(t)}}$, the second [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) in [Equation 5](#eq-line-search-slope) is the gradient at ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+1)}}$:
 >
 > $$\begin{aligned}
 > 0
@@ -508,7 +508,7 @@ Last modified: 2026-12-23 06:01:59 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Right-angle turns, with and without exact line search)** Each step of [gradient descent](#def-gradient-descent) goes in the [direction](vector-calculus-gradients.llms.md#def-direction) of a negative [gradient](vector-calculus-gradients.llms.md#def-gradient). So by [Theorem 2](#thm-line-search-orthogonal), a path of [exact line search](#def-exact-line-search) turns by a right [angle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-angle) at every [iterate](optimization-newton.llms.md#def-iterate).
+> **Example 7 (Right-angle turns, with and without exact line search)** Each step of [gradient descent](#def-gradient-descent) goes in the [direction](vector-calculus-gradients.llms.md#def-direction) of a negative [gradient](vector-calculus-gradients.llms.md#def-vector-derivative). So by [Theorem 2](#thm-line-search-orthogonal), a path of [exact line search](#def-exact-line-search) turns by a right [angle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-angle) at every [iterate](optimization-newton.llms.md#def-iterate).
 >
 > A path with a fixed [step length](#def-gradient-descent) need not. For the function of [Exercise 1](#exr-line-search-gradients), the fixed value $s= 0.3$ takes ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} = {\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}$ to ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(1)}} = {\mathopen{}\left(2.8, -0.2\right)\mathclose{}}^{\top}$. There, $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(1)}}\right)\mathclose{}} = {\mathopen{}\left(2.8, -0.8\right)\mathclose{}}^{\top}$. Its [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) with the first gradient, ${\mathopen{}\left(4, 4\right)\mathclose{}}^{\top}$, is $11.2 - 3.2 = 8$, not $0$. [Figure 4](#fig-line-search-orthogonal) draws both paths.
 >

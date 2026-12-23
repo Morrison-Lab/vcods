@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 06:01:59 (PST)
+Last modified: 2026-12-23 13:32:21 (PST)
 
 # 1 Choosing the step length
 
@@ -175,41 +175,381 @@ Last modified: 2026-12-23 06:01:59 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Armijo condition)** Let $f : \mathbb{R}^p \to \mathbb{R}$ have first partial derivatives, let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. A step length $s > 0$ satisfies the **Armijo condition** [\[1\]](#ref-wikipedia_backtracking_line_search) with constant $c \in (0, 1)$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ if
+> **Exercise 2 (The values along one negative gradient)** Let ${f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \tfrac{1}{2} x_1^2 + 2 x_2^2$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(x_1, x_2\right)\mathclose{}}^{\top}$. At ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} = {\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}$, $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\right)\mathclose{}} = {\mathopen{}\left(4, 4\right)\mathclose{}}^{\top}$.
 >
-> $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}) \le f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - c\, s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2.$$
+> [Exact line search](optimization-gradient-descent.llms.md#def-exact-line-search) compares the values of $f$ along the negative [gradient](vector-calculus-gradients.llms.md#def-vector-derivative).
+>
+> Express $\phi\mathopen{}\left(s\right)\mathclose{} \stackrel{\text{def}}{=}{f\mathopen{}\left({\mathopen{}\left(4, 1\right)\mathclose{}}^{\top} - s\, {\mathopen{}\left(4, 4\right)\mathclose{}}^{\top}\right)\mathclose{}}$ as a [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) in the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $s$.
 
 > **NOTE:**
 >
-> **Example 2 (The Armijo condition on a parabola)** Let $f(x) = x^2$ and $x = 2$, so $g = f'(2) = 4$ and $\mathopen{}\left\lVert g\right\rVert\mathclose{}^2 = 16$. With $c = 1/4$, the condition on a step length $s > 0$ is
+> *Solution 2*. $$\begin{aligned}
+> \phi\mathopen{}\left(s\right)\mathclose{}
+> &= {f\mathopen{}\left({\mathopen{}\left(4 {\mathopen{}\left(1 - s\right)\mathclose{}}, \; 1 - 4 s\right)\mathclose{}}^{\top}\right)\mathclose{}}
+> && \text{(subtract in each entry)}
+> \\
+> &= \tfrac{1}{2} {\mathopen{}\left(4 - 4 s\right)\mathclose{}}^2 + 2 {\mathopen{}\left(1 - 4 s\right)\mathclose{}}^2
+> && \text{(definition of } f\text{)}
+> \\
+> &= 8 - 16 s+ 8 s^2 + 2 - 16 s+ 32 s^2
+> && \text{(expand the squares)}
+> \\
+> &= 10 - 32 s+ 40 s^2
+> && \text{(collect powers of } s\text{)}
+> \end{aligned}
+> \tag{7}$$
+
+> **NOTE:**
+>
+> **Theorem 2 (A quadratic is a parabola along its negative gradient)** Let $\mathbf{S}$ be a $p\times p$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}, {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} \in \mathbb{R}^{p}$, and let ${f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \tfrac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. Suppose that the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}}$ is not $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. Then for every $s$:
+>
+> $${f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right)\mathclose{}}
+> = {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} - s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2 + \tfrac{1}{2} s^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}},
+> \tag{8}$$
+>
+> which is a [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola) in $s$ that opens upward, and [exact line search](optimization-gradient-descent.llms.md#def-exact-line-search) chooses
+>
+> $${{s}^{(t)}} = \frac{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}.
+> \tag{9}$$
+
+> **NOTE:**
+>
+> *Proof*. As in the proof of [Theorem 3 in Newton’s Method](optimization-newton.llms.md#thm-newton-quadratic), $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}= \mathbf{S}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}$. So:
 >
 > $$\begin{aligned}
-> (2 - 4s)^2 &\le 4 - 4s
-> && \text{(} f(2 - 4s) \le f(2) - c\, s\, \mathopen{}\left\lVert g\right\rVert\mathclose{}^2 \text{)}
+> &{f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right)\mathclose{}}
 > \\
-> 4 - 16 s + 16 s^2 &\le 4 - 4s
+> &= \tfrac{1}{2}\,{\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right)\mathclose{}}^{\top} \mathbf{S} \mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right)\mathclose{} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \cdot \mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right)\mathclose{}
+> && \text{(definition of } f\text{)}
+> \\
+> &= {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} - s\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \cdot \mathbf{S}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} + s\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} + \tfrac{1}{2} s^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}
+> && \text{(expand; } \mathbf{S}\text{ is symmetric)}
+> \\
+> &= {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} - s\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \cdot \mathopen{}\left(\mathbf{S}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\right)\mathclose{} + \tfrac{1}{2} s^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}
+> && \text{(factor out } s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\text{)}
+> \\
+> &= {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} - s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2 + \tfrac{1}{2} s^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}
+> && \text{(} \mathbf{S}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\text{)}
+> \end{aligned}
+> \tag{10}$$
+>
+> Because $\mathbf{S}$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}$ is not zero, $s^2$ is multiplied by a positive number, and the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola) opens upward. Its lowest [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) is where its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) in $s$ is zero:
+>
+> $$\begin{aligned}
+> - \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2 + s\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} &= 0
+> && \text{(differentiate }\href{#eq-line-search-parabola}{\text{Equation~8}}\text{)}
+> \\
+> s&= \frac{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}
+> && \text{(solve for } s\text{)}
+> \end{aligned}
+> \tag{11}$$
+>
+> This $s$ is positive, because it divides one positive number by another. So [exact line search](optimization-gradient-descent.llms.md#def-exact-line-search) chooses it.
+
+> **NOTE:**
+>
+> **Example 2 (Exact line search from the point (4, 1))** The function of [Exercise 2](#exr-line-search-values) has $\mathbf{S}= \begin{bmatrix} 1 & 0 \\ 0 & 4 \end{bmatrix}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. At ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} = {\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}$:
+>
+> - the [value](https://morrison-lab.github.io/mcs/functions.html#def-value) is ${f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\right)\mathclose{}} = 8 + 2 = 10$,
+> - $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}= {\mathopen{}\left(4, 4\right)\mathclose{}}^{\top}$, so $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2 = 16 + 16 = 32$, and
+> - ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} = 1 \cdot 16 + 4 \cdot 16 = 80$.
+>
+> By [Theorem 2](#thm-line-search-quadratic), the values along the line are $10 - 32 s+ 40 s^2$, as [Solution 2](#sol-line-search-values) found, and [exact line search](optimization-gradient-descent.llms.md#def-exact-line-search) chooses ${{s}^{(0)}} = 32 / 80 = 0.4$. [Figure 2](#fig-line-search-quadratic) draws them.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > s_lsq <- seq(0, 0.8, length.out = 161)
+> > curve_lsq <- tibble::tibble(
+> >   `step length, s` = s_lsq,
+> >   `function value` = 10 - 32 * s_lsq + 40 * s_lsq^2
+> > )
+> > lowest_lsq <- tibble::tibble(`step length, s` = 0.4, `function value` = 3.6)
+> > curve_lsq |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `step length, s`, y = `function value`) +
+> >   ggplot2::geom_line(colour = "#0072B2", linewidth = 1) +
+> >   ggplot2::geom_point(data = lowest_lsq, colour = "#D55E00", size = 3) +
+> >   ggplot2::expand_limits(y = 0)
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > s_lsq = np.linspace(0, 0.8, 161)
+> > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+> > ax.plot(s_lsq, 10 - 32 * s_lsq + 40 * s_lsq**2, color="#0072B2", linewidth=2)
+> > ax.plot(0.4, 3.6, "o", color="#D55E00", markersize=8)
+> > ax.set_ylim(bottom=0)
+> > #> (0.0, 10.320000000000004)
+> > ax.set_xlabel("step length, s")
+> > ax.set_ylabel("function value")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Plot of the function value against the step length, from 0 to 0.8. A blue parabola opens upward. It starts at the value 10 for a step length of 0, falls to its lowest point, 3.6 at a step length of 0.4, and is back at 10 at a step length of 0.8. A vermilion dot marks the lowest point.](optimization-step-length_files/figure-html/line-search-quadratic-r-3.png)](optimization-step-length_files/figure-html/line-search-quadratic-r-3.png "Figure 2: The values of \tfrac{1}{2} x_1^2 + 2 x_2^2 along the negative gradient from {\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}, against the step length s. They form a parabola (blue). Exact line search chooses its lowest point (vermilion dot), at s= 0.4.")
+> >
+> > ## Python
+> >
+> > [![Plot of the function value against the step length, from 0 to 0.8. A blue parabola opens upward. It starts at the value 10 for a step length of 0, falls to its lowest point, 3.6 at a step length of 0.4, and is back at 10 at a step length of 0.8. A vermilion dot marks the lowest point.](optimization-step-length_files/figure-html/line-search-quadratic-python-1.png)](optimization-step-length_files/figure-html/line-search-quadratic-python-1.png "Figure 2: The values of \tfrac{1}{2} x_1^2 + 2 x_2^2 along the negative gradient from {\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}, against the step length s. They form a parabola (blue). Exact line search chooses its lowest point (vermilion dot), at s= 0.4.")
+> >
+> > Figure 2: The values of $\tfrac{1}{2} x_1^2 + 2 x_2^2$ along the negative [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) from ${\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}$, against the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $s$. They form a [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola) (blue). [Exact line search](optimization-gradient-descent.llms.md#def-exact-line-search) chooses its lowest [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) (vermilion dot), at $s= 0.4$.
+
+> **NOTE:**
+>
+> **Definition 1 (Armijo condition)**  
+>
+> Let $f: \mathbb{R}^{p} \to \mathbb{R}$ have first [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^{p}$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$. A [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $s> 0$ satisfies the **Armijo condition** with $c_1\in (0, 1)$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ if [Equation 12](#eq-armijo-condition) holds [\[1\]](#ref-wikipedia_backtracking_line_search):
+>
+> $${f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right)\mathclose{}} \le {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} - c_1\, s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2
+> \tag{12}$$
+
+> **NOTE:**
+>
+> **Example 3 (The Armijo condition on a parabola)** Let ${f\mathopen{}\left(x\right)\mathclose{}} = x^2$. Its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) at $x= 2$ is $4$. With $c_1= \tfrac{1}{4}$ and $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2 = 4^2$, the [Armijo condition](#def-armijo-condition) on a [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $s> 0$ is
+>
+> $$\begin{aligned}
+> {\mathopen{}\left(2 - 4 s\right)\mathclose{}}^2 &\le 4 - 4 s
+> && \text{(}\href{#eq-armijo-condition}{\text{Equation~12}}\text{)}
+> \\
+> 4 - 16 s+ 16 s^2 &\le 4 - 4 s
 > && \text{(expand the square)}
 > \\
 > 16 s^2 &\le 12 s
-> && \text{(add } 16 s - 4 \text{ to both sides)}
+> && \text{(add } 16 s- 4 \text{ to both sides)}
 > \\
-> s &\le 3/4.
-> && \text{(divide by } 16 s > 0 \text{)}
-> \end{aligned}$$
+> s&\le \tfrac{3}{4}
+> && \text{(divide by } 16 s> 0 \text{)}
+> \end{aligned}
+> \tag{13}$$
 >
-> So $s = 1/2$ satisfies the condition: $f(0) = 0 \le 4 - 2 = 2$. And $s = 1$ does not: $f(-2) = 4 > 4 - 4 = 0$.
+> So $s= \tfrac{1}{2}$ satisfies the condition: ${f\mathopen{}\left(0\right)\mathclose{}} = 0 \le 4 - 2 = 2$. And $s= 1$ does not: ${f\mathopen{}\left(-2\right)\mathclose{}} = 4 > 4 - 4 = 0$. [Figure 3](#fig-armijo-parabola) draws both.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > s_arp <- seq(0, 1, length.out = 101)
+> > curve_arp <- tibble::tibble(
+> >   `step length, s` = s_arp,
+> >   `function value` = (2 - 4 * s_arp)^2,
+> >   limit = 4 - 4 * s_arp
+> > )
+> > steps_arp <- tibble::tibble(
+> >   `step length, s` = c(0.5, 1),
+> >   `function value` = c(0, 4),
+> >   step = c("accepted", "rejected")
+> > )
+> > curve_arp |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `step length, s`, y = `function value`) +
+> >   ggplot2::geom_line(colour = "#0072B2", linewidth = 1) +
+> >   ggplot2::geom_line(
+> >     ggplot2::aes(y = limit), colour = "grey40", linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_point(
+> >     ggplot2::aes(colour = step, shape = step), data = steps_arp, size = 3
+> >   ) +
+> >   ggplot2::scale_colour_manual(values = c("#009E73", "#D55E00")) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > s_arp = np.linspace(0, 1, 101)
+> > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+> > ax.plot(s_arp, (2 - 4 * s_arp)**2, color="#0072B2", linewidth=2)
+> > ax.plot(s_arp, 4 - 4 * s_arp, "--", color="dimgrey")
+> > ax.plot(0.5, 0, "o", color="#009E73", markersize=8, label="accepted")
+> > ax.plot(1, 4, "^", color="#D55E00", markersize=8, label="rejected")
+> > ax.set_xlabel("step length, s")
+> > ax.set_ylabel("function value")
+> > fig.legend(loc="outside lower center", ncol=2)
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Plot of the function value against the step length, from 0 to 1. A blue parabola opens upward, from the value 4 at a step length of 0 down to 0 at 0.5 and back up to 4 at 1. A dashed grey line starts at the same point and falls to 0 at a step length of 1. The parabola is below the line up to a step length of 0.75, where they cross. A green dot marks the parabola at 0.5, below the line. A vermilion triangle marks it at 1, above the line.](optimization-step-length_files/figure-html/armijo-parabola-r-3.png)](optimization-step-length_files/figure-html/armijo-parabola-r-3.png "Figure 3: The values of x^2 after a step from x= 2 (blue parabola), against the step length s. The dashed line, 4 - 4 s, is the right side of the Armijo condition with c_1= \tfrac{1}{4}. The condition accepts s= 0.5 (green dot), where the parabola is below the line, and rejects s= 1 (vermilion triangle).")
+> >
+> > ## Python
+> >
+> > [![Plot of the function value against the step length, from 0 to 1. A blue parabola opens upward, from the value 4 at a step length of 0 down to 0 at 0.5 and back up to 4 at 1. A dashed grey line starts at the same point and falls to 0 at a step length of 1. The parabola is below the line up to a step length of 0.75, where they cross. A green dot marks the parabola at 0.5, below the line. A vermilion triangle marks it at 1, above the line.](optimization-step-length_files/figure-html/armijo-parabola-python-1.png)](optimization-step-length_files/figure-html/armijo-parabola-python-1.png "Figure 3: The values of x^2 after a step from x= 2 (blue parabola), against the step length s. The dashed line, 4 - 4 s, is the right side of the Armijo condition with c_1= \tfrac{1}{4}. The condition accepts s= 0.5 (green dot), where the parabola is below the line, and rejects s= 1 (vermilion triangle).")
+> >
+> > Figure 3: The values of $x^2$ after a step from $x= 2$ (blue [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola)), against the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $s$. The dashed line, $4 - 4 s$, is the right side of the [Armijo condition](#def-armijo-condition) with $c_1= \tfrac{1}{4}$. The condition accepts $s= 0.5$ (green dot), where the parabola is below the line, and rejects $s= 1$ (vermilion triangle).
 
 > **NOTE:**
 >
-> **Definition 2 (Backtracking line search)** Let $s_0 > 0$ be an initial step length, $\beta \in (0, 1)$ a shrink factor, and $c \in (0, 1)$. **Backtracking line search** [\[1\]](#ref-wikipedia_backtracking_line_search) is the [line search](optimization-gradient-descent.llms.md#def-line-search) that chooses $s^{(t)}$ to be the largest of $s_0, \beta s_0, \beta^2 s_0, \ldots$ that satisfies the [Armijo condition](#def-armijo-condition) with constant $c$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)}$.
+> **Exercise 3 (The step lengths that pass the Armijo test)** By [Solution 2](#sol-line-search-values), a step of $s$ from ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} = {\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}$ in [Exercise 2](#exr-line-search-values) reaches the [value](https://morrison-lab.github.io/mcs/functions.html#def-value) $\phi\mathopen{}\left(s\right)\mathclose{} = 10 - 32 s+ 40 s^2$. At ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}$, $\mathopen{}\left\lVert\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\right)\mathclose{}}\right\rVert\mathclose{}^2 = 32$.
+>
+> Find every [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $s> 0$ that satisfies the [Armijo condition](#def-armijo-condition) with $c_1= \tfrac{1}{4}$.
 
 > **NOTE:**
 >
-> **Example 3 (Backtracking on a parabola)** For $f(x) = x^2$ at $x = 2$ with $c = 1/4$, the Armijo condition holds exactly when $s \le 3/4$ ([Example 2](#exm-armijo-condition)). With $s_0 = 1$ and $\beta = 1/2$, the trial step lengths are $1, 1/2, 1/4, \ldots$. The first, $s = 1$, exceeds $3/4$ and is rejected. The second, $s = 1/2$, is at most $3/4$ and is accepted. So backtracking chooses $s^{(0)} = 1/2$, after two evaluations of $f$.
+> *Solution 3*. $$\begin{aligned}
+> 10 - 32 s+ 40 s^2 &\le 10 - \tfrac{1}{4} \cdot s\cdot 32
+> && \text{(definition of the Armijo condition, }\href{#eq-armijo-condition}{\text{Equation~12}}\text{)}
+> \\
+> 40 s^2 &\le 24 s
+> && \text{(add } 32 s- 10 \text{)}
+> \\
+> s&\le 0.6
+> && \text{(divide by } 40 s> 0 \text{)}
+> \end{aligned}
+> \tag{14}$$
+>
+> Each step can be reversed, so the condition holds exactly for $s\in (0, 0.6]$.
 
 > **NOTE:**
 >
-> **Theorem 2 (A bound on the error of gradient descent on a quadratic)** Let $\mathbf{S}$ be a $p \times p$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) with [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $\lambda_1, \ldots, \lambda_p$, let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \in \mathbb{R}^p$, and let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, whose unique [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* = \mathbf{S}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}$ ([Theorem 3 in Newton’s Method](optimization-newton.llms.md#thm-newton-quadratic)). [Gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) with a fixed [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $s> 0$ from any ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}$ has [errors](optimization-newton.llms.md#def-iterate-error) satisfying, for $t = 1, 2, \ldots$,
+> **Theorem 3 (The Armijo condition is an upper limit on the step length of a quadratic)** In the setting of [Theorem 2](#thm-line-search-quadratic), let ${{s}^{(t)}}$ be the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) that [exact line search](optimization-gradient-descent.llms.md#def-exact-line-search) chooses at ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}$. A step length $s> 0$ satisfies the [Armijo condition](#def-armijo-condition) with $c_1\in (0, 1)$ at ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}$ [if and only if](https://morrison-lab.github.io/mcs/proof-writing.html#def-iff)
+>
+> $$s\le 2 {\mathopen{}\left(1 - c_1\right)\mathclose{}} {{s}^{(t)}}.
+> \tag{15}$$
+
+> **NOTE:**
+>
+> *Proof*. Each line is equivalent to the one before it:
+>
+> $$\begin{aligned}
+> {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right)\mathclose{}} &\le {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} - c_1\, s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2
+> && \text{(}\href{#eq-armijo-condition}{\text{Equation~12}}\text{)}
+> \\
+> - s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2 + \tfrac{1}{2} s^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} &\le - c_1\, s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2
+> && \text{(}\href{#eq-line-search-parabola}{\text{Equation~8}}\text{; subtract } {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} \text{)}
+> \\
+> \tfrac{1}{2} s^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} &\le {\mathopen{}\left(1 - c_1\right)\mathclose{}} s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2
+> && \text{(add } s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2 \text{ to both sides)}
+> \\
+> s&\le 2 {\mathopen{}\left(1 - c_1\right)\mathclose{}} \frac{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}
+> && \text{(divide by } \tfrac{1}{2} s\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} > 0 \text{)}
+> \\
+> s&\le 2 {\mathopen{}\left(1 - c_1\right)\mathclose{}} {{s}^{(t)}}
+> && \text{(}\href{#eq-exact-step-quadratic}{\text{Equation~9}}\text{)}
+> \end{aligned}
+> \tag{16}$$
+
+> **NOTE:**
+>
+> **Example 4 (Three constants for the Armijo condition)** [Exact line search](optimization-gradient-descent.llms.md#def-exact-line-search) chooses ${{s}^{(0)}} = 0.4$ in [Example 2](#exm-line-search-quadratic). [Table 1](#tbl-armijo-quadratic) gives the longest [step length](optimization-gradient-descent.llms.md#def-gradient-descent) that satisfies the [Armijo condition](#def-armijo-condition) for three choices of $c_1$, by [Theorem 3](#thm-armijo-quadratic).
+>
+> > **NOTE:**
+> >
+> > | $c_1$ | $2 {\mathopen{}\left(1 - c_1\right)\mathclose{}} {{s}^{(0)}}$ | longest step length |
+> > |----|----|----|
+> > | $0.1$ | $2 \cdot 0.9 \cdot 0.4$ | $0.72$ |
+> > | $0.25$ | $2 \cdot 0.75 \cdot 0.4$ | $0.6$, as [Solution 3](#sol-armijo-range) found |
+> > | $0.5$ | $2 \cdot 0.5 \cdot 0.4$ | $0.4$, the choice of exact line search |
+> >
+> > Table 1: The longest step length that the Armijo condition accepts from ${\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}$.
+>
+> If $c_1$ is above $0.5$, the condition rejects the step length that exact line search chooses, on every quadratic in the setting of [Theorem 3](#thm-armijo-quadratic). If $c_1$ is near $0$, the condition accepts step lengths up to nearly twice that one, where the function value is close to its starting value. [Figure 4](#fig-armijo-quadratic) draws the three conditions.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > s_arq <- seq(0, 0.8, length.out = 161)
+> > curve_arq <- tibble::tibble(
+> >   `step length, s` = s_arq,
+> >   `function value` = 10 - 32 * s_arq + 40 * s_arq^2
+> > )
+> > consts_arq <- c(0.1, 0.25, 0.5)
+> > lines_arq <- tidyr::expand_grid(
+> >   `step length, s` = s_arq, constant = consts_arq
+> > )
+> > lines_arq <- dplyr::mutate(
+> >   lines_arq,
+> >   `function value` = 10 - 32 * constant * `step length, s`,
+> >   constant = factor(constant)
+> > )
+> > last_arq <- 0.8 * (1 - consts_arq)
+> > ends_arq <- tibble::tibble(
+> >   `step length, s` = last_arq,
+> >   `function value` = 10 - 32 * consts_arq * last_arq,
+> >   constant = factor(consts_arq)
+> > )
+> > colours_arq <- c("#0072B2", "#D55E00", "#009E73")
+> > types_arq <- c("solid", "dashed", "dotted")
+> > curve_arq |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = `step length, s`, y = `function value`) +
+> >   ggplot2::geom_line(linewidth = 1) +
+> >   ggplot2::geom_line(
+> >     ggplot2::aes(colour = constant, linetype = constant),
+> >     data = lines_arq, linewidth = 1
+> >   ) +
+> >   ggplot2::geom_point(
+> >     ggplot2::aes(colour = constant), data = ends_arq, size = 3
+> >   ) +
+> >   ggplot2::scale_colour_manual(values = colours_arq) +
+> >   ggplot2::scale_linetype_manual(values = types_arq) +
+> >   ggplot2::coord_cartesian(ylim = c(0, 10)) +
+> >   ggplot2::labs(colour = quote(c[1]), linetype = quote(c[1])) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > s_arq = np.linspace(0, 0.8, 161)
+> > fig, ax = plt.subplots(figsize=(6.5, 4), layout="constrained")
+> > ax.plot(s_arq, 10 - 32 * s_arq + 40 * s_arq**2, color="black", linewidth=2)
+> > styles_arq = [(0.1, "#0072B2", "-"), (0.25, "#D55E00", "--"), (0.5, "#009E73", ":")]
+> > for const, colour, style in styles_arq:
+> >     last = 0.8 * (1 - const)
+> >     ax.plot(s_arq, 10 - 32 * const * s_arq, style, color=colour,
+> >             linewidth=2, label=f"$c_1$ = {const}")
+> >     ax.plot(last, 10 - 32 * const * last, "o", color=colour, markersize=8)
+> > ax.set_ylim(bottom=0)
+> > #> (0.0, 10.640000000000004)
+> > ax.set_xlabel("step length, s")
+> > ax.set_ylabel("function value")
+> > fig.legend(loc="outside lower center", ncol=3)
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Plot of the function value against the step length, from 0 to 0.8. A black parabola opens upward, from the value 10 at a step length of 0 down to 3.6 at 0.4 and back up to 10 at 0.8. Three straight lines start at the same point as the parabola and slope down. The steeper the line, the sooner it meets the parabola again: the line for the constant 0.1 at a step length of 0.72, the line for 0.25 at 0.6, and the line for 0.5 at 0.4, the lowest point of the parabola. A dot marks each meeting point.](optimization-step-length_files/figure-html/armijo-quadratic-r-3.png)](optimization-step-length_files/figure-html/armijo-quadratic-r-3.png "Figure 4: The values along the negative gradient in Example 2 (black), and the right side of the Armijo condition, 10 - 32 c_1s, for three choices of c_1. A step length satisfies the condition where the black curve is on or below the line for that choice. The dot on each line marks the longest one.")
+> >
+> > ## Python
+> >
+> > [![Plot of the function value against the step length, from 0 to 0.8. A black parabola opens upward, from the value 10 at a step length of 0 down to 3.6 at 0.4 and back up to 10 at 0.8. Three straight lines start at the same point as the parabola and slope down. The steeper the line, the sooner it meets the parabola again: the line for the constant 0.1 at a step length of 0.72, the line for 0.25 at 0.6, and the line for 0.5 at 0.4, the lowest point of the parabola. A dot marks each meeting point.](optimization-step-length_files/figure-html/armijo-quadratic-python-1.png)](optimization-step-length_files/figure-html/armijo-quadratic-python-1.png "Figure 4: The values along the negative gradient in Example 2 (black), and the right side of the Armijo condition, 10 - 32 c_1s, for three choices of c_1. A step length satisfies the condition where the black curve is on or below the line for that choice. The dot on each line marks the longest one.")
+> >
+> > Figure 4: The values along the negative [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) in [Example 2](#exm-line-search-quadratic) (black), and the right side of the [Armijo condition](#def-armijo-condition), $10 - 32 c_1s$, for three choices of $c_1$. A [step length](optimization-gradient-descent.llms.md#def-gradient-descent) satisfies the condition where the black curve is on or below the line for that choice. The dot on each line marks the longest one.
+
+> **NOTE:**
+>
+> **Definition 2 (Backtracking line search)** Let $s_0 > 0$ be an initial [step length](optimization-gradient-descent.llms.md#def-gradient-descent), $\beta\in (0, 1)$ a shrink factor, and $c_1\in (0, 1)$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}}$. **Backtracking line search** is the [line search](optimization-gradient-descent.llms.md#def-line-search) that chooses ${{s}^{(t)}}$ to be the largest of $s_0, \beta s_0, \beta^2 s_0, \ldots$ that satisfies the [Armijo condition](#def-armijo-condition) with $c_1$ at ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}$ [\[1\]](#ref-wikipedia_backtracking_line_search):
+>
+> $${{s}^{(t)}} \stackrel{\text{def}}{=}\max \mathopen{}\left\{s\in \mathopen{}\left\{s_0, \beta s_0, \beta^2 s_0, \ldots\right\}\mathclose{} :
+> {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right)\mathclose{}} \le {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} - c_1\, s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2\right\}\mathclose{}
+> \tag{17}$$
+
+> **NOTE:**
+>
+> **Example 5 (Backtracking on a parabola)** For ${f\mathopen{}\left(x\right)\mathclose{}} = x^2$ at $x= 2$ with $c_1= \tfrac{1}{4}$, the [Armijo condition](#def-armijo-condition) holds exactly when $s\le \tfrac{3}{4}$ ([Example 3](#exm-armijo-condition)). With $s_0 = 1$ and $\beta= \tfrac{1}{2}$, the trial [step lengths](optimization-gradient-descent.llms.md#def-gradient-descent) are $1, \tfrac{1}{2}, \tfrac{1}{4}, \ldots$. The first, $s= 1$, exceeds $\tfrac{3}{4}$, so it is rejected. The second, $s= \tfrac{1}{2}$, is at most $\tfrac{3}{4}$, so it is accepted. So backtracking chooses ${{s}^{(0)}} = \tfrac{1}{2}$, after two evaluations of $f$. [Figure 3](#fig-armijo-parabola) marks the two trial steps.
+
+> **NOTE:**
+>
+> **Theorem 4 (A bound on the error of gradient descent on a quadratic)** Let $\mathbf{S}$ be a $p \times p$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) with [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $\lambda_1, \ldots, \lambda_p$, let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \in \mathbb{R}^p$, and let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, whose unique [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* = \mathbf{S}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}$ ([Theorem 3 in Newton’s Method](optimization-newton.llms.md#thm-newton-quadratic)). [Gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) with a fixed [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $s> 0$ from any ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}$ has [errors](optimization-newton.llms.md#def-iterate-error) satisfying, for $t = 1, 2, \ldots$,
 >
 > $$\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{} \le \rho(s)^t\,\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{},
 > \qquad
@@ -252,7 +592,7 @@ Last modified: 2026-12-23 06:01:59 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (The error multiplier for a step length of one quarter)** Let $\mathbf{S} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ with [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $3$ and $1$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}$. With $s= 0.25$, the factors $1 - s\,\lambda_i$ are $0.25$ and $0.75$, so $\rho(s) = 0.75$ and
+> **Example 6 (The error multiplier for a step length of one quarter)** Let $\mathbf{S} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ with [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $3$ and $1$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}$. With $s= 0.25$, the factors $1 - s\,\lambda_i$ are $0.25$ and $0.75$, so $\rho(s) = 0.75$ and
 >
 > $$\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right\rVert\mathclose{} \le 0.75^t\,\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\right\rVert\mathclose{}.$$
 >
@@ -260,7 +600,7 @@ Last modified: 2026-12-23 06:01:59 (PST)
 
 > **NOTE:**
 >
-> **Theorem 3 (The best constant step length)** In the setting of [Theorem 2](#thm-gd-quadratic-error), let $\lambda_{\min}$ and $\lambda_{\max}$ be the smallest and largest [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) of $\mathbf{S}$. The factor $\rho(s) = \max_i \mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{}$ of [Theorem 2](#thm-gd-quadratic-error) is smallest over $s> 0$ at
+> **Theorem 5 (The best constant step length)** In the setting of [Theorem 4](#thm-gd-quadratic-error), let $\lambda_{\min}$ and $\lambda_{\max}$ be the smallest and largest [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) of $\mathbf{S}$. The factor $\rho(s) = \max_i \mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{}$ of [Theorem 4](#thm-gd-quadratic-error) is smallest over $s> 0$ at
 >
 > $$s^* = \frac{2}{\lambda_{\min} + \lambda_{\max}},$$
 >
@@ -307,7 +647,7 @@ Last modified: 2026-12-23 06:01:59 (PST)
 
 > **NOTE:**
 >
-> **Example 5 (The best step length for eigenvalues 3 and 1)** For $\mathbf{S} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ with [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $3$ and $1$, [Theorem 3](#thm-best-constant-step) gives $s^* = 2 / (3 + 1) = 0.5$, the [condition number](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number) $\kappa= 3$, and $\rho(s^*) = (3 - 1) / (3 + 1) = 0.5$. A grid search over $s= 0.01, 0.02, \ldots, 1$ finds the smallest $\rho(s)$ at $s= 0.5$, the same [step length](optimization-gradient-descent.llms.md#def-gradient-descent). Each step then multiplies the [error](optimization-newton.llms.md#def-iterate-error) by at most $0.5$.
+> **Example 7 (The best step length for eigenvalues 3 and 1)** For $\mathbf{S} = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ with [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $3$ and $1$, [Theorem 5](#thm-best-constant-step) gives $s^* = 2 / (3 + 1) = 0.5$, the [condition number](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number) $\kappa= 3$, and $\rho(s^*) = (3 - 1) / (3 + 1) = 0.5$. A grid search over $s= 0.01, 0.02, \ldots, 1$ finds the smallest $\rho(s)$ at $s= 0.5$, the same [step length](optimization-gradient-descent.llms.md#def-gradient-descent). Each step then multiplies the [error](optimization-newton.llms.md#def-iterate-error) by at most $0.5$.
 
 > **NOTE:**
 >
@@ -348,53 +688,53 @@ Last modified: 2026-12-23 06:01:59 (PST)
 >
 > ## R
 >
-> [![Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5.](optimization-step-length_files/figure-html/best-constant-step-plot-r-1.png)](optimization-step-length_files/figure-html/best-constant-step-plot-r-1.png "Figure 2: The factor \rho(s) of Example 5 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted).")
+> [![Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5.](optimization-step-length_files/figure-html/best-constant-step-plot-r-1.png)](optimization-step-length_files/figure-html/best-constant-step-plot-r-1.png "Figure 5: The factor \rho(s) of Example 7 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted).")
 >
 > ## Python
 >
-> [![Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5.](optimization-step-length_files/figure-html/best-constant-step-plot-python-1.png)](optimization-step-length_files/figure-html/best-constant-step-plot-python-1.png "Figure 2: The factor \rho(s) of Example 5 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted).")
+> [![Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5.](optimization-step-length_files/figure-html/best-constant-step-plot-python-1.png)](optimization-step-length_files/figure-html/best-constant-step-plot-python-1.png "Figure 5: The factor \rho(s) of Example 7 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted).")
 >
-> Figure 2: The factor $\rho(s)$ of [Example 5](#exm-best-constant-step) against the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $s$ (solid). The best step length (dashed) is where the curve is lowest, and the [bound](https://morrison-lab.github.io/mcs/sets.html#def-bound) on the [error](optimization-newton.llms.md#def-iterate-error) shrinks only where the curve is below $1$ (dotted).
+> Figure 5: The factor $\rho(s)$ of [Example 7](#exm-best-constant-step) against the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $s$ (solid). The best step length (dashed) is where the curve is lowest, and the [bound](https://morrison-lab.github.io/mcs/sets.html#def-bound) on the [error](optimization-newton.llms.md#def-iterate-error) shrinks only where the curve is below $1$ (dotted).
 
 > **NOTE:**
 >
-> **Exercise 2 (Which step lengths shrink the error bound)** In the setting of [Theorem 2](#thm-gd-quadratic-error), find all $s> 0$ with $\rho(s) < 1$, and write the answer as a condition on $s$ that involves $\lambda_{\max}$.
+> **Exercise 4 (Which step lengths shrink the error bound)** In the setting of [Theorem 4](#thm-gd-quadratic-error), find all $s> 0$ with $\rho(s) < 1$, and write the answer as a condition on $s$ that involves $\lambda_{\max}$.
 
 > **NOTE:**
 >
-> *Solution 2*. $\rho(s) < 1$ says that $\mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{} < 1$ for every $i$, which is $-1 < 1 - s\,\lambda_i < 1$. The right [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) holds for every $s> 0$ because $\lambda_i > 0$. The left inequality is $s\,\lambda_i < 2$, that is, $s< 2 / \lambda_i$. These $p$ [inequalities](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality), one for each [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue), all hold exactly when the inequality for the largest eigenvalue holds, since it is the most restrictive:
+> *Solution 4*. $\rho(s) < 1$ says that $\mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{} < 1$ for every $i$, which is $-1 < 1 - s\,\lambda_i < 1$. The right [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) holds for every $s> 0$ because $\lambda_i > 0$. The left inequality is $s\,\lambda_i < 2$, that is, $s< 2 / \lambda_i$. These $p$ [inequalities](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality), one for each [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue), all hold exactly when the inequality for the largest eigenvalue holds, since it is the most restrictive:
 >
 > $$0 < s< \frac{2}{\lambda_{\max}}.$$
 
 > **NOTE:**
 >
-> **Exercise 3 (The best step length for eigenvalues 1 and 9)** In [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent), a fixed [step length](optimization-gradient-descent.llms.md#def-gradient-descent) that is too short [converges](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) slowly, and one that is too long [diverges](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-divergent-sequence). [Theorem 3](#thm-best-constant-step) gives the best one from the [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) of $\mathbf{S}$.
+> **Exercise 5 (The best step length for eigenvalues 1 and 9)** In [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent), a fixed [step length](optimization-gradient-descent.llms.md#def-gradient-descent) that is too short [converges](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) slowly, and one that is too long [diverges](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-divergent-sequence). [Theorem 5](#thm-best-constant-step) gives the best one from the [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) of $\mathbf{S}$.
 >
-> Let $\mathbf{S} = \begin{bmatrix} 1 & 0 \\ 0 & 9 \end{bmatrix}$. Using [Theorem 3](#thm-best-constant-step), find $s^*$.
+> Let $\mathbf{S} = \begin{bmatrix} 1 & 0 \\ 0 & 9 \end{bmatrix}$. Using [Theorem 5](#thm-best-constant-step), find $s^*$.
 
 > **NOTE:**
 >
-> *Solution 3*. $\mathbf{S}$ is diagonal, so its [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) are its [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-main-diagonal) $1$ and $9$. Then
+> *Solution 5*. $\mathbf{S}$ is diagonal, so its [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) are its [diagonal entries](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-main-diagonal) $1$ and $9$. Then
 >
 > $$s^* = \frac{2}{1 + 9} = 0.2.$$
 
 > **NOTE:**
 >
-> **Exercise 4 (The best error factor for eigenvalues 1 and 9)** In the setting of [Exercise 3](#exr-best-step-length), find $\rho(s^*)$.
+> **Exercise 6 (The best error factor for eigenvalues 1 and 9)** In the setting of [Exercise 5](#exr-best-step-length), find $\rho(s^*)$.
 
 > **NOTE:**
 >
-> *Solution 4*. The [condition number](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number) is $\kappa(\mathbf{S}) = 9 / 1 = 9$, so by [Theorem 3](#thm-best-constant-step)
+> *Solution 6*. The [condition number](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number) is $\kappa(\mathbf{S}) = 9 / 1 = 9$, so by [Theorem 5](#thm-best-constant-step)
 >
 > $$\rho(s^*) = \frac{9 - 1}{9 + 1} = 0.8.$$
 
 > **NOTE:**
 >
-> **Exercise 5 (Steps to cut the error bound by a factor of ten)** In the setting of [Exercise 3](#exr-best-step-length) and [Exercise 4](#exr-best-step-factor), find the smallest $t = 1, 2, \ldots$ with $\rho(s^*)^t \le 0.1$.
+> **Exercise 7 (Steps to cut the error bound by a factor of ten)** In the setting of [Exercise 5](#exr-best-step-length) and [Exercise 6](#exr-best-step-factor), find the smallest $t = 1, 2, \ldots$ with $\rho(s^*)^t \le 0.1$.
 
 > **NOTE:**
 >
-> *Solution 5*. From [Solution 4](#sol-best-step-factor), $\rho(s^*) = 0.8$. Taking logarithms, $\rho(s^*)^t \le 0.1$ becomes $t \ln \rho(s^*) \le \ln 0.1$. Here $\ln \rho(s^*) < 0$, so dividing by it flips the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality): $t \ge \ln 0.1 / \ln \rho(s^*) \approx 10.32$. The smallest such $t$ is $11$.
+> *Solution 7*. From [Solution 6](#sol-best-step-factor), $\rho(s^*) = 0.8$. Taking logarithms, $\rho(s^*)^t \le 0.1$ becomes $t \ln \rho(s^*) \le \ln 0.1$. Here $\ln \rho(s^*) < 0$, so dividing by it flips the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality): $t \ge \ln 0.1 / \ln \rho(s^*) \approx 10.32$. The smallest such $t$ is $11$.
 
 # 2 Adding momentum and adaptive steps
 
@@ -408,7 +748,7 @@ Last modified: 2026-12-23 06:01:59 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (How far back the velocity remembers)** Unrolling the recursion, the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t-k)}$ enters $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)}$ with factor $\beta^k$, for $k < t$. These factors add up to at most $\sum_{k=0}^{\infty} \beta^k = 1 / (1 - \beta)$. As a rule of thumb, the [velocity](#def-momentum-coefficient) is therefore dominated by the last $1 / (1 - \beta)$ vectors.
+> **Example 8 (How far back the velocity remembers)** Unrolling the recursion, the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t-k)}$ enters $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)}$ with factor $\beta^k$, for $k < t$. These factors add up to at most $\sum_{k=0}^{\infty} \beta^k = 1 / (1 - \beta)$. As a rule of thumb, the [velocity](#def-momentum-coefficient) is therefore dominated by the last $1 / (1 - \beta)$ vectors.
 >
 > ## R
 >
@@ -455,7 +795,7 @@ Last modified: 2026-12-23 06:01:59 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (Momentum on a one-dimensional quadratic)** Let $f(x) = \tfrac{1}{2} x^2$, so $\frac{\partial}{\partial x} f(x) = x$. Start at $x^{(0)} = 1$ with $s= 0.1$, and take $20$ updates with $\beta = 0$, which is plain [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent), and with $\beta = 0.9$:
+> **Example 9 (Momentum on a one-dimensional quadratic)** Let $f(x) = \tfrac{1}{2} x^2$, so $\frac{\partial}{\partial x} f(x) = x$. Start at $x^{(0)} = 1$ with $s= 0.1$, and take $20$ updates with $\beta = 0$, which is plain [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent), and with $\beta = 0.9$:
 >
 > ## R
 >
@@ -513,7 +853,7 @@ Last modified: 2026-12-23 06:01:59 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (Two coordinates on very different scales)** Suppose the two coordinates of the gradient start at $g_1^{(1)} = 100$ and $g_2^{(1)} = 0.01$, and both shrink by a factor of $0.5$ at each update. Take $\rho = 0.9$, and look at the first $5$ updates. Dividing by the root of the running average gives the factor $g_j^{(t)} / \sqrt{u_j^{(t)}}$ that multiplies $s$ in the update of each coordinate:
+> **Example 10 (Two coordinates on very different scales)** Suppose the two coordinates of the gradient start at $g_1^{(1)} = 100$ and $g_2^{(1)} = 0.01$, and both shrink by a factor of $0.5$ at each update. Take $\rho = 0.9$, and look at the first $5$ updates. Dividing by the root of the running average gives the factor $g_j^{(t)} / \sqrt{u_j^{(t)}}$ that multiplies $s$ in the update of each coordinate:
 >
 > ## R
 >
@@ -582,7 +922,7 @@ Last modified: 2026-12-23 06:01:59 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (The first Adam step ignores the size of the gradient)** Let $f(x) = \tfrac{1}{2} x^2$, so $\frac{\partial}{\partial x} f(x) = x$, and take $s= 0.1$, $\beta_1 = 0.9$, $\beta_2 = 0.999$ and $\epsilon = 10^{-8}$. At $t = 1$ the corrections for the zero start of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ and $u_j$ cancel the factors $1 - \beta_1$ and $1 - \beta_2$, so $\hat{m}^{(1)} = g^{(1)}$ and $\hat{u}^{(1)} = \mathopen{}\left(g^{(1)}\right)\mathclose{}^2$. The first step is then $s\, g^{(1)} / (|g^{(1)}| + \epsilon)$, which is about $s$ in size. Start at $x^{(0)} = 2$ and at $x^{(0)} = 2000$:
+> **Example 11 (The first Adam step ignores the size of the gradient)** Let $f(x) = \tfrac{1}{2} x^2$, so $\frac{\partial}{\partial x} f(x) = x$, and take $s= 0.1$, $\beta_1 = 0.9$, $\beta_2 = 0.999$ and $\epsilon = 10^{-8}$. At $t = 1$ the corrections for the zero start of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ and $u_j$ cancel the factors $1 - \beta_1$ and $1 - \beta_2$, so $\hat{m}^{(1)} = g^{(1)}$ and $\hat{u}^{(1)} = \mathopen{}\left(g^{(1)}\right)\mathclose{}^2$. The first step is then $s\, g^{(1)} / (|g^{(1)}| + \epsilon)$, which is about $s$ in size. Start at $x^{(0)} = 2$ and at $x^{(0)} = 2000$:
 >
 > ## R
 >
@@ -629,7 +969,7 @@ Last modified: 2026-12-23 06:01:59 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (A ten-fold drop twice)** Take ${{s}^{(0)}} = 0.1$ and $\gamma= 0.1$, with drops at $t_1 = 30$ and $t_2 = 60$. The [step length](#def-piecewise-constant-schedule) just before and at each drop is:
+> **Example 12 (A ten-fold drop twice)** Take ${{s}^{(0)}} = 0.1$ and $\gamma= 0.1$, with drops at $t_1 = 30$ and $t_2 = 60$. The [step length](#def-piecewise-constant-schedule) just before and at each drop is:
 >
 > ## R
 >
@@ -671,7 +1011,7 @@ Last modified: 2026-12-23 06:01:59 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Linear decay between two step lengths)** Take ${{s}^{(0)}} = 0.1$, ${{s}^{(\tau)}} = 0.001$ and $\tau= 90$. The [step length](#def-linear-decay) at $t = 0, 45, 90, 120$ is:
+> **Example 13 (Linear decay between two step lengths)** Take ${{s}^{(0)}} = 0.1$, ${{s}^{(\tau)}} = 0.001$ and $\tau= 90$. The [step length](#def-linear-decay) at $t = 0, 45, 90, 120$ is:
 >
 > ## R
 >
@@ -708,7 +1048,7 @@ Last modified: 2026-12-23 06:01:59 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (The same factor over two run lengths)** Take ${{s}^{(0)}} = 0.1$ and $\gamma= 0.99$. The [step length](#def-exponential-decay) at $t = 1000$ and at $t = 100000$ is:
+> **Example 14 (The same factor over two run lengths)** Take ${{s}^{(0)}} = 0.1$ and $\gamma= 0.99$. The [step length](#def-exponential-decay) at $t = 1000$ and at $t = 100000$ is:
 >
 > ## R
 >
@@ -742,7 +1082,7 @@ Last modified: 2026-12-23 06:01:59 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (Cosine decay over a fixed run)** Take ${{s}^{(0)}} = 0.1$ and $\tau= 90$. The [step length](#def-cosine-decay) at $t = 0, 15, 45, 75, 90$ is:
+> **Example 15 (Cosine decay over a fixed run)** Take ${{s}^{(0)}} = 0.1$ and $\tau= 90$. The [step length](#def-cosine-decay) at $t = 0, 15, 45, 75, 90$ is:
 >
 > ## R
 >

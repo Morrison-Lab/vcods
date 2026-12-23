@@ -351,7 +351,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 06:02:03 (PST)</p>
+  <p class="date">Last modified: 2026-12-23 13:32:20 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-gd-step-length" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Choosing the step length</h2>
 </section><section class="slide level2"><div id="exr-scaled-function-step" class="theorem exercise">
@@ -520,39 +520,433 @@ Figure&nbsp;1: Four steps of <a href="./optimization-gradient-descent.html#def-g
 </figure>
 </div>
 </div>
+</section><section class="slide level2"><div id="exr-line-search-values" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2 (The values along one negative gradient)</strong></span> Let <span class="math inline">\({f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \tfrac{1}{2} x_1^2 + 2 x_2^2\)</span> for <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {\mathopen{}\left(x_1, x_2\right)\mathclose{}}^{\top}\)</span>. At <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} = {\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}\)</span>, <span class="math inline">\(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\right)\mathclose{}} = {\mathopen{}\left(4, 4\right)\mathclose{}}^{\top}\)</span>. <!-- inline-ok --></p>
+<p><a href="./optimization-gradient-descent.html#def-exact-line-search">Exact line search</a> compares the values of <span class="math inline">\(f\)</span> along the negative <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a>.</p>
+<p>Express <span class="math inline">\(\phi\mathopen{}\left(s\right)\mathclose{} \stackrel{\text{def}}{=}{f\mathopen{}\left({\mathopen{}\left(4, 1\right)\mathclose{}}^{\top} - s\, {\mathopen{}\left(4, 4\right)\mathclose{}}^{\top}\right)\mathclose{}}\)</span> as a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial">polynomial</a> in the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> <span class="math inline">\(s\)</span>.</p>
+<!-- no-figure: the example after the theorem draws this parabola, and a drawing here would show the answer -->
+</div>
+</section><section class="slide level2"><div id="sol-line-search-values" class="proof solution">
+<p><span class="proof-title"><em>Solution 2</em>. </span><span id="eq-line-search-values"><span class="math display">\[
+\begin{aligned}
+\phi\mathopen{}\left(s\right)\mathclose{}
+&amp;= {f\mathopen{}\left({\mathopen{}\left(4 {\mathopen{}\left(1 - s\right)\mathclose{}}, \; 1 - 4 s\right)\mathclose{}}^{\top}\right)\mathclose{}}
+&amp;&amp; \text{(subtract in each entry)}
+\\
+&amp;= \tfrac{1}{2} {\mathopen{}\left(4 - 4 s\right)\mathclose{}}^2 + 2 {\mathopen{}\left(1 - 4 s\right)\mathclose{}}^2
+&amp;&amp; \text{(definition of } f\text{)}
+\\
+&amp;= 8 - 16 s+ 8 s^2 + 2 - 16 s+ 32 s^2
+&amp;&amp; \text{(expand the squares)}
+\\
+&amp;= 10 - 32 s+ 40 s^2
+&amp;&amp; \text{(collect powers of } s\text{)}
+\end{aligned}
+\tag{7}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="thm-line-search-quadratic" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (A quadratic is a parabola along its negative gradient)</strong></span> Let <span class="math inline">\(\mathbf{S}\)</span> be a <span class="math inline">\(p\times p\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite">positive definite matrix</a>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}, {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} \in \mathbb{R}^{p}\)</span>, and let <span class="math inline">\({f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \tfrac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>. Suppose that the <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}}\)</span> is not <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. <!-- inline-ok --> Then for every <span class="math inline">\(s\)</span>:</p>
+<p><span id="eq-line-search-parabola"><span class="math display">\[
+{f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right)\mathclose{}}
+= {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} - s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2 + \tfrac{1}{2} s^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}},
+\tag{8}\]</span></span></p>
+<p>which is a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola">parabola</a> in <span class="math inline">\(s\)</span> that opens upward, and <a href="./optimization-gradient-descent.html#def-exact-line-search">exact line search</a> chooses</p>
+<p><span id="eq-exact-step-quadratic"><span class="math display">\[
+{{s}^{(t)}} = \frac{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}.
+\tag{9}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>As in the proof of <a href="./optimization-newton.html#thm-newton-quadratic">Theorem&nbsp;3 in Newton’s Method</a>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}= \mathbf{S}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\)</span>. <!-- inline-ok --> So:</p>
+<p><span id="eq-line-search-parabola-steps"><span class="math display">\[
+\begin{aligned}
+&amp;{f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right)\mathclose{}}
+\\
+&amp;= \tfrac{1}{2}\,{\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right)\mathclose{}}^{\top} \mathbf{S} \mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right)\mathclose{} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \cdot \mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right)\mathclose{}
+&amp;&amp; \text{(definition of } f\text{)}
+\\
+&amp;= {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} - s\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \cdot \mathbf{S}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} + s\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} + \tfrac{1}{2} s^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}
+&amp;&amp; \text{(expand; } \mathbf{S}\text{ is symmetric)}
+\\
+&amp;= {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} - s\, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \cdot \mathopen{}\left(\mathbf{S}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\right)\mathclose{} + \tfrac{1}{2} s^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}
+&amp;&amp; \text{(factor out } s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\text{)}
+\\
+&amp;= {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} - s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2 + \tfrac{1}{2} s^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}
+&amp;&amp; \text{(} \mathbf{S}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\text{)}
+\end{aligned}
+\tag{10}\]</span></span></p>
+<p>Because <span class="math inline">\(\mathbf{S}\)</span> is <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite">positive definite</a> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\)</span> is not zero, <span class="math inline">\(s^2\)</span> is multiplied by a positive number, and the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola">parabola</a> opens upward. Its lowest <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">point</a> is where its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> in <span class="math inline">\(s\)</span> is zero:</p>
+<p><span id="eq-exact-step-quadratic-steps"><span class="math display">\[
+\begin{aligned}
+- \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2 + s\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} &amp;= 0
+&amp;&amp; \text{(differentiate }\href{#eq-line-search-parabola}{\text{Equation~8}}\text{)}
+\\
+s&amp;= \frac{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}
+&amp;&amp; \text{(solve for } s\text{)}
+\end{aligned}
+\tag{11}\]</span></span></p>
+<p>This <span class="math inline">\(s\)</span> is positive, because it divides one positive number by another. So <a href="./optimization-gradient-descent.html#def-exact-line-search">exact line search</a> chooses it.</p>
+</div>
+</section><section class="slide level2"><div id="exm-line-search-quadratic" class="theorem example">
+<p><span class="theorem-title"><strong>Example 2 (Exact line search from the point (4, 1))</strong></span> The function of <a href="#/exr-line-search-values" class="quarto-xref">Exercise&nbsp;2</a> has <span class="math inline">\(\mathbf{S}= \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 4 \end{bmatrix}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. At <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} = {\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}\)</span>:</p>
+<ul>
+<li>the <a href="https://morrison-lab.github.io/mcs/functions.html#def-value">value</a> is <span class="math inline">\({f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\right)\mathclose{}} = 8 + 2 = 10\)</span>,</li>
+<li>
+<span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}= {\mathopen{}\left(4, 4\right)\mathclose{}}^{\top}\)</span>, so <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2 = 16 + 16 = 32\)</span>, and</li>
+<li>
+<span class="math inline">\({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} = 1 \cdot 16 + 4 \cdot 16 = 80\)</span>.</li>
+</ul>
+<p>By <a href="#/thm-line-search-quadratic" class="quarto-xref">Theorem&nbsp;2</a>, the values along the line are <span class="math inline">\(10 - 32 s+ 40 s^2\)</span>, as <a href="#/sol-line-search-values" class="quarto-xref">Solution&nbsp;2</a> found, and <a href="./optimization-gradient-descent.html#def-exact-line-search">exact line search</a> chooses <span class="math inline">\({{s}^{(0)}} = 32 / 80 = 0.4\)</span>. <a href="#/fig-line-search-quadratic" class="quarto-xref">Figure&nbsp;2</a> draws them.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>s_lsq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">0.8</span>, <span class="at">length.out =</span> <span class="dv">161</span>)</span>
+<span id="cb3-2"><a aria-label="2"></a>curve_lsq <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb3-3"><a aria-label="3"></a>  <span class="st">`</span><span class="at">step length, s</span><span class="st">`</span> <span class="ot">=</span> s_lsq,</span>
+<span id="cb3-4"><a aria-label="4"></a>  <span class="st">`</span><span class="at">function value</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">10</span> <span class="sc">-</span> <span class="dv">32</span> <span class="sc">*</span> s_lsq <span class="sc">+</span> <span class="dv">40</span> <span class="sc">*</span> s_lsq<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb3-5"><a aria-label="5"></a>)</span>
+<span id="cb3-6"><a aria-label="6"></a>lowest_lsq <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="st">`</span><span class="at">step length, s</span><span class="st">`</span> <span class="ot">=</span> <span class="fl">0.4</span>, <span class="st">`</span><span class="at">function value</span><span class="st">`</span> <span class="ot">=</span> <span class="fl">3.6</span>)</span>
+<span id="cb3-7"><a aria-label="7"></a>curve_lsq <span class="sc">|&gt;</span></span>
+<span id="cb3-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb3-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">step length, s</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">function value</span><span class="st">`</span>) <span class="sc">+</span></span>
+<span id="cb3-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb3-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> lowest_lsq, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb3-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">expand_limits</span>(<span class="at">y =</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb4-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb4-3"><a aria-label="3"></a></span>
+<span id="cb4-4"><a aria-label="4"></a>s_lsq <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="fl">0.8</span>, <span class="dv">161</span>)</span>
+<span id="cb4-5"><a aria-label="5"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb4-6"><a aria-label="6"></a>ax.plot(s_lsq, <span class="dv">10</span> <span class="op">-</span> <span class="dv">32</span> <span class="op">*</span> s_lsq <span class="op">+</span> <span class="dv">40</span> <span class="op">*</span> s_lsq<span class="op">**</span><span class="dv">2</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb4-7"><a aria-label="7"></a>ax.plot(<span class="fl">0.4</span>, <span class="fl">3.6</span>, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb4-8"><a aria-label="8"></a>ax.set_ylim(bottom<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb4-9"><a aria-label="9"></a><span class="co">#&gt; (0.0, 10.320000000000004)</span></span>
+<span id="cb4-10"><a aria-label="10"></a>ax.set_xlabel(<span class="st">"step length, s"</span>)</span>
+<span id="cb4-11"><a aria-label="11"></a>ax.set_ylabel(<span class="st">"function value"</span>)</span>
+<span id="cb4-12"><a aria-label="12"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-line-search-quadratic" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-line-search-quadratic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The values of <span class="math inline">\(\tfrac{1}{2} x_1^2 + 2 x_2^2\)</span> along the negative <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> from <span class="math inline">\({\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}\)</span>, against the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> <span class="math inline">\(s\)</span>. They form a <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola">parabola</a> (blue). <a href="./optimization-gradient-descent.html#def-exact-line-search">Exact line search</a> chooses its lowest <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">point</a> (vermilion dot), at <span class="math inline">\(s= 0.4\)</span>.
+</figcaption><div aria-describedby="fig-line-search-quadratic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-2" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-2-1">R</a></li>
+<li><a href="#tabset-2-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-step-length_files/figure-revealjs/line-search-quadratic-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: The values of \tfrac{1}{2} x_1^2 + 2 x_2^2 along the negative gradient from {\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}, against the step length s. They form a parabola (blue). Exact line search chooses its lowest point (vermilion dot), at s= 0.4."><img data-src="optimization-step-length_files/figure-revealjs/line-search-quadratic-r-3.png" alt="Plot of the function value against the step length, from 0 to 0.8. A blue parabola opens upward. It starts at the value 10 for a step length of 0, falls to its lowest point, 3.6 at a step length of 0.4, and is back at 10 at a step length of 0.8. A vermilion dot marks the lowest point." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-2-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-step-length_files/figure-revealjs/line-search-quadratic-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;2: The values of \tfrac{1}{2} x_1^2 + 2 x_2^2 along the negative gradient from {\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}, against the step length s. They form a parabola (blue). Exact line search chooses its lowest point (vermilion dot), at s= 0.4."><img data-src="optimization-step-length_files/figure-revealjs/line-search-quadratic-python-1.png" alt="Plot of the function value against the step length, from 0 to 0.8. A blue parabola opens upward. It starts at the value 10 for a step length of 0, falls to its lowest point, 3.6 at a step length of 0.4, and is back at 10 at a step length of 0.8. A vermilion dot marks the lowest point." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section class="slide level2"><div id="def-armijo-condition" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Armijo condition)</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> have first partial derivatives, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. A step length <span class="math inline">\(s &gt; 0\)</span> satisfies the <strong>Armijo condition</strong> <span class="citation" data-cites="wikipedia_backtracking_line_search"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> with constant <span class="math inline">\(c \in (0, 1)\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> if</p>
-<p><span id="eqn-ebf03236" class="equation-anchor-auto"><span class="math display">\[
-f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}) \le f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) - c\, s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2.
-\]</span></span></p>
+<p><span class="theorem-title"><strong>Definition 1 (Armijo condition)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: allow: Wikipedia sends "Armijo condition" to the article cited here -->
+<p>Let <span class="math inline">\(f: \mathbb{R}^{p} \to \mathbb{R}\)</span> have first <a href="./vector-calculus-gradients.html#def-partial-derivative">partial derivatives</a>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^{p}\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>. <!-- inline-ok --> A <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> <span class="math inline">\(s&gt; 0\)</span> satisfies the <strong>Armijo condition</strong> with <span class="math inline">\(c_1\in (0, 1)\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> if <a href="#/eq-armijo-condition" class="quarto-xref">Equation&nbsp;12</a> holds <span class="citation" data-cites="wikipedia_backtracking_line_search"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>:</p>
+<p><span id="eq-armijo-condition"><span class="math display">\[
+{f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right)\mathclose{}} \le {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} - c_1\, s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2
+\tag{12}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-armijo-condition" class="theorem example">
-<p><span class="theorem-title"><strong>Example 2 (The Armijo condition on a parabola)</strong></span> Let <span class="math inline">\(f(x) = x^2\)</span> and <span class="math inline">\(x = 2\)</span>, so <span class="math inline">\(g = f'(2) = 4\)</span> and <span class="math inline">\(\mathopen{}\left\lVert g\right\rVert\mathclose{}^2 = 16\)</span>. With <span class="math inline">\(c = 1/4\)</span>, the condition on a step length <span class="math inline">\(s &gt; 0\)</span> is</p>
-<p><span id="eqn-d926d008" class="equation-anchor-auto"><span class="math display">\[
+<p><span class="theorem-title"><strong>Example 3 (The Armijo condition on a parabola)</strong></span> Let <span class="math inline">\({f\mathopen{}\left(x\right)\mathclose{}} = x^2\)</span>. Its <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative">derivative</a> at <span class="math inline">\(x= 2\)</span> is <span class="math inline">\(4\)</span>. With <span class="math inline">\(c_1= \tfrac{1}{4}\)</span> and <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2 = 4^2\)</span>, the <a href="#/def-armijo-condition">Armijo condition</a> on a <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> <span class="math inline">\(s&gt; 0\)</span> is</p>
+<p><span id="eq-armijo-parabola"><span class="math display">\[
 \begin{aligned}
-(2 - 4s)^2 &amp;\le 4 - 4s
-&amp;&amp; \text{(} f(2 - 4s) \le f(2) - c\, s\, \mathopen{}\left\lVert g\right\rVert\mathclose{}^2 \text{)}
+{\mathopen{}\left(2 - 4 s\right)\mathclose{}}^2 &amp;\le 4 - 4 s
+&amp;&amp; \text{(}\href{#eq-armijo-condition}{\text{Equation~12}}\text{)}
 \\
-4 - 16 s + 16 s^2 &amp;\le 4 - 4s
+4 - 16 s+ 16 s^2 &amp;\le 4 - 4 s
 &amp;&amp; \text{(expand the square)}
 \\
 16 s^2 &amp;\le 12 s
-&amp;&amp; \text{(add } 16 s - 4 \text{ to both sides)}
+&amp;&amp; \text{(add } 16 s- 4 \text{ to both sides)}
 \\
-s &amp;\le 3/4.
-&amp;&amp; \text{(divide by } 16 s &gt; 0 \text{)}
+s&amp;\le \tfrac{3}{4}
+&amp;&amp; \text{(divide by } 16 s&gt; 0 \text{)}
 \end{aligned}
-\]</span></span></p>
-<p>So <span class="math inline">\(s = 1/2\)</span> satisfies the condition: <span class="math inline">\(f(0) = 0 \le 4 - 2 = 2\)</span>. And <span class="math inline">\(s = 1\)</span> does not: <span class="math inline">\(f(-2) = 4 &gt; 4 - 4 = 0\)</span>.</p>
+\tag{13}\]</span></span></p>
+<p>So <span class="math inline">\(s= \tfrac{1}{2}\)</span> satisfies the condition: <span class="math inline">\({f\mathopen{}\left(0\right)\mathclose{}} = 0 \le 4 - 2 = 2\)</span>. And <span class="math inline">\(s= 1\)</span> does not: <span class="math inline">\({f\mathopen{}\left(-2\right)\mathclose{}} = 4 &gt; 4 - 4 = 0\)</span>. <a href="#/fig-armijo-parabola" class="quarto-xref">Figure&nbsp;3</a> draws both.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>s_arp <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">101</span>)</span>
+<span id="cb5-2"><a aria-label="2"></a>curve_arp <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb5-3"><a aria-label="3"></a>  <span class="st">`</span><span class="at">step length, s</span><span class="st">`</span> <span class="ot">=</span> s_arp,</span>
+<span id="cb5-4"><a aria-label="4"></a>  <span class="st">`</span><span class="at">function value</span><span class="st">`</span> <span class="ot">=</span> (<span class="dv">2</span> <span class="sc">-</span> <span class="dv">4</span> <span class="sc">*</span> s_arp)<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb5-5"><a aria-label="5"></a>  <span class="at">limit =</span> <span class="dv">4</span> <span class="sc">-</span> <span class="dv">4</span> <span class="sc">*</span> s_arp</span>
+<span id="cb5-6"><a aria-label="6"></a>)</span>
+<span id="cb5-7"><a aria-label="7"></a>steps_arp <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb5-8"><a aria-label="8"></a>  <span class="st">`</span><span class="at">step length, s</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>),</span>
+<span id="cb5-9"><a aria-label="9"></a>  <span class="st">`</span><span class="at">function value</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">4</span>),</span>
+<span id="cb5-10"><a aria-label="10"></a>  <span class="at">step =</span> <span class="fu">c</span>(<span class="st">"accepted"</span>, <span class="st">"rejected"</span>)</span>
+<span id="cb5-11"><a aria-label="11"></a>)</span>
+<span id="cb5-12"><a aria-label="12"></a>curve_arp <span class="sc">|&gt;</span></span>
+<span id="cb5-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">step length, s</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">function value</span><span class="st">`</span>) <span class="sc">+</span></span>
+<span id="cb5-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb5-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb5-17"><a aria-label="17"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">y =</span> limit), <span class="at">colour =</span> <span class="st">"grey40"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb5-18"><a aria-label="18"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb5-20"><a aria-label="20"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">colour =</span> step, <span class="at">shape =</span> step), <span class="at">data =</span> steps_arp, <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb5-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"#009E73"</span>, <span class="st">"#D55E00"</span>)) <span class="sc">+</span></span>
+<span id="cb5-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb6-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb6-3"><a aria-label="3"></a></span>
+<span id="cb6-4"><a aria-label="4"></a>s_arp <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">101</span>)</span>
+<span id="cb6-5"><a aria-label="5"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb6-6"><a aria-label="6"></a>ax.plot(s_arp, (<span class="dv">2</span> <span class="op">-</span> <span class="dv">4</span> <span class="op">*</span> s_arp)<span class="op">**</span><span class="dv">2</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb6-7"><a aria-label="7"></a>ax.plot(s_arp, <span class="dv">4</span> <span class="op">-</span> <span class="dv">4</span> <span class="op">*</span> s_arp, <span class="st">"--"</span>, color<span class="op">=</span><span class="st">"dimgrey"</span>)</span>
+<span id="cb6-8"><a aria-label="8"></a>ax.plot(<span class="fl">0.5</span>, <span class="dv">0</span>, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#009E73"</span>, markersize<span class="op">=</span><span class="dv">8</span>, label<span class="op">=</span><span class="st">"accepted"</span>)</span>
+<span id="cb6-9"><a aria-label="9"></a>ax.plot(<span class="dv">1</span>, <span class="dv">4</span>, <span class="st">"^"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">8</span>, label<span class="op">=</span><span class="st">"rejected"</span>)</span>
+<span id="cb6-10"><a aria-label="10"></a>ax.set_xlabel(<span class="st">"step length, s"</span>)</span>
+<span id="cb6-11"><a aria-label="11"></a>ax.set_ylabel(<span class="st">"function value"</span>)</span>
+<span id="cb6-12"><a aria-label="12"></a>fig.legend(loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncol<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb6-13"><a aria-label="13"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-armijo-parabola" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-armijo-parabola-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The values of <span class="math inline">\(x^2\)</span> after a step from <span class="math inline">\(x= 2\)</span> (blue <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola">parabola</a>), against the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> <span class="math inline">\(s\)</span>. The dashed line, <span class="math inline">\(4 - 4 s\)</span>, is the right side of the <a href="#/def-armijo-condition">Armijo condition</a> with <span class="math inline">\(c_1= \tfrac{1}{4}\)</span>. The condition accepts <span class="math inline">\(s= 0.5\)</span> (green dot), where the parabola is below the line, and rejects <span class="math inline">\(s= 1\)</span> (vermilion triangle).
+</figcaption><div aria-describedby="fig-armijo-parabola-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-3" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-3-1">R</a></li>
+<li><a href="#tabset-3-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-3-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-step-length_files/figure-revealjs/armijo-parabola-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;3: The values of x^2 after a step from x= 2 (blue parabola), against the step length s. The dashed line, 4 - 4 s, is the right side of the Armijo condition with c_1= \tfrac{1}{4}. The condition accepts s= 0.5 (green dot), where the parabola is below the line, and rejects s= 1 (vermilion triangle)."><img data-src="optimization-step-length_files/figure-revealjs/armijo-parabola-r-3.png" alt="Plot of the function value against the step length, from 0 to 1. A blue parabola opens upward, from the value 4 at a step length of 0 down to 0 at 0.5 and back up to 4 at 1. A dashed grey line starts at the same point and falls to 0 at a step length of 1. The parabola is below the line up to a step length of 0.75, where they cross. A green dot marks the parabola at 0.5, below the line. A vermilion triangle marks it at 1, above the line." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-3-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-step-length_files/figure-revealjs/armijo-parabola-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;3: The values of x^2 after a step from x= 2 (blue parabola), against the step length s. The dashed line, 4 - 4 s, is the right side of the Armijo condition with c_1= \tfrac{1}{4}. The condition accepts s= 0.5 (green dot), where the parabola is below the line, and rejects s= 1 (vermilion triangle)."><img data-src="optimization-step-length_files/figure-revealjs/armijo-parabola-python-1.png" alt="Plot of the function value against the step length, from 0 to 1. A blue parabola opens upward, from the value 4 at a step length of 0 down to 0 at 0.5 and back up to 4 at 1. A dashed grey line starts at the same point and falls to 0 at a step length of 1. The parabola is below the line up to a step length of 0.75, where they cross. A green dot marks the parabola at 0.5, below the line. A vermilion triangle marks it at 1, above the line." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><div id="exr-armijo-range" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3 (The step lengths that pass the Armijo test)</strong></span> By <a href="#/sol-line-search-values" class="quarto-xref">Solution&nbsp;2</a>, a step of <span class="math inline">\(s\)</span> from <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} = {\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}\)</span> in <a href="#/exr-line-search-values" class="quarto-xref">Exercise&nbsp;2</a> reaches the <a href="https://morrison-lab.github.io/mcs/functions.html#def-value">value</a> <span class="math inline">\(\phi\mathopen{}\left(s\right)\mathclose{} = 10 - 32 s+ 40 s^2\)</span>. At <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\)</span>, <span class="math inline">\(\mathopen{}\left\lVert\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\right)\mathclose{}}\right\rVert\mathclose{}^2 = 32\)</span>. <!-- inline-ok --></p>
+<p>Find every <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> <span class="math inline">\(s&gt; 0\)</span> that satisfies the <a href="#/def-armijo-condition">Armijo condition</a> with <span class="math inline">\(c_1= \tfrac{1}{4}\)</span>.</p>
+<!-- no-figure: the example after the theorem draws the condition, and a drawing here would show the answer -->
+</div>
+</section><section class="slide level2"><div id="sol-armijo-range" class="proof solution">
+<p><span class="proof-title"><em>Solution 3</em>. </span><span id="eq-armijo-range"><span class="math display">\[
+\begin{aligned}
+10 - 32 s+ 40 s^2 &amp;\le 10 - \tfrac{1}{4} \cdot s\cdot 32
+&amp;&amp; \text{(definition of the Armijo condition, }\href{#eq-armijo-condition}{\text{Equation~12}}\text{)}
+\\
+40 s^2 &amp;\le 24 s
+&amp;&amp; \text{(add } 32 s- 10 \text{)}
+\\
+s&amp;\le 0.6
+&amp;&amp; \text{(divide by } 40 s&gt; 0 \text{)}
+\end{aligned}
+\tag{14}\]</span></span></p>
+<p>Each step can be reversed, so the condition holds exactly for <span class="math inline">\(s\in (0, 0.6]\)</span>.</p>
+</div>
+</section><section class="slide level2"><div id="thm-armijo-quadratic" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (The Armijo condition is an upper limit on the step length of a quadratic)</strong></span> In the setting of <a href="#/thm-line-search-quadratic" class="quarto-xref">Theorem&nbsp;2</a>, let <span class="math inline">\({{s}^{(t)}}\)</span> be the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> that <a href="./optimization-gradient-descent.html#def-exact-line-search">exact line search</a> chooses at <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\)</span>. A step length <span class="math inline">\(s&gt; 0\)</span> satisfies the <a href="#/def-armijo-condition">Armijo condition</a> with <span class="math inline">\(c_1\in (0, 1)\)</span> at <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\)</span> <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-iff">if and only if</a></p>
+<p><span id="eq-armijo-quadratic"><span class="math display">\[
+s\le 2 {\mathopen{}\left(1 - c_1\right)\mathclose{}} {{s}^{(t)}}.
+\tag{15}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Each line is equivalent to the one before it:</p>
+<p><span id="eq-armijo-quadratic-steps"><span class="math display">\[
+\begin{aligned}
+{f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right)\mathclose{}} &amp;\le {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} - c_1\, s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2
+&amp;&amp; \text{(}\href{#eq-armijo-condition}{\text{Equation~12}}\text{)}
+\\
+- s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2 + \tfrac{1}{2} s^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} &amp;\le - c_1\, s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2
+&amp;&amp; \text{(}\href{#eq-line-search-parabola}{\text{Equation~8}}\text{; subtract } {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} \text{)}
+\\
+\tfrac{1}{2} s^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} &amp;\le {\mathopen{}\left(1 - c_1\right)\mathclose{}} s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2
+&amp;&amp; \text{(add } s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2 \text{ to both sides)}
+\\
+s&amp;\le 2 {\mathopen{}\left(1 - c_1\right)\mathclose{}} \frac{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}
+&amp;&amp; \text{(divide by } \tfrac{1}{2} s\, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} &gt; 0 \text{)}
+\\
+s&amp;\le 2 {\mathopen{}\left(1 - c_1\right)\mathclose{}} {{s}^{(t)}}
+&amp;&amp; \text{(}\href{#eq-exact-step-quadratic}{\text{Equation~9}}\text{)}
+\end{aligned}
+\tag{16}\]</span></span></p>
+</div>
+</section><section class="slide level2"><div id="exm-armijo-quadratic" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (Three constants for the Armijo condition)</strong></span> <a href="./optimization-gradient-descent.html#def-exact-line-search">Exact line search</a> chooses <span class="math inline">\({{s}^{(0)}} = 0.4\)</span> in <a href="#/exm-line-search-quadratic" class="quarto-xref">Example&nbsp;2</a>. <a href="#/tbl-armijo-quadratic" class="quarto-xref">Table&nbsp;1</a> gives the longest <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> that satisfies the <a href="#/def-armijo-condition">Armijo condition</a> for three choices of <span class="math inline">\(c_1\)</span>, by <a href="#/thm-armijo-quadratic" class="quarto-xref">Theorem&nbsp;3</a>.</p>
+<div id="tbl-armijo-quadratic" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-armijo-quadratic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: The longest step length that the Armijo condition accepts from <span class="math inline">\({\mathopen{}\left(4, 1\right)\mathclose{}}^{\top}\)</span>.
+</figcaption><div aria-describedby="tbl-armijo-quadratic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead><tr class="header">
+<th><span class="math inline">\(c_1\)</span></th>
+<th><span class="math inline">\(2 {\mathopen{}\left(1 - c_1\right)\mathclose{}} {{s}^{(0)}}\)</span></th>
+<th>longest step length</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(0.1\)</span></td>
+<td><span class="math inline">\(2 \cdot 0.9 \cdot 0.4\)</span></td>
+<td><span class="math inline">\(0.72\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(0.25\)</span></td>
+<td><span class="math inline">\(2 \cdot 0.75 \cdot 0.4\)</span></td>
+<td>
+<span class="math inline">\(0.6\)</span>, as <a href="#/sol-armijo-range" class="quarto-xref">Solution&nbsp;3</a> found</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(0.5\)</span></td>
+<td><span class="math inline">\(2 \cdot 0.5 \cdot 0.4\)</span></td>
+<td>
+<span class="math inline">\(0.4\)</span>, the choice of exact line search</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>If <span class="math inline">\(c_1\)</span> is above <span class="math inline">\(0.5\)</span>, the condition rejects the step length that exact line search chooses, on every quadratic in the setting of <a href="#/thm-armijo-quadratic" class="quarto-xref">Theorem&nbsp;3</a>. If <span class="math inline">\(c_1\)</span> is near <span class="math inline">\(0\)</span>, the condition accepts step lengths up to nearly twice that one, where the function value is close to its starting value. <a href="#/fig-armijo-quadratic" class="quarto-xref">Figure&nbsp;4</a> draws the three conditions.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>s_arq <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">0.8</span>, <span class="at">length.out =</span> <span class="dv">161</span>)</span>
+<span id="cb7-2"><a aria-label="2"></a>curve_arq <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb7-3"><a aria-label="3"></a>  <span class="st">`</span><span class="at">step length, s</span><span class="st">`</span> <span class="ot">=</span> s_arq,</span>
+<span id="cb7-4"><a aria-label="4"></a>  <span class="st">`</span><span class="at">function value</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">10</span> <span class="sc">-</span> <span class="dv">32</span> <span class="sc">*</span> s_arq <span class="sc">+</span> <span class="dv">40</span> <span class="sc">*</span> s_arq<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb7-5"><a aria-label="5"></a>)</span>
+<span id="cb7-6"><a aria-label="6"></a>consts_arq <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>)</span>
+<span id="cb7-7"><a aria-label="7"></a>lines_arq <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb7-8"><a aria-label="8"></a>  <span class="st">`</span><span class="at">step length, s</span><span class="st">`</span> <span class="ot">=</span> s_arq, <span class="at">constant =</span> consts_arq</span>
+<span id="cb7-9"><a aria-label="9"></a>)</span>
+<span id="cb7-10"><a aria-label="10"></a>lines_arq <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb7-11"><a aria-label="11"></a>  lines_arq,</span>
+<span id="cb7-12"><a aria-label="12"></a>  <span class="st">`</span><span class="at">function value</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">10</span> <span class="sc">-</span> <span class="dv">32</span> <span class="sc">*</span> constant <span class="sc">*</span> <span class="st">`</span><span class="at">step length, s</span><span class="st">`</span>,</span>
+<span id="cb7-13"><a aria-label="13"></a>  <span class="at">constant =</span> <span class="fu">factor</span>(constant)</span>
+<span id="cb7-14"><a aria-label="14"></a>)</span>
+<span id="cb7-15"><a aria-label="15"></a>last_arq <span class="ot">&lt;-</span> <span class="fl">0.8</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> consts_arq)</span>
+<span id="cb7-16"><a aria-label="16"></a>ends_arq <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb7-17"><a aria-label="17"></a>  <span class="st">`</span><span class="at">step length, s</span><span class="st">`</span> <span class="ot">=</span> last_arq,</span>
+<span id="cb7-18"><a aria-label="18"></a>  <span class="st">`</span><span class="at">function value</span><span class="st">`</span> <span class="ot">=</span> <span class="dv">10</span> <span class="sc">-</span> <span class="dv">32</span> <span class="sc">*</span> consts_arq <span class="sc">*</span> last_arq,</span>
+<span id="cb7-19"><a aria-label="19"></a>  <span class="at">constant =</span> <span class="fu">factor</span>(consts_arq)</span>
+<span id="cb7-20"><a aria-label="20"></a>)</span>
+<span id="cb7-21"><a aria-label="21"></a>colours_arq <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>)</span>
+<span id="cb7-22"><a aria-label="22"></a>types_arq <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"solid"</span>, <span class="st">"dashed"</span>, <span class="st">"dotted"</span>)</span>
+<span id="cb7-23"><a aria-label="23"></a>curve_arq <span class="sc">|&gt;</span></span>
+<span id="cb7-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">step length, s</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">function value</span><span class="st">`</span>) <span class="sc">+</span></span>
+<span id="cb7-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb7-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb7-28"><a aria-label="28"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">colour =</span> constant, <span class="at">linetype =</span> constant),</span>
+<span id="cb7-29"><a aria-label="29"></a>    <span class="at">data =</span> lines_arq, <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb7-30"><a aria-label="30"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb7-32"><a aria-label="32"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">colour =</span> constant), <span class="at">data =</span> ends_arq, <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb7-33"><a aria-label="33"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_colour_manual</span>(<span class="at">values =</span> colours_arq) <span class="sc">+</span></span>
+<span id="cb7-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> types_arq) <span class="sc">+</span></span>
+<span id="cb7-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">10</span>)) <span class="sc">+</span></span>
+<span id="cb7-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">colour =</span> <span class="fu">quote</span>(c[<span class="dv">1</span>]), <span class="at">linetype =</span> <span class="fu">quote</span>(c[<span class="dv">1</span>])) <span class="sc">+</span></span>
+<span id="cb7-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb8-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb8-3"><a aria-label="3"></a></span>
+<span id="cb8-4"><a aria-label="4"></a>s_arq <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="fl">0.8</span>, <span class="dv">161</span>)</span>
+<span id="cb8-5"><a aria-label="5"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb8-6"><a aria-label="6"></a>ax.plot(s_arq, <span class="dv">10</span> <span class="op">-</span> <span class="dv">32</span> <span class="op">*</span> s_arq <span class="op">+</span> <span class="dv">40</span> <span class="op">*</span> s_arq<span class="op">**</span><span class="dv">2</span>, color<span class="op">=</span><span class="st">"black"</span>, linewidth<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb8-7"><a aria-label="7"></a>styles_arq <span class="op">=</span> [(<span class="fl">0.1</span>, <span class="st">"#0072B2"</span>, <span class="st">"-"</span>), (<span class="fl">0.25</span>, <span class="st">"#D55E00"</span>, <span class="st">"--"</span>), (<span class="fl">0.5</span>, <span class="st">"#009E73"</span>, <span class="st">":"</span>)]</span>
+<span id="cb8-8"><a aria-label="8"></a><span class="cf">for</span> const, colour, style <span class="kw">in</span> styles_arq:</span>
+<span id="cb8-9"><a aria-label="9"></a>    last <span class="op">=</span> <span class="fl">0.8</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> const)</span>
+<span id="cb8-10"><a aria-label="10"></a>    ax.plot(s_arq, <span class="dv">10</span> <span class="op">-</span> <span class="dv">32</span> <span class="op">*</span> const <span class="op">*</span> s_arq, style, color<span class="op">=</span>colour,</span>
+<span id="cb8-11"><a aria-label="11"></a>            linewidth<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="ss">f"$c_1$ = </span><span class="sc">{</span>const<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-12"><a aria-label="12"></a>    ax.plot(last, <span class="dv">10</span> <span class="op">-</span> <span class="dv">32</span> <span class="op">*</span> const <span class="op">*</span> last, <span class="st">"o"</span>, color<span class="op">=</span>colour, markersize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb8-13"><a aria-label="13"></a>ax.set_ylim(bottom<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb8-14"><a aria-label="14"></a><span class="co">#&gt; (0.0, 10.640000000000004)</span></span>
+<span id="cb8-15"><a aria-label="15"></a>ax.set_xlabel(<span class="st">"step length, s"</span>)</span>
+<span id="cb8-16"><a aria-label="16"></a>ax.set_ylabel(<span class="st">"function value"</span>)</span>
+<span id="cb8-17"><a aria-label="17"></a>fig.legend(loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncol<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb8-18"><a aria-label="18"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-armijo-quadratic" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-armijo-quadratic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The values along the negative <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> in <a href="#/exm-line-search-quadratic" class="quarto-xref">Example&nbsp;2</a> (black), and the right side of the <a href="#/def-armijo-condition">Armijo condition</a>, <span class="math inline">\(10 - 32 c_1s\)</span>, for three choices of <span class="math inline">\(c_1\)</span>. A <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> satisfies the condition where the black curve is on or below the line for that choice. The dot on each line marks the longest one.
+</figcaption><div aria-describedby="fig-armijo-quadratic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-4" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-4-1">R</a></li>
+<li><a href="#tabset-4-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-4-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-step-length_files/figure-revealjs/armijo-quadratic-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;4: The values along the negative gradient in Example&nbsp;2 (black), and the right side of the Armijo condition, 10 - 32 c_1s, for three choices of c_1. A step length satisfies the condition where the black curve is on or below the line for that choice. The dot on each line marks the longest one."><img data-src="optimization-step-length_files/figure-revealjs/armijo-quadratic-r-3.png" alt="Plot of the function value against the step length, from 0 to 0.8. A black parabola opens upward, from the value 10 at a step length of 0 down to 3.6 at 0.4 and back up to 10 at 0.8. Three straight lines start at the same point as the parabola and slope down. The steeper the line, the sooner it meets the parabola again: the line for the constant 0.1 at a step length of 0.72, the line for 0.25 at 0.6, and the line for 0.5 at 0.4, the lowest point of the parabola. A dot marks each meeting point." width="624"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-4-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-step-length_files/figure-revealjs/armijo-quadratic-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;4: The values along the negative gradient in Example&nbsp;2 (black), and the right side of the Armijo condition, 10 - 32 c_1s, for three choices of c_1. A step length satisfies the condition where the black curve is on or below the line for that choice. The dot on each line marks the longest one."><img data-src="optimization-step-length_files/figure-revealjs/armijo-quadratic-python-1.png" alt="Plot of the function value against the step length, from 0 to 0.8. A black parabola opens upward, from the value 10 at a step length of 0 down to 3.6 at 0.4 and back up to 10 at 0.8. Three straight lines start at the same point as the parabola and slope down. The steeper the line, the sooner it meets the parabola again: the line for the constant 0.1 at a step length of 0.72, the line for 0.25 at 0.6, and the line for 0.5 at 0.4, the lowest point of the parabola. A dot marks each meeting point." width="624"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 </section><section class="slide level2"><div id="def-backtracking-line-search" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Backtracking line search)</strong></span> Let <span class="math inline">\(s_0 &gt; 0\)</span> be an initial step length, <span class="math inline">\(\beta \in (0, 1)\)</span> a shrink factor, and <span class="math inline">\(c \in (0, 1)\)</span>. <strong>Backtracking line search</strong> <span class="citation" data-cites="wikipedia_backtracking_line_search"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> is the <a href="./optimization-gradient-descent.html#def-line-search">line search</a> that chooses <span class="math inline">\(s^{(t)}\)</span> to be the largest of <span class="math inline">\(s_0, \beta s_0, \beta^2 s_0, \ldots\)</span> that satisfies the <a href="#/def-armijo-condition">Armijo condition</a> with constant <span class="math inline">\(c\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)}\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 2 (Backtracking line search)</strong></span> Let <span class="math inline">\(s_0 &gt; 0\)</span> be an initial <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a>, <span class="math inline">\(\beta\in (0, 1)\)</span> a shrink factor, and <span class="math inline">\(c_1\in (0, 1)\)</span>. Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\stackrel{\text{def}}{=}\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}}\)</span>. <!-- inline-ok --> <strong>Backtracking line search</strong> is the <a href="./optimization-gradient-descent.html#def-line-search">line search</a> that chooses <span class="math inline">\({{s}^{(t)}}\)</span> to be the largest of <span class="math inline">\(s_0, \beta s_0, \beta^2 s_0, \ldots\)</span> that satisfies the <a href="#/def-armijo-condition">Armijo condition</a> with <span class="math inline">\(c_1\)</span> at <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\)</span> <span class="citation" data-cites="wikipedia_backtracking_line_search"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>:</p>
+<p><span id="eq-backtracking-line-search"><span class="math display">\[
+{{s}^{(t)}} \stackrel{\text{def}}{=}\max \mathopen{}\left\{s\in \mathopen{}\left\{s_0, \beta s_0, \beta^2 s_0, \ldots\right\}\mathclose{} :
+{f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right)\mathclose{}} \le {f\mathopen{}\left({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right)\mathclose{}} - c_1\, s\, \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right\rVert\mathclose{}^2\right\}\mathclose{}
+\tag{17}\]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-backtracking-line-search" class="theorem example">
-<p><span class="theorem-title"><strong>Example 3 (Backtracking on a parabola)</strong></span> For <span class="math inline">\(f(x) = x^2\)</span> at <span class="math inline">\(x = 2\)</span> with <span class="math inline">\(c = 1/4\)</span>, the Armijo condition holds exactly when <span class="math inline">\(s \le 3/4\)</span> (<a href="#/exm-armijo-condition" class="quarto-xref">Example&nbsp;2</a>). With <span class="math inline">\(s_0 = 1\)</span> and <span class="math inline">\(\beta = 1/2\)</span>, the trial step lengths are <span class="math inline">\(1, 1/2, 1/4, \ldots\)</span>. The first, <span class="math inline">\(s = 1\)</span>, exceeds <span class="math inline">\(3/4\)</span> and is rejected. The second, <span class="math inline">\(s = 1/2\)</span>, is at most <span class="math inline">\(3/4\)</span> and is accepted. So backtracking chooses <span class="math inline">\(s^{(0)} = 1/2\)</span>, after two evaluations of <span class="math inline">\(f\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 5 (Backtracking on a parabola)</strong></span> For <span class="math inline">\({f\mathopen{}\left(x\right)\mathclose{}} = x^2\)</span> at <span class="math inline">\(x= 2\)</span> with <span class="math inline">\(c_1= \tfrac{1}{4}\)</span>, the <a href="#/def-armijo-condition">Armijo condition</a> holds exactly when <span class="math inline">\(s\le \tfrac{3}{4}\)</span> (<a href="#/exm-armijo-condition" class="quarto-xref">Example&nbsp;3</a>). With <span class="math inline">\(s_0 = 1\)</span> and <span class="math inline">\(\beta= \tfrac{1}{2}\)</span>, the trial <a href="./optimization-gradient-descent.html#def-gradient-descent">step lengths</a> are <span class="math inline">\(1, \tfrac{1}{2}, \tfrac{1}{4}, \ldots\)</span>. The first, <span class="math inline">\(s= 1\)</span>, exceeds <span class="math inline">\(\tfrac{3}{4}\)</span>, so it is rejected. The second, <span class="math inline">\(s= \tfrac{1}{2}\)</span>, is at most <span class="math inline">\(\tfrac{3}{4}\)</span>, so it is accepted. So backtracking chooses <span class="math inline">\({{s}^{(0)}} = \tfrac{1}{2}\)</span>, after two evaluations of <span class="math inline">\(f\)</span>. <a href="#/fig-armijo-parabola" class="quarto-xref">Figure&nbsp;3</a> marks the two trial steps.</p>
+<!-- no-figure: @fig-armijo-parabola, in the example of the Armijo condition, already draws both trial steps -->
 </div>
 </section><section class="slide level2"><div id="thm-gd-quadratic-error" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 2 (A bound on the error of gradient descent on a quadratic)</strong></span> Let <span class="math inline">\(\mathbf{S}\)</span> be a <span class="math inline">\(p \times p\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite">positive definite matrix</a> with <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> <span class="math inline">\(\lambda_1, \ldots, \lambda_p\)</span>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \in \mathbb{R}^p\)</span>, and let <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, whose unique <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer">minimizer</a> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* = \mathbf{S}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\)</span> (<a href="./optimization-newton.html#thm-newton-quadratic">Theorem&nbsp;3 in Newton’s Method</a>). <a href="./optimization-gradient-descent.html#def-gradient-descent">Gradient descent</a> with a fixed <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> <span class="math inline">\(s&gt; 0\)</span> from any <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\)</span> has <a href="./optimization-newton.html#def-iterate-error">errors</a> satisfying, for <span class="math inline">\(t = 1, 2, \ldots\)</span>,</p>
+<p><span class="theorem-title"><strong>Theorem 4 (A bound on the error of gradient descent on a quadratic)</strong></span> Let <span class="math inline">\(\mathbf{S}\)</span> be a <span class="math inline">\(p \times p\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite">positive definite matrix</a> with <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> <span class="math inline">\(\lambda_1, \ldots, \lambda_p\)</span>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \in \mathbb{R}^p\)</span>, and let <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, whose unique <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer">minimizer</a> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* = \mathbf{S}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}\)</span> (<a href="./optimization-newton.html#thm-newton-quadratic">Theorem&nbsp;3 in Newton’s Method</a>). <a href="./optimization-gradient-descent.html#def-gradient-descent">Gradient descent</a> with a fixed <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> <span class="math inline">\(s&gt; 0\)</span> from any <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\)</span> has <a href="./optimization-newton.html#def-iterate-error">errors</a> satisfying, for <span class="math inline">\(t = 1, 2, \ldots\)</span>,</p>
 <p><span id="eqn-42d1d3d5" class="equation-anchor-auto"><span class="math display">\[
 \mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{} \le \rho(s)^t\,\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{},
 \qquad
@@ -594,14 +988,14 @@ s &amp;\le 3/4.
 <p>The length-preserving steps apply <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-orthogonal-norm">orthogonal matrices preserve length</a>. The <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequality</a> holds because <span class="math inline">\(\mathbf{I}_p - s\,\mathbf{\Lambda}\)</span> is diagonal, so its <span class="math inline">\(t\)</span>th power multiplies coordinate <span class="math inline">\(i\)</span> by <span class="math inline">\((1 - s\,\lambda_i)^t\)</span>, whose <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value">absolute value</a> is at most <span class="math inline">\(\rho(s)^t\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-gd-quadratic-error" class="theorem example">
-<p><span class="theorem-title"><strong>Example 4 (The error multiplier for a step length of one quarter)</strong></span> Let <span class="math inline">\(\mathbf{S} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> with <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> <span class="math inline">\(3\)</span> and <span class="math inline">\(1\)</span>, and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}\)</span>, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}\)</span>. With <span class="math inline">\(s= 0.25\)</span>, the factors <span class="math inline">\(1 - s\,\lambda_i\)</span> are <span class="math inline">\(0.25\)</span> and <span class="math inline">\(0.75\)</span>, so <span class="math inline">\(\rho(s) = 0.75\)</span> and</p>
+<p><span class="theorem-title"><strong>Example 6 (The error multiplier for a step length of one quarter)</strong></span> Let <span class="math inline">\(\mathbf{S} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> with <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> <span class="math inline">\(3\)</span> and <span class="math inline">\(1\)</span>, and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}\)</span>, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}\)</span>. With <span class="math inline">\(s= 0.25\)</span>, the factors <span class="math inline">\(1 - s\,\lambda_i\)</span> are <span class="math inline">\(0.25\)</span> and <span class="math inline">\(0.75\)</span>, so <span class="math inline">\(\rho(s) = 0.75\)</span> and</p>
 <p><span id="eqn-33dc316b" class="equation-anchor-auto"><span class="math display">\[
 \mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\right\rVert\mathclose{} \le 0.75^t\,\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}\right\rVert\mathclose{}.
 \]</span></span></p>
 <p>Along the <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector">eigenvector</a> for <span class="math inline">\(\lambda= 3\)</span> the <a href="./optimization-newton.html#def-iterate-error">error</a> shrinks fast, and along the eigenvector for <span class="math inline">\(\lambda= 1\)</span> it shrinks slowly; the <a href="https://morrison-lab.github.io/mcs/sets.html#def-bound">bound</a> follows the slower one.</p>
 </div>
 </section><section class="slide level2"><div id="thm-best-constant-step" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (The best constant step length)</strong></span> In the setting of <a href="#/thm-gd-quadratic-error" class="quarto-xref">Theorem&nbsp;2</a>, let <span class="math inline">\(\lambda_{\min}\)</span> and <span class="math inline">\(\lambda_{\max}\)</span> be the smallest and largest <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> of <span class="math inline">\(\mathbf{S}\)</span>. The factor <span class="math inline">\(\rho(s) = \max_i \mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{}\)</span> of <a href="#/thm-gd-quadratic-error" class="quarto-xref">Theorem&nbsp;2</a> is smallest over <span class="math inline">\(s&gt; 0\)</span> at</p>
+<p><span class="theorem-title"><strong>Theorem 5 (The best constant step length)</strong></span> In the setting of <a href="#/thm-gd-quadratic-error" class="quarto-xref">Theorem&nbsp;4</a>, let <span class="math inline">\(\lambda_{\min}\)</span> and <span class="math inline">\(\lambda_{\max}\)</span> be the smallest and largest <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> of <span class="math inline">\(\mathbf{S}\)</span>. The factor <span class="math inline">\(\rho(s) = \max_i \mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{}\)</span> of <a href="#/thm-gd-quadratic-error" class="quarto-xref">Theorem&nbsp;4</a> is smallest over <span class="math inline">\(s&gt; 0\)</span> at</p>
 <p><span id="eqn-aff796a0" class="equation-anchor-auto"><span class="math display">\[
 s^* = \frac{2}{\lambda_{\min} + \lambda_{\max}},
 \]</span></span></p>
@@ -647,58 +1041,58 @@ s&amp;= \frac{2}{\lambda_{\min} + \lambda_{\max}} = s^*.
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-best-constant-step" class="theorem example">
-<p><span class="theorem-title"><strong>Example 5 (The best step length for eigenvalues 3 and 1)</strong></span> For <span class="math inline">\(\mathbf{S} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> with <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> <span class="math inline">\(3\)</span> and <span class="math inline">\(1\)</span>, <a href="#/thm-best-constant-step" class="quarto-xref">Theorem&nbsp;3</a> gives <span class="math inline">\(s^* = 2 / (3 + 1) = 0.5\)</span>, the <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number">condition number</a> <span class="math inline">\(\kappa= 3\)</span>, and <span class="math inline">\(\rho(s^*) = (3 - 1) / (3 + 1) = 0.5\)</span>. A grid search over <span class="math inline">\(s= 0.01, 0.02, \ldots, 1\)</span> finds the smallest <span class="math inline">\(\rho(s)\)</span> at <span class="math inline">\(s= 0.5\)</span>, the same <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a>. Each step then multiplies the <a href="./optimization-newton.html#def-iterate-error">error</a> by at most <span class="math inline">\(0.5\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 7 (The best step length for eigenvalues 3 and 1)</strong></span> For <span class="math inline">\(\mathbf{S} = \begin{bmatrix} 2 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> with <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> <span class="math inline">\(3\)</span> and <span class="math inline">\(1\)</span>, <a href="#/thm-best-constant-step" class="quarto-xref">Theorem&nbsp;5</a> gives <span class="math inline">\(s^* = 2 / (3 + 1) = 0.5\)</span>, the <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number">condition number</a> <span class="math inline">\(\kappa= 3\)</span>, and <span class="math inline">\(\rho(s^*) = (3 - 1) / (3 + 1) = 0.5\)</span>. A grid search over <span class="math inline">\(s= 0.01, 0.02, \ldots, 1\)</span> finds the smallest <span class="math inline">\(\rho(s)\)</span> at <span class="math inline">\(s= 0.5\)</span>, the same <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a>. Each step then multiplies the <a href="./optimization-newton.html#def-iterate-error">error</a> by at most <span class="math inline">\(0.5\)</span>.</p>
 </div>
-</section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>bcs_grid_pf <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">401</span>)</span>
-<span id="cb3-2"><a aria-label="2"></a>bcs_first_pf <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="dv">3</span> <span class="sc">*</span> bcs_grid_pf)</span>
-<span id="cb3-3"><a aria-label="3"></a>bcs_second_pf <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="dv">1</span> <span class="sc">-</span> bcs_grid_pf)</span>
-<span id="cb3-4"><a aria-label="4"></a>bcs_rho_pf <span class="ot">&lt;-</span> <span class="fu">pmax</span>(bcs_first_pf, bcs_second_pf)</span>
-<span id="cb3-5"><a aria-label="5"></a>bcs_curve_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">s =</span> bcs_grid_pf, <span class="at">rho =</span> bcs_rho_pf)</span>
-<span id="cb3-6"><a aria-label="6"></a>bcs_aes_pf <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(s, rho)</span>
-<span id="cb3-7"><a aria-label="7"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(bcs_curve_pf, bcs_aes_pf) <span class="sc">+</span></span>
-<span id="cb3-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
-<span id="cb3-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
-<span id="cb3-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
-<span id="cb3-11"><a aria-label="11"></a>    <span class="at">xintercept =</span> <span class="fl">0.5</span>, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb3-12"><a aria-label="12"></a>  ) <span class="sc">+</span></span>
-<span id="cb3-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Step length"</span>, <span class="at">y =</span> <span class="st">"Error factor"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb4-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb4-3"><a aria-label="3"></a></span>
-<span id="cb4-4"><a aria-label="4"></a>bcs_grid_pf <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">401</span>)</span>
-<span id="cb4-5"><a aria-label="5"></a>bcs_rho_pf <span class="op">=</span> np.maximum(np.<span class="bu">abs</span>(<span class="dv">1</span> <span class="op">-</span> <span class="dv">3</span> <span class="op">*</span> bcs_grid_pf), np.<span class="bu">abs</span>(<span class="dv">1</span> <span class="op">-</span> bcs_grid_pf))</span>
-<span id="cb4-6"><a aria-label="6"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb4-7"><a aria-label="7"></a>ax.plot(bcs_grid_pf, bcs_rho_pf, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb4-8"><a aria-label="8"></a>ax.axhline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">"black"</span>, linestyle<span class="op">=</span><span class="st">":"</span>)</span>
-<span id="cb4-9"><a aria-label="9"></a>ax.axvline(<span class="fl">0.5</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
-<span id="cb4-10"><a aria-label="10"></a>ax.set_xlabel(<span class="st">"Step length"</span>)</span>
-<span id="cb4-11"><a aria-label="11"></a>ax.set_ylabel(<span class="st">"Error factor"</span>)</span>
-<span id="cb4-12"><a aria-label="12"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>bcs_grid_pf <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">401</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a>bcs_first_pf <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="dv">1</span> <span class="sc">-</span> <span class="dv">3</span> <span class="sc">*</span> bcs_grid_pf)</span>
+<span id="cb9-3"><a aria-label="3"></a>bcs_second_pf <span class="ot">&lt;-</span> <span class="fu">abs</span>(<span class="dv">1</span> <span class="sc">-</span> bcs_grid_pf)</span>
+<span id="cb9-4"><a aria-label="4"></a>bcs_rho_pf <span class="ot">&lt;-</span> <span class="fu">pmax</span>(bcs_first_pf, bcs_second_pf)</span>
+<span id="cb9-5"><a aria-label="5"></a>bcs_curve_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">s =</span> bcs_grid_pf, <span class="at">rho =</span> bcs_rho_pf)</span>
+<span id="cb9-6"><a aria-label="6"></a>bcs_aes_pf <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(s, rho)</span>
+<span id="cb9-7"><a aria-label="7"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(bcs_curve_pf, bcs_aes_pf) <span class="sc">+</span></span>
+<span id="cb9-8"><a aria-label="8"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb9-9"><a aria-label="9"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>) <span class="sc">+</span></span>
+<span id="cb9-10"><a aria-label="10"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_vline</span>(</span>
+<span id="cb9-11"><a aria-label="11"></a>    <span class="at">xintercept =</span> <span class="fl">0.5</span>, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb9-12"><a aria-label="12"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Step length"</span>, <span class="at">y =</span> <span class="st">"Error factor"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb10-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb10-3"><a aria-label="3"></a></span>
+<span id="cb10-4"><a aria-label="4"></a>bcs_grid_pf <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">401</span>)</span>
+<span id="cb10-5"><a aria-label="5"></a>bcs_rho_pf <span class="op">=</span> np.maximum(np.<span class="bu">abs</span>(<span class="dv">1</span> <span class="op">-</span> <span class="dv">3</span> <span class="op">*</span> bcs_grid_pf), np.<span class="bu">abs</span>(<span class="dv">1</span> <span class="op">-</span> bcs_grid_pf))</span>
+<span id="cb10-6"><a aria-label="6"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb10-7"><a aria-label="7"></a>ax.plot(bcs_grid_pf, bcs_rho_pf, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb10-8"><a aria-label="8"></a>ax.axhline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">"black"</span>, linestyle<span class="op">=</span><span class="st">":"</span>)</span>
+<span id="cb10-9"><a aria-label="9"></a>ax.axvline(<span class="fl">0.5</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb10-10"><a aria-label="10"></a>ax.set_xlabel(<span class="st">"Step length"</span>)</span>
+<span id="cb10-11"><a aria-label="11"></a>ax.set_ylabel(<span class="st">"Error factor"</span>)</span>
+<span id="cb10-12"><a aria-label="12"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-best-constant-step" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-best-constant-step-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: The factor <span class="math inline">\(\rho(s)\)</span> of <a href="#/exm-best-constant-step" class="quarto-xref">Example&nbsp;5</a> against the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> <span class="math inline">\(s\)</span> (solid). The best step length (dashed) is where the curve is lowest, and the <a href="https://morrison-lab.github.io/mcs/sets.html#def-bound">bound</a> on the <a href="./optimization-newton.html#def-iterate-error">error</a> shrinks only where the curve is below <span class="math inline">\(1\)</span> (dotted).
+Figure&nbsp;5: The factor <span class="math inline">\(\rho(s)\)</span> of <a href="#/exm-best-constant-step" class="quarto-xref">Example&nbsp;7</a> against the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> <span class="math inline">\(s\)</span> (solid). The best step length (dashed) is where the curve is lowest, and the <a href="https://morrison-lab.github.io/mcs/sets.html#def-bound">bound</a> on the <a href="./optimization-newton.html#def-iterate-error">error</a> shrinks only where the curve is below <span class="math inline">\(1\)</span> (dotted).
 </figcaption><div aria-describedby="fig-best-constant-step-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-2" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-2-1">R</a></li>
-<li><a href="#tabset-2-2">Python</a></li>
+<ul id="tabset-5" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-5-1">R</a></li>
+<li><a href="#tabset-5-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-2-1">
+<div id="tabset-5-1">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-step-length_files/figure-revealjs/best-constant-step-plot-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;2: The factor \rho(s) of Example&nbsp;5 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted)."><img data-src="optimization-step-length_files/figure-revealjs/best-constant-step-plot-r-1.png" alt="Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5." width="480"></a></p>
+<figure><p><a href="optimization-step-length_files/figure-revealjs/best-constant-step-plot-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;5: The factor \rho(s) of Example&nbsp;7 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted)."><img data-src="optimization-step-length_files/figure-revealjs/best-constant-step-plot-r-1.png" alt="Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5." width="480"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
-<div id="tabset-2-2">
+<div id="tabset-5-2">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-step-length_files/figure-revealjs/best-constant-step-plot-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;2: The factor \rho(s) of Example&nbsp;5 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted)."><img data-src="optimization-step-length_files/figure-revealjs/best-constant-step-plot-python-1.png" alt="Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5." width="480"></a></p>
+<figure><p><a href="optimization-step-length_files/figure-revealjs/best-constant-step-plot-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;5: The factor \rho(s) of Example&nbsp;7 against the step length s (solid). The best step length (dashed) is where the curve is lowest, and the bound on the error shrinks only where the curve is below 1 (dotted)."><img data-src="optimization-step-length_files/figure-revealjs/best-constant-step-plot-python-1.png" alt="Plot of the error factor against the step length, from 0 to 1. A solid blue curve falls in a straight line from 1 at a step length of 0 to a sharp minimum of 0.5 at a step length of 0.5, then rises in a straight line, crossing 1 at a step length of 0.667 and reaching 2 at a step length of 1. A dotted horizontal line marks 1. A dashed vermilion vertical line marks 0.5." width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -710,38 +1104,38 @@ Figure&nbsp;2: The factor <span class="math inline">\(\rho(s)\)</span> of <a hre
 </figure>
 </div>
 </section><section class="slide level2"><div id="exr-step-length-range" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 2 (Which step lengths shrink the error bound)</strong></span> In the setting of <a href="#/thm-gd-quadratic-error" class="quarto-xref">Theorem&nbsp;2</a>, find all <span class="math inline">\(s&gt; 0\)</span> with <span class="math inline">\(\rho(s) &lt; 1\)</span>, and write the answer as a condition on <span class="math inline">\(s\)</span> that involves <span class="math inline">\(\lambda_{\max}\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 4 (Which step lengths shrink the error bound)</strong></span> In the setting of <a href="#/thm-gd-quadratic-error" class="quarto-xref">Theorem&nbsp;4</a>, find all <span class="math inline">\(s&gt; 0\)</span> with <span class="math inline">\(\rho(s) &lt; 1\)</span>, and write the answer as a condition on <span class="math inline">\(s\)</span> that involves <span class="math inline">\(\lambda_{\max}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-step-length-range" class="proof solution">
-<p><span class="proof-title"><em>Solution 2</em>. </span><span class="math inline">\(\rho(s) &lt; 1\)</span> says that <span class="math inline">\(\mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{} &lt; 1\)</span> for every <span class="math inline">\(i\)</span>, which is <span class="math inline">\(-1 &lt; 1 - s\,\lambda_i &lt; 1\)</span>. The right <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequality</a> holds for every <span class="math inline">\(s&gt; 0\)</span> because <span class="math inline">\(\lambda_i &gt; 0\)</span>. The left inequality is <span class="math inline">\(s\,\lambda_i &lt; 2\)</span>, that is, <span class="math inline">\(s&lt; 2 / \lambda_i\)</span>. These <span class="math inline">\(p\)</span> <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequalities</a>, one for each <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalue</a>, all hold exactly when the inequality for the largest eigenvalue holds, since it is the most restrictive:</p>
+<p><span class="proof-title"><em>Solution 4</em>. </span><span class="math inline">\(\rho(s) &lt; 1\)</span> says that <span class="math inline">\(\mathopen{}\left|1 - s\,\lambda_i\right|\mathclose{} &lt; 1\)</span> for every <span class="math inline">\(i\)</span>, which is <span class="math inline">\(-1 &lt; 1 - s\,\lambda_i &lt; 1\)</span>. The right <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequality</a> holds for every <span class="math inline">\(s&gt; 0\)</span> because <span class="math inline">\(\lambda_i &gt; 0\)</span>. The left inequality is <span class="math inline">\(s\,\lambda_i &lt; 2\)</span>, that is, <span class="math inline">\(s&lt; 2 / \lambda_i\)</span>. These <span class="math inline">\(p\)</span> <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequalities</a>, one for each <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalue</a>, all hold exactly when the inequality for the largest eigenvalue holds, since it is the most restrictive:</p>
 <p><span id="eqn-7c571976" class="equation-anchor-auto"><span class="math display">\[
 0 &lt; s&lt; \frac{2}{\lambda_{\max}}.
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-best-step-length" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 3 (The best step length for eigenvalues 1 and 9)</strong></span> In <a href="./optimization-gradient-descent.html#def-gradient-descent">gradient descent</a>, a fixed <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> that is too short <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence">converges</a> slowly, and one that is too long <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-divergent-sequence">diverges</a>. <a href="#/thm-best-constant-step" class="quarto-xref">Theorem&nbsp;3</a> gives the best one from the <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> of <span class="math inline">\(\mathbf{S}\)</span>.</p>
-<p>Let <span class="math inline">\(\mathbf{S} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 9 \end{bmatrix}\)</span>. Using <a href="#/thm-best-constant-step" class="quarto-xref">Theorem&nbsp;3</a>, find <span class="math inline">\(s^*\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 5 (The best step length for eigenvalues 1 and 9)</strong></span> In <a href="./optimization-gradient-descent.html#def-gradient-descent">gradient descent</a>, a fixed <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> that is too short <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence">converges</a> slowly, and one that is too long <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-divergent-sequence">diverges</a>. <a href="#/thm-best-constant-step" class="quarto-xref">Theorem&nbsp;5</a> gives the best one from the <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> of <span class="math inline">\(\mathbf{S}\)</span>.</p>
+<p>Let <span class="math inline">\(\mathbf{S} = \begin{bmatrix} 1 &amp; 0 \\ 0 &amp; 9 \end{bmatrix}\)</span>. Using <a href="#/thm-best-constant-step" class="quarto-xref">Theorem&nbsp;5</a>, find <span class="math inline">\(s^*\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-best-step-length" class="proof solution">
-<p><span class="proof-title"><em>Solution 3</em>. </span><span class="math inline">\(\mathbf{S}\)</span> is diagonal, so its <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> are its <a href="https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-main-diagonal">diagonal entries</a> <span class="math inline">\(1\)</span> and <span class="math inline">\(9\)</span>. Then</p>
+<p><span class="proof-title"><em>Solution 5</em>. </span><span class="math inline">\(\mathbf{S}\)</span> is diagonal, so its <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue">eigenvalues</a> are its <a href="https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-main-diagonal">diagonal entries</a> <span class="math inline">\(1\)</span> and <span class="math inline">\(9\)</span>. Then</p>
 <p><span id="eqn-4c904ee3" class="equation-anchor-auto"><span class="math display">\[
 s^* = \frac{2}{1 + 9} = 0.2.
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-best-step-factor" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 4 (The best error factor for eigenvalues 1 and 9)</strong></span> In the setting of <a href="#/exr-best-step-length" class="quarto-xref">Exercise&nbsp;3</a>, find <span class="math inline">\(\rho(s^*)\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 6 (The best error factor for eigenvalues 1 and 9)</strong></span> In the setting of <a href="#/exr-best-step-length" class="quarto-xref">Exercise&nbsp;5</a>, find <span class="math inline">\(\rho(s^*)\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-best-step-factor" class="proof solution">
-<p><span class="proof-title"><em>Solution 4</em>. </span>The <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number">condition number</a> is <span class="math inline">\(\kappa(\mathbf{S}) = 9 / 1 = 9\)</span>, so by <a href="#/thm-best-constant-step" class="quarto-xref">Theorem&nbsp;3</a></p>
+<p><span class="proof-title"><em>Solution 6</em>. </span>The <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-condition-number">condition number</a> is <span class="math inline">\(\kappa(\mathbf{S}) = 9 / 1 = 9\)</span>, so by <a href="#/thm-best-constant-step" class="quarto-xref">Theorem&nbsp;5</a></p>
 <p><span id="eqn-b25f1ee3" class="equation-anchor-auto"><span class="math display">\[
 \rho(s^*) = \frac{9 - 1}{9 + 1} = 0.8.
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exr-best-step-count" class="theorem exercise">
-<p><span class="theorem-title"><strong>Exercise 5 (Steps to cut the error bound by a factor of ten)</strong></span> In the setting of <a href="#/exr-best-step-length" class="quarto-xref">Exercise&nbsp;3</a> and <a href="#/exr-best-step-factor" class="quarto-xref">Exercise&nbsp;4</a>, find the smallest <span class="math inline">\(t = 1, 2, \ldots\)</span> with <span class="math inline">\(\rho(s^*)^t \le 0.1\)</span>.</p>
+<p><span class="theorem-title"><strong>Exercise 7 (Steps to cut the error bound by a factor of ten)</strong></span> In the setting of <a href="#/exr-best-step-length" class="quarto-xref">Exercise&nbsp;5</a> and <a href="#/exr-best-step-factor" class="quarto-xref">Exercise&nbsp;6</a>, find the smallest <span class="math inline">\(t = 1, 2, \ldots\)</span> with <span class="math inline">\(\rho(s^*)^t \le 0.1\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="sol-best-step-count" class="proof solution">
-<p><span class="proof-title"><em>Solution 5</em>. </span>From <a href="#/sol-best-step-factor" class="quarto-xref">Solution&nbsp;4</a>, <span class="math inline">\(\rho(s^*) = 0.8\)</span>. Taking logarithms, <span class="math inline">\(\rho(s^*)^t \le 0.1\)</span> becomes <span class="math inline">\(t \ln \rho(s^*) \le \ln 0.1\)</span>. Here <span class="math inline">\(\ln \rho(s^*) &lt; 0\)</span>, so dividing by it flips the <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequality</a>: <span class="math inline">\(t \ge \ln 0.1 / \ln \rho(s^*) \approx 10.32\)</span>. The smallest such <span class="math inline">\(t\)</span> is <span class="math inline">\(11\)</span>.</p>
+<p><span class="proof-title"><em>Solution 7</em>. </span>From <a href="#/sol-best-step-factor" class="quarto-xref">Solution&nbsp;6</a>, <span class="math inline">\(\rho(s^*) = 0.8\)</span>. Taking logarithms, <span class="math inline">\(\rho(s^*)^t \le 0.1\)</span> becomes <span class="math inline">\(t \ln \rho(s^*) \le \ln 0.1\)</span>. Here <span class="math inline">\(\ln \rho(s^*) &lt; 0\)</span>, so dividing by it flips the <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequality</a>: <span class="math inline">\(t \ge \ln 0.1 / \ln \rho(s^*) \approx 10.32\)</span>. The smallest such <span class="math inline">\(t\)</span> is <span class="math inline">\(11\)</span>.</p>
 </div>
 </section><section id="sec-gd-momentum-adaptive" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Adding momentum and adaptive steps</h2>
@@ -753,39 +1147,39 @@ s^* = \frac{2}{1 + 9} = 0.2.
 <p>for <span class="math inline">\(t = 1, 2, \ldots\)</span>, with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(0)} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-momentum-coefficient" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (How far back the velocity remembers)</strong></span> Unrolling the recursion, the vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t-k)}\)</span> enters <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)}\)</span> with factor <span class="math inline">\(\beta^k\)</span>, for <span class="math inline">\(k &lt; t\)</span>. These factors add up to at most <span class="math inline">\(\sum_{k=0}^{\infty} \beta^k = 1 / (1 - \beta)\)</span>. As a rule of thumb, the <a href="#/def-momentum-coefficient">velocity</a> is therefore dominated by the last <span class="math inline">\(1 / (1 - \beta)\)</span> vectors.</p>
+<p><span class="theorem-title"><strong>Example 8 (How far back the velocity remembers)</strong></span> Unrolling the recursion, the vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t-k)}\)</span> enters <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)}\)</span> with factor <span class="math inline">\(\beta^k\)</span>, for <span class="math inline">\(k &lt; t\)</span>. These factors add up to at most <span class="math inline">\(\sum_{k=0}^{\infty} \beta^k = 1 / (1 - \beta)\)</span>. As a rule of thumb, the <a href="#/def-momentum-coefficient">velocity</a> is therefore dominated by the last <span class="math inline">\(1 / (1 - \beta)\)</span> vectors.</p>
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-3" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-3-1">R</a></li>
-<li><a href="#tabset-3-2">Python</a></li>
+<ul id="tabset-6" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-6-1">R</a></li>
+<li><a href="#tabset-6-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-3-1">
+<div id="tabset-6-1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>beta_mc <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="fl">0.9</span>, <span class="fl">0.99</span>)</span>
-<span id="cb5-2"><a aria-label="2"></a>k_mc <span class="ot">&lt;-</span> <span class="dv">10</span></span>
-<span id="cb5-3"><a aria-label="3"></a>weight_mc <span class="ot">&lt;-</span> beta_mc<span class="sc">^</span>k_mc</span>
-<span id="cb5-4"><a aria-label="4"></a>memory_mc <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> beta_mc)</span>
-<span id="cb5-5"><a aria-label="5"></a>weight_rounded_mc <span class="ot">&lt;-</span> <span class="fu">signif</span>(weight_mc, <span class="dv">2</span>)</span>
-<span id="cb5-6"><a aria-label="6"></a><span class="co"># nolint start: undesirable_function_linter.</span></span>
-<span id="cb5-7"><a aria-label="7"></a><span class="fu">rbind</span>(<span class="at">beta =</span> beta_mc, <span class="at">weight =</span> weight_rounded_mc, <span class="at">memory =</span> memory_mc)</span>
-<span id="cb5-8"><a aria-label="8"></a><span class="co">#&gt;        [,1]    [,2]  [,3]   [,4]</span></span>
-<span id="cb5-9"><a aria-label="9"></a><span class="co">#&gt; beta      0 0.50000  0.90   0.99</span></span>
-<span id="cb5-10"><a aria-label="10"></a><span class="co">#&gt; weight    0 0.00098  0.35   0.90</span></span>
-<span id="cb5-11"><a aria-label="11"></a><span class="co">#&gt; memory    1 2.00000 10.00 100.00</span></span>
-<span id="cb5-12"><a aria-label="12"></a><span class="co"># nolint end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>beta_mc <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="fl">0.9</span>, <span class="fl">0.99</span>)</span>
+<span id="cb11-2"><a aria-label="2"></a>k_mc <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb11-3"><a aria-label="3"></a>weight_mc <span class="ot">&lt;-</span> beta_mc<span class="sc">^</span>k_mc</span>
+<span id="cb11-4"><a aria-label="4"></a>memory_mc <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> beta_mc)</span>
+<span id="cb11-5"><a aria-label="5"></a>weight_rounded_mc <span class="ot">&lt;-</span> <span class="fu">signif</span>(weight_mc, <span class="dv">2</span>)</span>
+<span id="cb11-6"><a aria-label="6"></a><span class="co"># nolint start: undesirable_function_linter.</span></span>
+<span id="cb11-7"><a aria-label="7"></a><span class="fu">rbind</span>(<span class="at">beta =</span> beta_mc, <span class="at">weight =</span> weight_rounded_mc, <span class="at">memory =</span> memory_mc)</span>
+<span id="cb11-8"><a aria-label="8"></a><span class="co">#&gt;        [,1]    [,2]  [,3]   [,4]</span></span>
+<span id="cb11-9"><a aria-label="9"></a><span class="co">#&gt; beta      0 0.50000  0.90   0.99</span></span>
+<span id="cb11-10"><a aria-label="10"></a><span class="co">#&gt; weight    0 0.00098  0.35   0.90</span></span>
+<span id="cb11-11"><a aria-label="11"></a><span class="co">#&gt; memory    1 2.00000 10.00 100.00</span></span>
+<span id="cb11-12"><a aria-label="12"></a><span class="co"># nolint end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div id="tabset-3-2">
+<div id="tabset-6-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a>beta_mc <span class="op">=</span> [<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="fl">0.9</span>, <span class="fl">0.99</span>]</span>
-<span id="cb6-2"><a aria-label="2"></a>k_mc <span class="op">=</span> <span class="dv">10</span></span>
-<span id="cb6-3"><a aria-label="3"></a><span class="cf">for</span> b_mc <span class="kw">in</span> beta_mc:</span>
-<span id="cb6-4"><a aria-label="4"></a>    <span class="bu">print</span>(b_mc, <span class="bu">float</span>(<span class="ss">f"</span><span class="sc">{</span>b_mc<span class="op">**</span>k_mc<span class="sc">:.2g}</span><span class="ss">"</span>), <span class="bu">round</span>(<span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> b_mc)))<span class="op">;</span></span>
-<span id="cb6-5"><a aria-label="5"></a><span class="co">#&gt; 0 0.0 1</span></span>
-<span id="cb6-6"><a aria-label="6"></a><span class="co">#&gt; 0.5 0.00098 2</span></span>
-<span id="cb6-7"><a aria-label="7"></a><span class="co">#&gt; 0.9 0.35 10</span></span>
-<span id="cb6-8"><a aria-label="8"></a><span class="co">#&gt; 0.99 0.9 100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a>beta_mc <span class="op">=</span> [<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="fl">0.9</span>, <span class="fl">0.99</span>]</span>
+<span id="cb12-2"><a aria-label="2"></a>k_mc <span class="op">=</span> <span class="dv">10</span></span>
+<span id="cb12-3"><a aria-label="3"></a><span class="cf">for</span> b_mc <span class="kw">in</span> beta_mc:</span>
+<span id="cb12-4"><a aria-label="4"></a>    <span class="bu">print</span>(b_mc, <span class="bu">float</span>(<span class="ss">f"</span><span class="sc">{</span>b_mc<span class="op">**</span>k_mc<span class="sc">:.2g}</span><span class="ss">"</span>), <span class="bu">round</span>(<span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> b_mc)))<span class="op">;</span></span>
+<span id="cb12-5"><a aria-label="5"></a><span class="co">#&gt; 0 0.0 1</span></span>
+<span id="cb12-6"><a aria-label="6"></a><span class="co">#&gt; 0.5 0.00098 2</span></span>
+<span id="cb12-7"><a aria-label="7"></a><span class="co">#&gt; 0.9 0.35 10</span></span>
+<span id="cb12-8"><a aria-label="8"></a><span class="co">#&gt; 0.99 0.9 100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -804,50 +1198,50 @@ s^* = \frac{2}{1 + 9} = 0.2.
 <p>with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(0)} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-momentum" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (Momentum on a one-dimensional quadratic)</strong></span> Let <span class="math inline">\(f(x) = \tfrac{1}{2} x^2\)</span>, so <span class="math inline">\(\frac{\partial}{\partial x} f(x) = x\)</span>. Start at <span class="math inline">\(x^{(0)} = 1\)</span> with <span class="math inline">\(s= 0.1\)</span>, and take <span class="math inline">\(20\)</span> updates with <span class="math inline">\(\beta = 0\)</span>, which is plain <a href="./optimization-gradient-descent.html#def-gradient-descent">gradient descent</a>, and with <span class="math inline">\(\beta = 0.9\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 9 (Momentum on a one-dimensional quadratic)</strong></span> Let <span class="math inline">\(f(x) = \tfrac{1}{2} x^2\)</span>, so <span class="math inline">\(\frac{\partial}{\partial x} f(x) = x\)</span>. Start at <span class="math inline">\(x^{(0)} = 1\)</span> with <span class="math inline">\(s= 0.1\)</span>, and take <span class="math inline">\(20\)</span> updates with <span class="math inline">\(\beta = 0\)</span>, which is plain <a href="./optimization-gradient-descent.html#def-gradient-descent">gradient descent</a>, and with <span class="math inline">\(\beta = 0.9\)</span>:</p>
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-4" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-4-1">R</a></li>
-<li><a href="#tabset-4-2">Python</a></li>
+<ul id="tabset-7" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-7-1">R</a></li>
+<li><a href="#tabset-7-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-4-1">
+<div id="tabset-7-1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>x0_mo <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb7-2"><a aria-label="2"></a>s_mo <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
-<span id="cb7-3"><a aria-label="3"></a>beta_mo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">plain =</span> <span class="dv">0</span>, <span class="at">momentum =</span> <span class="fl">0.9</span>)</span>
-<span id="cb7-4"><a aria-label="4"></a>n_mo <span class="ot">&lt;-</span> <span class="dv">20</span></span>
-<span id="cb7-5"><a aria-label="5"></a>x_mo <span class="ot">&lt;-</span> <span class="fu">rep</span>(x0_mo, <span class="dv">2</span>)</span>
-<span id="cb7-6"><a aria-label="6"></a>v_mo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)</span>
-<span id="cb7-7"><a aria-label="7"></a>path_mo <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA_real_</span>, <span class="at">nrow =</span> n_mo, <span class="at">ncol =</span> <span class="dv">2</span>)</span>
-<span id="cb7-8"><a aria-label="8"></a><span class="cf">for</span> (k_mo <span class="cf">in</span> <span class="fu">seq_len</span>(n_mo)) {</span>
-<span id="cb7-9"><a aria-label="9"></a>  v_mo <span class="ot">&lt;-</span> beta_mo <span class="sc">*</span> v_mo <span class="sc">+</span> x_mo</span>
-<span id="cb7-10"><a aria-label="10"></a>  x_mo <span class="ot">&lt;-</span> x_mo <span class="sc">-</span> s_mo <span class="sc">*</span> v_mo</span>
-<span id="cb7-11"><a aria-label="11"></a>  path_mo[k_mo, ] <span class="ot">&lt;-</span> x_mo</span>
-<span id="cb7-12"><a aria-label="12"></a>}</span>
-<span id="cb7-13"><a aria-label="13"></a>last_mo <span class="ot">&lt;-</span> path_mo[n_mo, ]</span>
-<span id="cb7-14"><a aria-label="14"></a>lowest_mo <span class="ot">&lt;-</span> <span class="fu">apply</span>(path_mo, <span class="dv">2</span>, min)</span>
-<span id="cb7-15"><a aria-label="15"></a><span class="co"># nolint start: undesirable_function_linter.</span></span>
-<span id="cb7-16"><a aria-label="16"></a>summary_mo <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">last =</span> last_mo, <span class="at">lowest =</span> lowest_mo)</span>
-<span id="cb7-17"><a aria-label="17"></a><span class="co"># nolint end</span></span>
-<span id="cb7-18"><a aria-label="18"></a><span class="fu">round</span>(summary_mo, <span class="dv">4</span>)</span>
-<span id="cb7-19"><a aria-label="19"></a><span class="co">#&gt;          [,1]    [,2]</span></span>
-<span id="cb7-20"><a aria-label="20"></a><span class="co">#&gt; last   0.1216  0.3447</span></span>
-<span id="cb7-21"><a aria-label="21"></a><span class="co">#&gt; lowest 0.1216 -0.6037</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>x0_mo <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb13-2"><a aria-label="2"></a>s_mo <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb13-3"><a aria-label="3"></a>beta_mo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">plain =</span> <span class="dv">0</span>, <span class="at">momentum =</span> <span class="fl">0.9</span>)</span>
+<span id="cb13-4"><a aria-label="4"></a>n_mo <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb13-5"><a aria-label="5"></a>x_mo <span class="ot">&lt;-</span> <span class="fu">rep</span>(x0_mo, <span class="dv">2</span>)</span>
+<span id="cb13-6"><a aria-label="6"></a>v_mo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb13-7"><a aria-label="7"></a>path_mo <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA_real_</span>, <span class="at">nrow =</span> n_mo, <span class="at">ncol =</span> <span class="dv">2</span>)</span>
+<span id="cb13-8"><a aria-label="8"></a><span class="cf">for</span> (k_mo <span class="cf">in</span> <span class="fu">seq_len</span>(n_mo)) {</span>
+<span id="cb13-9"><a aria-label="9"></a>  v_mo <span class="ot">&lt;-</span> beta_mo <span class="sc">*</span> v_mo <span class="sc">+</span> x_mo</span>
+<span id="cb13-10"><a aria-label="10"></a>  x_mo <span class="ot">&lt;-</span> x_mo <span class="sc">-</span> s_mo <span class="sc">*</span> v_mo</span>
+<span id="cb13-11"><a aria-label="11"></a>  path_mo[k_mo, ] <span class="ot">&lt;-</span> x_mo</span>
+<span id="cb13-12"><a aria-label="12"></a>}</span>
+<span id="cb13-13"><a aria-label="13"></a>last_mo <span class="ot">&lt;-</span> path_mo[n_mo, ]</span>
+<span id="cb13-14"><a aria-label="14"></a>lowest_mo <span class="ot">&lt;-</span> <span class="fu">apply</span>(path_mo, <span class="dv">2</span>, min)</span>
+<span id="cb13-15"><a aria-label="15"></a><span class="co"># nolint start: undesirable_function_linter.</span></span>
+<span id="cb13-16"><a aria-label="16"></a>summary_mo <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">last =</span> last_mo, <span class="at">lowest =</span> lowest_mo)</span>
+<span id="cb13-17"><a aria-label="17"></a><span class="co"># nolint end</span></span>
+<span id="cb13-18"><a aria-label="18"></a><span class="fu">round</span>(summary_mo, <span class="dv">4</span>)</span>
+<span id="cb13-19"><a aria-label="19"></a><span class="co">#&gt;          [,1]    [,2]</span></span>
+<span id="cb13-20"><a aria-label="20"></a><span class="co">#&gt; last   0.1216  0.3447</span></span>
+<span id="cb13-21"><a aria-label="21"></a><span class="co">#&gt; lowest 0.1216 -0.6037</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div id="tabset-4-2">
+<div id="tabset-7-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a>s_mo, n_mo <span class="op">=</span> <span class="fl">0.1</span>, <span class="dv">20</span></span>
-<span id="cb8-2"><a aria-label="2"></a><span class="cf">for</span> beta_mo <span class="kw">in</span> (<span class="fl">0.0</span>, <span class="fl">0.9</span>):</span>
-<span id="cb8-3"><a aria-label="3"></a>    x_mo, v_mo, path_mo <span class="op">=</span> <span class="fl">1.0</span>, <span class="fl">0.0</span>, []</span>
-<span id="cb8-4"><a aria-label="4"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n_mo):</span>
-<span id="cb8-5"><a aria-label="5"></a>        v_mo <span class="op">=</span> beta_mo <span class="op">*</span> v_mo <span class="op">+</span> x_mo</span>
-<span id="cb8-6"><a aria-label="6"></a>        x_mo <span class="op">=</span> x_mo <span class="op">-</span> s_mo <span class="op">*</span> v_mo</span>
-<span id="cb8-7"><a aria-label="7"></a>        path_mo.append(x_mo)</span>
-<span id="cb8-8"><a aria-label="8"></a>    <span class="bu">print</span>(beta_mo, <span class="bu">round</span>(path_mo[<span class="op">-</span><span class="dv">1</span>], <span class="dv">4</span>), <span class="bu">round</span>(<span class="bu">min</span>(path_mo), <span class="dv">4</span>))<span class="op">;</span></span>
-<span id="cb8-9"><a aria-label="9"></a><span class="co">#&gt; 0.0 0.1216 0.1216</span></span>
-<span id="cb8-10"><a aria-label="10"></a><span class="co">#&gt; 0.9 0.3447 -0.6037</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-label="1"></a>s_mo, n_mo <span class="op">=</span> <span class="fl">0.1</span>, <span class="dv">20</span></span>
+<span id="cb14-2"><a aria-label="2"></a><span class="cf">for</span> beta_mo <span class="kw">in</span> (<span class="fl">0.0</span>, <span class="fl">0.9</span>):</span>
+<span id="cb14-3"><a aria-label="3"></a>    x_mo, v_mo, path_mo <span class="op">=</span> <span class="fl">1.0</span>, <span class="fl">0.0</span>, []</span>
+<span id="cb14-4"><a aria-label="4"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n_mo):</span>
+<span id="cb14-5"><a aria-label="5"></a>        v_mo <span class="op">=</span> beta_mo <span class="op">*</span> v_mo <span class="op">+</span> x_mo</span>
+<span id="cb14-6"><a aria-label="6"></a>        x_mo <span class="op">=</span> x_mo <span class="op">-</span> s_mo <span class="op">*</span> v_mo</span>
+<span id="cb14-7"><a aria-label="7"></a>        path_mo.append(x_mo)</span>
+<span id="cb14-8"><a aria-label="8"></a>    <span class="bu">print</span>(beta_mo, <span class="bu">round</span>(path_mo[<span class="op">-</span><span class="dv">1</span>], <span class="dv">4</span>), <span class="bu">round</span>(<span class="bu">min</span>(path_mo), <span class="dv">4</span>))<span class="op">;</span></span>
+<span id="cb14-9"><a aria-label="9"></a><span class="co">#&gt; 0.0 0.1216 0.1216</span></span>
+<span id="cb14-10"><a aria-label="10"></a><span class="co">#&gt; 0.9 0.3447 -0.6037</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -866,54 +1260,54 @@ x_j^{(t)} &amp;\stackrel{\text{def}}{=}x_j^{(t-1)} - s\,\frac{g_j^{(t)}}{\sqrt{u
 <p>with <span class="math inline">\(u_j^{(0)} \stackrel{\text{def}}{=}0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-adaptive-method" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (Two coordinates on very different scales)</strong></span> Suppose the two coordinates of the gradient start at <span class="math inline">\(g_1^{(1)} = 100\)</span> and <span class="math inline">\(g_2^{(1)} = 0.01\)</span>, <!-- check-term-links: allow --> and both shrink by a factor of <span class="math inline">\(0.5\)</span> at each update. Take <span class="math inline">\(\rho = 0.9\)</span>, and look at the first <span class="math inline">\(5\)</span> updates. Dividing by the root of the running average gives the factor <span class="math inline">\(g_j^{(t)} / \sqrt{u_j^{(t)}}\)</span> that multiplies <span class="math inline">\(s\)</span> in the update of each coordinate: <!-- check-term-links: allow --></p>
+<p><span class="theorem-title"><strong>Example 10 (Two coordinates on very different scales)</strong></span> Suppose the two coordinates of the gradient start at <span class="math inline">\(g_1^{(1)} = 100\)</span> and <span class="math inline">\(g_2^{(1)} = 0.01\)</span>, <!-- check-term-links: allow --> and both shrink by a factor of <span class="math inline">\(0.5\)</span> at each update. Take <span class="math inline">\(\rho = 0.9\)</span>, and look at the first <span class="math inline">\(5\)</span> updates. Dividing by the root of the running average gives the factor <span class="math inline">\(g_j^{(t)} / \sqrt{u_j^{(t)}}\)</span> that multiplies <span class="math inline">\(s\)</span> in the update of each coordinate: <!-- check-term-links: allow --></p>
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-5" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-5-1">R</a></li>
-<li><a href="#tabset-5-2">Python</a></li>
+<ul id="tabset-8" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-8-1">R</a></li>
+<li><a href="#tabset-8-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-5-1">
+<div id="tabset-8-1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>s_am <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="fl">0.01</span>)</span>
-<span id="cb9-2"><a aria-label="2"></a>rho_am <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
-<span id="cb9-3"><a aria-label="3"></a>q_am <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
-<span id="cb9-4"><a aria-label="4"></a>n_am <span class="ot">&lt;-</span> <span class="dv">5</span></span>
-<span id="cb9-5"><a aria-label="5"></a>k_am <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(n_am) <span class="sc">-</span> <span class="dv">1</span></span>
-<span id="cb9-6"><a aria-label="6"></a>g_am <span class="ot">&lt;-</span> <span class="fu">outer</span>(q_am<span class="sc">^</span>k_am, s_am)</span>
-<span id="cb9-7"><a aria-label="7"></a>u_am <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>, n_am, <span class="dv">2</span>)</span>
-<span id="cb9-8"><a aria-label="8"></a>u_prev_am <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)</span>
-<span id="cb9-9"><a aria-label="9"></a><span class="cf">for</span> (t_am <span class="cf">in</span> <span class="fu">seq_len</span>(n_am)) {</span>
-<span id="cb9-10"><a aria-label="10"></a>  u_prev_am <span class="ot">&lt;-</span> rho_am <span class="sc">*</span> u_prev_am <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> rho_am) <span class="sc">*</span> g_am[t_am, ]<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb9-11"><a aria-label="11"></a>  u_am[t_am, ] <span class="ot">&lt;-</span> u_prev_am</span>
-<span id="cb9-12"><a aria-label="12"></a>}</span>
-<span id="cb9-13"><a aria-label="13"></a>factor_am <span class="ot">&lt;-</span> g_am <span class="sc">/</span> <span class="fu">sqrt</span>(u_am)</span>
-<span id="cb9-14"><a aria-label="14"></a><span class="fu">round</span>(factor_am, <span class="dv">3</span>)</span>
-<span id="cb9-15"><a aria-label="15"></a><span class="co">#&gt;       [,1]  [,2]</span></span>
-<span id="cb9-16"><a aria-label="16"></a><span class="co">#&gt; [1,] 3.162 3.162</span></span>
-<span id="cb9-17"><a aria-label="17"></a><span class="co">#&gt; [2,] 1.474 1.474</span></span>
-<span id="cb9-18"><a aria-label="18"></a><span class="co">#&gt; [3,] 0.755 0.755</span></span>
-<span id="cb9-19"><a aria-label="19"></a><span class="co">#&gt; [4,] 0.395 0.395</span></span>
-<span id="cb9-20"><a aria-label="20"></a><span class="co">#&gt; [5,] 0.208 0.208</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>s_am <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">100</span>, <span class="fl">0.01</span>)</span>
+<span id="cb15-2"><a aria-label="2"></a>rho_am <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
+<span id="cb15-3"><a aria-label="3"></a>q_am <span class="ot">&lt;-</span> <span class="fl">0.5</span></span>
+<span id="cb15-4"><a aria-label="4"></a>n_am <span class="ot">&lt;-</span> <span class="dv">5</span></span>
+<span id="cb15-5"><a aria-label="5"></a>k_am <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(n_am) <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb15-6"><a aria-label="6"></a>g_am <span class="ot">&lt;-</span> <span class="fu">outer</span>(q_am<span class="sc">^</span>k_am, s_am)</span>
+<span id="cb15-7"><a aria-label="7"></a>u_am <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>, n_am, <span class="dv">2</span>)</span>
+<span id="cb15-8"><a aria-label="8"></a>u_prev_am <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb15-9"><a aria-label="9"></a><span class="cf">for</span> (t_am <span class="cf">in</span> <span class="fu">seq_len</span>(n_am)) {</span>
+<span id="cb15-10"><a aria-label="10"></a>  u_prev_am <span class="ot">&lt;-</span> rho_am <span class="sc">*</span> u_prev_am <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> rho_am) <span class="sc">*</span> g_am[t_am, ]<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb15-11"><a aria-label="11"></a>  u_am[t_am, ] <span class="ot">&lt;-</span> u_prev_am</span>
+<span id="cb15-12"><a aria-label="12"></a>}</span>
+<span id="cb15-13"><a aria-label="13"></a>factor_am <span class="ot">&lt;-</span> g_am <span class="sc">/</span> <span class="fu">sqrt</span>(u_am)</span>
+<span id="cb15-14"><a aria-label="14"></a><span class="fu">round</span>(factor_am, <span class="dv">3</span>)</span>
+<span id="cb15-15"><a aria-label="15"></a><span class="co">#&gt;       [,1]  [,2]</span></span>
+<span id="cb15-16"><a aria-label="16"></a><span class="co">#&gt; [1,] 3.162 3.162</span></span>
+<span id="cb15-17"><a aria-label="17"></a><span class="co">#&gt; [2,] 1.474 1.474</span></span>
+<span id="cb15-18"><a aria-label="18"></a><span class="co">#&gt; [3,] 0.755 0.755</span></span>
+<span id="cb15-19"><a aria-label="19"></a><span class="co">#&gt; [4,] 0.395 0.395</span></span>
+<span id="cb15-20"><a aria-label="20"></a><span class="co">#&gt; [5,] 0.208 0.208</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div id="tabset-5-2">
+<div id="tabset-8-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb10-2"><a aria-label="2"></a></span>
-<span id="cb10-3"><a aria-label="3"></a>s_am, rho_am, q_am, n_am <span class="op">=</span> [<span class="dv">100</span>, <span class="fl">0.01</span>], <span class="fl">0.9</span>, <span class="fl">0.5</span>, <span class="dv">5</span></span>
-<span id="cb10-4"><a aria-label="4"></a>g_am <span class="op">=</span> np.outer(q_am <span class="op">**</span> np.arange(n_am), s_am)</span>
-<span id="cb10-5"><a aria-label="5"></a>u_am <span class="op">=</span> np.zeros(<span class="dv">2</span>)</span>
-<span id="cb10-6"><a aria-label="6"></a>factor_am <span class="op">=</span> []</span>
-<span id="cb10-7"><a aria-label="7"></a><span class="cf">for</span> t_am <span class="kw">in</span> <span class="bu">range</span>(n_am):</span>
-<span id="cb10-8"><a aria-label="8"></a>    u_am <span class="op">=</span> rho_am <span class="op">*</span> u_am <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> rho_am) <span class="op">*</span> g_am[t_am] <span class="op">**</span> <span class="dv">2</span></span>
-<span id="cb10-9"><a aria-label="9"></a>    factor_am.append(g_am[t_am] <span class="op">/</span> np.sqrt(u_am))</span>
-<span id="cb10-10"><a aria-label="10"></a><span class="bu">print</span>(np.<span class="bu">round</span>(factor_am, <span class="dv">3</span>))<span class="op">;</span></span>
-<span id="cb10-11"><a aria-label="11"></a><span class="co">#&gt; [[3.162 3.162]</span></span>
-<span id="cb10-12"><a aria-label="12"></a><span class="co">#&gt;  [1.474 1.474]</span></span>
-<span id="cb10-13"><a aria-label="13"></a><span class="co">#&gt;  [0.755 0.755]</span></span>
-<span id="cb10-14"><a aria-label="14"></a><span class="co">#&gt;  [0.395 0.395]</span></span>
-<span id="cb10-15"><a aria-label="15"></a><span class="co">#&gt;  [0.208 0.208]]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb16-2"><a aria-label="2"></a></span>
+<span id="cb16-3"><a aria-label="3"></a>s_am, rho_am, q_am, n_am <span class="op">=</span> [<span class="dv">100</span>, <span class="fl">0.01</span>], <span class="fl">0.9</span>, <span class="fl">0.5</span>, <span class="dv">5</span></span>
+<span id="cb16-4"><a aria-label="4"></a>g_am <span class="op">=</span> np.outer(q_am <span class="op">**</span> np.arange(n_am), s_am)</span>
+<span id="cb16-5"><a aria-label="5"></a>u_am <span class="op">=</span> np.zeros(<span class="dv">2</span>)</span>
+<span id="cb16-6"><a aria-label="6"></a>factor_am <span class="op">=</span> []</span>
+<span id="cb16-7"><a aria-label="7"></a><span class="cf">for</span> t_am <span class="kw">in</span> <span class="bu">range</span>(n_am):</span>
+<span id="cb16-8"><a aria-label="8"></a>    u_am <span class="op">=</span> rho_am <span class="op">*</span> u_am <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> rho_am) <span class="op">*</span> g_am[t_am] <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb16-9"><a aria-label="9"></a>    factor_am.append(g_am[t_am] <span class="op">/</span> np.sqrt(u_am))</span>
+<span id="cb16-10"><a aria-label="10"></a><span class="bu">print</span>(np.<span class="bu">round</span>(factor_am, <span class="dv">3</span>))<span class="op">;</span></span>
+<span id="cb16-11"><a aria-label="11"></a><span class="co">#&gt; [[3.162 3.162]</span></span>
+<span id="cb16-12"><a aria-label="12"></a><span class="co">#&gt;  [1.474 1.474]</span></span>
+<span id="cb16-13"><a aria-label="13"></a><span class="co">#&gt;  [0.755 0.755]</span></span>
+<span id="cb16-14"><a aria-label="14"></a><span class="co">#&gt;  [0.395 0.395]</span></span>
+<span id="cb16-15"><a aria-label="15"></a><span class="co">#&gt;  [0.208 0.208]]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -938,40 +1332,40 @@ x_j^{(t)} &amp;\stackrel{\text{def}}{=}x_j^{(t-1)} - s\,\frac{\hat{m}_j^{(t)}}{\
 <p>for each coordinate <span class="math inline">\(j = 1, \ldots, p\)</span>, with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}^{(0)} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and <span class="math inline">\(u_j^{(0)} \stackrel{\text{def}}{=}0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-adam" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (The first Adam step ignores the size of the gradient)</strong></span> Let <span class="math inline">\(f(x) = \tfrac{1}{2} x^2\)</span>, so <span class="math inline">\(\frac{\partial}{\partial x} f(x) = x\)</span>, and take <span class="math inline">\(s= 0.1\)</span>, <span class="math inline">\(\beta_1 = 0.9\)</span>, <span class="math inline">\(\beta_2 = 0.999\)</span> and <span class="math inline">\(\epsilon = 10^{-8}\)</span>. At <span class="math inline">\(t = 1\)</span> the corrections for the zero start of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\)</span> and <span class="math inline">\(u_j\)</span> cancel the factors <span class="math inline">\(1 - \beta_1\)</span> and <span class="math inline">\(1 - \beta_2\)</span>, so <span class="math inline">\(\hat{m}^{(1)} = g^{(1)}\)</span> and <span class="math inline">\(\hat{u}^{(1)} = \mathopen{}\left(g^{(1)}\right)\mathclose{}^2\)</span>. The first step is then <span class="math inline">\(s\, g^{(1)} / (|g^{(1)}| + \epsilon)\)</span>, which is about <span class="math inline">\(s\)</span> in size. Start at <span class="math inline">\(x^{(0)} = 2\)</span> and at <span class="math inline">\(x^{(0)} = 2000\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 11 (The first Adam step ignores the size of the gradient)</strong></span> Let <span class="math inline">\(f(x) = \tfrac{1}{2} x^2\)</span>, so <span class="math inline">\(\frac{\partial}{\partial x} f(x) = x\)</span>, and take <span class="math inline">\(s= 0.1\)</span>, <span class="math inline">\(\beta_1 = 0.9\)</span>, <span class="math inline">\(\beta_2 = 0.999\)</span> and <span class="math inline">\(\epsilon = 10^{-8}\)</span>. At <span class="math inline">\(t = 1\)</span> the corrections for the zero start of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\)</span> and <span class="math inline">\(u_j\)</span> cancel the factors <span class="math inline">\(1 - \beta_1\)</span> and <span class="math inline">\(1 - \beta_2\)</span>, so <span class="math inline">\(\hat{m}^{(1)} = g^{(1)}\)</span> and <span class="math inline">\(\hat{u}^{(1)} = \mathopen{}\left(g^{(1)}\right)\mathclose{}^2\)</span>. The first step is then <span class="math inline">\(s\, g^{(1)} / (|g^{(1)}| + \epsilon)\)</span>, which is about <span class="math inline">\(s\)</span> in size. Start at <span class="math inline">\(x^{(0)} = 2\)</span> and at <span class="math inline">\(x^{(0)} = 2000\)</span>:</p>
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-6" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-6-1">R</a></li>
-<li><a href="#tabset-6-2">Python</a></li>
+<ul id="tabset-9" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-9-1">R</a></li>
+<li><a href="#tabset-9-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-6-1">
+<div id="tabset-9-1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>s_ad <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
-<span id="cb11-2"><a aria-label="2"></a>beta1_ad <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
-<span id="cb11-3"><a aria-label="3"></a>beta2_ad <span class="ot">&lt;-</span> <span class="fl">0.999</span></span>
-<span id="cb11-4"><a aria-label="4"></a>eps_ad <span class="ot">&lt;-</span> <span class="fl">1e-8</span></span>
-<span id="cb11-5"><a aria-label="5"></a>x0_ad <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2000</span>)</span>
-<span id="cb11-6"><a aria-label="6"></a>g_ad <span class="ot">&lt;-</span> x0_ad</span>
-<span id="cb11-7"><a aria-label="7"></a>m_ad <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> beta1_ad) <span class="sc">*</span> g_ad</span>
-<span id="cb11-8"><a aria-label="8"></a>u_ad <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> beta2_ad) <span class="sc">*</span> g_ad<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb11-9"><a aria-label="9"></a>m_hat_ad <span class="ot">&lt;-</span> m_ad <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> beta1_ad)</span>
-<span id="cb11-10"><a aria-label="10"></a>u_hat_ad <span class="ot">&lt;-</span> u_ad <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> beta2_ad)</span>
-<span id="cb11-11"><a aria-label="11"></a>step_ad <span class="ot">&lt;-</span> s_ad <span class="sc">*</span> m_hat_ad <span class="sc">/</span> (<span class="fu">sqrt</span>(u_hat_ad) <span class="sc">+</span> eps_ad)</span>
-<span id="cb11-12"><a aria-label="12"></a><span class="fu">round</span>(step_ad, <span class="dv">4</span>)</span>
-<span id="cb11-13"><a aria-label="13"></a><span class="co">#&gt; [1] 0.1 0.1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>s_ad <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb17-2"><a aria-label="2"></a>beta1_ad <span class="ot">&lt;-</span> <span class="fl">0.9</span></span>
+<span id="cb17-3"><a aria-label="3"></a>beta2_ad <span class="ot">&lt;-</span> <span class="fl">0.999</span></span>
+<span id="cb17-4"><a aria-label="4"></a>eps_ad <span class="ot">&lt;-</span> <span class="fl">1e-8</span></span>
+<span id="cb17-5"><a aria-label="5"></a>x0_ad <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2000</span>)</span>
+<span id="cb17-6"><a aria-label="6"></a>g_ad <span class="ot">&lt;-</span> x0_ad</span>
+<span id="cb17-7"><a aria-label="7"></a>m_ad <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> beta1_ad) <span class="sc">*</span> g_ad</span>
+<span id="cb17-8"><a aria-label="8"></a>u_ad <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> beta2_ad) <span class="sc">*</span> g_ad<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb17-9"><a aria-label="9"></a>m_hat_ad <span class="ot">&lt;-</span> m_ad <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> beta1_ad)</span>
+<span id="cb17-10"><a aria-label="10"></a>u_hat_ad <span class="ot">&lt;-</span> u_ad <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> beta2_ad)</span>
+<span id="cb17-11"><a aria-label="11"></a>step_ad <span class="ot">&lt;-</span> s_ad <span class="sc">*</span> m_hat_ad <span class="sc">/</span> (<span class="fu">sqrt</span>(u_hat_ad) <span class="sc">+</span> eps_ad)</span>
+<span id="cb17-12"><a aria-label="12"></a><span class="fu">round</span>(step_ad, <span class="dv">4</span>)</span>
+<span id="cb17-13"><a aria-label="13"></a><span class="co">#&gt; [1] 0.1 0.1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div id="tabset-6-2">
+<div id="tabset-9-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb12-2"><a aria-label="2"></a></span>
-<span id="cb12-3"><a aria-label="3"></a>s_ad, beta1_ad, beta2_ad, eps_ad <span class="op">=</span> <span class="fl">0.1</span>, <span class="fl">0.9</span>, <span class="fl">0.999</span>, <span class="fl">1e-8</span></span>
-<span id="cb12-4"><a aria-label="4"></a>g_ad <span class="op">=</span> np.array([<span class="fl">2.0</span>, <span class="fl">2000.0</span>])</span>
-<span id="cb12-5"><a aria-label="5"></a>m_hat_ad <span class="op">=</span> (<span class="dv">1</span> <span class="op">-</span> beta1_ad) <span class="op">*</span> g_ad <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> beta1_ad)</span>
-<span id="cb12-6"><a aria-label="6"></a>u_hat_ad <span class="op">=</span> (<span class="dv">1</span> <span class="op">-</span> beta2_ad) <span class="op">*</span> g_ad <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> beta2_ad)</span>
-<span id="cb12-7"><a aria-label="7"></a><span class="bu">print</span>(np.<span class="bu">round</span>(s_ad <span class="op">*</span> m_hat_ad <span class="op">/</span> (np.sqrt(u_hat_ad) <span class="op">+</span> eps_ad), <span class="dv">4</span>))<span class="op">;</span></span>
-<span id="cb12-8"><a aria-label="8"></a><span class="co">#&gt; [0.1 0.1]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb18-2"><a aria-label="2"></a></span>
+<span id="cb18-3"><a aria-label="3"></a>s_ad, beta1_ad, beta2_ad, eps_ad <span class="op">=</span> <span class="fl">0.1</span>, <span class="fl">0.9</span>, <span class="fl">0.999</span>, <span class="fl">1e-8</span></span>
+<span id="cb18-4"><a aria-label="4"></a>g_ad <span class="op">=</span> np.array([<span class="fl">2.0</span>, <span class="fl">2000.0</span>])</span>
+<span id="cb18-5"><a aria-label="5"></a>m_hat_ad <span class="op">=</span> (<span class="dv">1</span> <span class="op">-</span> beta1_ad) <span class="op">*</span> g_ad <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> beta1_ad)</span>
+<span id="cb18-6"><a aria-label="6"></a>u_hat_ad <span class="op">=</span> (<span class="dv">1</span> <span class="op">-</span> beta2_ad) <span class="op">*</span> g_ad <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> beta2_ad)</span>
+<span id="cb18-7"><a aria-label="7"></a><span class="bu">print</span>(np.<span class="bu">round</span>(s_ad <span class="op">*</span> m_hat_ad <span class="op">/</span> (np.sqrt(u_hat_ad) <span class="op">+</span> eps_ad), <span class="dv">4</span>))<span class="op">;</span></span>
+<span id="cb18-8"><a aria-label="8"></a><span class="co">#&gt; [0.1 0.1]</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -990,23 +1384,23 @@ k(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{j : t_j \le t\
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-piecewise-constant-schedule" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (A ten-fold drop twice)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span> and <span class="math inline">\(\gamma= 0.1\)</span>, with drops at <span class="math inline">\(t_1 = 30\)</span> and <span class="math inline">\(t_2 = 60\)</span>. The <a href="#/def-piecewise-constant-schedule">step length</a> just before and at each drop is:</p>
+<p><span class="theorem-title"><strong>Example 12 (A ten-fold drop twice)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span> and <span class="math inline">\(\gamma= 0.1\)</span>, with drops at <span class="math inline">\(t_1 = 30\)</span> and <span class="math inline">\(t_2 = 60\)</span>. The <a href="#/def-piecewise-constant-schedule">step length</a> just before and at each drop is:</p>
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-7" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-7-1">R</a></li>
-<li><a href="#tabset-7-2">Python</a></li>
+<ul id="tabset-10" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-10-1">R</a></li>
+<li><a href="#tabset-10-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-7-1">
+<div id="tabset-10-1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>s0_pc <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
-<span id="cb13-2"><a aria-label="2"></a>decay_pc <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
-<span id="cb13-3"><a aria-label="3"></a>drops_pc <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">60</span>)</span>
-<span id="cb13-4"><a aria-label="4"></a>t_pc <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">29</span>, <span class="dv">30</span>, <span class="dv">59</span>, <span class="dv">60</span>, <span class="dv">90</span>)</span>
-<span id="cb13-5"><a aria-label="5"></a>dropped_pc <span class="ot">&lt;-</span> <span class="fu">outer</span>(drops_pc, t_pc, <span class="st">"&lt;="</span>)</span>
-<span id="cb13-6"><a aria-label="6"></a>k_pc <span class="ot">&lt;-</span> <span class="fu">colSums</span>(dropped_pc)</span>
-<span id="cb13-7"><a aria-label="7"></a>step_pc <span class="ot">&lt;-</span> s0_pc <span class="sc">*</span> decay_pc<span class="sc">^</span>k_pc</span>
-<span id="cb13-8"><a aria-label="8"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> t_pc, <span class="at">step_length =</span> step_pc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>s0_pc <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb19-2"><a aria-label="2"></a>decay_pc <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb19-3"><a aria-label="3"></a>drops_pc <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">60</span>)</span>
+<span id="cb19-4"><a aria-label="4"></a>t_pc <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">29</span>, <span class="dv">30</span>, <span class="dv">59</span>, <span class="dv">60</span>, <span class="dv">90</span>)</span>
+<span id="cb19-5"><a aria-label="5"></a>dropped_pc <span class="ot">&lt;-</span> <span class="fu">outer</span>(drops_pc, t_pc, <span class="st">"&lt;="</span>)</span>
+<span id="cb19-6"><a aria-label="6"></a>k_pc <span class="ot">&lt;-</span> <span class="fu">colSums</span>(dropped_pc)</span>
+<span id="cb19-7"><a aria-label="7"></a>step_pc <span class="ot">&lt;-</span> s0_pc <span class="sc">*</span> decay_pc<span class="sc">^</span>k_pc</span>
+<span id="cb19-8"><a aria-label="8"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> t_pc, <span class="at">step_length =</span> step_pc)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -1016,18 +1410,18 @@ k(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{j : t_j \le t\
 </div>
 </div>
 </div>
-<div id="tabset-7-2">
+<div id="tabset-10-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-label="1"></a>s0_pc, decay_pc, drops_pc <span class="op">=</span> <span class="fl">0.1</span>, <span class="fl">0.1</span>, [<span class="dv">30</span>, <span class="dv">60</span>]</span>
-<span id="cb14-2"><a aria-label="2"></a><span class="cf">for</span> t_pc <span class="kw">in</span> [<span class="dv">0</span>, <span class="dv">29</span>, <span class="dv">30</span>, <span class="dv">59</span>, <span class="dv">60</span>, <span class="dv">90</span>]:</span>
-<span id="cb14-3"><a aria-label="3"></a>    k_pc <span class="op">=</span> <span class="bu">sum</span>(d_pc <span class="op">&lt;=</span> t_pc <span class="cf">for</span> d_pc <span class="kw">in</span> drops_pc)</span>
-<span id="cb14-4"><a aria-label="4"></a>    <span class="bu">print</span>(t_pc, <span class="bu">round</span>(s0_pc <span class="op">*</span> decay_pc <span class="op">**</span> k_pc, <span class="dv">6</span>))<span class="op">;</span></span>
-<span id="cb14-5"><a aria-label="5"></a><span class="co">#&gt; 0 0.1</span></span>
-<span id="cb14-6"><a aria-label="6"></a><span class="co">#&gt; 29 0.1</span></span>
-<span id="cb14-7"><a aria-label="7"></a><span class="co">#&gt; 30 0.01</span></span>
-<span id="cb14-8"><a aria-label="8"></a><span class="co">#&gt; 59 0.01</span></span>
-<span id="cb14-9"><a aria-label="9"></a><span class="co">#&gt; 60 0.001</span></span>
-<span id="cb14-10"><a aria-label="10"></a><span class="co">#&gt; 90 0.001</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a aria-label="1"></a>s0_pc, decay_pc, drops_pc <span class="op">=</span> <span class="fl">0.1</span>, <span class="fl">0.1</span>, [<span class="dv">30</span>, <span class="dv">60</span>]</span>
+<span id="cb20-2"><a aria-label="2"></a><span class="cf">for</span> t_pc <span class="kw">in</span> [<span class="dv">0</span>, <span class="dv">29</span>, <span class="dv">30</span>, <span class="dv">59</span>, <span class="dv">60</span>, <span class="dv">90</span>]:</span>
+<span id="cb20-3"><a aria-label="3"></a>    k_pc <span class="op">=</span> <span class="bu">sum</span>(d_pc <span class="op">&lt;=</span> t_pc <span class="cf">for</span> d_pc <span class="kw">in</span> drops_pc)</span>
+<span id="cb20-4"><a aria-label="4"></a>    <span class="bu">print</span>(t_pc, <span class="bu">round</span>(s0_pc <span class="op">*</span> decay_pc <span class="op">**</span> k_pc, <span class="dv">6</span>))<span class="op">;</span></span>
+<span id="cb20-5"><a aria-label="5"></a><span class="co">#&gt; 0 0.1</span></span>
+<span id="cb20-6"><a aria-label="6"></a><span class="co">#&gt; 29 0.1</span></span>
+<span id="cb20-7"><a aria-label="7"></a><span class="co">#&gt; 30 0.01</span></span>
+<span id="cb20-8"><a aria-label="8"></a><span class="co">#&gt; 59 0.01</span></span>
+<span id="cb20-9"><a aria-label="9"></a><span class="co">#&gt; 60 0.001</span></span>
+<span id="cb20-10"><a aria-label="10"></a><span class="co">#&gt; 90 0.001</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1044,22 +1438,22 @@ k(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{j : t_j \le t\
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-linear-decay" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Linear decay between two step lengths)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span>, <span class="math inline">\({{s}^{(\tau)}} = 0.001\)</span> and <span class="math inline">\(\tau= 90\)</span>. The <a href="#/def-linear-decay">step length</a> at <span class="math inline">\(t = 0, 45, 90, 120\)</span> is:</p>
+<p><span class="theorem-title"><strong>Example 13 (Linear decay between two step lengths)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span>, <span class="math inline">\({{s}^{(\tau)}} = 0.001\)</span> and <span class="math inline">\(\tau= 90\)</span>. The <a href="#/def-linear-decay">step length</a> at <span class="math inline">\(t = 0, 45, 90, 120\)</span> is:</p>
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-8" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-8-1">R</a></li>
-<li><a href="#tabset-8-2">Python</a></li>
+<ul id="tabset-11" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-11-1">R</a></li>
+<li><a href="#tabset-11-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-8-1">
+<div id="tabset-11-1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>s0_ld <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
-<span id="cb15-2"><a aria-label="2"></a>s_end_ld <span class="ot">&lt;-</span> <span class="fl">0.001</span></span>
-<span id="cb15-3"><a aria-label="3"></a>tau_ld <span class="ot">&lt;-</span> <span class="dv">90</span></span>
-<span id="cb15-4"><a aria-label="4"></a>t_ld <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">45</span>, <span class="dv">90</span>, <span class="dv">120</span>)</span>
-<span id="cb15-5"><a aria-label="5"></a>frac_ld <span class="ot">&lt;-</span> <span class="fu">pmin</span>(t_ld <span class="sc">/</span> tau_ld, <span class="dv">1</span>)</span>
-<span id="cb15-6"><a aria-label="6"></a>step_ld <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> frac_ld) <span class="sc">*</span> s0_ld <span class="sc">+</span> frac_ld <span class="sc">*</span> s_end_ld</span>
-<span id="cb15-7"><a aria-label="7"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> t_ld, <span class="at">step_length =</span> step_ld)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-label="1"></a>s0_ld <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb21-2"><a aria-label="2"></a>s_end_ld <span class="ot">&lt;-</span> <span class="fl">0.001</span></span>
+<span id="cb21-3"><a aria-label="3"></a>tau_ld <span class="ot">&lt;-</span> <span class="dv">90</span></span>
+<span id="cb21-4"><a aria-label="4"></a>t_ld <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">45</span>, <span class="dv">90</span>, <span class="dv">120</span>)</span>
+<span id="cb21-5"><a aria-label="5"></a>frac_ld <span class="ot">&lt;-</span> <span class="fu">pmin</span>(t_ld <span class="sc">/</span> tau_ld, <span class="dv">1</span>)</span>
+<span id="cb21-6"><a aria-label="6"></a>step_ld <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> frac_ld) <span class="sc">*</span> s0_ld <span class="sc">+</span> frac_ld <span class="sc">*</span> s_end_ld</span>
+<span id="cb21-7"><a aria-label="7"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> t_ld, <span class="at">step_length =</span> step_ld)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -1069,16 +1463,16 @@ k(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{j : t_j \le t\
 </div>
 </div>
 </div>
-<div id="tabset-8-2">
+<div id="tabset-11-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-label="1"></a>s0_ld, sT_ld, tau_ld <span class="op">=</span> <span class="fl">0.1</span>, <span class="fl">0.001</span>, <span class="dv">90</span></span>
-<span id="cb16-2"><a aria-label="2"></a><span class="cf">for</span> t_ld <span class="kw">in</span> [<span class="dv">0</span>, <span class="dv">45</span>, <span class="dv">90</span>, <span class="dv">120</span>]:</span>
-<span id="cb16-3"><a aria-label="3"></a>    frac_ld <span class="op">=</span> <span class="bu">min</span>(t_ld <span class="op">/</span> tau_ld, <span class="dv">1</span>)</span>
-<span id="cb16-4"><a aria-label="4"></a>    <span class="bu">print</span>(t_ld, <span class="bu">round</span>((<span class="dv">1</span> <span class="op">-</span> frac_ld) <span class="op">*</span> s0_ld <span class="op">+</span> frac_ld <span class="op">*</span> sT_ld, <span class="dv">6</span>))<span class="op">;</span></span>
-<span id="cb16-5"><a aria-label="5"></a><span class="co">#&gt; 0 0.1</span></span>
-<span id="cb16-6"><a aria-label="6"></a><span class="co">#&gt; 45 0.0505</span></span>
-<span id="cb16-7"><a aria-label="7"></a><span class="co">#&gt; 90 0.001</span></span>
-<span id="cb16-8"><a aria-label="8"></a><span class="co">#&gt; 120 0.001</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a aria-label="1"></a>s0_ld, sT_ld, tau_ld <span class="op">=</span> <span class="fl">0.1</span>, <span class="fl">0.001</span>, <span class="dv">90</span></span>
+<span id="cb22-2"><a aria-label="2"></a><span class="cf">for</span> t_ld <span class="kw">in</span> [<span class="dv">0</span>, <span class="dv">45</span>, <span class="dv">90</span>, <span class="dv">120</span>]:</span>
+<span id="cb22-3"><a aria-label="3"></a>    frac_ld <span class="op">=</span> <span class="bu">min</span>(t_ld <span class="op">/</span> tau_ld, <span class="dv">1</span>)</span>
+<span id="cb22-4"><a aria-label="4"></a>    <span class="bu">print</span>(t_ld, <span class="bu">round</span>((<span class="dv">1</span> <span class="op">-</span> frac_ld) <span class="op">*</span> s0_ld <span class="op">+</span> frac_ld <span class="op">*</span> sT_ld, <span class="dv">6</span>))<span class="op">;</span></span>
+<span id="cb22-5"><a aria-label="5"></a><span class="co">#&gt; 0 0.1</span></span>
+<span id="cb22-6"><a aria-label="6"></a><span class="co">#&gt; 45 0.0505</span></span>
+<span id="cb22-7"><a aria-label="7"></a><span class="co">#&gt; 90 0.001</span></span>
+<span id="cb22-8"><a aria-label="8"></a><span class="co">#&gt; 120 0.001</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1093,20 +1487,20 @@ k(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{j : t_j \le t\
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-exponential-decay" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (The same factor over two run lengths)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span> and <span class="math inline">\(\gamma= 0.99\)</span>. The <a href="#/def-exponential-decay">step length</a> at <span class="math inline">\(t = 1000\)</span> and at <span class="math inline">\(t = 100000\)</span> is:</p>
+<p><span class="theorem-title"><strong>Example 14 (The same factor over two run lengths)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span> and <span class="math inline">\(\gamma= 0.99\)</span>. The <a href="#/def-exponential-decay">step length</a> at <span class="math inline">\(t = 1000\)</span> and at <span class="math inline">\(t = 100000\)</span> is:</p>
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-9" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-9-1">R</a></li>
-<li><a href="#tabset-9-2">Python</a></li>
+<ul id="tabset-12" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-12-1">R</a></li>
+<li><a href="#tabset-12-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-9-1">
+<div id="tabset-12-1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>s0_ed <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
-<span id="cb17-2"><a aria-label="2"></a>decay_ed <span class="ot">&lt;-</span> <span class="fl">0.99</span></span>
-<span id="cb17-3"><a aria-label="3"></a>t_ed <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1000</span>, <span class="dv">100000</span>)</span>
-<span id="cb17-4"><a aria-label="4"></a>step_ed <span class="ot">&lt;-</span> s0_ed <span class="sc">*</span> decay_ed<span class="sc">^</span>t_ed</span>
-<span id="cb17-5"><a aria-label="5"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> t_ed, <span class="at">step_length =</span> step_ed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-label="1"></a>s0_ed <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb23-2"><a aria-label="2"></a>decay_ed <span class="ot">&lt;-</span> <span class="fl">0.99</span></span>
+<span id="cb23-3"><a aria-label="3"></a>t_ed <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1000</span>, <span class="dv">100000</span>)</span>
+<span id="cb23-4"><a aria-label="4"></a>step_ed <span class="ot">&lt;-</span> s0_ed <span class="sc">*</span> decay_ed<span class="sc">^</span>t_ed</span>
+<span id="cb23-5"><a aria-label="5"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> t_ed, <span class="at">step_length =</span> step_ed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -1116,13 +1510,13 @@ k(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{j : t_j \le t\
 </div>
 </div>
 </div>
-<div id="tabset-9-2">
+<div id="tabset-12-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-label="1"></a>s0_ed, decay_ed <span class="op">=</span> <span class="fl">0.1</span>, <span class="fl">0.99</span></span>
-<span id="cb18-2"><a aria-label="2"></a><span class="cf">for</span> t_ed <span class="kw">in</span> [<span class="dv">1000</span>, <span class="dv">100000</span>]:</span>
-<span id="cb18-3"><a aria-label="3"></a>    <span class="bu">print</span>(t_ed, s0_ed <span class="op">*</span> decay_ed <span class="op">**</span> t_ed)<span class="op">;</span></span>
-<span id="cb18-4"><a aria-label="4"></a><span class="co">#&gt; 1000 4.317124741065786e-06</span></span>
-<span id="cb18-5"><a aria-label="5"></a><span class="co">#&gt; 100000 0.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a aria-label="1"></a>s0_ed, decay_ed <span class="op">=</span> <span class="fl">0.1</span>, <span class="fl">0.99</span></span>
+<span id="cb24-2"><a aria-label="2"></a><span class="cf">for</span> t_ed <span class="kw">in</span> [<span class="dv">1000</span>, <span class="dv">100000</span>]:</span>
+<span id="cb24-3"><a aria-label="3"></a>    <span class="bu">print</span>(t_ed, s0_ed <span class="op">*</span> decay_ed <span class="op">**</span> t_ed)<span class="op">;</span></span>
+<span id="cb24-4"><a aria-label="4"></a><span class="co">#&gt; 1000 4.317124741065786e-06</span></span>
+<span id="cb24-5"><a aria-label="5"></a><span class="co">#&gt; 100000 0.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1139,21 +1533,21 @@ t = 0, 1, \ldots, \tau.
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-cosine-decay" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (Cosine decay over a fixed run)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span> and <span class="math inline">\(\tau= 90\)</span>. The <a href="#/def-cosine-decay">step length</a> at <span class="math inline">\(t = 0, 15, 45, 75, 90\)</span> is:</p>
+<p><span class="theorem-title"><strong>Example 15 (Cosine decay over a fixed run)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span> and <span class="math inline">\(\tau= 90\)</span>. The <a href="#/def-cosine-decay">step length</a> at <span class="math inline">\(t = 0, 15, 45, 75, 90\)</span> is:</p>
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-10" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-10-1">R</a></li>
-<li><a href="#tabset-10-2">Python</a></li>
+<ul id="tabset-13" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-13-1">R</a></li>
+<li><a href="#tabset-13-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-10-1">
+<div id="tabset-13-1">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>s0_cd <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
-<span id="cb19-2"><a aria-label="2"></a>tau_cd <span class="ot">&lt;-</span> <span class="dv">90</span></span>
-<span id="cb19-3"><a aria-label="3"></a>t_cd <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">15</span>, <span class="dv">45</span>, <span class="dv">75</span>, <span class="dv">90</span>)</span>
-<span id="cb19-4"><a aria-label="4"></a>angle_cd <span class="ot">&lt;-</span> pi <span class="sc">*</span> t_cd <span class="sc">/</span> tau_cd</span>
-<span id="cb19-5"><a aria-label="5"></a>step_cd <span class="ot">&lt;-</span> s0_cd <span class="sc">/</span> <span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">cos</span>(angle_cd))</span>
-<span id="cb19-6"><a aria-label="6"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> t_cd, <span class="at">step_length =</span> step_cd)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-label="1"></a>s0_cd <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb25-2"><a aria-label="2"></a>tau_cd <span class="ot">&lt;-</span> <span class="dv">90</span></span>
+<span id="cb25-3"><a aria-label="3"></a>t_cd <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">15</span>, <span class="dv">45</span>, <span class="dv">75</span>, <span class="dv">90</span>)</span>
+<span id="cb25-4"><a aria-label="4"></a>angle_cd <span class="ot">&lt;-</span> pi <span class="sc">*</span> t_cd <span class="sc">/</span> tau_cd</span>
+<span id="cb25-5"><a aria-label="5"></a>step_cd <span class="ot">&lt;-</span> s0_cd <span class="sc">/</span> <span class="dv">2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">cos</span>(angle_cd))</span>
+<span id="cb25-6"><a aria-label="6"></a>tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">t =</span> t_cd, <span class="at">step_length =</span> step_cd)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -1163,18 +1557,18 @@ t = 0, 1, \ldots, \tau.
 </div>
 </div>
 </div>
-<div id="tabset-10-2">
+<div id="tabset-13-2">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a aria-label="1"></a><span class="im">import</span> math</span>
-<span id="cb20-2"><a aria-label="2"></a></span>
-<span id="cb20-3"><a aria-label="3"></a>s0_cd, tau_cd <span class="op">=</span> <span class="fl">0.1</span>, <span class="dv">90</span></span>
-<span id="cb20-4"><a aria-label="4"></a><span class="cf">for</span> t_cd <span class="kw">in</span> [<span class="dv">0</span>, <span class="dv">15</span>, <span class="dv">45</span>, <span class="dv">75</span>, <span class="dv">90</span>]:</span>
-<span id="cb20-5"><a aria-label="5"></a>    <span class="bu">print</span>(t_cd, <span class="bu">round</span>(s0_cd <span class="op">/</span> <span class="dv">2</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> math.cos(math.pi <span class="op">*</span> t_cd <span class="op">/</span> tau_cd)), <span class="dv">6</span>))<span class="op">;</span></span>
-<span id="cb20-6"><a aria-label="6"></a><span class="co">#&gt; 0 0.1</span></span>
-<span id="cb20-7"><a aria-label="7"></a><span class="co">#&gt; 15 0.093301</span></span>
-<span id="cb20-8"><a aria-label="8"></a><span class="co">#&gt; 45 0.05</span></span>
-<span id="cb20-9"><a aria-label="9"></a><span class="co">#&gt; 75 0.006699</span></span>
-<span id="cb20-10"><a aria-label="10"></a><span class="co">#&gt; 90 0.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a aria-label="1"></a><span class="im">import</span> math</span>
+<span id="cb26-2"><a aria-label="2"></a></span>
+<span id="cb26-3"><a aria-label="3"></a>s0_cd, tau_cd <span class="op">=</span> <span class="fl">0.1</span>, <span class="dv">90</span></span>
+<span id="cb26-4"><a aria-label="4"></a><span class="cf">for</span> t_cd <span class="kw">in</span> [<span class="dv">0</span>, <span class="dv">15</span>, <span class="dv">45</span>, <span class="dv">75</span>, <span class="dv">90</span>]:</span>
+<span id="cb26-5"><a aria-label="5"></a>    <span class="bu">print</span>(t_cd, <span class="bu">round</span>(s0_cd <span class="op">/</span> <span class="dv">2</span> <span class="op">*</span> (<span class="dv">1</span> <span class="op">+</span> math.cos(math.pi <span class="op">*</span> t_cd <span class="op">/</span> tau_cd)), <span class="dv">6</span>))<span class="op">;</span></span>
+<span id="cb26-6"><a aria-label="6"></a><span class="co">#&gt; 0 0.1</span></span>
+<span id="cb26-7"><a aria-label="7"></a><span class="co">#&gt; 15 0.093301</span></span>
+<span id="cb26-8"><a aria-label="8"></a><span class="co">#&gt; 45 0.05</span></span>
+<span id="cb26-9"><a aria-label="9"></a><span class="co">#&gt; 75 0.006699</span></span>
+<span id="cb26-10"><a aria-label="10"></a><span class="co">#&gt; 90 0.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
