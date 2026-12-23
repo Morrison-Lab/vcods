@@ -52,6 +52,10 @@
      "title": "Gradient Descent"
     },
     {
+     "page": "optimization-hard-surfaces",
+     "title": "Hard Cost Surfaces"
+    },
+    {
      "page": "optimization-step-length",
      "title": "Step Length and Momentum"
     },
@@ -1344,36 +1348,6 @@
    "position": 3
   },
   {
-   "id": "vcods/optimization-gradient-descent#cor-double-well-basin-bound",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "cor-double-well-basin-bound",
-   "kind": "cor",
-   "title": "Basins of the double-well function are bounded",
-   "external": false,
-   "position": 12
-  },
-  {
-   "id": "vcods/optimization-gradient-descent#def-basin-of-attraction",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "def-basin-of-attraction",
-   "kind": "def",
-   "title": "Basin of attraction",
-   "external": false,
-   "position": 10
-  },
-  {
-   "id": "vcods/optimization-gradient-descent#def-cliff",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "def-cliff",
-   "kind": "def",
-   "title": "Cliff, wall",
-   "external": false,
-   "position": 14
-  },
-  {
    "id": "vcods/optimization-gradient-descent#def-descent-direction",
    "site": "vcods",
    "page": "optimization-gradient-descent",
@@ -1434,26 +1408,6 @@
    "position": 2
   },
   {
-   "id": "vcods/optimization-gradient-descent#def-mountain",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "def-mountain",
-   "kind": "def",
-   "title": "Mountain",
-   "external": false,
-   "position": 15
-  },
-  {
-   "id": "vcods/optimization-gradient-descent#def-plateau",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "def-plateau",
-   "kind": "def",
-   "title": "Plateau",
-   "external": false,
-   "position": 13
-  },
-  {
    "id": "vcods/optimization-gradient-descent#def-relative-change-stopping-criterion",
    "site": "vcods",
    "page": "optimization-gradient-descent",
@@ -1462,26 +1416,6 @@
    "title": "Relative change stopping criterion",
    "external": false,
    "position": 8
-  },
-  {
-   "id": "vcods/optimization-gradient-descent#def-rosenbrock-function",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "def-rosenbrock-function",
-   "kind": "def",
-   "title": "Rosenbrock function",
-   "external": false,
-   "position": 9
-  },
-  {
-   "id": "vcods/optimization-gradient-descent#prp-double-well-divergence",
-   "site": "vcods",
-   "page": "optimization-gradient-descent",
-   "div": "prp-double-well-divergence",
-   "kind": "prp",
-   "title": "Divergence of gradient descent on the double-well function",
-   "external": false,
-   "position": 11
   },
   {
    "id": "vcods/optimization-gradient-descent#thm-descent-direction",
@@ -1502,6 +1436,76 @@
    "title": "Consecutive gradients of exact line search are orthogonal",
    "external": false,
    "position": 6
+  },
+  {
+   "id": "vcods/optimization-hard-surfaces#cor-double-well-basin-bound",
+   "site": "vcods",
+   "page": "optimization-hard-surfaces",
+   "div": "cor-double-well-basin-bound",
+   "kind": "cor",
+   "title": "Basins of the double-well function are bounded",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/optimization-hard-surfaces#def-basin-of-attraction",
+   "site": "vcods",
+   "page": "optimization-hard-surfaces",
+   "div": "def-basin-of-attraction",
+   "kind": "def",
+   "title": "Basin of attraction",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/optimization-hard-surfaces#def-cliff",
+   "site": "vcods",
+   "page": "optimization-hard-surfaces",
+   "div": "def-cliff",
+   "kind": "def",
+   "title": "Cliff, wall",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/optimization-hard-surfaces#def-mountain",
+   "site": "vcods",
+   "page": "optimization-hard-surfaces",
+   "div": "def-mountain",
+   "kind": "def",
+   "title": "Mountain",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/optimization-hard-surfaces#def-plateau",
+   "site": "vcods",
+   "page": "optimization-hard-surfaces",
+   "div": "def-plateau",
+   "kind": "def",
+   "title": "Plateau",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/optimization-hard-surfaces#def-rosenbrock-function",
+   "site": "vcods",
+   "page": "optimization-hard-surfaces",
+   "div": "def-rosenbrock-function",
+   "kind": "def",
+   "title": "Rosenbrock function",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/optimization-hard-surfaces#prp-double-well-divergence",
+   "site": "vcods",
+   "page": "optimization-hard-surfaces",
+   "div": "prp-double-well-divergence",
+   "kind": "prp",
+   "title": "Divergence of gradient descent on the double-well function",
+   "external": false,
+   "position": 2
   },
   {
    "id": "vcods/optimization-newton#def-gradient-linear-approximation",
@@ -3110,50 +3114,6 @@
    "vcods/optimization-critical-points#def-flat-point"
   ],
   [
-   "vcods/optimization-gradient-descent#cor-double-well-basin-bound",
-   "mds/algebra-basics#def-local-minimizer"
-  ],
-  [
-   "vcods/optimization-gradient-descent#cor-double-well-basin-bound",
-   "mds/algebra-polynomials#def-diverges-to-infinity"
-  ],
-  [
-   "vcods/optimization-gradient-descent#cor-double-well-basin-bound",
-   "vcods/optimization-gradient-descent#def-basin-of-attraction"
-  ],
-  [
-   "vcods/optimization-gradient-descent#cor-double-well-basin-bound",
-   "vcods/optimization-gradient-descent#def-gradient-descent"
-  ],
-  [
-   "vcods/optimization-gradient-descent#cor-double-well-basin-bound",
-   "vcods/optimization-gradient-descent#prp-double-well-divergence"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-basin-of-attraction",
-   "mcs/sets#def-set"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-basin-of-attraction",
-   "mds/algebra-basics#def-local-minimizer"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-basin-of-attraction",
-   "vcods/optimization-gradient-descent#def-gradient-descent"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-cliff",
-   "lads/linear-algebra-vectors#def-euclidean-norm"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-cliff",
-   "vcods/vector-calculus-gradients#def-partial-derivative"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-cliff",
-   "vcods/vector-calculus-gradients#def-vector-derivative"
-  ],
-  [
    "vcods/optimization-gradient-descent#def-descent-direction",
    "vcods/vector-calculus-gradients#def-direction"
   ],
@@ -3182,35 +3142,7 @@
    "vcods/optimization-gradient-descent#def-gradient-descent"
   ],
   [
-   "vcods/optimization-gradient-descent#def-mountain",
-   "mcs/functions#def-function"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-plateau",
-   "lads/linear-algebra-vectors#def-euclidean-norm"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-plateau",
-   "mcs/functions#def-function"
-  ],
-  [
-   "vcods/optimization-gradient-descent#def-plateau",
-   "vcods/vector-calculus-gradients#def-vector-derivative"
-  ],
-  [
    "vcods/optimization-gradient-descent#def-relative-change-stopping-criterion",
-   "vcods/optimization-gradient-descent#def-gradient-descent"
-  ],
-  [
-   "vcods/optimization-gradient-descent#prp-double-well-divergence",
-   "mcs/proof-writing#def-proof-by-induction"
-  ],
-  [
-   "vcods/optimization-gradient-descent#prp-double-well-divergence",
-   "mds/calculus-derivatives#def-derivative"
-  ],
-  [
-   "vcods/optimization-gradient-descent#prp-double-well-divergence",
    "vcods/optimization-gradient-descent#def-gradient-descent"
   ],
   [
@@ -3280,6 +3212,66 @@
   [
    "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
    "vcods/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#cor-double-well-basin-bound",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#cor-double-well-basin-bound",
+   "mds/algebra-polynomials#def-diverges-to-infinity"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#cor-double-well-basin-bound",
+   "vcods/optimization-hard-surfaces#def-basin-of-attraction"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#cor-double-well-basin-bound",
+   "vcods/optimization-hard-surfaces#prp-double-well-divergence"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#def-basin-of-attraction",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#def-basin-of-attraction",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#def-cliff",
+   "lads/linear-algebra-vectors#def-euclidean-norm"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#def-cliff",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#def-cliff",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#def-mountain",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#def-plateau",
+   "lads/linear-algebra-vectors#def-euclidean-norm"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#def-plateau",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#def-plateau",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#prp-double-well-divergence",
+   "mcs/proof-writing#def-proof-by-induction"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#prp-double-well-divergence",
+   "mds/calculus-derivatives#def-derivative"
   ],
   [
    "vcods/optimization-newton#def-gradient-linear-approximation",

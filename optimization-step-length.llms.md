@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-22 14:24:02 (PST)
+Last modified: 2026-12-23 06:01:59 (PST)
 
 # 1 Choosing the step length
 
@@ -774,7 +774,7 @@ Last modified: 2026-12-22 14:24:02 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Restarting the cosine schedule). Restarting the schedule periodically is a common variant of [cosine decay](#def-cosine-decay) [\[4\]](#ref-loshchilov2017sgdr): jump the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) back to ${{s}^{(0)}}$ and decay again. One motivation is that the jump can move the [iterates](optimization-newton.llms.md#def-iterate) out of one [basin of attraction](optimization-gradient-descent.llms.md#def-basin-of-attraction) and into a better one.
+> *Remark 2* (Restarting the cosine schedule). Restarting the schedule periodically is a common variant of [cosine decay](#def-cosine-decay) [\[4\]](#ref-loshchilov2017sgdr): jump the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) back to ${{s}^{(0)}}$ and decay again. One motivation is that the jump can move the [iterates](optimization-newton.llms.md#def-iterate) out of one [basin of attraction](optimization-hard-surfaces.llms.md#def-basin-of-attraction) and into a better one.
 
 # Definitions on this page
 
