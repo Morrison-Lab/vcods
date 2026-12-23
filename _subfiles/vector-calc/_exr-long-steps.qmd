@@ -1,0 +1,11 @@
+::: {#exr-long-steps}
+
+#### Follow descent along an eigenvector
+
+Let $\quadmat = \sbmat{ 2 & 1 \\ 1 & 2 }$ and $\optfnf{\vx} = \tfrac{1}{2}\,\qform{\quadmat}{\vx}$,
+with [gradient](vector-calculus-gradients.qmd#def-vector-derivative) $\deriv{\vx} \optfnf{\vx} = \quadmat \vx$ and [minimizer](@mds:def-global-minimizer) $\vzero$.
+[Gradient descent](#def-gradient-descent) starts at $\iterpoint{\vx}{0} = \tp{\paren{1, 1}}$, with a fixed [step length](#def-gradient-descent) $\steplen > 0$.
+
+Find $\iterpoint{\vx}{\iter}$ for every $\iter$, as a multiple of $\iterpoint{\vx}{0}$.
+
+:::

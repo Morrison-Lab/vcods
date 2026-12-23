@@ -1,0 +1,55 @@
+::: {#sol-long-steps}
+
+The starting [point](@lads:def-real-coordinate-space) is an [eigenvector](@lads:def-eigenvector) of $\quadmat$ with [eigenvalue](@lads:def-eigenvalue) $3$,
+because $\quadmat \iterpoint{\vx}{0} = \tp{\paren{3, 3}} = 3 \iterpoint{\vx}{0}$.
+Write $\coordfactor \eqdef 1 - 3 \steplen$. <!-- inline-ok -->
+The first step gives:
+
+$$
+\ba
+\iterpoint{\vx}{1}
+&= \iterpoint{\vx}{0} - \steplen \quadmat \iterpoint{\vx}{0}
+&& \text{(definition of gradient descent)}
+\\
+&= \iterpoint{\vx}{0} - 3 \steplen \iterpoint{\vx}{0}
+&& \text{(eigenvector)}
+\\
+&= \coordfactor \iterpoint{\vx}{0}
+&& \text{(factor out } \iterpoint{\vx}{0} \text{)}
+\ea
+$$ {#eq-long-steps-first}
+
+The new point is again a multiple of $\iterpoint{\vx}{0}$,
+so $\quadmat$ multiplies it by $3$ too,
+and each later step multiplies the point by $\coordfactor$ again.
+By [induction](@mcs:def-proof-by-induction) on $\iter$:
+
+$$
+\ba
+\iterpoint{\vx}{\iter}
+&= \coordfactor^{\iter} \, \iterpoint{\vx}{0}
+&& \text{(} \iter \text{ steps, each multiplying by } \coordfactor \text{)}
+\\
+&= (1 - 3 \steplen)^{\iter} \, \iterpoint{\vx}{0}
+&& \text{(definition of } \coordfactor \text{)}
+\ea
+$$ {#eq-long-steps-all}
+
+@tbl-long-steps shows what three [step lengths](#def-gradient-descent) do:
+one shorter than $2/3$,
+one equal to $2/3$, where the multiplier is $-1$,
+and one longer.
+
+::: {#tbl-long-steps}
+
+| $\steplen$ | $\coordfactor$ | [Points](@lads:def-real-coordinate-space) |
+| :---: | :---: | :------------------------------------------------------ |
+| $1/2$ | $-1/2$ | approach $\vzero$ |
+| $2/3$ | $-1$ | jump between $\tp{\paren{1, 1}}$ and $\tp{\paren{-1, -1}}$ forever |
+| $1$ | $-2$ | double their distance from $\vzero$ at each step |
+
+Three [step lengths](#def-gradient-descent), the number that each step multiplies by, and where the [points](@lads:def-real-coordinate-space) go.
+
+:::
+
+:::
