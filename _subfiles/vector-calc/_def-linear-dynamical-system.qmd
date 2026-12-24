@@ -6,12 +6,11 @@
 <!-- check-example-placement: allow: the exercise just before it solves one -->
 
 Let $\genmat$ be a $\coorddim \times \coorddim$ [matrix](@lads:def-matrix).
-A **linear dynamical system** is a [differential equation](#def-differential-equation) whose [rate](@mds:def-rate) is $\genmat$ times the current [point](@lads:def-real-coordinate-space):
+A **linear dynamical system** is a [differential equation](#def-differential-equation) whose [rate](@mds:def-rate) is $\genmat$ times the current [point](@lads:def-real-coordinate-space)
+[@wikipedia_linear_dynamical_system]:
 
 $$
 \dif{\vx(t)}{t} = \genmat \vx(t)
 $$ {#eq-linear-dynamical-system}
-
-[@wikipedia_linear_dynamical_system].
 
 :::
