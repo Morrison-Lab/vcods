@@ -64,6 +64,10 @@
      "title": "Differential Equations and Stability"
     },
     {
+     "page": "discrete-dynamical-systems",
+     "title": "Discrete Dynamical Systems"
+    },
+    {
      "page": "optimization-quasi-newton",
      "title": "Quasi-Newton Methods"
     }
@@ -1070,6 +1074,126 @@
    "title": "An equilibrium in one variable is asymptotically stable when the derivative there is negative",
    "external": false,
    "position": 8
+  },
+  {
+   "id": "vcods/discrete-dynamical-systems#cor-gradient-descent-fixed-point",
+   "site": "vcods",
+   "page": "discrete-dynamical-systems",
+   "div": "cor-gradient-descent-fixed-point",
+   "kind": "cor",
+   "title": "A minimizer is an attracting fixed point of gradient descent when the step length is small enough",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "vcods/discrete-dynamical-systems#def-attracting-fixed-point",
+   "site": "vcods",
+   "page": "discrete-dynamical-systems",
+   "div": "def-attracting-fixed-point",
+   "kind": "def",
+   "title": "Attracting fixed point",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/discrete-dynamical-systems#def-bifurcation-diagram",
+   "site": "vcods",
+   "page": "discrete-dynamical-systems",
+   "div": "def-bifurcation-diagram",
+   "kind": "def",
+   "title": "Bifurcation diagram",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "vcods/discrete-dynamical-systems#def-cycle",
+   "site": "vcods",
+   "page": "discrete-dynamical-systems",
+   "div": "def-cycle",
+   "kind": "def",
+   "title": "Cycle, periodic orbit",
+   "external": false,
+   "position": 10
+  },
+  {
+   "id": "vcods/discrete-dynamical-systems#def-discrete-dynamical-system",
+   "site": "vcods",
+   "page": "discrete-dynamical-systems",
+   "div": "def-discrete-dynamical-system",
+   "kind": "def",
+   "title": "Discrete dynamical system",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/discrete-dynamical-systems#def-fixed-point",
+   "site": "vcods",
+   "page": "discrete-dynamical-systems",
+   "div": "def-fixed-point",
+   "kind": "def",
+   "title": "Fixed point",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/discrete-dynamical-systems#def-logistic-map",
+   "site": "vcods",
+   "page": "discrete-dynamical-systems",
+   "div": "def-logistic-map",
+   "kind": "def",
+   "title": "Logistic map",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/discrete-dynamical-systems#def-orbit",
+   "site": "vcods",
+   "page": "discrete-dynamical-systems",
+   "div": "def-orbit",
+   "kind": "def",
+   "title": "Orbit",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/discrete-dynamical-systems#def-periodic-point",
+   "site": "vcods",
+   "page": "discrete-dynamical-systems",
+   "div": "def-periodic-point",
+   "kind": "def",
+   "title": "Periodic point",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "vcods/discrete-dynamical-systems#thm-attracting-fixed-point",
+   "site": "vcods",
+   "page": "discrete-dynamical-systems",
+   "div": "thm-attracting-fixed-point",
+   "kind": "thm",
+   "title": "A fixed point is attracting when the map is flat enough there",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/discrete-dynamical-systems#thm-euler-logistic-map",
+   "site": "vcods",
+   "page": "discrete-dynamical-systems",
+   "div": "thm-euler-logistic-map",
+   "kind": "thm",
+   "title": "Euler's method turns the logistic equation into a logistic map",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/discrete-dynamical-systems#thm-repelling-fixed-point",
+   "site": "vcods",
+   "page": "discrete-dynamical-systems",
+   "div": "thm-repelling-fixed-point",
+   "kind": "thm",
+   "title": "A nearby orbit is pushed away from a fixed point when the map is steep there",
+   "external": false,
+   "position": 7
   },
   {
    "id": "vcods/optimization-constrained#cor-qp-sensitivity",
@@ -2802,6 +2926,98 @@
   [
    "vcods/differential-equations#thm-stability-one-variable",
    "vcods/differential-equations#lem-distance-decay"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#cor-gradient-descent-fixed-point",
+   "vcods/discrete-dynamical-systems#def-attracting-fixed-point"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#cor-gradient-descent-fixed-point",
+   "vcods/discrete-dynamical-systems#def-fixed-point"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#cor-gradient-descent-fixed-point",
+   "vcods/discrete-dynamical-systems#thm-attracting-fixed-point"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#cor-gradient-descent-fixed-point",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-attracting-fixed-point",
+   "vcods/discrete-dynamical-systems#def-fixed-point"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-attracting-fixed-point",
+   "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-attracting-fixed-point",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-bifurcation-diagram",
+   "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-cycle",
+   "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-cycle",
+   "vcods/discrete-dynamical-systems#def-periodic-point"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-orbit",
+   "vcods/discrete-dynamical-systems#def-discrete-dynamical-system"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-periodic-point",
+   "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-attracting-fixed-point",
+   "vcods/discrete-dynamical-systems#def-attracting-fixed-point"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-attracting-fixed-point",
+   "vcods/discrete-dynamical-systems#def-fixed-point"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-attracting-fixed-point",
+   "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-attracting-fixed-point",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-euler-logistic-map",
+   "vcods/differential-equations#def-euler-method"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-euler-logistic-map",
+   "vcods/differential-equations#def-logistic-equation"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-euler-logistic-map",
+   "vcods/discrete-dynamical-systems#def-logistic-map"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-euler-logistic-map",
+   "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-repelling-fixed-point",
+   "vcods/discrete-dynamical-systems#def-fixed-point"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-repelling-fixed-point",
+   "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-repelling-fixed-point",
+   "vcods/vector-calculus-hessian#def-ball"
   ],
   [
    "vcods/optimization-constrained#cor-qp-sensitivity",

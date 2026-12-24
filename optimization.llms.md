@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-24 06:02:43 (PST)
+Last modified: 2026-12-24 07:36:42 (PST)
 
 # 1 Topics by page
 
@@ -20,6 +20,7 @@ The optimization notes are split across these pages:
 - The [Hard Cost Surfaces](optimization-hard-surfaces.llms.md) page: the failure modes of gradient descent on the Rosenbrock function, surfaces with several wells, plateaus, cliffs, and mountains.
 - The [Step Length and Momentum](optimization-step-length.llms.md) page: line search, step lengths, momentum, adaptive steps, and step-length schedules.
 - The [Differential Equations and Stability](differential-equations.llms.md) page: following a solution step by step, and testing whether it settles.
+- The [Discrete Dynamical Systems](discrete-dynamical-systems.llms.md) page: what happens when one function is applied again and again, as gradient descent does.
 - [Quasi-Newton Methods](optimization-quasi-newton.llms.md): the secant condition, the BFGS update, and L-BFGS.
 
 A link to a section, theorem or definition on this page from before the split goes on to the page that now holds it.
