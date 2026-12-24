@@ -1,0 +1,100 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#fig-cobweb}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: cobweb-r
+#| code-fold: true
+#| fig-alt: >-
+#|   A parabola and a dashed diagonal line, on axes from 0 to 1. The parabola
+#|   starts at 0, peaks at 0.7 when the size is 0.5, and returns to 0. It
+#|   crosses the diagonal at 0 and at about 0.64. A staircase path starts at
+#|   0.1 on the diagonal, climbs between the two curves, and then circles in
+#|   on the crossing at 0.64.
+#| fig-height: 5
+#| fig-width: 5
+cobweb_years <- seq_len(30)
+cobweb_orbit <- purrr::accumulate(
+  cobweb_years,
+  \(previous, year) 2.8 * previous * (1 - previous),
+  .init = 0.1
+)
+cobweb_steps <- tibble::tibble(current = cobweb_orbit) |>
+  dplyr::mutate(following = dplyr::lead(current)) |>
+  tidyr::drop_na()
+cobweb_sizes <- seq(0, 1, by = 0.01)
+cobweb_curves <- tibble::tibble(x = cobweb_sizes) |>
+  dplyr::mutate("Map" = 2.8 * x * (1 - x), "No change" = x) |>
+  tidyr::pivot_longer(-x, names_to = "curve", values_to = "size") |>
+  labelled::set_variable_labels(
+    x = "Size this year, x",
+    size = "Size next year",
+    curve = "Curve"
+  )
+
+cobweb_curves |>
+  ggplot2::ggplot() +
+  ggplot2::geom_line(ggplot2::aes(x = x, y = size, linetype = curve)) +
+  ggplot2::geom_segment(
+    data = cobweb_steps,
+    ggplot2::aes(
+      x = current, y = current, xend = current, yend = following
+    ),
+    color = "#D55E00"
+  ) +
+  ggplot2::geom_segment(
+    data = cobweb_steps,
+    ggplot2::aes(
+      x = current, y = following, xend = following, yend = following
+    ),
+    color = "#D55E00"
+  ) +
+  ggplot2::coord_equal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: cobweb-python
+#| code-fold: true
+#| fig-alt: >-
+#|   A parabola and a dashed diagonal line, on axes from 0 to 1. The parabola
+#|   starts at 0, peaks at 0.7 when the size is 0.5, and returns to 0. It
+#|   crosses the diagonal at 0 and at about 0.64. A staircase path starts at
+#|   0.1 on the diagonal, climbs between the two curves, and then circles in
+#|   on the crossing at 0.64.
+#| fig-height: 5
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+cobweb_x = np.linspace(0, 1, 101)
+cobweb_map = 2.8 * cobweb_x * (1 - cobweb_x)
+path_x = [0.1]
+path_y = [0.1]
+current = 0.1
+for year in range(30):
+    following = 2.8 * current * (1 - current)
+    path_x.extend([current, following])
+    path_y.extend([following, following])
+    current = following
+fig, ax = plt.subplots(figsize=(5, 5), layout="constrained")
+ax.plot(cobweb_x, cobweb_map, color="black", label="Map")
+ax.plot(cobweb_x, cobweb_x, color="black", linestyle="--", label="No change")
+ax.plot(path_x, path_y, color="#D55E00", linewidth=1)
+ax.set_aspect("equal")
+ax.set_xlabel("Size this year, x")
+ax.set_ylabel("Size next year")
+fig.legend(loc="outside lower center", ncols=2, title="Curve")
+plt.show();
+```
+
+:::
+
+A cobweb plot of the [logistic map](#def-logistic-map) with growth parameter $2.8$, for the [orbit](#def-orbit) of $0.1$ [@wikipedia_cobweb_plot]
+
+:::

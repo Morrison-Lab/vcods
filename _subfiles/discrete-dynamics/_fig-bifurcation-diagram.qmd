@@ -1,0 +1,74 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#fig-bifurcation-diagram}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: bifurcation-diagram-r
+#| code-fold: true
+#| fig-alt: >-
+#|   A scatter plot of population size against growth parameter from 2.5 to 4.
+#|   A single curve rises from 0.6 to 0.67 and splits in two at growth
+#|   parameter 3. Each branch splits again near 3.45, and more splits follow
+#|   closer and closer together. From about 3.57 on, the points fill wide
+#|   bands, broken by narrow gaps with only a few points. The widest gap, near
+#|   3.83, has three curves.
+#| fig-height: 5
+branch_rates <- seq(2.5, 4, by = 0.002)
+branch_years <- seq_len(600)
+branch_start <- 0 * branch_rates + 0.1
+branch_sizes <- purrr::accumulate(
+  branch_years,
+  \(previous, year) branch_rates * previous * (1 - previous),
+  .init = branch_start
+)
+branch_data <- branch_sizes |>
+  tail(100) |>
+  purrr::map(\(size) tibble::tibble(rate = branch_rates, size = size)) |>
+  purrr::list_rbind() |>
+  labelled::set_variable_labels(
+    rate = "Growth parameter, r", size = "Population size"
+  )
+
+branch_data |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = rate, y = size) +
+  ggplot2::geom_point(size = 0.1, alpha = 0.2, color = "#0072B2")
+```
+
+### Python
+
+```{python}
+#| label: bifurcation-diagram-python
+#| code-fold: true
+#| fig-alt: >-
+#|   A scatter plot of population size against growth parameter from 2.5 to 4.
+#|   A single curve rises from 0.6 to 0.67 and splits in two at growth
+#|   parameter 3. Each branch splits again near 3.45, and more splits follow
+#|   closer and closer together. From about 3.57 on, the points fill wide
+#|   bands, broken by narrow gaps with only a few points. The widest gap, near
+#|   3.83, has three curves.
+#| fig-height: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+branch_rates = np.linspace(2.5, 4, 751)
+branch_sizes = np.full_like(branch_rates, 0.1)
+fig, ax = plt.subplots(figsize=(7, 5), layout="constrained")
+for year in range(600):
+    branch_sizes = branch_rates * branch_sizes * (1 - branch_sizes)
+    if year >= 500:
+        ax.plot(branch_rates, branch_sizes, ".", markersize=0.6,
+                alpha=0.3, color="#0072B2", rasterized=True)
+ax.set_xlabel("Growth parameter, r")
+ax.set_ylabel("Population size")
+plt.show();
+```
+
+:::
+
+The [bifurcation diagram](#def-bifurcation-diagram) of the [logistic map](#def-logistic-map), drawn from years $501$ to $600$ of each [orbit](#def-orbit)
+
+:::

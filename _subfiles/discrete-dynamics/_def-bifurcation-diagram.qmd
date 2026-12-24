@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#def-bifurcation-diagram}
+
+#### Bifurcation diagram
+
+Let $S \subseteq \reals$,
+let $g_r : S \to S$ be a [function](@mcs:def-function) for each value $r$ of a parameter,
+and let $\iterpoint{x_r}{0}, \iterpoint{x_r}{1}, \ldots$ be the [orbit](#def-orbit) of one starting state under $g_r$.
+The **bifurcation diagram** of this family pairs each $r$ with the states that its orbit keeps coming close to:
+
+$$
+B = \set{\paren{r, x} : \iterpoint{x_r}{\tidx} \text{ is in } \ball{x}{\tolout} \text{ for infinitely many } \tidx, \text{ for every } \tolout > 0}
+$$ {#eq-bifurcation-diagram}
+
+[@wikipedia_bifurcation_diagram].
+
+:::

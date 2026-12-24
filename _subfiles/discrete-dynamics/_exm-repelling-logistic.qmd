@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#exm-repelling-logistic}
+
+#### A growth parameter for which the population does not settle
+
+<!-- no-figure: the figure of three orbits in an earlier example draws this case -->
+
+With $r = 3.2$, the [logistic map](#def-logistic-map) has the [fixed point](#def-fixed-point) $x^* = 1 - 1/3.2 = 0.6875$, <!-- inline-ok -->
+and by @eq-logistic-fixed-point-derivative its [derivative](@mds:def-derivative) there is
+
+$$
+g'(x^*) = 2 - 3.2 = -1.2.
+$$ {#eq-repelling-logistic}
+
+The derivative is greater than $1$ in [absolute value](@mds:def-absolute-value).
+So by @thm-repelling-fixed-point, an [orbit](#def-orbit) that gets close to $0.6875$ without landing on it is pushed away again.
+In @fig-logistic-map-orbits the orbit alternates between two sizes, one on each side of $0.6875$.
+
+:::

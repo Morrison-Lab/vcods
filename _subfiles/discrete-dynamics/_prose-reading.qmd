@@ -1,0 +1,4 @@
+- @strogatz2018nonlinear introduces [dynamical systems](#def-discrete-dynamical-system) with few prerequisites and many applications.
+  Chapter 10 covers the [logistic map](#def-logistic-map) and its [cycles](#def-cycle).
+- [Steven Strogatz's lecture videos](https://www.youtube.com/playlist?list=PLbN57C5Zdl6j_qJA-pARJnKsmROzPnO9V) from Cornell University follow that book and are free to watch.
+- @may1976simple is the short paper that made the [logistic map](#def-logistic-map) famous as a model of animal populations.

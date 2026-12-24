@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#exm-discrete-dynamical-system}
+
+#### Gradient descent repeats one function
+
+<!-- no-figure: the example only matches two formulas -->
+
+Let $f : \reals \to \reals$ be [differentiable](@mds:def-differentiable),
+and take a fixed [step length](optimization-gradient-descent.qmd#def-gradient-descent) $\steplen > 0$.
+Each step of [gradient descent](optimization-gradient-descent.qmd#def-gradient-descent) replaces $\iterpoint{x}{\tidx}$ by $\iterpoint{x}{\tidx} - \steplen f'\paren{\iterpoint{x}{\tidx}}$.
+So gradient descent is a [discrete dynamical system](#def-discrete-dynamical-system) with $S = \reals$ and
+
+$$
+g(x) = x - \steplen f'(x).
+$$ {#eq-gradient-descent-map}
+
+:::

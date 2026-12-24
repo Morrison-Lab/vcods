@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#def-cycle}
+
+#### Cycle, periodic orbit
+
+<!-- wiktionary-link: allow: the Wikipedia article cited here is about this mathematical sense -->
+
+The **cycle** of a [periodic point](#def-periodic-point) $\iterpoint{x}{0}$ with period $m$ is the [set](@mcs:def-set) of states that its [orbit](#def-orbit) visits:
+
+$$
+C = \set{\iterpoint{x}{0}, \iterpoint{x}{1}, \ldots, \iterpoint{x}{m - 1}}
+$$ {#eq-cycle}
+
+[@wikipedia_periodic_point].
+
+:::

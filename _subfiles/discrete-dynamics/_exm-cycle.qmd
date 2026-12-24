@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#exm-cycle}
+
+#### The two sizes of an alternating population
+
+<!-- no-figure: the figure of three orbits in an earlier example draws this cycle -->
+
+With $r = 3.2$, the [logistic map](#def-logistic-map) has the [periodic point](#def-periodic-point) $x \approx 0.5130$ with period $2$:
+
+$$
+\ba
+3.2 \cd 0.5130 \cd (1 - 0.5130) &\approx 0.7995
+&& \text{(first year)}
+\\
+3.2 \cd 0.7995 \cd (1 - 0.7995) &\approx 0.5130
+&& \text{(second year)}
+\ea
+$$ {#eq-cycle-logistic}
+
+Its [cycle](#def-cycle) is $C \approx \set{0.5130, 0.7995}$, <!-- inline-ok -->
+the two sizes between which the [orbit](#def-orbit) in the middle panel of @fig-logistic-map-orbits ends up alternating.
+
+:::

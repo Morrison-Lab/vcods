@@ -1,0 +1,79 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#fig-logistic-map-orbits}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: logistic-map-orbits-r
+#| code-fold: true
+#| fig-alt: >-
+#|   Three line plots, one beside the other, of population size against year
+#|   from 0 to 40, each starting at 0.1. With growth parameter 2.8 the size
+#|   rises, swings around 0.64 a few times, and settles there. With 3.2 it
+#|   ends up jumping between two sizes, about 0.51 and 0.80. With 3.9 it
+#|   jumps between low and high sizes with no visible pattern.
+#| fig-height: 3.5
+orbit_rates <- c(2.8, 3.2, 3.9)
+orbit_years <- seq_len(40)
+orbit_runs <- purrr::map(orbit_rates, \(rate) {
+  size <- purrr::accumulate(
+    orbit_years,
+    \(previous, year) rate * previous * (1 - previous),
+    .init = 0.1
+  )
+  panel <- paste("r =", rate)
+  tibble::tibble(year = 0:40, size = size, panel = panel)
+})
+orbit_data <- orbit_runs |>
+  purrr::list_rbind() |>
+  labelled::set_variable_labels(year = "Year", size = "Population size")
+
+orbit_data |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = year, y = size) +
+  ggplot2::geom_line(color = "#0072B2") +
+  ggplot2::geom_point(color = "#0072B2", size = 1) +
+  ggplot2::facet_wrap("panel") +
+  ggplot2::ylim(0, 1)
+```
+
+### Python
+
+```{python}
+#| label: logistic-map-orbits-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Three line plots, one beside the other, of population size against year
+#|   from 0 to 40, each starting at 0.1. With growth parameter 2.8 the size
+#|   rises, swings around 0.64 a few times, and settles there. With 3.2 it
+#|   ends up jumping between two sizes, about 0.51 and 0.80. With 3.9 it
+#|   jumps between low and high sizes with no visible pattern.
+#| fig-height: 3.5
+import matplotlib.pyplot as plt
+import numpy as np
+
+orbit_rates = np.array([2.8, 3.2, 3.9])
+orbit_sizes = np.full((41, 3), 0.1)
+for year in range(40):
+    previous = orbit_sizes[year]
+    orbit_sizes[year + 1] = orbit_rates * previous * (1 - previous)
+fig, axes = plt.subplots(
+    1, 3, figsize=(7, 3.5), sharey=True, layout="constrained"
+)
+panels = zip(axes, orbit_rates, orbit_sizes.T)
+for ax, rate, sizes in panels:
+    ax.plot(sizes, marker="o", markersize=2, color="#0072B2")
+    ax.set_title(f"r = {rate}")
+    ax.set_xlabel("Year")
+axes[0].set_ylabel("Population size")
+axes[0].set_ylim(-0.02, 1.02)
+plt.show();
+```
+
+:::
+
+The [orbit](#def-orbit) of $0.1$ under the [logistic map](#def-logistic-map), for three growth parameters
+
+:::

@@ -1,0 +1,81 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#fig-gradient-descent-cycle}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: gradient-descent-cycle-r
+#| code-fold: true
+#| fig-alt: >-
+#|   Line plot of the state against the step from 0 to 15, for two step
+#|   lengths, both starting at 2. With step length 1.5, blue dots drop to
+#|   about 0.7 and then to -0.2, and close in on 0 from alternating sides.
+#|   With step length 3, orange triangles end up jumping between about 1.1
+#|   and -1.1 at every step.
+#| fig-height: 4
+descent_lengths <- c(1.5, 3)
+descent_colors <- c("#0072B2", "#D55E00")
+descent_steps <- seq_len(15)
+descent_runs <- purrr::map(descent_lengths, \(step_length) {
+  state <- purrr::accumulate(
+    descent_steps,
+    \(x, step) x - step_length * x / sqrt(1 + x^2),
+    .init = 2
+  )
+  tibble::tibble(step = 0:15, state = state, step_length = step_length)
+})
+descent_data <- descent_runs |>
+  purrr::list_rbind() |>
+  dplyr::mutate(step_length = factor(step_length)) |>
+  labelled::set_variable_labels(
+    step = "Step", state = "State, x", step_length = "Step length"
+  )
+
+descent_data |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = step, y = state, color = step_length, shape = step_length
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::scale_color_manual(values = descent_colors) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: gradient-descent-cycle-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Line plot of the state against the step from 0 to 15, for two step
+#|   lengths, both starting at 2. With step length 1.5, blue dots drop to
+#|   about 0.7 and then to -0.2, and close in on 0 from alternating sides.
+#|   With step length 3, orange triangles end up jumping between about 1.1
+#|   and -1.1 at every step.
+#| fig-height: 4
+import matplotlib.pyplot as plt
+import numpy as np
+
+descent_styles = [(1.5, "#0072B2", "o"), (3, "#D55E00", "^")]
+fig, ax = plt.subplots(layout="constrained")
+for step_length, color, marker in descent_styles:
+    states = [2.0]
+    for step in range(15):
+        x = states[-1]
+        slope = x / np.sqrt(1 + x**2)
+        states.append(x - step_length * slope)
+    ax.plot(states, color=color, marker=marker, label=step_length)
+ax.set_xlabel("Step")
+ax.set_ylabel("State, x")
+fig.legend(loc="outside lower center", ncols=2, title="Step length")
+plt.show();
+```
+
+:::
+
+[Gradient descent](optimization-gradient-descent.qmd#def-gradient-descent) on the function $\sqrt{1 + x^2}$ from the state $2$, with two fixed [step lengths](optimization-gradient-descent.qmd#def-gradient-descent)
+
+:::

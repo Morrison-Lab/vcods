@@ -1,0 +1,132 @@
+---
+title: "Discrete Dynamical Systems"
+format:
+  html: default
+  revealjs:
+    output-file: discrete-dynamical-systems-slides.html
+  pdf:
+    output-file: discrete-dynamical-systems-handout.pdf
+  docx:
+    output-file: discrete-dynamical-systems.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- c("numpy", "matplotlib")
+reticulate::py_require(py_packages)
+```
+
+# Repeating a function {#sec-repeating-a-function}
+
+{{< include vcods/_subfiles/discrete-dynamics/_exr-population-map.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_sol-population-map.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_def-discrete-dynamical-system.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_exm-discrete-dynamical-system.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_def-orbit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_exm-orbit.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_def-logistic-map.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_exm-logistic-map-orbits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_thm-euler-logistic-map.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_exm-euler-logistic-map.qmd >}}
+
+# States that stay put {#sec-fixed-points}
+
+{{< include vcods/_subfiles/discrete-dynamics/_def-fixed-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_exm-fixed-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_def-attracting-fixed-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_exm-attracting-fixed-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_thm-attracting-fixed-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_exm-attracting-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_thm-repelling-fixed-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_exm-repelling-logistic.qmd >}}
+
+# Choosing a step length for gradient descent {#sec-gradient-descent-dynamics}
+
+{{< include vcods/_subfiles/discrete-dynamics/_cor-gradient-descent-fixed-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_exm-gradient-descent-cycle.qmd >}}
+
+# Cycles, and how they multiply {#sec-cycles}
+
+{{< include vcods/_subfiles/discrete-dynamics/_def-periodic-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_exm-periodic-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_def-cycle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_exm-cycle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_def-bifurcation-diagram.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/discrete-dynamics/_exm-bifurcation-diagram.qmd >}}
+
+# Further reading {#sec-discrete-dynamics-reading}
+
+{{< include vcods/_subfiles/discrete-dynamics/_prose-reading.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

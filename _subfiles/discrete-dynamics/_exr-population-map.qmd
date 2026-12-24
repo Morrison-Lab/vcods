@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#exr-population-map}
+
+#### Follow a population for two years
+
+A population has size $x$, as a [fraction](@mds:def-fraction) of the largest size it can reach.
+One year later its size is $2x\,(1 - x)$.
+It starts at size $0.1$.
+
+Compute its size after each of the next two years.
+
+:::

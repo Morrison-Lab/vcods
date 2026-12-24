@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#exm-gradient-descent-cycle}
+
+#### A step that is too long bounces from side to side
+
+The [function](@mcs:def-function) $f(x) = \sqrt{1 + x^2}$ has its [minimizer](@mds:def-global-minimizer) at $0$,
+where its [second derivative](@mds:def-second-derivative) is $1$.
+By @cor-gradient-descent-fixed-point, $0$ is [attracting](#def-attracting-fixed-point) for [gradient descent](optimization-gradient-descent.qmd#def-gradient-descent)
+when the [step length](optimization-gradient-descent.qmd#def-gradient-descent) $\steplen$ is less than $2$.
+
+@fig-gradient-descent-cycle shows two runs from $\iterpoint{x}{0} = 2$.
+With $\steplen = 1.5$ the run drawn there settles at the minimizer.
+With $\steplen = 3$, @eq-gradient-descent-map-derivative gives $g'(0) = 1 - 3 = -2$,
+so by @thm-repelling-fixed-point the minimizer pushes the run away.
+It ends up jumping back and forth across the minimizer.
+
+{{< include /vcods/_subfiles/discrete-dynamics/_fig-gradient-descent-cycle.qmd >}}
+
+:::

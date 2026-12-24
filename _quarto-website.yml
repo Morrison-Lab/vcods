@@ -76,6 +76,7 @@ website:
           - href: optimization-hard-surfaces.qmd
           - href: optimization-step-length.qmd
           - href: differential-equations.qmd
+          - href: discrete-dynamical-systems.qmd
           - href: optimization-quasi-newton.qmd
       - text: "Dependency Tree"
         href: dependency-tree.qmd
@@ -118,6 +119,7 @@ website:
           - optimization-hard-surfaces.qmd
           - optimization-step-length.qmd
           - differential-equations.qmd
+          - discrete-dynamical-systems.qmd
           - optimization-quasi-newton.qmd
       - dependency-tree.qmd
 
