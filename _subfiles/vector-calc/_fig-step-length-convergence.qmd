@@ -1,0 +1,97 @@
+::: {#fig-step-length-convergence}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: step-length-convergence-plot-r
+#| fig-alt: >-
+#|   Line plot on a logarithmic scale of the error
+#|   against the step number, from 0 to 8, for three step lengths.
+#|   All three lines start at 1.41.
+#|   The solid blue line, for a step length of 0.5, falls to about 0.006.
+#|   The dotted black line, for a step length of two thirds, stays level.
+#|   The dashed vermilion line, for a step length of 0.75, rises to about 8.4.
+#| fig-height: 4
+#| fig-width: 6
+slc_entries_pf <- c(2, 1, 1, 2)
+slc_matrix_pf <- matrix(slc_entries_pf, nrow = 2)
+slc_lengths_pf <- c(1 / 2, 2 / 3, 3 / 4)
+slc_names_pf <- c("0.5", "2/3", "0.75")
+slc_colours_pf <- c("#0072B2", "black", "#D55E00")
+slc_lines_pf <- c("solid", "dotted", "dashed")
+slc_paths_pf <- purrr::map2(slc_lengths_pf, slc_names_pf, \(steplen, name) {
+  point <- c(1, 1)
+  error <- numeric(9)
+  for (step in 0:8) {
+    error[step + 1] <- norm(point, type = "2")
+    gradient <- as.vector(slc_matrix_pf %*% point)
+    point <- point - steplen * gradient
+  }
+  tibble::tibble(step = 0:8, error = error, steplen = name)
+})
+slc_paths_pf <- purrr::list_rbind(slc_paths_pf)
+slc_paths_pf$steplen <- factor(slc_paths_pf$steplen, levels = slc_names_pf)
+slc_paths_pf <- labelled::set_variable_labels(
+  slc_paths_pf,
+  step = "Step number",
+  error = "Error",
+  steplen = "Step length"
+)
+slc_paths_pf |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = step, y = error, colour = steplen, linetype = steplen) +
+  ggplot2::geom_line() +
+  ggplot2::scale_y_log10() +
+  ggplot2::scale_colour_manual(values = slc_colours_pf) +
+  ggplot2::scale_linetype_manual(values = slc_lines_pf)
+```
+
+### Python
+
+```{python}
+#| label: step-length-convergence-plot-python
+#| fig-alt: >-
+#|   Line plot on a logarithmic scale of the error
+#|   against the step number, from 0 to 8, for three step lengths.
+#|   All three lines start at 1.41.
+#|   The solid blue line, for a step length of 0.5, falls to about 0.006.
+#|   The dotted black line, for a step length of two thirds, stays level.
+#|   The dashed vermilion line, for a step length of 0.75, rises to about 8.4.
+#| fig-height: 4
+#| fig-width: 6
+import matplotlib.pyplot as plt
+import numpy as np
+
+slc_matrix_pf = np.array([[2, 1], [1, 2]])
+slc_styles_pf = [
+    (1 / 2, "0.5", "#0072B2", "-"),
+    (2 / 3, "2/3", "black", ":"),
+    (3 / 4, "0.75", "#D55E00", "--"),
+]
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+steps = range(9)
+for steplen, name, color, style in slc_styles_pf:
+    point = np.array([1.0, 1.0])
+    error = []
+    for step in steps:
+        length = np.linalg.norm(point)
+        error.append(length)
+        point = point - steplen * slc_matrix_pf @ point
+    ax.plot(steps, error, color=color, linestyle=style, label=name)
+ax.set_yscale("log")
+ax.set_xlabel("Step number")
+ax.set_ylabel("Error")
+ax.legend(title="Step length")
+plt.show()
+```
+
+:::
+
+The [error](#def-iterate-error) of [gradient descent](#def-gradient-descent) from $\tp{\paren{1, 1}}$, on a logarithmic scale.
+Below $2/3$ the error shrinks,
+at $2/3$ it stays the same,
+and above $2/3$ it grows.
+
+:::

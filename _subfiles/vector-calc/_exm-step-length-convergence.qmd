@@ -1,0 +1,20 @@
+::: {#exm-step-length-convergence}
+
+#### Step lengths below, at and above two thirds
+
+In @exr-long-steps, $\quadmat = \sbmat{ 2 & 1 \\ 1 & 2 }$ has [eigenvalues](@lads:def-eigenvalue) $3$ and $1$,
+so by @thm-step-length-convergence,
+[gradient descent](#def-gradient-descent) [converges](#def-vector-sequence-limit) from every start
+exactly when $\steplen < 2/3$.
+@fig-step-length-convergence starts at $\tp{\paren{1, 1}}$
+and follows one [step length](#def-gradient-descent) on each side of $2/3$, and $2/3$ itself.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-step-length-convergence.qmd >}}
+
+A step length above $2/3$ can still work from some starts.
+From $\tp{\paren{1, -1}}$, an [eigenvector](@lads:def-eigenvector) with [eigenvalue](@lads:def-eigenvalue) $1$,
+the step length $\steplen = 0.75$ multiplies the [error](#def-iterate-error) by $1 - 0.75 = 0.25$ each time.
+@thm-step-length-convergence rules out $0.75$
+because it fails from other starts, such as $\tp{\paren{1, 1}}$.
+
+:::

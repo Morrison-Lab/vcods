@@ -27,4 +27,5 @@ Imports:
     htmltools,
     labelled,
     plotly,
+    purrr,
     tibble

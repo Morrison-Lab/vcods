@@ -1,0 +1,90 @@
+::: {#thm-step-length-convergence}
+
+#### Gradient descent on a quadratic converges from every start exactly when the step length is below two over the largest eigenvalue
+
+Let $\quadmat$ be a $\coorddim \times \coorddim$ [positive definite matrix](@lads:def-positive-definite)
+whose largest [eigenvalue](@lads:def-eigenvalue) is $\eigval_{\max}$,
+let $\vconst \in \reals^{\coorddim}$,
+and let $\optfnf{\vx} = \tfrac{1}{2}\,\qform{\quadmat}{\vx} - \dprod{\vconst}{\vx}$, with [minimizer](@mds:def-global-minimizer) $\vx^*$.
+[Gradient descent](#def-gradient-descent) with a fixed [step length](#def-gradient-descent) $\steplen > 0$
+[converges](#def-vector-sequence-limit) to $\vx^*$ from every starting [point](@lads:def-real-coordinate-space)
+[if and only if](@mcs:def-iff)
+
+$$
+\steplen < \frac{2}{\eigval_{\max}}.
+$$ {#eq-step-length-convergence}
+
+:::
+
+::: proof
+
+**Below $2 / \eigval_{\max}$, descent [converges](#def-vector-sequence-limit) from every start.**
+Suppose that $\steplen < 2 / \eigval_{\max}$.
+Every [eigenvalue](@lads:def-eigenvalue) $\eigval_{\coordidx}$ of $\quadmat$ is positive and at most $\eigval_{\max}$.
+So $\steplen \eigval_{\coordidx}$ is positive,
+and it is less than $2$:
+
+$$
+\ba
+\steplen \eigval_{\coordidx}
+&\le \steplen \eigval_{\max}
+&& \text{(} \eigval_{\coordidx} \le \eigval_{\max} \text{)}
+\\
+&< 2
+&& \text{(multiply } \steplen < 2 / \eigval_{\max} \text{ by } \eigval_{\max} \text{)}
+\ea
+$$ {#eq-step-length-convergence-below}
+
+Therefore $1 - \steplen \eigval_{\coordidx} \in \paren{-1, 1}$ for every $\coordidx$,
+and the factor $\convrate(\steplen) = \max_{\coordidx} \abs{1 - \steplen \eigval_{\coordidx}}$ of @thm-gd-quadratic-error is below $1$.
+It also controls the [error](#def-iterate-error):
+
+$$
+\norm{\iterpoint{\vx}{\iter} - \vx^*} \le \convrate(\steplen)^{\iter} \, \norm{\iterpoint{\vx}{0} - \vx^*}.
+$$ {#eq-step-length-convergence-bound}
+
+The right side goes to $0$ as $\iter$ grows,
+so the left side does too.
+
+**At or above $2 / \eigval_{\max}$, some start does not converge.**
+Suppose that $\steplen \ge 2 / \eigval_{\max}$.
+Let $\vv$ be an [eigenvector](@lads:def-eigenvector) of $\quadmat$ for $\eigval_{\max}$ with $\norm{\vv} = 1$,
+and start at $\iterpoint{\vx}{0} = \vx^* + \vv$.
+As in the proof of @thm-gd-quadratic-error,
+each step multiplies the error [vector](@lads:def-vector) $\iterpoint{\ve}{\iter} \eqdef \iterpoint{\vx}{\iter} - \vx^*$ by the same [matrix](@lads:def-matrix):
+
+$$
+\iterpoint{\ve}{\iter + 1} = (\idmat - \steplen \quadmat) \iterpoint{\ve}{\iter}.
+$$ {#eq-step-length-convergence-recursion}
+
+Let $\coordfactor \eqdef 1 - \steplen \eigval_{\max}$. <!-- inline-ok -->
+That matrix multiplies $\vv$ by $\coordfactor$:
+
+$$
+\ba
+(\idmat - \steplen \quadmat) \vv
+&= \vv - \steplen \quadmat \vv
+&& \text{(distribute } \vv \text{)}
+\\
+&= \vv - \steplen \eigval_{\max} \vv
+&& \text{(eigenvector)}
+\\
+&= \coordfactor \vv
+&& \text{(factor out } \vv \text{)}
+\ea
+$$ {#eq-step-length-convergence-step}
+
+Starting from $\iterpoint{\ve}{0} = \vv$, [induction](@mcs:def-proof-by-induction) on $\iter$ gives the error vector at every step:
+
+$$
+\iterpoint{\ve}{\iter} = \coordfactor^{\iter} \, \vv.
+$$ {#eq-step-length-convergence-error}
+
+Its [length](@lads:def-euclidean-norm) is $\abs{\coordfactor}^{\iter}$,
+because $\norm{\vv} = 1$.
+Since $\steplen \eigval_{\max} \ge 2$,
+the multiplier $\coordfactor$ is at most $-1$,
+so that length is at least $1$ at every step,
+and $\iterpoint{\vx}{\iter}$ does not converge to $\vx^*$.
+
+:::
