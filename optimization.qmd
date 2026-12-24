@@ -7,6 +7,8 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
+# Topics by page
+
 The optimization notes are split across these pages:
 
 - The [Critical Points and Optimization](optimization-critical-points.qmd) page:
