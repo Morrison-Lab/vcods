@@ -80,7 +80,7 @@ $$
 \expf{-\eigval_{\coordidx} t}\,y_{\coordidx}(t) = y_{\coordidx}(0) = c_{\coordidx}.
 $$ {#eq-linear-system-product}
 
-Multiplying by $\expf{\eigval_{\coordidx} t}$ gives the function above,
+Solving for the coordinate gives the function above,
 so it is the only one.
 
 :::
