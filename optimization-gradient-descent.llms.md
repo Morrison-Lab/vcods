@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 16:37:05 (PST)
+Last modified: 2026-12-23 19:26:09 (PST)
 
 # 1 Defining gradient descent
 
@@ -641,11 +641,7 @@ Last modified: 2026-12-23 16:37:05 (PST)
 
 > **NOTE:**
 >
-> *Remark 2* (Gradient descent is Euler’s method for the gradient flow). [Gradient descent](#def-gradient-descent) with a fixed [step length](#def-gradient-descent) $s$ updates ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+1)}} = {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - s\,\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}})$. This is Euler’s method with time step $s$ for the [gradient flow](#def-gradient-flow) equation.
->
-> For a [linear function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) $f$, the flow moves along the negative [normal vector](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-normal-vector).
->
-> By the [level sets of a linear function](vector-calculus-gradients.llms.md#thm-level-sets-linear), that [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) is [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors) to every [level set](vector-calculus-gradients.llms.md#def-level-set), so the flow is too.
+> *Remark 2* (The gradient flow of a nonconstant linear function crosses its level sets at right angles). For a [linear function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) $f$ that is not [constant](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-constant-function), the [gradient flow](#def-gradient-flow) moves along the negative [normal vector](https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-normal-vector). By the [level sets of a linear function](vector-calculus-gradients.llms.md#thm-level-sets-linear), that [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) is [orthogonal](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthogonal-vectors) to every [level set](vector-calculus-gradients.llms.md#def-level-set), so the flow is too.
 
 # 3 Stopping the descent
 

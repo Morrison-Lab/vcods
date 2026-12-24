@@ -60,6 +60,10 @@
      "title": "Step Length and Momentum"
     },
     {
+     "page": "differential-equations",
+     "title": "Differential Equations and Stability"
+    },
+    {
      "page": "optimization-quasi-newton",
      "title": "Quasi-Newton Methods"
     }
@@ -916,6 +920,106 @@
    "title": "continuous on interval",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval"
+  },
+  {
+   "id": "vcods/differential-equations#def-asymptotically-stable-equilibrium",
+   "site": "vcods",
+   "page": "differential-equations",
+   "div": "def-asymptotically-stable-equilibrium",
+   "kind": "def",
+   "title": "Asymptotically stable equilibrium",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/differential-equations#def-differential-equation",
+   "site": "vcods",
+   "page": "differential-equations",
+   "div": "def-differential-equation",
+   "kind": "def",
+   "title": "Autonomous differential equation",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/differential-equations#def-equilibrium",
+   "site": "vcods",
+   "page": "differential-equations",
+   "div": "def-equilibrium",
+   "kind": "def",
+   "title": "Equilibrium",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/differential-equations#def-euler-method",
+   "site": "vcods",
+   "page": "differential-equations",
+   "div": "def-euler-method",
+   "kind": "def",
+   "title": "Euler's method",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/differential-equations#def-logistic-equation",
+   "site": "vcods",
+   "page": "differential-equations",
+   "div": "def-logistic-equation",
+   "kind": "def",
+   "title": "Logistic equation",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/differential-equations#def-ode-solution",
+   "site": "vcods",
+   "page": "differential-equations",
+   "div": "def-ode-solution",
+   "kind": "def",
+   "title": "Solution of a differential equation",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/differential-equations#def-stable-equilibrium",
+   "site": "vcods",
+   "page": "differential-equations",
+   "div": "def-stable-equilibrium",
+   "kind": "def",
+   "title": "Stable equilibrium",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/differential-equations#lem-distance-decay",
+   "site": "vcods",
+   "page": "differential-equations",
+   "div": "lem-distance-decay",
+   "kind": "lem",
+   "title": "A curve is within an exponentially shrinking distance of zero when its squared length falls in proportion to itself",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "vcods/differential-equations#thm-instability-one-variable",
+   "site": "vcods",
+   "page": "differential-equations",
+   "div": "thm-instability-one-variable",
+   "kind": "thm",
+   "title": "No other solution is near an equilibrium in one variable forever when the derivative there is positive",
+   "external": false,
+   "position": 9
+  },
+  {
+   "id": "vcods/differential-equations#thm-stability-one-variable",
+   "site": "vcods",
+   "page": "differential-equations",
+   "div": "thm-stability-one-variable",
+   "kind": "thm",
+   "title": "An equilibrium in one variable is asymptotically stable when the derivative there is negative",
+   "external": false,
+   "position": 8
   },
   {
    "id": "vcods/optimization-constrained#cor-qp-sensitivity",
@@ -2449,6 +2553,86 @@
   }
  ],
  "edges": [
+  [
+   "vcods/differential-equations#def-asymptotically-stable-equilibrium",
+   "vcods/differential-equations#def-differential-equation"
+  ],
+  [
+   "vcods/differential-equations#def-asymptotically-stable-equilibrium",
+   "vcods/differential-equations#def-equilibrium"
+  ],
+  [
+   "vcods/differential-equations#def-asymptotically-stable-equilibrium",
+   "vcods/differential-equations#def-ode-solution"
+  ],
+  [
+   "vcods/differential-equations#def-asymptotically-stable-equilibrium",
+   "vcods/differential-equations#def-stable-equilibrium"
+  ],
+  [
+   "vcods/differential-equations#def-asymptotically-stable-equilibrium",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/differential-equations#def-equilibrium",
+   "vcods/differential-equations#def-differential-equation"
+  ],
+  [
+   "vcods/differential-equations#def-euler-method",
+   "vcods/differential-equations#def-differential-equation"
+  ],
+  [
+   "vcods/differential-equations#def-logistic-equation",
+   "vcods/differential-equations#def-differential-equation"
+  ],
+  [
+   "vcods/differential-equations#def-ode-solution",
+   "vcods/differential-equations#def-differential-equation"
+  ],
+  [
+   "vcods/differential-equations#def-stable-equilibrium",
+   "vcods/differential-equations#def-differential-equation"
+  ],
+  [
+   "vcods/differential-equations#def-stable-equilibrium",
+   "vcods/differential-equations#def-equilibrium"
+  ],
+  [
+   "vcods/differential-equations#def-stable-equilibrium",
+   "vcods/differential-equations#def-ode-solution"
+  ],
+  [
+   "vcods/differential-equations#def-stable-equilibrium",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/differential-equations#thm-instability-one-variable",
+   "vcods/differential-equations#def-equilibrium"
+  ],
+  [
+   "vcods/differential-equations#thm-instability-one-variable",
+   "vcods/differential-equations#def-ode-solution"
+  ],
+  [
+   "vcods/differential-equations#thm-stability-one-variable",
+   "vcods/differential-equations#def-asymptotically-stable-equilibrium"
+  ],
+  [
+   "vcods/differential-equations#thm-stability-one-variable",
+   "vcods/differential-equations#def-equilibrium"
+  ],
+  [
+   "vcods/differential-equations#thm-stability-one-variable",
+   "vcods/differential-equations#def-ode-solution"
+  ],
+  [
+   "vcods/differential-equations#thm-stability-one-variable",
+   "vcods/differential-equations#def-stable-equilibrium"
+  ],
+  [
+   "vcods/differential-equations#thm-stability-one-variable",
+   "vcods/differential-equations#lem-distance-decay"
+  ],
   [
    "vcods/optimization-constrained#cor-qp-sensitivity",
    "vcods/optimization-constrained#def-sensitivity"
