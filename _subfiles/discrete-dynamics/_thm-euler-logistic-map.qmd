@@ -21,7 +21,8 @@ $$ {#eq-euler-logistic-map}
 
 ::: proof
 
-Let $x$ denote $\iterpoint{x}{\tidx}$, and let $u$ denote $\iterpoint{u}{\tidx}$.
+Let $x$ denote $\iterpoint{x}{\tidx}$,
+and let $u$ denote $\iterpoint{u}{\tidx}$.
 [Euler's method](differential-equations.qmd#def-euler-method) computes
 
 $$
@@ -45,10 +46,12 @@ $$
 $$ {#eq-euler-logistic-step}
 
 Multiply both sides by $\steplen / (1 + \steplen)$. <!-- inline-ok -->
-By @eq-euler-logistic-rescale, the left side becomes $\iterpoint{u}{\tidx + 1}$ and the factor $x$ on the right becomes $u$,
+By @eq-euler-logistic-rescale, the left side becomes $\iterpoint{u}{\tidx + 1}$
+and the factor $x$ on the right becomes $u$,
 which gives @eq-euler-logistic-map.
 By the assumptions on the time step and the starting size,
 the growth parameter $1 + \steplen$ is in $[0, 4]$ and the first rescaled value is in $[0, 1]$.
-So this rule is the [logistic map](#def-logistic-map), and every later value is in $[0, 1]$ too.
+So this rule is the [logistic map](#def-logistic-map),
+and every later value is in $[0, 1]$ too.
 
 :::

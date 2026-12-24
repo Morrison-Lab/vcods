@@ -20,7 +20,8 @@ then $x^*$ is [attracting](#def-attracting-fixed-point) for $g$ on $S$.
 
 **One step brings a nearby state closer.**
 Choose a number $m \in \paren{\abs{g'(x^*)}, 1}$.
-Since $g(x^*) = x^*$, the [derivative](@mds:def-derivative) is the [limit](@mds:def-limit)
+Since $g(x^*) = x^*$,
+the [derivative](@mds:def-derivative) is the [limit](@mds:def-limit)
 
 $$
 g'(x^*) = \lim_{x \to x^*} \frac{g(x) - x^*}{x - x^*}.
@@ -39,15 +40,18 @@ where both sides are $0$ if $x = x^*$.
 
 **All the steps together.**
 Let an [orbit](#def-orbit) start in $S$, closer than $\tolin$ to $x^*$.
-Since $m < 1$, @eq-attracting-step shows that the next state is also closer than $\tolin$ to $x^*$,
+Since $m < 1$,
+@eq-attracting-step shows that the next state is also closer than $\tolin$ to $x^*$,
 and so is every later one.
-So @eq-attracting-step applies at every step, and by [induction](@mcs:def-proof-by-induction)
+So @eq-attracting-step applies at every step,
+and by [induction](@mcs:def-proof-by-induction)
 
 $$
 \abs{\iterpoint{x}{\tidx} - x^*} \le m^{\tidx} \abs{\iterpoint{x}{0} - x^*}.
 $$ {#eq-attracting-bound}
 
-The right side tends to $0$ as $\tidx$ grows, because $m$ is positive and less than $1$.
+The right side tends to $0$ as $\tidx$ grows,
+because $m$ is positive and less than $1$.
 So the [orbit](#def-orbit) tends to $x^*$.
 
 :::

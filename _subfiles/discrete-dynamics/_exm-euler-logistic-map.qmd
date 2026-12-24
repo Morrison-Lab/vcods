@@ -12,7 +12,8 @@ $$
 \iterpoint{x}{1} = 0.1 + 2 \cd 0.1 \cd (1 - 0.1) = 0.28.
 $$ {#eq-euler-logistic-example}
 
-@eq-euler-logistic-rescale multiplies each value by $2/3$, so $\iterpoint{u}{0} = 0.2/3$. <!-- inline-ok -->
+@eq-euler-logistic-rescale multiplies each value by $2/3$,
+so $\iterpoint{u}{0} = 0.2/3$. <!-- inline-ok -->
 The [logistic map](#def-logistic-map) with growth parameter $3$ then gives the rescaled first step:
 
 $$

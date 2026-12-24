@@ -3,6 +3,8 @@
 
 #### Discrete dynamical system
 
+<!-- wiktionary-link: allow: the Wikipedia article cited here covers the discrete case; the title the check asks for redirects elsewhere -->
+
 Let $S$ be a [set](@mcs:def-set),
 and let $g : S \to S$ be a [function](@mcs:def-function).
 A **discrete dynamical system** is the repeated use of $g$ to compute each state from the one before it, for $\tidx = 0, 1, 2, \ldots$:

@@ -23,7 +23,8 @@ $$ {#eq-repelling-fixed-point}
 ::: proof
 
 Choose a number $m \in \paren{1, \abs{g'(x^*)}}$.
-Since $g(x^*) = x^*$, the [derivative](@mds:def-derivative) is the [limit](@mds:def-limit) of $\cb{g(x) - x^*} / (x - x^*)$ as $x$ tends to $x^*$. <!-- inline-ok -->
+Since $g(x^*) = x^*$,
+the [derivative](@mds:def-derivative) is the [limit](@mds:def-limit) of $\cb{g(x) - x^*} / (x - x^*)$ as $x$ tends to $x^*$. <!-- inline-ok -->
 So there is a radius $\tolin > 0$ such that, in the [ball](vector-calculus-hessian.qmd#def-ball) of that radius around $x^*$,
 
 $$
@@ -32,14 +33,18 @@ $$
 $$ {#eq-repelling-step}
 
 Suppose, for a [contradiction](@mcs:def-proof-by-contradiction),
-that an [orbit](#def-orbit) starts at a state other than $x^*$ and stays closer than $\tolin$ to $x^*$ at every step.
-Then @eq-repelling-step applies at every step, and by [induction](@mcs:def-proof-by-induction)
+that an [orbit](#def-orbit) starts at a state other than $x^*$
+and stays closer than $\tolin$ to $x^*$ at every step.
+Then @eq-repelling-step applies at every step,
+and by [induction](@mcs:def-proof-by-induction)
 
 $$
 \abs{\iterpoint{x}{\tidx} - x^*} \ge m^{\tidx} \abs{\iterpoint{x}{0} - x^*}.
 $$ {#eq-repelling-bound}
 
-The right side grows without limit, because $m > 1$ and $\iterpoint{x}{0} \ne x^*$.
-So the distance passes $\tolin$ at some step, which is the contradiction.
+The right side grows without limit,
+because $m > 1$ and $\iterpoint{x}{0} \ne x^*$.
+So the distance passes $\tolin$ at some step,
+which is the contradiction.
 
 :::

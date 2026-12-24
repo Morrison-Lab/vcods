@@ -3,7 +3,9 @@
 
 #### Periodic point
 
-A state $\iterpoint{x}{0} \in S$ is a **periodic point** of $g : S \to S$ with period $m \in \posints$
+Let $S$ be a [set](@mcs:def-set),
+and let $g : S \to S$ be a [function](@mcs:def-function).
+A state $\iterpoint{x}{0} \in S$ is a **periodic point** of $g$ with period $m \in \posints$
 if its [orbit](#def-orbit) returns to it after $m$ steps, and not sooner:
 
 $$

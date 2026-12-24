@@ -25,8 +25,10 @@ $$
 g'(x^*) = 1 - \steplen f''(x^*).
 $$ {#eq-gradient-descent-map-derivative}
 
-It is less than $1$ because $\steplen$ and $f''(x^*)$ are positive,
-and greater than $-1$ when @eq-gradient-descent-step-limit holds.
+It is less than $1$
+because $\steplen$ and $f''(x^*)$ are positive,
+and greater than $-1$
+when @eq-gradient-descent-step-limit holds.
 So $x^*$ is [attracting](#def-attracting-fixed-point), by @thm-attracting-fixed-point.
 
 :::
