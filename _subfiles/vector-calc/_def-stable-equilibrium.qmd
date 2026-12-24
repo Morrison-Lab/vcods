@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#def-stable-equilibrium}
+
+#### Stable equilibrium
+
+An [equilibrium](#def-equilibrium) $\vx^*$ of a [differential equation](#def-differential-equation) is **stable**
+if for every radius $\tolout > 0$ there is a radius $\tolin > 0$
+such that a [solution](#def-ode-solution) starts at every [point](@lads:def-real-coordinate-space) of the [ball](vector-calculus-hessian.qmd#def-ball) $\ball{\vx^*}{\tolin}$,
+and every solution $\vx$ that starts there satisfies,
+at every time $t \ge 0$,
+
+$$
+\vx(t) \in \ball{\vx^*}{\tolout}
+$$ {#eq-stable-equilibrium}
+
+[@wikipedia_lyapunov_stability].
+
+:::

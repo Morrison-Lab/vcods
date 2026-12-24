@@ -1,0 +1,36 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#exm-logistic-equation}
+
+#### Growth that slows as a population fills its space
+
+<!-- no-figure: the example checks a formula by algebra -->
+
+The [logistic equation](#def-logistic-equation) has a [solution](#def-ode-solution) that starts at any $x_0 \ge 0$:
+
+$$
+x(t) = \frac{x_0}{x_0 + (1 - x_0) \expf{-t}}.
+$$ {#eq-logistic-solution}
+
+Its [denominator](@mds:def-denominator) is $x_0 \cb{1 - \expf{-t}} + \expf{-t}$, <!-- inline-ok -->
+which is positive at every time $t \ge 0$.
+At $t = 0$ the right side is $x_0 / \cb{x_0 + (1 - x_0)} = x_0$. <!-- inline-ok -->
+To check the [rate of change](@mds:def-rate), differentiate with the [chain rule](@mds:thm-chain-rule):
+
+$$
+\ba
+\dif{x(t)}{t}
+&= \frac{x_0 (1 - x_0) \expf{-t}}{\cb{x_0 + (1 - x_0) \expf{-t}}^2}
+&& \text{(chain rule)}
+\\
+&= x(t) \cdot \frac{(1 - x_0) \expf{-t}}{x_0 + (1 - x_0) \expf{-t}}
+&& \text{(@eq-logistic-solution)}
+\\
+&= x(t)\,\cb{1 - x(t)}
+&& \text{(subtract @eq-logistic-solution from } 1 \text{)}
+\ea
+$$ {#eq-logistic-check}
+
+No other solution starts at $x_0$
+[@wikipedia_picard_lindelof].
+
+:::

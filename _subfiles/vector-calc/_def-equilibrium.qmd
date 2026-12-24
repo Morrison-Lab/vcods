@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#def-equilibrium}
+
+#### Equilibrium
+
+<!-- wiktionary-link: allow: the Wikipedia article cited here is about this mathematical sense -->
+
+An **equilibrium** of the [differential equation](#def-differential-equation) $\dif{\vx(t)}{t} = \vg\paren{\vx(t)}$
+is a [point](@lads:def-real-coordinate-space) $\vx^* \in \reals^{\coorddim}$ where the [rate of change](@mds:def-rate) is zero,
+
+$$
+\vg\paren{\vx^*} = \vzero
+$$ {#eq-equilibrium}
+
+[@wikipedia_equilibrium_point].
+
+:::

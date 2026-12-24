@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#sol-check-solution}
+
+##### Check a formula against a rate of change
+
+<!-- restated-ok: a check of one formula, which a later definition names a solution -->
+
+$$
+\ba
+\dif{x(t)}{t}
+&= -2 \cdot 3 \expf{-2t}
+&& \text{(derivative of an exponential)}
+\\
+&= -2\,x(t)
+&& \text{(definition of } x(t) \text{)}
+\ea
+$$ {#eq-check-solution}
+
+:::

@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#sol-tangent-step}
+
+##### Predict half a time unit ahead
+
+<!-- no-figure: the solution computes a number -->
+
+The [logistic equation](#def-logistic-equation) gives the [slope](@mds:def-slope) from the current size:
+
+$$
+0.1\,(1 - 0.1) = 0.09.
+$$ {#eq-tangent-step-slope}
+
+So the [tangent line](@mds:def-tangent-line) predicts
+
+$$
+x(0.5) \approx 0.1 + 0.5 \cdot 0.09 = 0.145.
+$$ {#eq-tangent-step-prediction}
+
+:::

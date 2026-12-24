@@ -75,6 +75,7 @@ website:
           - href: optimization-gradient-descent.qmd
           - href: optimization-hard-surfaces.qmd
           - href: optimization-step-length.qmd
+          - href: differential-equations.qmd
           - href: optimization-quasi-newton.qmd
       - text: "Dependency Tree"
         href: dependency-tree.qmd
@@ -116,6 +117,7 @@ website:
           - optimization-gradient-descent.qmd
           - optimization-hard-surfaces.qmd
           - optimization-step-length.qmd
+          - differential-equations.qmd
           - optimization-quasi-newton.qmd
       - dependency-tree.qmd
 

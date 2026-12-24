@@ -1,0 +1,11 @@
+::: {#rem-gradient-flow-level-sets}
+
+#### The gradient flow of a nonconstant linear function crosses its level sets at right angles
+
+For a [linear function](@mds:def-linear-function) $\optfn$ that is not [constant](@mds:def-constant-function),
+the [gradient flow](#def-gradient-flow) moves along the negative [normal vector](@lads:def-normal-vector).
+By the [level sets of a linear function](vector-calculus-gradients.qmd#thm-level-sets-linear),
+that [vector](@lads:def-column-vector) is [orthogonal](@lads:def-orthogonal-vectors) to every [level set](vector-calculus-gradients.qmd#def-level-set),
+so the flow is too.
+
+:::

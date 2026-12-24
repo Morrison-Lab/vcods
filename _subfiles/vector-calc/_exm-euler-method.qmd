@@ -1,0 +1,39 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#exm-euler-method}
+
+#### Euler's method on the logistic equation
+
+```{r}
+#| include: false
+eu_answer_exact_pf <- 0.1 / (0.1 + 0.9 * exp(-4))
+eu_answer_long_pf <- purrr::reduce(
+  1:2,
+  \(size, index) size + 2 * size * (1 - size),
+  .init = 0.1
+)
+eu_answer_short_pf <- purrr::reduce(
+  1:8,
+  \(size, index) size + 0.5 * size * (1 - size),
+  .init = 0.1
+)
+```
+
+Each [point](@lads:def-real-coordinate-space) $\iterpoint{\vx}{\tidx}$ of [Euler's method](#def-euler-method) approximates the [solution](#def-ode-solution) at time $\tidx \steplen$.
+
+@fig-euler-method follows the [logistic equation](#def-logistic-equation) from $x(0) = 0.1$ to time $8$,
+with time steps $\steplen = 2$ and $\steplen = 0.5$.
+At time $4$, @eq-logistic-solution gives the exact value
+
+$$
+x(4) = \frac{0.1}{0.1 + 0.9 \expf{-4}} \approx `r round(eu_answer_exact_pf, 3)`.
+$$ {#eq-euler-method-exact}
+
+Euler's method gives $`r round(eu_answer_long_pf, 3)`$ with $\steplen = 2$
+and $`r round(eu_answer_short_pf, 3)`$ with $\steplen = 0.5$:
+the shorter time step stays closer to the solution.
+The longer one also passes $1$ by time $6$,
+which the solution from $x(0) = 0.1$ never does.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-euler-method.qmd >}}
+
+:::

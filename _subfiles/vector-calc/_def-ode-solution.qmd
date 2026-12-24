@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#def-ode-solution}
+
+#### Solution of a differential equation
+
+A **solution** of the [differential equation](#def-differential-equation) $\dif{\vx(t)}{t} = \vg\paren{\vx(t)}$
+is a [differentiable](@mds:def-differentiable) curve that satisfies the equation at every time from $0$ on:
+
+$$
+\vx : [0, \infty) \to \reals^{\coorddim},
+\qquad
+\dif{\vx(t)}{t} = \vg\paren{\vx(t)}
+\quad \text{for every } t \ge 0.
+$$ {#eq-ode-solution}
+
+It starts at the [point](@lads:def-real-coordinate-space) $\vx(0)$.
+
+:::

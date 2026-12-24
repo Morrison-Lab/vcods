@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#def-euler-method}
+
+#### Euler's method
+
+<!-- wiktionary-link: allow: the Wikipedia article cited here is about this mathematical sense -->
+
+Let $\dif{\vx(t)}{t} = \vg\paren{\vx(t)}$ be a [differential equation](#def-differential-equation),
+let $\iterpoint{\vx}{0}$ be a starting [point](@lads:def-real-coordinate-space),
+and let $\steplen > 0$.
+**Euler's method** with time step $\steplen$ computes, for $\tidx = 0, 1, 2, \ldots$,
+
+$$
+\iterpoint{\vx}{\tidx + 1} \eqdef \iterpoint{\vx}{\tidx} + \steplen\,\vg\paren{\iterpoint{\vx}{\tidx}}
+$$ {#eq-euler-method}
+
+[@wikipedia_euler_method].
+
+:::

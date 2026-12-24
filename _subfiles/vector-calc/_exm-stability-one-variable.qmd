@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#exm-stability-one-variable}
+
+#### The logistic equation has one stable equilibrium
+
+By @exr-logistic-slopes, the [rate of change](@mds:def-rate) $g(x) = x\,(1 - x)$ has [derivative](@mds:def-derivative) $1$ at $0$ and $-1$ at $1$.
+A [solution](#def-ode-solution) starts at every nonnegative size, by @exm-logistic-equation,
+and the derivative is negative at $1$,
+so by @thm-stability-one-variable the [equilibrium](#def-equilibrium) $1$ of the [logistic equation](#def-logistic-equation) is [asymptotically stable](#def-asymptotically-stable-equilibrium).
+It is positive at $0$,
+so by @thm-instability-one-variable there is a radius $r > 0$
+such that every solution that starts at a size other than $0$
+is farther than $r$ from $0$ at some time.
+The arrows in @fig-stability-one-variable show the same motion.
+
+:::

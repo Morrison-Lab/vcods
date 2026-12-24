@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#exm-equilibrium}
+
+#### Equilibria of the logistic equation
+
+By @exr-logistic-rest, the [equilibria](#def-equilibrium) of the [logistic equation](#def-logistic-equation) are $0$ and $1$.
+A population that starts at either one stays there.
+@fig-stability-one-variable marks both,
+and shows which way a population between or outside them moves.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-stability-one-variable.qmd >}}
+
+:::

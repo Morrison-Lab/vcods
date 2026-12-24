@@ -1,0 +1,71 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#lem-distance-decay}
+
+#### A curve is within an exponentially shrinking distance of zero when its squared length falls in proportion to itself
+
+<!-- check-example-placement: allow: a tool that the proof of the next theorem uses, and that theorem has an example -->
+
+<!-- check-result-definition-links: allow: a curve and its length are defined on the mds and lads sites, and linked there -->
+
+Let $\vu : [0, \infty) \to \reals^{\coorddim}$ be a [differentiable](@mds:def-differentiable) curve
+whose starting [length](@lads:def-euclidean-norm) $\norm{\vu(0)}$ is less than a positive number $r$,
+and let $m$ be a positive number.
+Suppose that at every time $t$
+when the length of $\vu(t)$ is at most $r$,
+the [square](@mds:def-square) of the length falls at least in [proportion](@mds:def-proportional) to itself:
+
+$$
+\dif{}{t} \normsq{\vu(t)} \le -2 m \normsq{\vu(t)}.
+$$ {#eq-distance-decay-rate}
+
+Then the length of $\vu(t)$ is at most an exponentially shrinking multiple of its starting length:
+
+$$
+\norm{\vu(t)} \le \expf{-m t} \norm{\vu(0)}
+\quad \text{for every } t \ge 0.
+$$ {#eq-distance-decay}
+
+:::
+
+::: proof
+
+**The curve stays within $r$ of $\vzero$.**
+Suppose, for a [contradiction](@mcs:def-proof-by-contradiction),
+that the [length](@lads:def-euclidean-norm) of $\vu(t)$ reaches $r$.
+A [differentiable](@mds:def-differentiable) curve is [continuous](@mds:def-continuous),
+so there is a first time $T$
+when the length equals $r$.
+Up to time $T$ the length is at most $r$,
+so by @eq-distance-decay-rate the [derivative](@mds:def-derivative) of its [square](@mds:def-square) is never positive,
+and the length does not increase.
+Therefore $\norm{\vu(T)}$ is at most $\norm{\vu(0)}$,
+which is less than $r$.
+But the length equals $r$ at time $T$.
+So it stays below $r$ at every time.
+
+**The length shrinks exponentially.**
+So @eq-distance-decay-rate holds at every time $t \ge 0$.
+Multiply the squared length by $\expf{2mt}$.
+The derivative of the result is never positive,
+so the result does not increase:
+
+$$
+\ba
+\dif{}{t} \cb{\expf{2mt} \normsq{\vu(t)}}
+&= \expf{2mt} \cb{2m \normsq{\vu(t)} + \dif{}{t} \normsq{\vu(t)}}
+&& \text{(product rule)}
+\\
+&\le 0
+&& \text{(@eq-distance-decay-rate)}
+\ea
+$$ {#eq-distance-decay-product}
+
+So its value at time $t$ is at most its value at time $0$:
+
+$$
+\expf{2mt} \normsq{\vu(t)} \le \normsq{\vu(0)}.
+$$ {#eq-distance-decay-squared}
+
+Dividing by $\expf{2mt}$ and taking [square roots](@mds:def-square-root) gives @eq-distance-decay.
+
+:::

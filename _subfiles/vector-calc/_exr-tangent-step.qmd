@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#exr-tangent-step}
+
+#### Predict half a time unit ahead
+
+<!-- no-figure: the exercise asks for a number -->
+
+A population follows the [logistic equation](#def-logistic-equation),
+and it starts at $x(0) = 0.1$.
+
+What does the [tangent line](@mds:def-tangent-line) to $x$ at $t = 0$ predict for $x(0.5)$?
+
+:::

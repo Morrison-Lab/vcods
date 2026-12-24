@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#sol-logistic-rest}
+
+##### Find the sizes where a population stops changing
+
+The [rate of change](@mds:def-rate) $x\,(1 - x)$ is a product,
+so its sign comes from its two factors.
+
+- At $x = 0$ and at $x = 1$ one factor is zero,
+  so the population stays the same.
+- For $x \in (0, 1)$ both factors are positive,
+  so the population grows.
+- For $x > 1$ the second factor is negative,
+  so the population shrinks.
+
+:::

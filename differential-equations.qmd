@@ -1,0 +1,134 @@
+---
+title: "Differential Equations and Stability"
+format:
+  html: default
+  revealjs:
+    output-file: differential-equations-slides.html
+  pdf:
+    output-file: differential-equations-handout.pdf
+  docx:
+    output-file: differential-equations.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- c("numpy", "matplotlib")
+reticulate::py_require(py_packages)
+```
+
+# Describing change with a differential equation {#sec-ode-definition}
+
+{{< include vcods/_subfiles/vector-calc/_exr-check-solution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_sol-check-solution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_def-differential-equation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_def-ode-solution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_def-logistic-equation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_exm-logistic-equation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_exm-no-solution.qmd >}}
+
+# Following a solution with Euler's method {#sec-ode-euler}
+
+{{< include vcods/_subfiles/vector-calc/_exr-tangent-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_sol-tangent-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_def-euler-method.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_exm-euler-method.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_rem-gradient-flow-euler.qmd >}}
+
+# Finding equilibria and testing their stability {#sec-ode-stability}
+
+{{< include vcods/_subfiles/vector-calc/_exr-logistic-rest.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_sol-logistic-rest.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_def-equilibrium.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_exm-equilibrium.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_def-stable-equilibrium.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_exm-stable-equilibrium.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_def-asymptotically-stable-equilibrium.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_exm-asymptotically-stable-equilibrium.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_exr-logistic-slopes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_sol-logistic-slopes.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_lem-distance-decay.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_thm-stability-one-variable.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_thm-instability-one-variable.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_exm-stability-one-variable.qmd >}}
+
+# Further reading {#sec-ode-reading}
+
+- @garfinkel2022teaching describe a course that teaches biology students calculus and linear algebra through [differential equations](#def-differential-equation).
+  Its textbook is [*Modeling Life*](https://doi.org/10.1007/978-3-319-59731-7),
+  and [its lecture videos](https://modelinginbiology.github.io/Videos/) are free to watch.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

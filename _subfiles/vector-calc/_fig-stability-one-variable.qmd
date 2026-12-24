@@ -1,0 +1,90 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#fig-stability-one-variable}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: stability-one-variable-plot-r
+#| fig-alt: >-
+#|   A downward parabola of rate of change against size, from -0.3 to 1.4.
+#|   It crosses zero at size 0, marked with an open circle,
+#|   and at size 1, marked with a filled circle.
+#|   Arrows on the horizontal axis point left below 0,
+#|   right between 0 and 1, and left above 1.
+#| fig-height: 4
+#| fig-width: 6
+st_size_pf <- seq(-0.3, 1.4, by = 0.01)
+st_curve_pf <- tibble::tibble(size = st_size_pf, rate = size * (1 - size))
+st_curve_pf <- labelled::set_variable_labels(
+  st_curve_pf,
+  size = "Size x",
+  rate = "Rate of change g(x)"
+)
+st_from_pf <- c(-0.05, 0.3, 0.55, 1.3)
+st_to_pf <- c(-0.25, 0.45, 0.7, 1.1)
+st_arrows_pf <- tibble::tibble(from = st_from_pf, to = st_to_pf)
+st_fills_pf <- c("white", "black")
+st_points_pf <- tibble::tibble(size = 0:1, rate = 0)
+st_head_pf <- grid::unit(0.1, "inches")
+st_arrow_pf <- grid::arrow(length = st_head_pf)
+st_curve_pf |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = size, y = rate) +
+  ggplot2::geom_hline(yintercept = 0) +
+  ggplot2::geom_line(colour = "#0072B2") +
+  ggplot2::geom_segment(
+    data = st_arrows_pf,
+    mapping = ggplot2::aes(x = from, xend = to, y = 0, yend = 0),
+    arrow = st_arrow_pf,
+    colour = "#D55E00",
+    linewidth = 1
+  ) +
+  ggplot2::geom_point(
+    data = st_points_pf,
+    shape = 21,
+    size = 4,
+    fill = st_fills_pf
+  )
+```
+
+### Python
+
+```{python}
+#| label: stability-one-variable-plot-python
+#| fig-alt: >-
+#|   A downward parabola of rate of change against size, from -0.3 to 1.4.
+#|   It crosses zero at size 0, marked with an open circle,
+#|   and at size 1, marked with a filled circle.
+#|   Arrows on the horizontal axis point left below 0,
+#|   right between 0 and 1, and left above 1.
+#| fig-height: 4
+#| fig-width: 6
+import matplotlib.pyplot as plt
+import numpy as np
+
+st_size_pf = np.linspace(-0.3, 1.4, 171)
+st_rate_pf = st_size_pf * (1 - st_size_pf)
+st_arrows_pf = [(-0.05, -0.25), (0.3, 0.45), (0.55, 0.7), (1.3, 1.1)]
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+ax.axhline(0, color="black", linewidth=0.8)
+ax.plot(st_size_pf, st_rate_pf, color="#0072B2")
+st_style_pf = {"arrowstyle": "->", "color": "#D55E00", "linewidth": 2}
+for start, end in st_arrows_pf:
+    ax.annotate("", xy=(end, 0), xytext=(start, 0), arrowprops=st_style_pf)
+for size, fill in [(0, "white"), (1, "black")]:
+    ax.plot(size, 0, "o", color="black", markerfacecolor=fill, markersize=9)
+ax.set_xlabel("Size x")
+ax.set_ylabel("Rate of change g(x)")
+plt.show()
+```
+
+:::
+
+The [rate of change](@mds:def-rate) in the [logistic equation](#def-logistic-equation).
+The arrows show which way a [solution](#def-ode-solution) moves:
+away from $0$ (open [circle](@lads:def-circle)),
+and toward $1$ (filled circle).
+
+:::

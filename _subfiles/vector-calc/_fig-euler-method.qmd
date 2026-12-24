@@ -1,0 +1,110 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#fig-euler-method}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: euler-method-plot-r
+#| fig-alt: >-
+#|   Line plot of population against time from 0 to 8.
+#|   A black S-shaped curve, the exact solution, rises from 0.1 to nearly 1.
+#|   Blue dots joined by lines, for a time step of 0.5,
+#|   run just below the curve until time 4, and just above it afterward.
+#|   Orange triangles joined by lines, for a time step of 2,
+#|   run below the curve until time 4,
+#|   rise above 1 at time 6, and drop back to 0.86 at time 8.
+#| fig-height: 4
+#| fig-width: 6
+eu_steps_pf <- c(0.5, 2)
+eu_runs_pf <- purrr::map(eu_steps_pf, \(step) {
+  count <- 8 / step
+  indices <- seq_len(count)
+  size <- purrr::accumulate(
+    indices,
+    \(previous, index) previous + step * previous * (1 - previous),
+    .init = 0.1
+  )
+  times <- step * (0:count)
+  name <- paste("Step", step)
+  tibble::tibble(time = times, size = size, method = name)
+})
+eu_runs_pf <- purrr::list_rbind(eu_runs_pf)
+eu_names_pf <- c("Exact", "Step 0.5", "Step 2")
+eu_colours_pf <- c("black", "#0072B2", "#D55E00")
+eu_shapes_pf <- c(NA, 16, 17)
+eu_time_pf <- seq(0, 8, by = 0.05)
+eu_exact_pf <- tibble::tibble(
+  time = eu_time_pf,
+  size = 0.1 / (0.1 + 0.9 * exp(-time)),
+  method = "Exact"
+)
+eu_data_pf <- dplyr::bind_rows(eu_exact_pf, eu_runs_pf)
+eu_data_pf$method <- factor(eu_data_pf$method, levels = eu_names_pf)
+eu_data_pf <- labelled::set_variable_labels(
+  eu_data_pf,
+  time = "Time",
+  size = "Population (fraction of sustainable size)",
+  method = "Method"
+)
+eu_data_pf |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = time, y = size, colour = method, shape = method) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point(na.rm = TRUE) +
+  ggplot2::scale_colour_manual(values = eu_colours_pf) +
+  ggplot2::scale_shape_manual(values = eu_shapes_pf) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: euler-method-plot-python
+#| fig-alt: >-
+#|   Line plot of population against time from 0 to 8.
+#|   A black S-shaped curve, the exact solution, rises from 0.1 to nearly 1.
+#|   Blue dots joined by lines, for a time step of 0.5,
+#|   run just below the curve until time 4, and just above it afterward.
+#|   Orange triangles joined by lines, for a time step of 2,
+#|   run below the curve until time 4,
+#|   rise above 1 at time 6, and drop back to 0.86 at time 8.
+#| fig-height: 4
+#| fig-width: 6
+import matplotlib.pyplot as plt
+import numpy as np
+
+
+def eu_run_pf(step):
+    time = np.arange(0.0, 8 + step, step)
+    size = np.empty_like(time)
+    size[0] = 0.1
+    count = len(time)
+    for k in range(1, count):
+        previous = size[k - 1]
+        size[k] = previous + step * previous * (1 - previous)
+    return time, size
+
+
+eu_time_pf = np.linspace(0, 8, 161)
+eu_exact_pf = 0.1 / (0.1 + 0.9 * np.exp(-eu_time_pf))
+eu_styles_pf = [(0.5, "#0072B2", "o"), (2, "#D55E00", "^")]
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+ax.plot(eu_time_pf, eu_exact_pf, color="black", label="Exact")
+for step, color, marker in eu_styles_pf:
+    time, size = eu_run_pf(step)
+    ax.plot(time, size, color=color, marker=marker, label=f"Step {step}")
+ax.set_xlabel("Time")
+ax.set_ylabel("Population (fraction of sustainable size)")
+ax.legend(title="Method")
+plt.show()
+```
+
+:::
+
+The [logistic equation](#def-logistic-equation) from $x(0) = 0.1$:
+the exact [solution](#def-ode-solution),
+and [Euler's method](#def-euler-method) with two time steps.
+
+:::
