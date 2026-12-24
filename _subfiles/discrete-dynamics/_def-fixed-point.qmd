@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#def-fixed-point}
+
+#### Fixed point
+
+<!-- wiktionary-link: allow: the Wikipedia article cited here is about this mathematical sense -->
+
+A **fixed point** of a [function](@mcs:def-function) $g : S \to S$ is an [element](@mcs:def-element) $x^* \in S$ that $g$ leaves unchanged:
+
+$$
+g(x^*) = x^*
+$$ {#eq-fixed-point}
+
+[@wikipedia_fixed_point].
+
+:::

@@ -35,6 +35,8 @@ The optimization notes are split across these pages:
   line search, step lengths, momentum, adaptive steps, and step-length schedules. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
 - The [Differential Equations and Stability](differential-equations.qmd) page:
   following a solution step by step, and testing whether it settles.
+- The [Discrete Dynamical Systems](discrete-dynamical-systems.qmd) page:
+  what happens when one function is applied again and again, as gradient descent does. <!-- check-forward-crossrefs: allow: a summary of the linked page, which defines the term -->
 - [Quasi-Newton Methods](optimization-quasi-newton.qmd):
   the secant condition, the BFGS update, and L-BFGS. <!-- check-term-links: allow -->
 

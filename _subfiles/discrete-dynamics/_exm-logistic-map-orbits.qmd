@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#exm-logistic-map-orbits}
+
+#### Three growth parameters, three kinds of orbit
+
+@fig-logistic-map-orbits follows the [logistic map](#def-logistic-map) from $\iterpoint{x}{0} = 0.1$ for $40$ years.
+
+- With $r = 2.8$ the size settles.
+- With $r = 3.2$ it ends up alternating between two sizes.
+- With $r = 3.9$ it shows no pattern.
+
+{{< include /vcods/_subfiles/discrete-dynamics/_fig-logistic-map-orbits.qmd >}}
+
+:::

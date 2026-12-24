@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#def-logistic-map}
+
+#### Logistic map
+
+A **logistic map** with growth parameter $r \in [0, 4]$ is a [function](@mcs:def-function) $g : [0, 1] \to [0, 1]$ with
+
+$$
+g(x) = r\,x\,(1 - x)
+$$ {#eq-logistic-map}
+
+[@wikipedia_logistic_map].
+
+:::

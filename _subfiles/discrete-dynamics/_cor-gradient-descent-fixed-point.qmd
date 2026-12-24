@@ -1,0 +1,32 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#cor-gradient-descent-fixed-point}
+
+#### A minimizer is an attracting fixed point of gradient descent when the step length is small enough
+
+Let $f : \reals \to \reals$ be [differentiable](@mds:def-differentiable),
+and let $x^*$ be a [local minimizer](@mds:def-local-minimizer) of $f$ with a positive [second derivative](@mds:def-second-derivative), $f''(x^*) > 0$.
+Then $x^*$ is a [fixed point](#def-fixed-point) of [gradient descent](optimization-gradient-descent.qmd#def-gradient-descent) with a fixed [step length](optimization-gradient-descent.qmd#def-gradient-descent) $\steplen > 0$,
+and it is [attracting](#def-attracting-fixed-point) when
+
+$$
+\steplen < \frac{2}{f''(x^*)}.
+$$ {#eq-gradient-descent-step-limit}
+
+:::
+
+::: proof
+
+By @eq-gradient-descent-map, [gradient descent](optimization-gradient-descent.qmd#def-gradient-descent) repeats $g(x) = x - \steplen f'(x)$.
+The [derivative](@mds:def-derivative) of $f$ is $0$ at a [local minimizer](@mds:def-local-minimizer), <!-- check-result-definition-links: allow: linked in the statement -->
+so $g(x^*) = x^*$. <!-- inline-ok -->
+The derivative of $g$ there is
+
+$$
+g'(x^*) = 1 - \steplen f''(x^*).
+$$ {#eq-gradient-descent-map-derivative}
+
+It is less than $1$ because $\steplen$ and $f''(x^*)$ are positive,
+and greater than $-1$ when @eq-gradient-descent-step-limit holds.
+So $x^*$ is [attracting](#def-attracting-fixed-point), by @thm-attracting-fixed-point.
+
+:::

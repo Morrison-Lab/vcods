@@ -1,0 +1,32 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#exm-euler-logistic-map}
+
+#### A time step of 2
+
+<!-- no-figure: the example checks one step by arithmetic -->
+
+[An earlier example](differential-equations.qmd#exm-euler-method) runs [Euler's method](differential-equations.qmd#def-euler-method) on the [logistic equation](differential-equations.qmd#def-logistic-equation) from $\iterpoint{x}{0} = 0.1$ with time step $\steplen = 2$.
+Its first step gives
+
+$$
+\iterpoint{x}{1} = 0.1 + 2 \cd 0.1 \cd (1 - 0.1) = 0.28.
+$$ {#eq-euler-logistic-example}
+
+@eq-euler-logistic-rescale multiplies each value by $2/3$, so $\iterpoint{u}{0} = 0.2/3$. <!-- inline-ok -->
+The [logistic map](#def-logistic-map) with growth parameter $3$ then gives the rescaled first step:
+
+$$
+\ba
+\iterpoint{u}{1}
+&= 3 \cd \frac{0.2}{3} \devof{1}{\frac{0.2}{3}}
+&& \text{(@eq-euler-logistic-map)}
+\\
+&= \frac{0.56}{3}
+&& \text{(multiply)}
+\\
+&= \frac{2}{3} \cd 0.28.
+&& \text{(factor)}
+\ea
+$$ {#eq-euler-logistic-example-map}
+
+:::

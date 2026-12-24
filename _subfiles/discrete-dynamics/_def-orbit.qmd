@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#def-orbit}
+
+#### Orbit
+
+<!-- wiktionary-link: allow: the Wikipedia article cited here is about this mathematical sense -->
+
+The **orbit** of a starting state $\iterpoint{x}{0} \in S$ under the [discrete dynamical system](#def-discrete-dynamical-system) of a function $g : S \to S$ is the [sequence](@mcs:def-sequence) of states that $g$ produces from it:
+
+$$
+\paren{\iterpoint{x}{\tidx}}_{\tidx \in \nonnegints}
+= \paren{\iterpoint{x}{0},\; g\paren{\iterpoint{x}{0}},\; g\paren{g\paren{\iterpoint{x}{0}}},\; \ldots}
+$$ {#eq-orbit}
+
+[@wikipedia_orbit_dynamics].
+
+:::

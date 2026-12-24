@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#def-attracting-fixed-point}
+
+#### Attracting fixed point
+
+Let $S \subseteq \reals$.
+A [fixed point](#def-fixed-point) $x^*$ of $g : S \to S$ is **attracting**
+if there is a radius $\tolin > 0$
+such that every [orbit](#def-orbit) that starts at a state of $S$ in the [ball](vector-calculus-hessian.qmd#def-ball) $\ball{x^*}{\tolin}$ satisfies
+
+$$
+\lim_{\tidx \to \infty} \iterpoint{x}{\tidx} = x^*
+$$ {#eq-attracting-fixed-point}
+
+[@wikipedia_fixed_point].
+
+:::

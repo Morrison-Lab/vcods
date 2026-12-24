@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#exm-bifurcation-diagram}
+
+#### From one size to two, to four, to no pattern
+
+@fig-bifurcation-diagram follows the [logistic map](#def-logistic-map) from $0.1$ for growth parameters $r$ from $2.5$ to $4$.
+No computer can follow an [orbit](#def-orbit) forever,
+so the figure skips the first $500$ years, while the orbit settles, and draws the next $100$.
+
+- Below $r = 3$, the orbit settles at one size, the [attracting fixed point](#def-attracting-fixed-point) of @exm-attracting-logistic.
+- A little past $r = 3$, it alternates between two sizes, as in @exm-repelling-logistic.
+- From $r \approx 3.45$ on, the number of sizes doubles again and again,
+  each time after a smaller change in $r$ [@wikipedia_logistic_map].
+- From $r \approx 3.57$ on, most growth parameters give an orbit that never repeats,
+  with some gaps where it does.
+  The widest gap, near $r = 3.83$, has [periodic points](#def-periodic-point) of period $3$.
+
+{{< include /vcods/_subfiles/discrete-dynamics/_fig-bifurcation-diagram.qmd >}}
+
+:::

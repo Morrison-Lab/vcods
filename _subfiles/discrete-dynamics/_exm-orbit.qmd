@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#exm-orbit}
+
+#### The population's orbit
+
+<!-- no-figure: the orbits of this kind of map are drawn in a later example -->
+
+By @eq-population-map, the [orbit](#def-orbit) of $\iterpoint{x}{0} = 0.1$ under $g(x) = 2x\,(1 - x)$ starts with
+
+$$
+\iterpoint{x}{0} = 0.1,
+\quad
+\iterpoint{x}{1} = 0.18,
+\quad
+\iterpoint{x}{2} = 0.2952.
+$$ {#eq-orbit-population}
+
+:::

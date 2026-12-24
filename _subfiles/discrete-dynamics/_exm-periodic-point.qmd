@@ -1,0 +1,32 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#exm-periodic-point}
+
+#### Gradient descent with period 2
+
+<!-- no-figure: the figure in the example just before draws this cycle -->
+
+For $f(x) = \sqrt{1 + x^2}$ and [step length](optimization-gradient-descent.qmd#def-gradient-descent) $\steplen = 3$, [gradient descent](optimization-gradient-descent.qmd#def-gradient-descent) repeats
+
+$$
+g(x) = x - \frac{3x}{\sqrt{1 + x^2}}.
+$$ {#eq-periodic-point-map}
+
+Take $x = \sqrt{5} / 2 \approx 1.118$. <!-- inline-ok -->
+Then $\sqrt{1 + x^2} = 3/2$, so <!-- inline-ok -->
+
+$$
+\ba
+g(x)
+&= x - 2x
+&& \text{(divide by } 3/2 \text{)}
+\\
+&= -x.
+&& \text{(subtract)}
+\ea
+$$ {#eq-periodic-point-flip}
+
+The same steps from $-x$ give $g(-x) = x$. <!-- inline-ok -->
+So $\sqrt{5} / 2$ is a [periodic point](#def-periodic-point) with period $2$, <!-- inline-ok -->
+and the run with step length $3$ in @fig-gradient-descent-cycle settles onto its [orbit](#def-orbit).
+
+:::

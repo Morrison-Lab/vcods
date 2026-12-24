@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#def-periodic-point}
+
+#### Periodic point
+
+A state $\iterpoint{x}{0} \in S$ is a **periodic point** of $g : S \to S$ with period $m \in \posints$
+if its [orbit](#def-orbit) returns to it after $m$ steps, and not sooner:
+
+$$
+\iterpoint{x}{m} = \iterpoint{x}{0},
+\qquad
+\iterpoint{x}{\tidx} \ne \iterpoint{x}{0}
+\quad \text{for } \tidx \in \cb{1, \ldots, m - 1}
+$$ {#eq-periodic-point}
+
+[@wikipedia_periodic_point].
+
+:::

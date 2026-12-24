@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#sol-population-map}
+
+##### Follow a population for two years
+
+Apply the rule once for each year:
+
+$$
+\ba
+2 \cd 0.1 \cd (1 - 0.1) &= 0.18
+&& \text{(size after one year)}
+\\
+2 \cd 0.18 \cd (1 - 0.18) &= 0.2952
+&& \text{(size after two years)}
+\ea
+$$ {#eq-population-map}
+
+:::

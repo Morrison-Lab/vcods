@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, its growth parameter, a bound on its slope, a radius, or a period -->
+::: {#exm-fixed-point}
+
+#### Fixed points of a logistic map
+
+A [fixed point](#def-fixed-point) of the [logistic map](#def-logistic-map) solves $r\,x\,(1 - x) = x$.
+One solution is $x = 0$.
+Any other solution has $r\,(1 - x) = 1$, so it is
+
+$$
+x^* = 1 - \frac{1}{r},
+$$ {#eq-logistic-fixed-point}
+
+which is in $(0, 1)$ when $r > 1$.
+With $r = 2.8$ it is about $0.643$.
+
+In @fig-cobweb, a fixed point is a place where the map crosses the dashed line.
+The orange path follows the [orbit](#def-orbit):
+it goes up or down to the map, which gives next year's size,
+and then across to the dashed line, which makes that size the new starting place.
+
+{{< include /vcods/_subfiles/discrete-dynamics/_fig-cobweb.qmd >}}
+
+:::
