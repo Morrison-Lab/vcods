@@ -1,0 +1,86 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#thm-linear-system-solution}
+
+#### With a basis of real eigenvectors, the solution of a linear dynamical system is a sum of eigenvectors, each multiplied by an exponential of its eigenvalue
+
+<!-- check-example-placement: allow: the exercise before it solves a system this way -->
+
+Let $\genmat$ be a $\coorddim \times \coorddim$ [matrix](@lads:def-matrix)
+with [linearly independent](@lads:def-linearly-independent) [real](@mcs:def-real-numbers) [eigenvectors](@lads:def-eigenvector) $\vv_1, \ldots, \vv_{\coorddim}$
+and [eigenvalues](@lads:def-eigenvalue) $\eigval_1, \ldots, \eigval_{\coorddim}$.
+Let $\vx(0) = \sumip c_{\coordidx} \vv_{\coordidx}$ be a starting [point](@lads:def-real-coordinate-space).
+The [linear dynamical system](#def-linear-dynamical-system) $\dif{\vx(t)}{t} = \genmat \vx(t)$ has exactly one [solution](#def-ode-solution) that starts there.
+It is the [sum](@mds:def-summation) of the starting terms, each multiplied by the [exponential](@mds:def-exponential-function) of its eigenvalue times $t$:
+
+$$
+\vx(t) = \sumip c_{\coordidx}\,\expf{\eigval_{\coordidx} t}\,\vv_{\coordidx}.
+$$ {#eq-linear-system-solution}
+
+:::
+
+::: proof
+
+Let $\vx$ be a [differentiable](@mds:def-differentiable) curve in $\reals^{\coorddim}$.
+The $\coorddim$ [linearly independent](@lads:def-linearly-independent) [eigenvectors](@lads:def-eigenvector) form a [basis](@lads:def-basis) of $\reals^{\coorddim}$,
+so $\vx(t) = \sumip y_{\coordidx}(t)\,\vv_{\coordidx}$ for unique differentiable [coordinates](@lads:def-coordinates) $y_{\coordidx}(t)$.
+The two sides of the [differential equation](#def-differential-equation) are then
+
+$$
+\dif{\vx(t)}{t} = \sumip \dif{y_{\coordidx}(t)}{t}\,\vv_{\coordidx}
+$$ {#eq-linear-system-left}
+
+and
+
+$$
+\ba
+\genmat \vx(t)
+&= \genmat \sumip y_{\coordidx}(t)\,\vv_{\coordidx}
+&& \text{(expand } \vx(t) \text{)}
+\\
+&= \sumip y_{\coordidx}(t)\,\genmat \vv_{\coordidx}
+&& \text{(linearity)}
+\\
+&= \sumip \eigval_{\coordidx}\,y_{\coordidx}(t)\,\vv_{\coordidx}.
+&& \text{(eigenvectors)}
+\ea
+$$ {#eq-linear-system-right}
+
+These coordinates are unique,
+so $\vx$ is a [solution](#def-ode-solution) [if and only if](@mcs:def-iff) for every $\coordidx$
+
+$$
+\dif{y_{\coordidx}(t)}{t} = \eigval_{\coordidx}\,y_{\coordidx}(t).
+$$ {#eq-linear-system-coordinate}
+
+The function $y_{\coordidx}(t) = c_{\coordidx}\,\expf{\eigval_{\coordidx} t}$ satisfies @eq-linear-system-coordinate
+and starts at $c_{\coordidx}$.
+No other function does both,
+because @eq-linear-system-coordinate makes the product $\expf{-\eigval_{\coordidx} t}\,y_{\coordidx}(t)$ [constant](@mcs:def-constant):
+
+$$
+\ba
+\dif{}{t} \cb{\expf{-\eigval_{\coordidx} t} y_{\coordidx}(t)}
+&= \expf{-\eigval_{\coordidx} t} \dif{y_{\coordidx}(t)}{t} + y_{\coordidx}(t) \dif{}{t} \expf{-\eigval_{\coordidx} t}
+&& \text{(product rule)}
+\\
+&= \expf{-\eigval_{\coordidx} t} \dif{y_{\coordidx}(t)}{t} - \eigval_{\coordidx} \expf{-\eigval_{\coordidx} t} y_{\coordidx}(t)
+&& \text{(chain rule)}
+\\
+&= \expf{-\eigval_{\coordidx} t} \cb{\dif{y_{\coordidx}(t)}{t} - \eigval_{\coordidx} y_{\coordidx}(t)}
+&& \text{(factor)}
+\\
+&= 0
+&& \text{(@eq-linear-system-coordinate)}
+\ea
+$$ {#eq-linear-system-unique}
+
+A constant product keeps its starting value:
+
+$$
+\expf{-\eigval_{\coordidx} t}\,y_{\coordidx}(t) = y_{\coordidx}(0) = c_{\coordidx}.
+$$ {#eq-linear-system-product}
+
+Solving for the coordinate gives the function above,
+so it is the only one.
+
+:::

@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#sol-double-well}
+
+##### Find the equilibria of a gradient flow
+
+<!-- no-figure: the solution solves an equation -->
+
+Differentiating in each coordinate gives the [gradient](vector-calculus-gradients.qmd#def-vector-derivative)
+
+$$
+\deriv{\vx} \optfnf{\vx} = \sbmat{ x_1^3 - x_1 \\ x_2 }.
+$$ {#eq-double-well-gradient}
+
+The [gradient flow](optimization-gradient-descent.qmd#def-gradient-flow) stops where this gradient is $\vzero$:
+
+- $x_2 = 0$, and
+- $x_1^3 - x_1 = x_1 (x_1 - 1)(x_1 + 1) = 0$.
+
+So the [equilibria](#def-equilibrium) are $\tp{\paren{-1, 0}}$, $\tp{\paren{0, 0}}$, and $\tp{\paren{1, 0}}$.
+
+:::

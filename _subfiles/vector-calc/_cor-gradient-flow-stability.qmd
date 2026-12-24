@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#cor-gradient-flow-stability}
+
+#### A point with zero gradient and a positive definite Hessian is asymptotically stable for gradient flow
+
+Let $\optfn : \reals^{\coorddim} \to \reals$ have [continuous](vector-calculus-hessian.qmd#def-continuous-several) [second partial derivatives](vector-calculus-hessian.qmd#def-second-partial-derivative).
+If the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) of $\optfn$ at $\vx^*$ is $\vzero$
+and the [Hessian](vector-calculus-hessian.qmd#def-hessian) $\hessmatf{\optfn}{\vx^*}$ is [positive definite](@lads:def-positive-definite),
+then $\vx^*$ is an [asymptotically stable equilibrium](#def-asymptotically-stable-equilibrium) of the [gradient flow](optimization-gradient-descent.qmd#def-gradient-flow) of $\optfn$:
+every flow $\vx$ that starts close enough to $\vx^*$ satisfies
+
+$$
+\lim_{t \to \infty} \vx(t) = \vx^*.
+$$ {#eq-gradient-flow-stability}
+
+:::
+
+::: proof
+
+A [gradient flow](optimization-gradient-descent.qmd#def-gradient-flow) is a [solution of](#def-ode-solution) the [differential equation](#def-differential-equation) whose [rate of change](@mds:def-rate) is
+
+$$
+\vg(\vx) = -\deriv{\vx} \optfnf{\vx}.
+$$ {#eq-gradient-flow-stability-rate}
+
+It is $\vzero$ at $\vx^*$,
+so $\vx^*$ is an [equilibrium](#def-equilibrium).
+The [Jacobian matrix](vector-calculus-derivative-rules.qmd#def-jacobian-matrix) of $\vg$ at $\vx^*$ is $-\hessmatf{\optfn}{\vx^*}$,
+which is [symmetric](@lads:def-symmetric-matrix)
+because the [second partial derivatives](vector-calculus-hessian.qmd#def-second-partial-derivative) are [continuous](vector-calculus-hessian.qmd#def-continuous-several).
+Every [eigenvalue](@lads:def-eigenvalue) of a [positive definite matrix](@lads:def-positive-definite) is positive,
+so every eigenvalue of $-\hessmatf{\optfn}{\vx^*}$ is negative.
+Therefore @thm-linearized-stability applies.
+
+:::

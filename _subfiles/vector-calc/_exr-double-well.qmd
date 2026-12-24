@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#exr-double-well}
+
+#### Find the equilibria of a gradient flow
+
+<!-- no-figure: a figure would give away the answer -->
+
+Let $\optfnf{x_1, x_2} = \tfrac{1}{4} \sqf{x_1^2 - 1} + \tfrac{1}{2} x_2^2$.
+
+Find every [equilibrium](#def-equilibrium) of the [gradient flow](optimization-gradient-descent.qmd#def-gradient-flow) of $\optfn$.
+
+:::

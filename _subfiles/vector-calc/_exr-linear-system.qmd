@@ -1,0 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#exr-linear-system}
+
+#### Solve a system one eigenvector at a time
+
+Let $\genmat = \sbmat{ -2 & 1 \\ 1 & -2 }$,
+which has [eigenvectors](@lads:def-eigenvector) $\vv_1 = \tp{\paren{1, 1}}$ and $\vv_2 = \tp{\paren{1, -1}}$.
+
+For the [differential equation](#def-differential-equation) $\dif{\vx(t)}{t} = \genmat \vx(t)$, which [solution](#def-ode-solution) starts at $\vx(0) = \tp{\paren{2, 0}}$?
+
+:::

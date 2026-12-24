@@ -1,0 +1,9 @@
+::: {#rem-jacobian-not-symmetric}
+
+#### A Jacobian matrix that is not symmetric
+
+The conclusion of @thm-linearized-stability also holds for a [Jacobian matrix](vector-calculus-derivative-rules.qmd#def-jacobian-matrix) that is not [symmetric](@lads:def-symmetric-matrix),
+when every [eigenvalue](@lads:def-eigenvalue), [complex](@lads:def-complex-eigenvalue) ones included, has a negative [real part](@mds:def-real-part)
+[@wikipedia_lyapunov_stability].
+
+:::

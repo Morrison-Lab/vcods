@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#exm-linear-stability}
+
+#### One system settles and one escapes
+
+By @sol-linear-system, $\sbmat{ -2 & 1 \\ 1 & -2 }$ has [eigenvalues](@lads:def-eigenvalue) $-1$ and $-3$.
+Both are negative,
+so by @thm-linear-stability every [solution](#def-ode-solution) goes to $\vzero$.
+
+The [matrix](@lads:def-matrix) $\sbmat{ 1 & 2 \\ 2 & 1 }$ has the same [eigenvectors](@lads:def-eigenvector).
+The eigenvalue is $3$ for $\tp{\paren{1, 1}}$ and $-1$ for $\tp{\paren{1, -1}}$.
+One is positive,
+so $\vzero$ is not [asymptotically stable](#def-asymptotically-stable-equilibrium).
+Only the curves that start on the line through $\vzero$ and $\tp{\paren{1, -1}}$ go to $\vzero$.
+@fig-linear-stability draws both systems.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-linear-stability.qmd >}}
+
+:::

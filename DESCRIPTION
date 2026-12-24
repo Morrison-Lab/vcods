@@ -28,4 +28,5 @@ Imports:
     labelled,
     plotly,
     purrr,
-    tibble
+    tibble,
+    tidyr

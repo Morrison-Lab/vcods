@@ -7,6 +7,8 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
+# Topics by page
+
 The optimization notes are split across these pages:
 
 - The [Critical Points and Optimization](optimization-critical-points.qmd) page:
@@ -31,6 +33,8 @@ The optimization notes are split across these pages:
   surfaces with several wells, plateaus, cliffs, and mountains. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
 - The [Step Length and Momentum](optimization-step-length.qmd) page:
   line search, step lengths, momentum, adaptive steps, and step-length schedules. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
+- The [Differential Equations and Stability](differential-equations.qmd) page:
+  following a solution step by step, and testing whether it settles.
 - [Quasi-Newton Methods](optimization-quasi-newton.qmd):
   the secant condition, the BFGS update, and L-BFGS. <!-- check-term-links: allow -->
 
