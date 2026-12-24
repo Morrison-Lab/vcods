@@ -3,11 +3,7 @@
 #### Gradient descent is Euler's method for the gradient flow
 
 [Gradient descent](optimization-gradient-descent.qmd#def-gradient-descent) with a fixed [step length](optimization-gradient-descent.qmd#def-gradient-descent) $\steplen$ updates
-
-$$
-\iterpoint{\vx}{\tidx + 1} = \iterpoint{\vx}{\tidx} - \steplen\,\deriv{\vx} f\paren{\iterpoint{\vx}{\tidx}}.
-$$ {#eq-gradient-descent-euler}
-
+$\iterpoint{\vx}{\tidx + 1} = \iterpoint{\vx}{\tidx} - \steplen\,\deriv{\vx} f\paren{\iterpoint{\vx}{\tidx}}$.
 This update is [Euler's method](#def-euler-method) with time step $\steplen$ for the [gradient flow](optimization-gradient-descent.qmd#def-gradient-flow) equation,
 whose right-hand side is $\vg\paren{\vx} = -\deriv{\vx} f\paren{\vx}$.
 
