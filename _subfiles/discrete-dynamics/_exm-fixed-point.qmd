@@ -16,7 +16,8 @@ which is in $(0, 1)$
 when $r > 1$.
 With $r = 2.8$ it is about $0.643$.
 
-In @fig-cobweb, a fixed point is a place where the map crosses the dashed line.
+In @fig-cobweb, a fixed point is a place
+where the map crosses the dashed line.
 The orange path follows the [orbit](#def-orbit):
 it goes up or down to the map,
 which gives next year's size,

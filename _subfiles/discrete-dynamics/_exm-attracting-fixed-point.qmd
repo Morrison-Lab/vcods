@@ -10,7 +10,8 @@ The [functions](@mcs:def-function) $g(x) = x / 2$ and $g(x) = 2x$ on $\reals$ bo
 - Halving gives $\iterpoint{x}{\tidx} = \iterpoint{x}{0} / 2^{\tidx}$,
   which [tends to](@mds:def-limit) $0$ from every start,
   so $0$ is [attracting](#def-attracting-fixed-point).
-- Doubling gives $\iterpoint{x}{\tidx} = 2^{\tidx}\,\iterpoint{x}{0}$, whose distance from $0$ doubles at every step unless the start is exactly $0$,
+- Doubling gives $\iterpoint{x}{\tidx} = 2^{\tidx}\,\iterpoint{x}{0}$, whose distance from $0$ doubles at every step
+  unless the start is exactly $0$,
   so $0$ is not attracting.
 
 :::

@@ -13,8 +13,9 @@ and draws the next $100$.
 - A little past $r = 3$, it alternates between two sizes, as in @exm-repelling-logistic.
 - From $r \approx 3.45$ on, the number of sizes doubles again and again,
   each time after a smaller change in $r$ [@wikipedia_logistic_map].
-- From $r \approx 3.57$ on, most growth parameters give an orbit that never repeats,
-  with some gaps where it does [@wikipedia_logistic_map].
+- From $r \approx 3.57$ on, many growth parameters give an orbit that never repeats,
+  with some gaps
+  where it does [@wikipedia_logistic_map].
   The widest gap, near $r = 3.83$, has [periodic points](#def-periodic-point) of period $3$.
 
 {{< include /vcods/_subfiles/discrete-dynamics/_fig-bifurcation-diagram.qmd >}}
