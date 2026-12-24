@@ -1,0 +1,6 @@
+# Vector Calculus and Optimization for Data Science
+
+> Vector calculus and optimization prerequisites for data science courses
+
+## Pages
+
