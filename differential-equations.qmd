@@ -122,6 +122,54 @@ reticulate::py_require(py_packages)
 
 {{< include vcods/_subfiles/vector-calc/_exm-stability-one-variable.qmd >}}
 
+# Solving linear systems with eigenvectors {#sec-ode-linear}
+
+{{< include vcods/_subfiles/vector-calc/_exr-linear-system.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_sol-linear-system.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_def-linear-dynamical-system.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_thm-linear-system-solution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_thm-linear-stability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_exm-linear-stability.qmd >}}
+
+# Testing stability with the Jacobian matrix {#sec-ode-linearization}
+
+{{< include vcods/_subfiles/vector-calc/_exr-double-well.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_sol-double-well.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_thm-linearized-stability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_rem-jacobian-not-symmetric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_cor-gradient-flow-stability.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/vector-calc/_exm-gradient-flow-stability.qmd >}}
+
 # Further reading {#sec-ode-reading}
 
 - @garfinkel2022teaching describe a course that teaches biology students calculus and linear algebra through [differential equations](#def-differential-equation).

@@ -1,0 +1,107 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#thm-linearized-stability}
+
+#### An equilibrium is asymptotically stable when its Jacobian matrix is symmetric with negative eigenvalues
+
+<!-- check-example-placement: allow: the example after its corollary applies it -->
+
+Let $\vg : \reals^{\coorddim} \to \reals^{\coorddim}$ have [continuous](vector-calculus-hessian.qmd#def-continuous-several) [partial derivatives](vector-calculus-gradients.qmd#def-partial-derivative),
+and let $\vx^*$ be an [equilibrium](#def-equilibrium) of $\dif{\vx(t)}{t} = \vg\paren{\vx(t)}$.
+If the [Jacobian matrix](vector-calculus-derivative-rules.qmd#def-jacobian-matrix) $\matr{J}$ of $\vg$ at $\vx^*$ is [symmetric](@lads:def-symmetric-matrix)
+and every [eigenvalue](@lads:def-eigenvalue) of $\matr{J}$ is negative,
+then $\vx^*$ is [asymptotically stable](#def-asymptotically-stable-equilibrium):
+every [solution](#def-ode-solution) $\vx$ that starts close enough to $\vx^*$ satisfies
+
+$$
+\lim_{t \to \infty} \vx(t) = \vx^*.
+$$ {#eq-linearized-stability}
+
+:::
+
+::: proof
+
+Let $\eigvalmax < 0$ be the largest [eigenvalue](@lads:def-eigenvalue) of $\matr{J}$,
+let $m \eqdef -\eigvalmax / 2$,
+and let $\vr(\vu) \eqdef \vg\paren{\vx^* + \vu} - \matr{J} \vu$.
+
+**The remainder is small near $\vx^*$.**
+The [partial derivatives](vector-calculus-gradients.qmd#def-partial-derivative) of $\vg$ are [continuous](vector-calculus-hessian.qmd#def-continuous-several),
+so $\matr{J} \vu$ approximates the change in $\vg$ from $\vx^*$ to $\vx^* + \vu$:
+the difference is small compared with $\vu$ [@rudin1976principles, theorem 9.21].
+Since $\vg\paren{\vx^*} = \vzero$,
+that difference is $\vr(\vu)$,
+and the [ratio](@mds:def-ratio) $\norm{\vr(\vu)} / \norm{\vu}$ goes to $0$ as $\vu$ goes to $\vzero$.
+So there is a radius $r > 0$ such that, for every $\vu$ of [length](@lads:def-euclidean-norm) at most $r$,
+
+$$
+\norm{\vr(\vu)} \le m \norm{\vu}.
+$$ {#eq-linearized-stability-remainder}
+
+**The distance to $\vx^*$ shrinks.**
+Let $\vx$ be a [solution](#def-ode-solution),
+and let $\vu(t) \eqdef \vx(t) - \vx^*$.
+The smallest eigenvalue of $-\matr{J}$ is $-\eigvalmax$,
+so by @lem-qf-eigen-bound every $\vu$ satisfies
+
+$$
+\qform{\matr{J}}{\vu} \le \eigvalmax \normsq{\vu}.
+$$ {#eq-linearized-stability-quadratic}
+
+At every time when $\norm{\vu(t)} \le r$, leaving out the [argument](@mcs:def-argument) $t$,
+
+$$
+\ba
+\dif{}{t} \normsq{\vu}
+&= 2\,\dprod{\vu}{\dif{\vu}{t}}
+&& \text{(chain rule)}
+\\
+&= 2\,\dprod{\vu}{\vg\paren{\vx^* + \vu}}
+&& \text{(differential equation)}
+\\
+&= 2\,\dprod{\vu}{\cb{\matr{J} \vu + \vr(\vu)}}
+&& \text{(definition of } \vr \text{)}
+\\
+&= 2\,\qform{\matr{J}}{\vu} + 2\,\dprod{\vu}{\vr(\vu)}
+&& \text{(distribute)}
+\\
+&\le 2 \eigvalmax \normsq{\vu} + 2\,\dprod{\vu}{\vr(\vu)}
+&& \text{(@eq-linearized-stability-quadratic)}
+\\
+&\le 2 \eigvalmax \normsq{\vu} + 2 \norm{\vu} \norm{\vr(\vu)}
+&& \text{(Cauchy-Schwarz)}
+\\
+&\le 2 \eigvalmax \normsq{\vu} + 2 m \normsq{\vu}
+&& \text{(@eq-linearized-stability-remainder)}
+\\
+&= -4 m \normsq{\vu} + 2 m \normsq{\vu}
+&& \text{(} \eigvalmax = -2m \text{)}
+\\
+&= -2 m \normsq{\vu}.
+&& \text{(add)}
+\ea
+$$ {#eq-linearized-stability-decay}
+
+By @lem-distance-decay, every such solution that starts closer than $r$ to $\vx^*$ then satisfies
+
+$$
+\norm{\vx(t) - \vx^*} \le \expf{-mt} \norm{\vx(0) - \vx^*}.
+$$ {#eq-linearized-stability-bound}
+
+**A solution starts at every [point](@lads:def-real-coordinate-space) closer than $r$ to $\vx^*$.**
+Since the partial derivatives of $\vg$ are continuous,
+a curve that satisfies the [differential equation](#def-differential-equation) starts at every point,
+and it can stop existing at some time only if it is not [bounded](@mds:def-bounded) before that time
+[@wikipedia_ordinary_differential_equation].
+The proof of @lem-distance-decay up to a time $t$ uses the curve only up to that time,
+so @eq-linearized-stability-bound holds at every time that the curve reaches,
+and a curve that starts closer than $r$ to $\vx^*$ stays within $r$ of it.
+Therefore it never stops,
+and it is a solution.
+
+**The point $\vx^*$ is [asymptotically stable](#def-asymptotically-stable-equilibrium).**
+For a radius $\tolout > 0$, take $\tolin = \min\cb{\tolout, r}$, <!-- inline-ok -->
+so that $\vx^*$ is [stable](#def-stable-equilibrium).
+The right side of @eq-linearized-stability-bound also goes to $0$ as $t$ grows,
+so $\vx^*$ is asymptotically stable.
+
+:::

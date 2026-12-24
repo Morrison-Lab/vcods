@@ -1,0 +1,88 @@
+::: {#fig-gradient-flow-stability}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: gradient-flow-stability-plot-r
+#| fig-alt: >-
+#|   Twelve paths in the plane, with filled circles at (-1, 0) and (1, 0)
+#|   and an open circle at the origin.
+#|   Paths that start left of the vertical axis end at (-1, 0),
+#|   and paths that start right of it end at (1, 0).
+#| fig-height: 4.5
+#| fig-width: 6.5
+gw_starts1_pf <- c(-1.7, -0.6, -0.1, 0.1, 0.6, 1.7)
+gw_starts2_pf <- c(-1.1, 1.1)
+gw_starts_pf <- tidyr::expand_grid(x1 = gw_starts1_pf, x2 = gw_starts2_pf)
+gw_time_pf <- seq(0, 8, by = 0.02)
+# The flow has a closed form: x1^2 follows a logistic curve, and x2 decays.
+gw_paths_pf <- gw_starts_pf |>
+  dplyr::mutate(path = dplyr::row_number()) |>
+  tidyr::expand_grid(time = gw_time_pf) |>
+  dplyr::mutate(
+    x1 = x1 / sqrt(x1^2 + (1 - x1^2) * exp(-2 * time)),
+    x2 = x2 * exp(-time)
+  )
+gw_paths_pf <- labelled::set_variable_labels(
+  gw_paths_pf,
+  x1 = "First coordinate",
+  x2 = "Second coordinate"
+)
+gw_rest1_pf <- c(-1, 0, 1)
+gw_rest_pf <- tibble::tibble(x1 = gw_rest1_pf, x2 = 0)
+gw_fills_pf <- c("black", "white", "black")
+gw_paths_pf |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x1, y = x2) +
+  ggplot2::geom_path(ggplot2::aes(group = path), colour = "#0072B2") +
+  ggplot2::geom_point(data = gw_starts_pf, colour = "#D55E00") +
+  ggplot2::geom_point(
+    data = gw_rest_pf,
+    shape = 21,
+    size = 4,
+    fill = gw_fills_pf
+  ) +
+  ggplot2::coord_equal()
+```
+
+### Python
+
+```{python}
+#| label: gradient-flow-stability-plot-python
+#| fig-alt: >-
+#|   Twelve paths in the plane, with filled circles at (-1, 0) and (1, 0)
+#|   and an open circle at the origin.
+#|   Paths that start left of the vertical axis end at (-1, 0),
+#|   and paths that start right of it end at (1, 0).
+#| fig-height: 4.5
+#| fig-width: 6.5
+import matplotlib.pyplot as plt
+import numpy as np
+
+gw_time_pf = np.linspace(0, 8, 401)
+fig, ax = plt.subplots(figsize=(6.5, 4.5), layout="constrained")
+# The flow has a closed form: x1^2 follows a logistic curve, and x2 decays.
+for start1 in [-1.7, -0.6, -0.1, 0.1, 0.6, 1.7]:
+    for start2 in [-1.1, 1.1]:
+        fade = np.exp(-2 * gw_time_pf)
+        path1 = start1 / np.sqrt(start1**2 + (1 - start1**2) * fade)
+        path2 = start2 * np.exp(-gw_time_pf)
+        ax.plot(path1, path2, color="#0072B2")
+        ax.plot(start1, start2, "o", color="#D55E00", markersize=4)
+for rest, fill in [(-1, "black"), (0, "white"), (1, "black")]:
+    ax.plot(rest, 0, "o", color="black", markerfacecolor=fill, markersize=9)
+ax.set_xlabel("First coordinate")
+ax.set_ylabel("Second coordinate")
+ax.set_aspect("equal")
+plt.show()
+```
+
+:::
+
+The [gradient flow](optimization-gradient-descent.qmd#def-gradient-flow) of the function in @exr-double-well from twelve starting [points](@lads:def-real-coordinate-space) (small dots).
+Every path ends at one of the two [asymptotically stable equilibria](#def-asymptotically-stable-equilibrium) (filled [circles](@lads:def-circle)),
+and none ends at the third (open circle).
+
+:::

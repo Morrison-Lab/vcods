@@ -1,0 +1,69 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#thm-linear-stability}
+
+#### With a basis of real eigenvectors, zero is asymptotically stable exactly when every eigenvalue is negative
+
+Let $\genmat$ be a $\coorddim \times \coorddim$ [matrix](@lads:def-matrix)
+with [linearly independent](@lads:def-linearly-independent) [real](@mcs:def-real-numbers) [eigenvectors](@lads:def-eigenvector) $\vv_1, \ldots, \vv_{\coorddim}$
+and [eigenvalues](@lads:def-eigenvalue) $\eigval_1, \ldots, \eigval_{\coorddim}$.
+The [equilibrium](#def-equilibrium) $\vzero$ of the [linear dynamical system](#def-linear-dynamical-system) $\dif{\vx(t)}{t} = \genmat \vx(t)$ is [asymptotically stable](#def-asymptotically-stable-equilibrium)
+[if and only if](@mcs:def-iff) every eigenvalue is negative.
+When they all are, every [solution](#def-ode-solution) goes to $\vzero$, wherever it starts:
+
+$$
+\lim_{t \to \infty} \vx(t) = \vzero.
+$$ {#eq-linear-stability}
+
+:::
+
+::: proof
+
+**Negative [eigenvalues](@lads:def-eigenvalue).**
+Suppose that every $\eigval_{\coordidx}$ is negative.
+Let $\matr{P}$ be the [invertible matrix](@lads:def-invertible-matrix) with [columns](@lads:def-matrix-column) $\vv_1, \ldots, \vv_{\coorddim}$.
+The [coordinates](@lads:def-coordinates) of the starting [point](@lads:def-real-coordinate-space) form the [vector](@lads:def-vector) $\vconst = \inv{\matr{P}} \vx(0)$.
+Let $K$ be the largest [length](@lads:def-euclidean-norm) among the [rows of](@lads:def-matrix-row) $\inv{\matr{P}}$.
+Each $c_{\coordidx}$ is the [dot product](@lads:def-dot-product) of one of them with $\vx(0)$,
+so by the [Cauchy--Schwarz inequality](@lads:thm-cauchy-schwarz), for every $\coordidx$,
+
+$$
+\abs{c_{\coordidx}} \le K \norm{\vx(0)}.
+$$ {#eq-linear-stability-coordinate}
+
+By @thm-linear-system-solution, a [solution](#def-ode-solution) starts at every point.
+Its length satisfies
+
+$$
+\ba
+\norm{\vx(t)}
+&= \norm{\sumip c_{\coordidx}\,\expf{\eigval_{\coordidx} t}\,\vv_{\coordidx}}
+&& \text{(@eq-linear-system-solution)}
+\\
+&\le \sumip \norm{c_{\coordidx}\,\expf{\eigval_{\coordidx} t}\,\vv_{\coordidx}}
+&& \text{(triangle inequality)}
+\\
+&= \sumip \abs{c_{\coordidx}}\,\expf{\eigval_{\coordidx} t}\,\norm{\vv_{\coordidx}}
+&& \text{(length of a scalar multiple)}
+\\
+&\le K \norm{\vx(0)} \sumip \expf{\eigval_{\coordidx} t}\,\norm{\vv_{\coordidx}}.
+&& \text{(@eq-linear-stability-coordinate)}
+\ea
+$$ {#eq-linear-stability-bound}
+
+Each $\expf{\eigval_{\coordidx} t}$ goes to $0$ as $t$ grows,
+so every solution goes to $\vzero$.
+Each is also at most $1$,
+so $\norm{\vx(t)} \le M \norm{\vx(0)}$ with $M \eqdef K \sumip \norm{\vv_{\coordidx}}$.
+So $\vzero$ is [stable](#def-stable-equilibrium):
+for a radius $\tolout > 0$, take $\tolin = \tolout / M$. <!-- inline-ok -->
+
+**An eigenvalue that is not negative.**
+Suppose that $\eigval_{\coordidx} \ge 0$ for some $\coordidx$,
+and let $c > 0$.
+By @thm-linear-system-solution, the solution from $c \vv_{\coordidx}$ is $c\,\expf{\eigval_{\coordidx} t}\,\vv_{\coordidx}$.
+Its length is at least $c \norm{\vv_{\coordidx}}$ at every $t \ge 0$,
+so it does not go to $\vzero$.
+Since $c$ can be as small as we like,
+$\vzero$ is not [asymptotically stable](#def-asymptotically-stable-equilibrium).
+
+:::

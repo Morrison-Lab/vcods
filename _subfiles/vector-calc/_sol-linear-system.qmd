@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#sol-linear-system}
+
+##### Solve a system one eigenvector at a time
+
+- $\genmat \vv_1 = \tp{\paren{-1, -1}} = -\vv_1$,
+  so the [eigenvalue](@lads:def-eigenvalue) of $\vv_1$ is $-1$.
+  The curve $\expf{-t}\,\vv_1$ then has [rate of change](@mds:def-rate) $-\expf{-t}\,\vv_1 = \genmat \cb{\expf{-t}\,\vv_1}$,
+  so it is a [solution](#def-ode-solution).
+- $\genmat \vv_2 = \tp{\paren{-3, 3}} = -3 \vv_2$,
+  so the eigenvalue of $\vv_2$ is $-3$.
+  In the same way, $\expf{-3t}\,\vv_2$ is a solution.
+
+The [sum](@mds:def-summation) of these two curves is a solution too,
+because the [derivative](@mds:def-derivative) of a sum is the sum of the derivatives,
+and $\genmat$ times a sum is the sum of the products.
+Since $\tp{\paren{2, 0}} = \vv_1 + \vv_2$,
+one solution from there is
+
+$$
+\vx(t) = \expf{-t}\,\vv_1 + \expf{-3t}\,\vv_2.
+$$ {#eq-linear-system-example}
+
+:::

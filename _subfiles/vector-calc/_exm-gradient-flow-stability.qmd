@@ -1,0 +1,25 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+::: {#exm-gradient-flow-stability}
+
+#### Two valleys and the ridge between them
+
+By @exr-double-well, the [gradient flow](optimization-gradient-descent.qmd#def-gradient-flow) of $\optfnf{x_1, x_2} = \tfrac{1}{4} \sqf{x_1^2 - 1} + \tfrac{1}{2} x_2^2$ has three [equilibria](#def-equilibrium).
+The [Hessian](vector-calculus-hessian.qmd#def-hessian) of $\optfn$ is
+
+$$
+\hessmatf{\optfn}{\vx} = \sbmat{ 3 x_1^2 - 1 & 0 \\ 0 & 1 }.
+$$ {#eq-double-well-hessian}
+
+- At $\tp{\paren{-1, 0}}$ and $\tp{\paren{1, 0}}$ its [eigenvalues](@lads:def-eigenvalue) are $2$ and $1$,
+  so it is [positive definite](@lads:def-positive-definite).
+  By @cor-gradient-flow-stability, both of these equilibria are [asymptotically stable](#def-asymptotically-stable-equilibrium).
+- At $\tp{\paren{0, 0}}$ one eigenvalue is $-1$,
+  so the corollary does not apply.
+  In @fig-gradient-flow-stability, paths that start near the vertical axis turn away from that [point](@lads:def-real-coordinate-space) on both sides.
+
+[Gradient descent](optimization-gradient-descent.qmd#def-gradient-descent) with equal steps is [Euler's method](#def-euler-method) for this flow,
+so when the steps are short it stays close to these paths into the two valleys.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-gradient-flow-stability.qmd >}}
+
+:::
