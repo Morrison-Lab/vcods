@@ -3,7 +3,7 @@
 
 #### One system settles and one escapes
 
-By @exr-linear-system, $\sbmat{ -2 & 1 \\ 1 & -2 }$ has [eigenvalues](@lads:def-eigenvalue) $-1$ and $-3$.
+By @sol-linear-system, $\sbmat{ -2 & 1 \\ 1 & -2 }$ has [eigenvalues](@lads:def-eigenvalue) $-1$ and $-3$.
 Both are negative,
 so by @thm-linear-stability every [solution](#def-ode-solution) goes to $\vzero$.
 

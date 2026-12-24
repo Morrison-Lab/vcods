@@ -8,7 +8,9 @@ with [linearly independent](@lads:def-linearly-independent) [real](@mcs:def-real
 and [eigenvalues](@lads:def-eigenvalue) $\eigval_1, \ldots, \eigval_{\coorddim}$.
 The [equilibrium](#def-equilibrium) $\vzero$ of the [linear dynamical system](#def-linear-dynamical-system) $\dif{\vx(t)}{t} = \genmat \vx(t)$ is [asymptotically stable](#def-asymptotically-stable-equilibrium)
 [if and only if](@mcs:def-iff) every eigenvalue is negative.
-When they all are, every [solution](#def-ode-solution) goes to $\vzero$, wherever it starts:
+When they all are,
+every [solution](#def-ode-solution) goes to $\vzero$,
+wherever it starts:
 
 $$
 \lim_{t \to \infty} \vx(t) = \vzero.

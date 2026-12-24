@@ -30,7 +30,8 @@ so $\matr{J} \vu$ approximates the change in $\vg$ from $\vx^*$ to $\vx^* + \vu$
 the difference is small compared with $\vu$ [@rudin1976principles, theorem 9.21].
 Since $\vg\paren{\vx^*} = \vzero$,
 that difference is $\vr(\vu)$,
-and the [ratio](@mds:def-ratio) $\norm{\vr(\vu)} / \norm{\vu}$ goes to $0$ as $\vu$ goes to $\vzero$.
+and the [ratio](@mds:def-ratio) $\norm{\vr(\vu)} / \norm{\vu}$ goes to $0$
+as $\vu$ goes to $\vzero$.
 So there is a radius $r > 0$ such that, for every $\vu$ of [length](@lads:def-euclidean-norm) at most $r$,
 
 $$
@@ -90,7 +91,8 @@ $$ {#eq-linearized-stability-bound}
 **A solution starts at every [point](@lads:def-real-coordinate-space) closer than $r$ to $\vx^*$.**
 Since the partial derivatives of $\vg$ are continuous,
 a curve that satisfies the [differential equation](#def-differential-equation) starts at every point,
-and it can stop existing at some time only if it is not [bounded](@mds:def-bounded) before that time
+and it can stop existing at some time
+only if it is not [bounded](@mds:def-bounded) before that time
 [@wikipedia_ordinary_differential_equation].
 The proof of @lem-distance-decay up to a time $t$ uses the curve only up to that time,
 so @eq-linearized-stability-bound holds at every time that the curve reaches,

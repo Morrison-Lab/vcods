@@ -18,7 +18,8 @@ $$ {#eq-double-well-hessian}
   In @fig-gradient-flow-stability, paths that start near the vertical axis turn away from that [point](@lads:def-real-coordinate-space) on both sides.
 
 [Gradient descent](optimization-gradient-descent.qmd#def-gradient-descent) with equal steps is [Euler's method](#def-euler-method) for this flow,
-so when the steps are short it stays close to these paths into the two valleys.
+so it stays close to these paths into the two valleys
+when the steps are short.
 
 {{< include /vcods/_subfiles/vector-calc/_fig-gradient-flow-stability.qmd >}}
 

@@ -26,7 +26,8 @@ $$ {#eq-gradient-flow-stability-rate}
 It is $\vzero$ at $\vx^*$,
 so $\vx^*$ is an [equilibrium](#def-equilibrium).
 The [Jacobian matrix](vector-calculus-derivative-rules.qmd#def-jacobian-matrix) of $\vg$ at $\vx^*$ is $-\hessmatf{\optfn}{\vx^*}$,
-which is [symmetric](@lads:def-symmetric-matrix) because the [second partial derivatives](vector-calculus-hessian.qmd#def-second-partial-derivative) are [continuous](vector-calculus-hessian.qmd#def-continuous-several).
+which is [symmetric](@lads:def-symmetric-matrix)
+because the [second partial derivatives](vector-calculus-hessian.qmd#def-second-partial-derivative) are [continuous](vector-calculus-hessian.qmd#def-continuous-several).
 Every [eigenvalue](@lads:def-eigenvalue) of a [positive definite matrix](@lads:def-positive-definite) is positive,
 so every eigenvalue of $-\hessmatf{\optfn}{\vx^*}$ is negative.
 Therefore @thm-linearized-stability applies.

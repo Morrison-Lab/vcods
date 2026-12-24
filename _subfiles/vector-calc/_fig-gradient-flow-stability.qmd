@@ -81,7 +81,7 @@ plt.show()
 
 :::
 
-The [gradient flow](optimization-gradient-descent.qmd#def-gradient-flow) of the function in @exr-double-well from twelve starting [points](@lads:def-real-coordinate-space) (small dots).
+The [gradient flow](optimization-gradient-descent.qmd#def-gradient-flow) of the function in @exr-double-well follows these paths from twelve starting [points](@lads:def-real-coordinate-space) (small dots).
 Every path ends at one of the two [asymptotically stable equilibria](#def-asymptotically-stable-equilibrium) (filled [circles](@lads:def-circle)),
 and none ends at the third (open circle).
 
