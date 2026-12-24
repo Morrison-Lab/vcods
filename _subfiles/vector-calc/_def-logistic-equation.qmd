@@ -3,6 +3,8 @@
 
 #### Logistic equation
 
+<!-- wiktionary-link: allow: the Wikipedia article cited here is about this mathematical sense -->
+
 Let $x(t)$ be the size of a population at time $t$,
 as a [fraction](@mds:def-fraction) of the size that its surroundings can sustain.
 The **logistic equation** is the [differential equation](#def-differential-equation)

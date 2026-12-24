@@ -10,7 +10,8 @@
 Let $\vu : [0, \infty) \to \reals^{\coorddim}$ be a [differentiable](@mds:def-differentiable) curve
 whose starting [length](@lads:def-euclidean-norm) $\norm{\vu(0)}$ is less than a positive number $r$,
 and let $m$ be a positive number.
-Suppose that at every time $t$ when the length of $\vu(t)$ is at most $r$,
+Suppose that at every time $t$
+when the length of $\vu(t)$ is at most $r$,
 the [square](@mds:def-square) of the length falls at least in [proportion](@mds:def-proportional) to itself:
 
 $$
@@ -29,9 +30,11 @@ $$ {#eq-distance-decay}
 ::: proof
 
 **The curve stays within $r$ of $\vzero$.**
-Suppose, for a [contradiction](@mcs:def-proof-by-contradiction), that the [length](@lads:def-euclidean-norm) of $\vu(t)$ reaches $r$.
+Suppose, for a [contradiction](@mcs:def-proof-by-contradiction),
+that the [length](@lads:def-euclidean-norm) of $\vu(t)$ reaches $r$.
 A [differentiable](@mds:def-differentiable) curve is [continuous](@mds:def-continuous),
-so there is a first time $T$ when the length equals $r$.
+so there is a first time $T$
+when the length equals $r$.
 Up to time $T$ the length is at most $r$,
 so by @eq-distance-decay-rate the [derivative](@mds:def-derivative) of its [square](@mds:def-square) is never positive,
 and the length does not increase.

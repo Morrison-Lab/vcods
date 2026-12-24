@@ -25,7 +25,7 @@ $$
 x(t) = x_0 \expf{-2t}.
 $$ {#eq-decay-solution}
 
-The [derivative](@mds:def-derivative) of this product is $-2\,x(t)$,
+The [derivative](@mds:def-derivative) of $x_0 \expf{-2t}$ is $-2 x_0 \expf{-2t}$, which is $-2\,x(t)$,
 so it is a solution for every $x_0$.
 
 It is never farther from $0$ than $x_0$ is,

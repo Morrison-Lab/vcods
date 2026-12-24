@@ -3,6 +3,8 @@
 
 #### Euler's method
 
+<!-- wiktionary-link: allow: the Wikipedia article cited here is about this mathematical sense -->
+
 Let $\dif{\vx(t)}{t} = \vg\paren{\vx(t)}$ be a [differential equation](#def-differential-equation),
 let $\iterpoint{\vx}{0}$ be a starting [point](@lads:def-real-coordinate-space),
 and let $\steplen > 0$.
