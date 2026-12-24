@@ -922,6 +922,16 @@
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval"
   },
   {
+   "id": "vcods/differential-equations#cor-gradient-flow-stability",
+   "site": "vcods",
+   "page": "differential-equations",
+   "div": "cor-gradient-flow-stability",
+   "kind": "cor",
+   "title": "A point with zero gradient and a positive definite Hessian is asymptotically stable for gradient flow",
+   "external": false,
+   "position": 14
+  },
+  {
    "id": "vcods/differential-equations#def-asymptotically-stable-equilibrium",
    "site": "vcods",
    "page": "differential-equations",
@@ -960,6 +970,16 @@
    "title": "Euler's method",
    "external": false,
    "position": 3
+  },
+  {
+   "id": "vcods/differential-equations#def-linear-dynamical-system",
+   "site": "vcods",
+   "page": "differential-equations",
+   "div": "def-linear-dynamical-system",
+   "kind": "def",
+   "title": "Linear dynamical system",
+   "external": false,
+   "position": 10
   },
   {
    "id": "vcods/differential-equations#def-logistic-equation",
@@ -1010,6 +1030,36 @@
    "title": "No other solution is near an equilibrium in one variable forever when the derivative there is positive",
    "external": false,
    "position": 9
+  },
+  {
+   "id": "vcods/differential-equations#thm-linear-stability",
+   "site": "vcods",
+   "page": "differential-equations",
+   "div": "thm-linear-stability",
+   "kind": "thm",
+   "title": "With a basis of real eigenvectors, zero is asymptotically stable exactly when every eigenvalue is negative",
+   "external": false,
+   "position": 12
+  },
+  {
+   "id": "vcods/differential-equations#thm-linear-system-solution",
+   "site": "vcods",
+   "page": "differential-equations",
+   "div": "thm-linear-system-solution",
+   "kind": "thm",
+   "title": "With a basis of real eigenvectors, the solution of a linear dynamical system is a sum of eigenvectors, each multiplied by an exponential of its eigenvalue",
+   "external": false,
+   "position": 11
+  },
+  {
+   "id": "vcods/differential-equations#thm-linearized-stability",
+   "site": "vcods",
+   "page": "differential-equations",
+   "div": "thm-linearized-stability",
+   "kind": "thm",
+   "title": "An equilibrium is asymptotically stable when its Jacobian matrix is symmetric with negative eigenvalues",
+   "external": false,
+   "position": 13
   },
   {
    "id": "vcods/differential-equations#thm-stability-one-variable",
@@ -2554,6 +2604,50 @@
  ],
  "edges": [
   [
+   "vcods/differential-equations#cor-gradient-flow-stability",
+   "vcods/differential-equations#def-asymptotically-stable-equilibrium"
+  ],
+  [
+   "vcods/differential-equations#cor-gradient-flow-stability",
+   "vcods/differential-equations#def-differential-equation"
+  ],
+  [
+   "vcods/differential-equations#cor-gradient-flow-stability",
+   "vcods/differential-equations#def-equilibrium"
+  ],
+  [
+   "vcods/differential-equations#cor-gradient-flow-stability",
+   "vcods/differential-equations#def-ode-solution"
+  ],
+  [
+   "vcods/differential-equations#cor-gradient-flow-stability",
+   "vcods/differential-equations#thm-linearized-stability"
+  ],
+  [
+   "vcods/differential-equations#cor-gradient-flow-stability",
+   "vcods/optimization-gradient-descent#def-gradient-flow"
+  ],
+  [
+   "vcods/differential-equations#cor-gradient-flow-stability",
+   "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
+  ],
+  [
+   "vcods/differential-equations#cor-gradient-flow-stability",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/differential-equations#cor-gradient-flow-stability",
+   "vcods/vector-calculus-hessian#def-continuous-several"
+  ],
+  [
+   "vcods/differential-equations#cor-gradient-flow-stability",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/differential-equations#cor-gradient-flow-stability",
+   "vcods/vector-calculus-hessian#def-second-partial-derivative"
+  ],
+  [
    "vcods/differential-equations#def-asymptotically-stable-equilibrium",
    "vcods/differential-equations#def-differential-equation"
   ],
@@ -2579,6 +2673,10 @@
   ],
   [
    "vcods/differential-equations#def-euler-method",
+   "vcods/differential-equations#def-differential-equation"
+  ],
+  [
+   "vcods/differential-equations#def-linear-dynamical-system",
    "vcods/differential-equations#def-differential-equation"
   ],
   [
@@ -2612,6 +2710,78 @@
   [
    "vcods/differential-equations#thm-instability-one-variable",
    "vcods/differential-equations#def-ode-solution"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "vcods/differential-equations#def-asymptotically-stable-equilibrium"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "vcods/differential-equations#def-equilibrium"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "vcods/differential-equations#def-linear-dynamical-system"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "vcods/differential-equations#def-ode-solution"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "vcods/differential-equations#def-stable-equilibrium"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "vcods/differential-equations#thm-linear-system-solution"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-system-solution",
+   "vcods/differential-equations#def-differential-equation"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-system-solution",
+   "vcods/differential-equations#def-linear-dynamical-system"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-system-solution",
+   "vcods/differential-equations#def-ode-solution"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
+   "vcods/differential-equations#def-asymptotically-stable-equilibrium"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
+   "vcods/differential-equations#def-differential-equation"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
+   "vcods/differential-equations#def-equilibrium"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
+   "vcods/differential-equations#def-ode-solution"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
+   "vcods/differential-equations#def-stable-equilibrium"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
+   "vcods/differential-equations#lem-distance-decay"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
+   "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
+   "vcods/vector-calculus-hessian#def-continuous-several"
   ],
   [
    "vcods/differential-equations#thm-stability-one-variable",

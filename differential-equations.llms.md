@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 19:26:09 (PST)
+Last modified: 2026-12-24 06:02:43 (PST)
 
 # 1 Describing change with a differential equation
 
@@ -553,9 +553,421 @@ Last modified: 2026-12-23 19:26:09 (PST)
 >
 > **Example 7 (The logistic equation has one stable equilibrium)** By [Exercise 4](#exr-logistic-slopes), the [rate of change](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) $g(x) = x\,(1 - x)$ has [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $1$ at $0$ and $-1$ at $1$. A [solution](#def-ode-solution) starts at every nonnegative size, by [Example 1](#exm-logistic-equation), and the derivative is negative at $1$, so by [Theorem 1](#thm-stability-one-variable) the [equilibrium](#def-equilibrium) $1$ of the [logistic equation](#def-logistic-equation) is [asymptotically stable](#def-asymptotically-stable-equilibrium). It is positive at $0$, so by [Theorem 2](#thm-instability-one-variable) there is a radius $r > 0$ such that every solution that starts at a size other than $0$ is farther than $r$ from $0$ at some time. The arrows in [Figure 2](#fig-stability-one-variable) show the same motion.
 
-# 4 Further reading
+# 4 Solving linear systems with eigenvectors
 
-- Garfinkel et al. [\[7\]](#ref-garfinkel2022teaching) describe a course that teaches biology students calculus and linear algebra through [differential equations](#def-differential-equation). Its textbook is [*Modeling Life*](https://doi.org/10.1007/978-3-319-59731-7), and [its lecture videos](https://modelinginbiology.github.io/Videos/) are free to watch.
+> **NOTE:**
+>
+> **Exercise 5 (Solve a system one eigenvector at a time)** Let $\mathbf{A}= \begin{bmatrix} -2 & 1 \\ 1 & -2 \end{bmatrix}$, which has [eigenvectors](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 = {\mathopen{}\left(1, 1\right)\mathclose{}}^{\top}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2 = {\mathopen{}\left(1, -1\right)\mathclose{}}^{\top}$.
+>
+> For the [differential equation](#def-differential-equation) $\frac{d \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)}{d t} = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)$, which [solution](#def-ode-solution) starts at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(0) = {\mathopen{}\left(2, 0\right)\mathclose{}}^{\top}$?
+
+> **NOTE:**
+>
+> *Solution 5* (Solve a system one eigenvector at a time).
+>
+> - $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 = {\mathopen{}\left(-1, -1\right)\mathclose{}}^{\top} = -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1$, so the [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1$ is $-1$. The curve ${\operatorname{exp}\mathopen{}\left\{-t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1$ then has [rate of change](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) $-{\operatorname{exp}\mathopen{}\left\{-t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 = \mathbf{A}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1\right\}\mathclose{}$, so it is a [solution](#def-ode-solution).
+> - $\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2 = {\mathopen{}\left(-3, 3\right)\mathclose{}}^{\top} = -3 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2$, so the eigenvalue of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2$ is $-3$. In the same way, ${\operatorname{exp}\mathopen{}\left\{-3t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2$ is a solution.
+>
+> The [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of these two curves is a solution too, because the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of a sum is the sum of the derivatives, and $\mathbf{A}$ times a sum is the sum of the products. Since ${\mathopen{}\left(2, 0\right)\mathclose{}}^{\top} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2$, one solution from there is
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) = {\operatorname{exp}\mathopen{}\left\{-t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 + {\operatorname{exp}\mathopen{}\left\{-3t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2.
+> \tag{33}$$
+
+> **NOTE:**
+>
+> **Definition 8 (Linear dynamical system)**  
+>
+> Let $\mathbf{A}$ be a $p\times p$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix). A **linear dynamical system** is a [differential equation](#def-differential-equation) whose [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) is $\mathbf{A}$ times the current [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) [\[7\]](#ref-wikipedia_linear_dynamical_system):
+>
+> $$\frac{d \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)}{d t} = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)
+> \tag{34}$$
+
+> **NOTE:**
+>
+> **Theorem 3 (With a basis of real eigenvectors, the solution of a linear dynamical system is a sum of eigenvectors, each multiplied by an exponential of its eigenvalue)**  
+>
+> Let $\mathbf{A}$ be a $p\times p$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) [eigenvectors](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{p}$ and [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $\lambda_1, \ldots, \lambda_{p}$. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(0) = \sum_{i=1}^pc_{i} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}$ be a starting [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space). The [linear dynamical system](#def-linear-dynamical-system) $\frac{d \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)}{d t} = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)$ has exactly one [solution](#def-ode-solution) that starts there. It is the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of the starting terms, each multiplied by the [exponential](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) of its eigenvalue times $t$:
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) = \sum_{i=1}^pc_{i}\,{\operatorname{exp}\mathopen{}\left\{\lambda_{i} t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}.
+> \tag{35}$$
+
+> **NOTE:**
+>
+> *Proof*. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be a [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) curve in $\mathbb{R}^{p}$. The $p$ [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) [eigenvectors](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector) form a [basis](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis) of $\mathbb{R}^{p}$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) = \sum_{i=1}^py_{i}(t)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}$ for unique differentiable [coordinates](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates) $y_{i}(t)$. The two sides of the [differential equation](#def-differential-equation) are then
+>
+> $$\frac{d \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)}{d t} = \sum_{i=1}^p\frac{d y_{i}(t)}{d t}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}
+> \tag{36}$$
+>
+> and
+>
+> $$\begin{aligned}
+> \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)
+> &= \mathbf{A}\sum_{i=1}^py_{i}(t)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}
+> && \text{(expand } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) \text{)}
+> \\
+> &= \sum_{i=1}^py_{i}(t)\,\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}
+> && \text{(linearity)}
+> \\
+> &= \sum_{i=1}^p\lambda_{i}\,y_{i}(t)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}.
+> && \text{(eigenvectors)}
+> \end{aligned}
+> \tag{37}$$
+>
+> These coordinates are unique, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a [solution](#def-ode-solution) [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) for every $i$
+>
+> $$\frac{d y_{i}(t)}{d t} = \lambda_{i}\,y_{i}(t).
+> \tag{38}$$
+>
+> The function $y_{i}(t) = c_{i}\,{\operatorname{exp}\mathopen{}\left\{\lambda_{i} t\right\}\mathclose{}}$ satisfies [Equation 38](#eq-linear-system-coordinate) and starts at $c_{i}$. No other function does both, because [Equation 38](#eq-linear-system-coordinate) makes the product ${\operatorname{exp}\mathopen{}\left\{-\lambda_{i} t\right\}\mathclose{}}\,y_{i}(t)$ [constant](https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant):
+>
+> $$\begin{aligned}
+> \frac{d }{d t} \mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\lambda_{i} t\right\}\mathclose{}} y_{i}(t)\right\}\mathclose{}
+> &= {\operatorname{exp}\mathopen{}\left\{-\lambda_{i} t\right\}\mathclose{}} \frac{d y_{i}(t)}{d t} + y_{i}(t) \frac{d }{d t} {\operatorname{exp}\mathopen{}\left\{-\lambda_{i} t\right\}\mathclose{}}
+> && \text{(product rule)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-\lambda_{i} t\right\}\mathclose{}} \frac{d y_{i}(t)}{d t} - \lambda_{i} {\operatorname{exp}\mathopen{}\left\{-\lambda_{i} t\right\}\mathclose{}} y_{i}(t)
+> && \text{(chain rule)}
+> \\
+> &= {\operatorname{exp}\mathopen{}\left\{-\lambda_{i} t\right\}\mathclose{}} \mathopen{}\left\{\frac{d y_{i}(t)}{d t} - \lambda_{i} y_{i}(t)\right\}\mathclose{}
+> && \text{(factor)}
+> \\
+> &= 0
+> && \text{(}\href{#eq-linear-system-coordinate}{\text{Equation~38}}\text{)}
+> \end{aligned}
+> \tag{39}$$
+>
+> A constant product keeps its starting value:
+>
+> $${\operatorname{exp}\mathopen{}\left\{-\lambda_{i} t\right\}\mathclose{}}\,y_{i}(t) = y_{i}(0) = c_{i}.
+> \tag{40}$$
+>
+> Solving for the coordinate gives the function above, so it is the only one.
+
+> **NOTE:**
+>
+> **Theorem 4 (With a basis of real eigenvectors, zero is asymptotically stable exactly when every eigenvalue is negative)** Let $\mathbf{A}$ be a $p\times p$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) with [linearly independent](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent) [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) [eigenvectors](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{p}$ and [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $\lambda_1, \ldots, \lambda_{p}$. The [equilibrium](#def-equilibrium) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of the [linear dynamical system](#def-linear-dynamical-system) $\frac{d \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)}{d t} = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)$ is [asymptotically stable](#def-asymptotically-stable-equilibrium) [if and only if](https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff) every eigenvalue is negative. When they all are, every [solution](#def-ode-solution) goes to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, wherever it starts:
+>
+> $$\lim_{t \to \infty} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.
+> \tag{41}$$
+
+> **NOTE:**
+>
+> *Proof*. **Negative [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue).** Suppose that every $\lambda_{i}$ is negative. Let $\mathbf{P}$ be the [invertible matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix) with [columns](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{p}$. The [coordinates](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates) of the starting [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) form the [vector](https://morrison-lab.github.io/lads/#def-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}= {\mathopen{}\left(\mathbf{P}\right)\mathclose{}}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(0)$. Let $K$ be the largest [length](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-norm) among the [rows of](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row) ${\mathopen{}\left(\mathbf{P}\right)\mathclose{}}^{-1}$. Each $c_{i}$ is the [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product) of one of them with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(0)$, so by the [Cauchy–Schwarz inequality](https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz), for every $i$,
+>
+> $$\mathopen{}\left|c_{i}\right|\mathclose{} \le K \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(0)\right\rVert\mathclose{}.
+> \tag{42}$$
+>
+> By [Theorem 3](#thm-linear-system-solution), a [solution](#def-ode-solution) starts at every point. Its length satisfies
+>
+> $$\begin{aligned}
+> \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)\right\rVert\mathclose{}
+> &= \mathopen{}\left\lVert\sum_{i=1}^pc_{i}\,{\operatorname{exp}\mathopen{}\left\{\lambda_{i} t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}\right\rVert\mathclose{}
+> && \text{(}\href{#eq-linear-system-solution}{\text{Equation~35}}\text{)}
+> \\
+> &\le \sum_{i=1}^p\mathopen{}\left\lVert c_{i}\,{\operatorname{exp}\mathopen{}\left\{\lambda_{i} t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}\right\rVert\mathclose{}
+> && \text{(triangle inequality)}
+> \\
+> &= \sum_{i=1}^p\mathopen{}\left|c_{i}\right|\mathclose{}\,{\operatorname{exp}\mathopen{}\left\{\lambda_{i} t\right\}\mathclose{}}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}\right\rVert\mathclose{}
+> && \text{(length of a scalar multiple)}
+> \\
+> &\le K \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(0)\right\rVert\mathclose{} \sum_{i=1}^p{\operatorname{exp}\mathopen{}\left\{\lambda_{i} t\right\}\mathclose{}}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}\right\rVert\mathclose{}.
+> && \text{(}\href{#eq-linear-stability-coordinate}{\text{Equation~42}}\text{)}
+> \end{aligned}
+> \tag{43}$$
+>
+> Each ${\operatorname{exp}\mathopen{}\left\{\lambda_{i} t\right\}\mathclose{}}$ goes to $0$ as $t$ grows, so every solution goes to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. Each is also at most $1$, so $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)\right\rVert\mathclose{} \le M \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(0)\right\rVert\mathclose{}$ with $M \stackrel{\text{def}}{=}K \sum_{i=1}^p\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}\right\rVert\mathclose{}$. So $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is [stable](#def-stable-equilibrium): for a radius $\varepsilon> 0$, take $\delta= \varepsilon/ M$.
+>
+> **An eigenvalue that is not negative.** Suppose that $\lambda_{i} \ge 0$ for some $i$, and let $c > 0$. By [Theorem 3](#thm-linear-system-solution), the solution from $c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}$ is $c\,{\operatorname{exp}\mathopen{}\left\{\lambda_{i} t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}$. Its length is at least $c \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}\right\rVert\mathclose{}$ at every $t \ge 0$, so it does not go to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. Since $c$ can be as small as we like, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is not [asymptotically stable](#def-asymptotically-stable-equilibrium).
+
+> **NOTE:**
+>
+> **Example 8 (One system settles and one escapes)** By [Solution 5](#sol-linear-system), $\begin{bmatrix} -2 & 1 \\ 1 & -2 \end{bmatrix}$ has [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) $-1$ and $-3$. Both are negative, so by [Theorem 4](#thm-linear-stability) every [solution](#def-ode-solution) goes to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+>
+> The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\begin{bmatrix} 1 & 2 \\ 2 & 1 \end{bmatrix}$ has the same [eigenvectors](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector). The eigenvalue is $3$ for ${\mathopen{}\left(1, 1\right)\mathclose{}}^{\top}$ and $-1$ for ${\mathopen{}\left(1, -1\right)\mathclose{}}^{\top}$. One is positive, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is not [asymptotically stable](#def-asymptotically-stable-equilibrium). Only the curves that start on the line through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and ${\mathopen{}\left(1, -1\right)\mathclose{}}^{\top}$ go to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. [Figure 3](#fig-linear-stability) draws both systems.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > ls_angles_pf <- (0:11) * pi / 6 + pi / 12
+> > ls_systems_pf <- tibble::tribble(
+> >   ~system, ~rate_up, ~rate_down,
+> >   "Eigenvalues -1 and -3", -1, -3,
+> >   "Eigenvalues 3 and -1", 3, -1
+> > )
+> > ls_time_pf <- seq(0, 4, by = 0.01)
+> > ls_paths_pf <- ls_systems_pf |>
+> >   tidyr::expand_grid(angle = ls_angles_pf) |>
+> >   tidyr::expand_grid(time = ls_time_pf) |>
+> >   dplyr::mutate(
+> >     up = (cos(angle) + sin(angle)) * exp(rate_up * time),
+> >     down = (cos(angle) - sin(angle)) * exp(rate_down * time),
+> >     x1 = (up + down) / 2,
+> >     x2 = (up - down) / 2
+> >   ) |>
+> >   dplyr::filter(abs(x1) <= 1.5, abs(x2) <= 1.5)
+> > ls_paths_pf <- labelled::set_variable_labels(
+> >   ls_paths_pf,
+> >   x1 = "First coordinate",
+> >   x2 = "Second coordinate"
+> > )
+> > ls_head_pf <- grid::unit(0.08, "inches")
+> > ls_arrow_pf <- grid::arrow(length = ls_head_pf, type = "closed")
+> > ls_starts_pf <- dplyr::filter(ls_paths_pf, time == 0)
+> > ls_paths_pf |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x1, y = x2, group = angle) +
+> >   ggplot2::geom_path(colour = "#0072B2", arrow = ls_arrow_pf) +
+> >   ggplot2::geom_point(data = ls_starts_pf, colour = "#D55E00") +
+> >   ggplot2::facet_wrap(ggplot2::vars(system)) +
+> >   ggplot2::coord_equal()
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > ls_angles_pf = np.arange(12) * np.pi / 6 + np.pi / 12
+> > ls_systems_pf = [
+> >     ("Eigenvalues -1 and -3", -1, -3),
+> >     ("Eigenvalues 3 and -1", 3, -1),
+> > ]
+> > ls_time_pf = np.linspace(0, 4, 401)
+> > ls_style_pf = {"arrowstyle": "-|>", "color": "#0072B2"}
+> > fig, axes = plt.subplots(1, 2, figsize=(7, 4), layout="constrained")
+> > ls_panels_pf = zip(axes, ls_systems_pf)
+> > for ax, (system, rate_up, rate_down) in ls_panels_pf:
+> >     for angle in ls_angles_pf:
+> >         cosine, sine = np.cos(angle), np.sin(angle)
+> >         up = (cosine + sine) * np.exp(rate_up * ls_time_pf)
+> >         down = (cosine - sine) * np.exp(rate_down * ls_time_pf)
+> >         path = np.array([up + down, up - down]) / 2
+> >         reach = np.abs(path).max(axis=0)
+> >         path = path[:, reach <= 1.5]
+> >         ax.plot(*path, color="#0072B2")
+> >         ax.annotate(
+> >             "", xy=path[:, -1], xytext=path[:, -2], arrowprops=ls_style_pf
+> >         )
+> >         ax.plot(*path[:, 0], "o", color="#D55E00", markersize=4)
+> >     ax.set_title(system)
+> >     ax.set_xlabel("First coordinate")
+> >     ax.set_ylabel("Second coordinate")
+> >     ax.set_aspect("equal")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Two panels of paths from the same twelve starting points on a circle. In the left panel, for eigenvalues -1 and -3, every path ends at the origin, and most bend toward the rising diagonal on the way. In the right panel, for eigenvalues 3 and -1, the two paths that start on the falling diagonal end at the origin, and the other ten leave the picture, along the rising diagonal or bending toward its direction.](differential-equations_files/figure-html/linear-stability-plot-r-3.png)](differential-equations_files/figure-html/linear-stability-plot-r-3.png "Figure 3: Paths of two linear dynamical systems with the same eigenvectors, from twelve starting points (dots) on a circle. When both eigenvalues are negative, every path ends at \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}. When one is positive, the paths leave along its eigenvector or bend toward its direction, except the two that start on the line of the other eigenvector.")
+> >
+> > ## Python
+> >
+> > [![Two panels of paths from the same twelve starting points on a circle. In the left panel, for eigenvalues -1 and -3, every path ends at the origin, and most bend toward the rising diagonal on the way. In the right panel, for eigenvalues 3 and -1, the two paths that start on the falling diagonal end at the origin, and the other ten leave the picture, along the rising diagonal or bending toward its direction.](differential-equations_files/figure-html/linear-stability-plot-python-1.png)](differential-equations_files/figure-html/linear-stability-plot-python-1.png "Figure 3: Paths of two linear dynamical systems with the same eigenvectors, from twelve starting points (dots) on a circle. When both eigenvalues are negative, every path ends at \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}. When one is positive, the paths leave along its eigenvector or bend toward its direction, except the two that start on the line of the other eigenvector.")
+> >
+> > Figure 3: Paths of two [linear dynamical systems](#def-linear-dynamical-system) with the same [eigenvectors](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector), from twelve starting [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) (dots) on a [circle](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle). When both [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) are negative, every path ends at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. When one is positive, the paths leave along its eigenvector or bend toward its [direction](vector-calculus-gradients.llms.md#def-direction), except the two that start on the line of the other eigenvector.
+
+# 5 Testing stability with the Jacobian matrix
+
+> **NOTE:**
+>
+> **Exercise 6 (Find the equilibria of a gradient flow)**  
+>
+> Let ${f\mathopen{}\left(x_1, x_2\right)\mathclose{}} = \tfrac{1}{4} {\mathopen{}\left(x_1^2 - 1\right)\mathclose{}}^{2} + \tfrac{1}{2} x_2^2$.
+>
+> Find every [equilibrium](#def-equilibrium) of the [gradient flow](optimization-gradient-descent.llms.md#def-gradient-flow) of $f$.
+
+> **NOTE:**
+>
+> *Solution 6* (Find the equilibria of a gradient flow).
+>
+> Differentiating in each coordinate gives the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative)
+>
+> $$\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \begin{bmatrix} x_1^3 - x_1 \\ x_2 \end{bmatrix}.
+> \tag{44}$$
+>
+> The [gradient flow](optimization-gradient-descent.llms.md#def-gradient-flow) stops where this gradient is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$:
+>
+> - $x_2 = 0$, and
+> - $x_1^3 - x_1 = x_1 (x_1 - 1)(x_1 + 1) = 0$.
+>
+> So the [equilibria](#def-equilibrium) are ${\mathopen{}\left(-1, 0\right)\mathclose{}}^{\top}$, ${\mathopen{}\left(0, 0\right)\mathclose{}}^{\top}$, and ${\mathopen{}\left(1, 0\right)\mathclose{}}^{\top}$.
+
+> **NOTE:**
+>
+> **Theorem 5 (An equilibrium is asymptotically stable when its Jacobian matrix is symmetric with negative eigenvalues)**  
+>
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}: \mathbb{R}^{p} \to \mathbb{R}^{p}$ have [continuous](vector-calculus-hessian.llms.md#def-continuous-several) [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ be an [equilibrium](#def-equilibrium) of $\frac{d \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)}{d t} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)\right)\mathclose{}$. If the [Jacobian matrix](vector-calculus-derivative-rules.llms.md#def-jacobian-matrix) $\mathbf{J}$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ is [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix) and every [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) of $\mathbf{J}$ is negative, then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ is [asymptotically stable](#def-asymptotically-stable-equilibrium): every [solution](#def-ode-solution) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ that starts close enough to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ satisfies
+>
+> $$\lim_{t \to \infty} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*.
+> \tag{45}$$
+
+> **NOTE:**
+>
+> *Proof*. Let ${\lambda_{\max}}< 0$ be the largest [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) of $\mathbf{J}$, let $m \stackrel{\text{def}}{=}-{\lambda_{\max}}/ 2$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right)\mathclose{} - \mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$.
+>
+> **The remainder is small near** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$. The [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}$ are [continuous](vector-calculus-hessian.llms.md#def-continuous-several), so $\mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ approximates the change in $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$: the difference is small compared with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ [\[8\]](#ref-rudin1976principles), theorem 9.21. Since $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, that difference is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})$, and the [ratio](https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio) $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})\right\rVert\mathclose{} / \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}$ goes to $0$ as $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ goes to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. So there is a radius $r > 0$ such that, for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ of [length](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-norm) at most $r$,
+>
+> $$\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})\right\rVert\mathclose{} \le m \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}.
+> \tag{46}$$
+>
+> **The distance to** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ shrinks. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be a [solution](#def-ode-solution), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}(t) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$. The smallest eigenvalue of $-\mathbf{J}$ is $-{\lambda_{\max}}$, so by [Lemma 1 in Optimality Conditions in Several Variables](optimization-optimality.llms.md#lem-qf-eigen-bound) every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}$ satisfies
+>
+> $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top} \mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \le {\lambda_{\max}}{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2.
+> \tag{47}$$
+>
+> At every time when $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}(t)\right\rVert\mathclose{} \le r$, leaving out the [argument](https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument) $t$,
+>
+> $$\begin{aligned}
+> \frac{d }{d t} {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2
+> &= 2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \cdot \frac{d \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}{d t}
+> && \text{(chain rule)}
+> \\
+> &= 2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right)\mathclose{}
+> && \text{(differential equation)}
+> \\
+> &= 2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \cdot \mathopen{}\left\{\mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})\right\}\mathclose{}
+> && \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}\text{)}
+> \\
+> &= 2\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top} \mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + 2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})
+> && \text{(distribute)}
+> \\
+> &\le 2 {\lambda_{\max}}{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2 + 2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})
+> && \text{(}\href{#eq-linearized-stability-quadratic}{\text{Equation~47}}\text{)}
+> \\
+> &\le 2 {\lambda_{\max}}{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2 + 2 \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{} \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})\right\rVert\mathclose{}
+> && \text{(Cauchy-Schwarz)}
+> \\
+> &\le 2 {\lambda_{\max}}{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2 + 2 m {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2
+> && \text{(}\href{#eq-linearized-stability-remainder}{\text{Equation~46}}\text{)}
+> \\
+> &= -4 m {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2 + 2 m {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2
+> && \text{(} {\lambda_{\max}}= -2m \text{)}
+> \\
+> &= -2 m {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2.
+> && \text{(add)}
+> \end{aligned}
+> \tag{48}$$
+>
+> By [Lemma 1](#lem-distance-decay), every such solution that starts closer than $r$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ then satisfies
+>
+> $$\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{} \le {\operatorname{exp}\mathopen{}\left\{-mt\right\}\mathclose{}} \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(0) - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{}.
+> \tag{49}$$
+>
+> **A solution starts at every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) closer than** $r$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$. Since the partial derivatives of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}$ are continuous, a curve that satisfies the [differential equation](#def-differential-equation) starts at every point, and it can stop existing at some time only if it is not [bounded](https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded) before that time [\[9\]](#ref-wikipedia_ordinary_differential_equation). The proof of [Lemma 1](#lem-distance-decay) up to a time $t$ uses the curve only up to that time, so [Equation 49](#eq-linearized-stability-bound) holds at every time that the curve reaches, and a curve that starts closer than $r$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ stays within $r$ of it. Therefore it never stops, and it is a solution.
+>
+> **The point** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ is [asymptotically stable](#def-asymptotically-stable-equilibrium). For a radius $\varepsilon> 0$, take $\delta= \min\mathopen{}\left\{\varepsilon, r\right\}\mathclose{}$, so that $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ is [stable](#def-stable-equilibrium). The right side of [Equation 49](#eq-linearized-stability-bound) also goes to $0$ as $t$ grows, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ is asymptotically stable.
+
+> **NOTE:**
+>
+> *Remark 2* (A Jacobian matrix that is not symmetric). The conclusion of [Theorem 5](#thm-linearized-stability) also holds for a [Jacobian matrix](vector-calculus-derivative-rules.llms.md#def-jacobian-matrix) that is not [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix), when every [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue), [complex](https://morrison-lab.github.io/lads/linear-algebra-complex.html#def-complex-eigenvalue) ones included, has a negative [real part](https://morrison-lab.github.io/mds/algebra-complex.html#def-real-part) [\[6\]](#ref-wikipedia_lyapunov_stability).
+
+> **NOTE:**
+>
+> **Corollary 1 (A point with zero gradient and a positive definite Hessian is asymptotically stable for gradient flow)** Let $f: \mathbb{R}^{p} \to \mathbb{R}$ have [continuous](vector-calculus-hessian.llms.md#def-continuous-several) [second partial derivatives](vector-calculus-hessian.llms.md#def-second-partial-derivative). If the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) of $f$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and the [Hessian](vector-calculus-hessian.llms.md#def-hessian) ${\mathbf{H}_{f}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right)\mathclose{}}$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ is an [asymptotically stable equilibrium](#def-asymptotically-stable-equilibrium) of the [gradient flow](optimization-gradient-descent.llms.md#def-gradient-flow) of $f$: every flow $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ that starts close enough to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ satisfies
+>
+> $$\lim_{t \to \infty} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*.
+> \tag{50}$$
+
+> **NOTE:**
+>
+> *Proof*. A [gradient flow](optimization-gradient-descent.llms.md#def-gradient-flow) is a [solution of](#def-ode-solution) the [differential equation](#def-differential-equation) whose [rate of change](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) is
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = -\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}.
+> \tag{51}$$
+>
+> It is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ is an [equilibrium](#def-equilibrium). The [Jacobian matrix](vector-calculus-derivative-rules.llms.md#def-jacobian-matrix) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ is $-{\mathbf{H}_{f}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right)\mathclose{}}$, which is [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix) because the [second partial derivatives](vector-calculus-hessian.llms.md#def-second-partial-derivative) are [continuous](vector-calculus-hessian.llms.md#def-continuous-several). Every [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) of a [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) is positive, so every eigenvalue of $-{\mathbf{H}_{f}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right)\mathclose{}}$ is negative. Therefore [Theorem 5](#thm-linearized-stability) applies.
+
+> **NOTE:**
+>
+> **Example 9 (Two valleys and the ridge between them)** By [Exercise 6](#exr-double-well), the [gradient flow](optimization-gradient-descent.llms.md#def-gradient-flow) of ${f\mathopen{}\left(x_1, x_2\right)\mathclose{}} = \tfrac{1}{4} {\mathopen{}\left(x_1^2 - 1\right)\mathclose{}}^{2} + \tfrac{1}{2} x_2^2$ has three [equilibria](#def-equilibrium). The [Hessian](vector-calculus-hessian.llms.md#def-hessian) of $f$ is
+>
+> $${\mathbf{H}_{f}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \begin{bmatrix} 3 x_1^2 - 1 & 0 \\ 0 & 1 \end{bmatrix}.
+> \tag{52}$$
+>
+> - At ${\mathopen{}\left(-1, 0\right)\mathclose{}}^{\top}$ and ${\mathopen{}\left(1, 0\right)\mathclose{}}^{\top}$ its [eigenvalues](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) are $2$ and $1$, so it is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). By [Corollary 1](#cor-gradient-flow-stability), both of these equilibria are [asymptotically stable](#def-asymptotically-stable-equilibrium).
+> - At ${\mathopen{}\left(0, 0\right)\mathclose{}}^{\top}$ one eigenvalue is $-1$, so the corollary does not apply. In [Figure 4](#fig-gradient-flow-stability), paths that start near the vertical axis turn away from that [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) on both sides.
+>
+> [Gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) with equal steps is [Euler’s method](#def-euler-method) for this flow, so it stays close to these paths into the two valleys when the steps are short.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > gw_starts1_pf <- c(-1.7, -0.6, -0.1, 0.1, 0.6, 1.7)
+> > gw_starts2_pf <- c(-1.1, 1.1)
+> > gw_starts_pf <- tidyr::expand_grid(x1 = gw_starts1_pf, x2 = gw_starts2_pf)
+> > gw_time_pf <- seq(0, 8, by = 0.02)
+> > # The flow has a closed form: x1^2 follows a logistic curve, and x2 decays.
+> > gw_paths_pf <- gw_starts_pf |>
+> >   dplyr::mutate(path = dplyr::row_number()) |>
+> >   tidyr::expand_grid(time = gw_time_pf) |>
+> >   dplyr::mutate(
+> >     x1 = x1 / sqrt(x1^2 + (1 - x1^2) * exp(-2 * time)),
+> >     x2 = x2 * exp(-time)
+> >   )
+> > gw_paths_pf <- labelled::set_variable_labels(
+> >   gw_paths_pf,
+> >   x1 = "First coordinate",
+> >   x2 = "Second coordinate"
+> > )
+> > gw_rest1_pf <- c(-1, 0, 1)
+> > gw_rest_pf <- tibble::tibble(x1 = gw_rest1_pf, x2 = 0)
+> > gw_fills_pf <- c("black", "white", "black")
+> > gw_paths_pf |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x1, y = x2) +
+> >   ggplot2::geom_path(ggplot2::aes(group = path), colour = "#0072B2") +
+> >   ggplot2::geom_point(data = gw_starts_pf, colour = "#D55E00") +
+> >   ggplot2::geom_point(
+> >     data = gw_rest_pf,
+> >     shape = 21,
+> >     size = 4,
+> >     fill = gw_fills_pf
+> >   ) +
+> >   ggplot2::coord_equal()
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > gw_time_pf = np.linspace(0, 8, 401)
+> > fig, ax = plt.subplots(figsize=(6.5, 4.5), layout="constrained")
+> > # The flow has a closed form: x1^2 follows a logistic curve, and x2 decays.
+> > for start1 in [-1.7, -0.6, -0.1, 0.1, 0.6, 1.7]:
+> >     for start2 in [-1.1, 1.1]:
+> >         fade = np.exp(-2 * gw_time_pf)
+> >         path1 = start1 / np.sqrt(start1**2 + (1 - start1**2) * fade)
+> >         path2 = start2 * np.exp(-gw_time_pf)
+> >         ax.plot(path1, path2, color="#0072B2")
+> >         ax.plot(start1, start2, "o", color="#D55E00", markersize=4)
+> > for rest, fill in [(-1, "black"), (0, "white"), (1, "black")]:
+> >     ax.plot(rest, 0, "o", color="black", markerfacecolor=fill, markersize=9)
+> > ax.set_xlabel("First coordinate")
+> > ax.set_ylabel("Second coordinate")
+> > ax.set_aspect("equal")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Twelve paths in the plane, with filled circles at (-1, 0) and (1, 0) and an open circle at the origin. Paths that start left of the vertical axis end at (-1, 0), and paths that start right of it end at (1, 0).](differential-equations_files/figure-html/gradient-flow-stability-plot-r-3.png)](differential-equations_files/figure-html/gradient-flow-stability-plot-r-3.png "Figure 4: The gradient flow of the function in Exercise 6 follows these paths from twelve starting points (small dots). Every path ends at one of the two asymptotically stable equilibria (filled circles), and none ends at the third (open circle).")
+> >
+> > ## Python
+> >
+> > [![Twelve paths in the plane, with filled circles at (-1, 0) and (1, 0) and an open circle at the origin. Paths that start left of the vertical axis end at (-1, 0), and paths that start right of it end at (1, 0).](differential-equations_files/figure-html/gradient-flow-stability-plot-python-1.png)](differential-equations_files/figure-html/gradient-flow-stability-plot-python-1.png "Figure 4: The gradient flow of the function in Exercise 6 follows these paths from twelve starting points (small dots). Every path ends at one of the two asymptotically stable equilibria (filled circles), and none ends at the third (open circle).")
+> >
+> > Figure 4: The [gradient flow](optimization-gradient-descent.llms.md#def-gradient-flow) of the function in [Exercise 6](#exr-double-well) follows these paths from twelve starting [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) (small dots). Every path ends at one of the two [asymptotically stable equilibria](#def-asymptotically-stable-equilibrium) (filled [circles](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle)), and none ends at the third (open circle).
+
+# 6 Further reading
+
+- Garfinkel et al. [\[10\]](#ref-garfinkel2022teaching) describe a course that teaches biology students calculus and linear algebra through [differential equations](#def-differential-equation). Its textbook is [*Modeling Life*](https://doi.org/10.1007/978-3-319-59731-7), and [its lecture videos](https://modelinginbiology.github.io/Videos/) are free to watch.
 
 # Definitions on this page
 
@@ -566,6 +978,7 @@ Last modified: 2026-12-23 19:26:09 (PST)
 - [Definition 5 (Equilibrium)](#def-equilibrium)
 - [Definition 6 (Stable equilibrium)](#def-stable-equilibrium)
 - [Definition 7 (Asymptotically stable equilibrium)](#def-asymptotically-stable-equilibrium)
+- [Definition 8 (Linear dynamical system)](#def-linear-dynamical-system)
 
 # References
 
@@ -594,6 +1007,18 @@ Wikipedia contributors, “Equilibrium point (mathematics) — Wikipedia, the fr
 Wikipedia contributors, “Lyapunov stability — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Lyapunov_stability>
 
 \[7\]
+
+Wikipedia contributors, “Linear dynamical system — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Linear_dynamical_system>
+
+\[8\]
+
+W. Rudin, *Principles of mathematical analysis*, 3rd ed. in International series in pure and applied mathematics. New York: McGraw-Hill, 1976.
+
+\[9\]
+
+Wikipedia contributors, “Ordinary differential equation — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Ordinary_differential_equation>
+
+\[10\]
 
 A. Garfinkel, S. Bennoun, E. Deeds, and B. Van Valkenburgh, “Teaching dynamics to biology undergraduates: The UCLA experience,” *Bulletin of Mathematical Biology*, vol. 84, no. 3, 2022, doi: [10.1007/s11538-022-00999-4](https://doi.org/10.1007/s11538-022-00999-4).
 

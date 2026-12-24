@@ -351,7 +351,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-23 19:26:11 (PST)</p>
+  <p class="date">Last modified: 2026-12-24 06:02:35 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-ode-definition" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Describing change with a differential equation</h2>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius --><div id="exr-check-solution" class="theorem exercise">
@@ -869,11 +869,419 @@ u(t)^2 \ge {\operatorname{exp}\mathopen{}\left\{2mt\right\}\mathclose{}} u(0)^2.
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius --><div id="exm-stability-one-variable" class="theorem example">
 <p><span class="theorem-title"><strong>Example 7 (The logistic equation has one stable equilibrium)</strong></span> By <a href="#/exr-logistic-slopes" class="quarto-xref">Exercise&nbsp;4</a>, the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate of change</a> <span class="math inline">\(g(x) = x\,(1 - x)\)</span> has <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(1\)</span> at <span class="math inline">\(0\)</span> and <span class="math inline">\(-1\)</span> at <span class="math inline">\(1\)</span>. A <a href="#/def-ode-solution">solution</a> starts at every nonnegative size, by <a href="#/exm-logistic-equation" class="quarto-xref">Example&nbsp;1</a>, and the derivative is negative at <span class="math inline">\(1\)</span>, so by <a href="#/thm-stability-one-variable" class="quarto-xref">Theorem&nbsp;1</a> the <a href="#/def-equilibrium">equilibrium</a> <span class="math inline">\(1\)</span> of the <a href="#/def-logistic-equation">logistic equation</a> is <a href="#/def-asymptotically-stable-equilibrium">asymptotically stable</a>. It is positive at <span class="math inline">\(0\)</span>, so by <a href="#/thm-instability-one-variable" class="quarto-xref">Theorem&nbsp;2</a> there is a radius <span class="math inline">\(r &gt; 0\)</span> such that every solution that starts at a size other than <span class="math inline">\(0\)</span> is farther than <span class="math inline">\(r\)</span> from <span class="math inline">\(0\)</span> at some time. The arrows in <a href="#/fig-stability-one-variable" class="quarto-xref">Figure&nbsp;2</a> show the same motion.</p>
 </div>
-</section><section id="sec-ode-reading" class="slide level2" data-number="4"><h2>
-<span class="header-section-number">4</span> Further reading</h2>
+</section><section id="sec-ode-linear" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Solving linear systems with eigenvectors</h2>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius --><div id="exr-linear-system" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 5 (Solve a system one eigenvector at a time)</strong></span> Let <span class="math inline">\(\mathbf{A}= \begin{bmatrix} -2 &amp; 1 \\ 1 &amp; -2 \end{bmatrix}\)</span>, which has <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector" class="cross-site-xref">eigenvectors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 = {\mathopen{}\left(1, 1\right)\mathclose{}}^{\top}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2 = {\mathopen{}\left(1, -1\right)\mathclose{}}^{\top}\)</span>.</p>
+<p>For the <a href="#/def-differential-equation">differential equation</a> <span class="math inline">\(\frac{d \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)}{d t} = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)\)</span>, which <a href="#/def-ode-solution">solution</a> starts at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(0) = {\mathopen{}\left(2, 0\right)\mathclose{}}^{\top}\)</span>?</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius --><div id="sol-linear-system" class="proof solution">
+<p><span class="proof-title"><em>Solution 5</em> (Solve a system one eigenvector at a time). </span></p>
+<ul>
+<li>
+<span class="math inline">\(\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 = {\mathopen{}\left(-1, -1\right)\mathclose{}}^{\top} = -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1\)</span>, so the <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue" class="cross-site-xref">eigenvalue</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1\)</span> is <span class="math inline">\(-1\)</span>. The curve <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1\)</span> then has <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate of change</a> <span class="math inline">\(-{\operatorname{exp}\mathopen{}\left\{-t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 = \mathbf{A}\mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1\right\}\mathclose{}\)</span>, so it is a <a href="#/def-ode-solution">solution</a>.</li>
+<li>
+<span class="math inline">\(\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2 = {\mathopen{}\left(-3, 3\right)\mathclose{}}^{\top} = -3 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2\)</span>, so the eigenvalue of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2\)</span> is <span class="math inline">\(-3\)</span>. In the same way, <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-3t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2\)</span> is a solution.</li>
+</ul>
+<p>The <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of these two curves is a solution too, because the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> of a sum is the sum of the derivatives, and <span class="math inline">\(\mathbf{A}\)</span> times a sum is the sum of the products. Since <span class="math inline">\({\mathopen{}\left(2, 0\right)\mathclose{}}^{\top} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2\)</span>, one solution from there is</p>
+<p><span id="eq-linear-system-example"><span class="math display">\[
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) = {\operatorname{exp}\mathopen{}\left\{-t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1 + {\operatorname{exp}\mathopen{}\left\{-3t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_2.
+\tag{33}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius --><div id="def-linear-dynamical-system" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 8 (Linear dynamical system)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: the exercise just before it solves one -->
+<p>Let <span class="math inline">\(\mathbf{A}\)</span> be a <span class="math inline">\(p\times p\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a>. A <strong>linear dynamical system</strong> is a <a href="#/def-differential-equation">differential equation</a> whose <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> is <span class="math inline">\(\mathbf{A}\)</span> times the current <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">point</a> <span class="citation" data-cites="wikipedia_linear_dynamical_system"><a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>:</p>
+<p><span id="eq-linear-dynamical-system"><span class="math display">\[
+\frac{d \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)}{d t} = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)
+\tag{34}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius --><div id="thm-linear-system-solution" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (With a basis of real eigenvectors, the solution of a linear dynamical system is a sum of eigenvectors, each multiplied by an exponential of its eigenvalue)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: the exercise before it solves a system this way -->
+<p>Let <span class="math inline">\(\mathbf{A}\)</span> be a <span class="math inline">\(p\times p\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> with <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent" class="cross-site-xref">linearly independent</a> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector" class="cross-site-xref">eigenvectors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{p}\)</span> and <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue" class="cross-site-xref">eigenvalues</a> <span class="math inline">\(\lambda_1, \ldots, \lambda_{p}\)</span>. Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(0) = \sum_{i=1}^pc_{i} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}\)</span> be a starting <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">point</a>. The <a href="#/def-linear-dynamical-system">linear dynamical system</a> <span class="math inline">\(\frac{d \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)}{d t} = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)\)</span> has exactly one <a href="#/def-ode-solution">solution</a> that starts there. It is the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of the starting terms, each multiplied by the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function" class="cross-site-xref">exponential</a> of its eigenvalue times <span class="math inline">\(t\)</span>:</p>
+<p><span id="eq-linear-system-solution"><span class="math display">\[
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) = \sum_{i=1}^pc_{i}\,{\operatorname{exp}\mathopen{}\left\{\lambda_{i} t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}.
+\tag{35}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> be a <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable" class="cross-site-xref">differentiable</a> curve in <span class="math inline">\(\mathbb{R}^{p}\)</span>. The <span class="math inline">\(p\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent" class="cross-site-xref">linearly independent</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector" class="cross-site-xref">eigenvectors</a> form a <a href="https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis" class="cross-site-xref">basis</a> of <span class="math inline">\(\mathbb{R}^{p}\)</span>, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) = \sum_{i=1}^py_{i}(t)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}\)</span> for unique differentiable <a href="https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates" class="cross-site-xref">coordinates</a> <span class="math inline">\(y_{i}(t)\)</span>. The two sides of the <a href="#/def-differential-equation">differential equation</a> are then</p>
+<p><span id="eq-linear-system-left"><span class="math display">\[
+\frac{d \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)}{d t} = \sum_{i=1}^p\frac{d y_{i}(t)}{d t}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}
+\tag{36}\]</span></span></p>
+<p>and</p>
+<p><span id="eq-linear-system-right"><span class="math display">\[
+\begin{aligned}
+\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)
+&amp;= \mathbf{A}\sum_{i=1}^py_{i}(t)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}
+&amp;&amp; \text{(expand } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) \text{)}
+\\
+&amp;= \sum_{i=1}^py_{i}(t)\,\mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}
+&amp;&amp; \text{(linearity)}
+\\
+&amp;= \sum_{i=1}^p\lambda_{i}\,y_{i}(t)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}.
+&amp;&amp; \text{(eigenvectors)}
+\end{aligned}
+\tag{37}\]</span></span></p>
+<p>These coordinates are unique, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is a <a href="#/def-ode-solution">solution</a> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">if and only if</a> for every <span class="math inline">\(i\)</span></p>
+<p><span id="eq-linear-system-coordinate"><span class="math display">\[
+\frac{d y_{i}(t)}{d t} = \lambda_{i}\,y_{i}(t).
+\tag{38}\]</span></span></p>
+<p>The function <span class="math inline">\(y_{i}(t) = c_{i}\,{\operatorname{exp}\mathopen{}\left\{\lambda_{i} t\right\}\mathclose{}}\)</span> satisfies <a href="#/eq-linear-system-coordinate" class="quarto-xref">Equation&nbsp;38</a> and starts at <span class="math inline">\(c_{i}\)</span>. No other function does both, because <a href="#/eq-linear-system-coordinate" class="quarto-xref">Equation&nbsp;38</a> makes the product <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{-\lambda_{i} t\right\}\mathclose{}}\,y_{i}(t)\)</span> <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant" class="cross-site-xref">constant</a>:</p>
+<p><span id="eq-linear-system-unique"><span class="math display">\[
+\begin{aligned}
+\frac{d }{d t} \mathopen{}\left\{{\operatorname{exp}\mathopen{}\left\{-\lambda_{i} t\right\}\mathclose{}} y_{i}(t)\right\}\mathclose{}
+&amp;= {\operatorname{exp}\mathopen{}\left\{-\lambda_{i} t\right\}\mathclose{}} \frac{d y_{i}(t)}{d t} + y_{i}(t) \frac{d }{d t} {\operatorname{exp}\mathopen{}\left\{-\lambda_{i} t\right\}\mathclose{}}
+&amp;&amp; \text{(product rule)}
+\\
+&amp;= {\operatorname{exp}\mathopen{}\left\{-\lambda_{i} t\right\}\mathclose{}} \frac{d y_{i}(t)}{d t} - \lambda_{i} {\operatorname{exp}\mathopen{}\left\{-\lambda_{i} t\right\}\mathclose{}} y_{i}(t)
+&amp;&amp; \text{(chain rule)}
+\\
+&amp;= {\operatorname{exp}\mathopen{}\left\{-\lambda_{i} t\right\}\mathclose{}} \mathopen{}\left\{\frac{d y_{i}(t)}{d t} - \lambda_{i} y_{i}(t)\right\}\mathclose{}
+&amp;&amp; \text{(factor)}
+\\
+&amp;= 0
+&amp;&amp; \text{(}\href{#eq-linear-system-coordinate}{\text{Equation~38}}\text{)}
+\end{aligned}
+\tag{39}\]</span></span></p>
+<p>A constant product keeps its starting value:</p>
+<p><span id="eq-linear-system-product"><span class="math display">\[
+{\operatorname{exp}\mathopen{}\left\{-\lambda_{i} t\right\}\mathclose{}}\,y_{i}(t) = y_{i}(0) = c_{i}.
+\tag{40}\]</span></span></p>
+<p>Solving for the coordinate gives the function above, so it is the only one.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius --><div id="thm-linear-stability" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4 (With a basis of real eigenvectors, zero is asymptotically stable exactly when every eigenvalue is negative)</strong></span> Let <span class="math inline">\(\mathbf{A}\)</span> be a <span class="math inline">\(p\times p\)</span> <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> with <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent" class="cross-site-xref">linearly independent</a> <a href="https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers" class="cross-site-xref">real</a> <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector" class="cross-site-xref">eigenvectors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{p}\)</span> and <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue" class="cross-site-xref">eigenvalues</a> <span class="math inline">\(\lambda_1, \ldots, \lambda_{p}\)</span>. The <a href="#/def-equilibrium">equilibrium</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> of the <a href="#/def-linear-dynamical-system">linear dynamical system</a> <span class="math inline">\(\frac{d \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)}{d t} = \mathbf{A}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)\)</span> is <a href="#/def-asymptotically-stable-equilibrium">asymptotically stable</a> <a href="https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff" class="cross-site-xref">if and only if</a> every eigenvalue is negative. When they all are, every <a href="#/def-ode-solution">solution</a> goes to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, wherever it starts:</p>
+<p><span id="eq-linear-stability"><span class="math display">\[
+\lim_{t \to \infty} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.
+\tag{41}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><strong>Negative <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue" class="cross-site-xref">eigenvalues</a>.</strong> Suppose that every <span class="math inline">\(\lambda_{i}\)</span> is negative. Let <span class="math inline">\(\mathbf{P}\)</span> be the <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix" class="cross-site-xref">invertible matrix</a> with <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column" class="cross-site-xref">columns</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_1, \ldots, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{p}\)</span>. The <a href="https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates" class="cross-site-xref">coordinates</a> of the starting <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">point</a> form the <a href="https://morrison-lab.github.io/lads/#def-vector" class="cross-site-xref">vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}= {\mathopen{}\left(\mathbf{P}\right)\mathclose{}}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(0)\)</span>. Let <span class="math inline">\(K\)</span> be the largest <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-norm" class="cross-site-xref">length</a> among the <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row" class="cross-site-xref">rows of</a> <span class="math inline">\({\mathopen{}\left(\mathbf{P}\right)\mathclose{}}^{-1}\)</span>. Each <span class="math inline">\(c_{i}\)</span> is the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product" class="cross-site-xref">dot product</a> of one of them with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(0)\)</span>, so by the <a href="https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz" class="cross-site-xref">Cauchy–Schwarz inequality</a>, for every <span class="math inline">\(i\)</span>,</p>
+<p><span id="eq-linear-stability-coordinate"><span class="math display">\[
+\mathopen{}\left|c_{i}\right|\mathclose{} \le K \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(0)\right\rVert\mathclose{}.
+\tag{42}\]</span></span></p>
+<p>By <a href="#/thm-linear-system-solution" class="quarto-xref">Theorem&nbsp;3</a>, a <a href="#/def-ode-solution">solution</a> starts at every point. Its length satisfies</p>
+<p><span id="eq-linear-stability-bound"><span class="math display">\[
+\begin{aligned}
+\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)\right\rVert\mathclose{}
+&amp;= \mathopen{}\left\lVert\sum_{i=1}^pc_{i}\,{\operatorname{exp}\mathopen{}\left\{\lambda_{i} t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}\right\rVert\mathclose{}
+&amp;&amp; \text{(}\href{#eq-linear-system-solution}{\text{Equation~35}}\text{)}
+\\
+&amp;\le \sum_{i=1}^p\mathopen{}\left\lVert c_{i}\,{\operatorname{exp}\mathopen{}\left\{\lambda_{i} t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}\right\rVert\mathclose{}
+&amp;&amp; \text{(triangle inequality)}
+\\
+&amp;= \sum_{i=1}^p\mathopen{}\left|c_{i}\right|\mathclose{}\,{\operatorname{exp}\mathopen{}\left\{\lambda_{i} t\right\}\mathclose{}}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}\right\rVert\mathclose{}
+&amp;&amp; \text{(length of a scalar multiple)}
+\\
+&amp;\le K \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(0)\right\rVert\mathclose{} \sum_{i=1}^p{\operatorname{exp}\mathopen{}\left\{\lambda_{i} t\right\}\mathclose{}}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}\right\rVert\mathclose{}.
+&amp;&amp; \text{(}\href{#eq-linear-stability-coordinate}{\text{Equation~42}}\text{)}
+\end{aligned}
+\tag{43}\]</span></span></p>
+<p>Each <span class="math inline">\({\operatorname{exp}\mathopen{}\left\{\lambda_{i} t\right\}\mathclose{}}\)</span> goes to <span class="math inline">\(0\)</span> as <span class="math inline">\(t\)</span> grows, so every solution goes to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. Each is also at most <span class="math inline">\(1\)</span>, so <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)\right\rVert\mathclose{} \le M \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(0)\right\rVert\mathclose{}\)</span> with <span class="math inline">\(M \stackrel{\text{def}}{=}K \sum_{i=1}^p\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}\right\rVert\mathclose{}\)</span>. So <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is <a href="#/def-stable-equilibrium">stable</a>: for a radius <span class="math inline">\(\varepsilon&gt; 0\)</span>, take <span class="math inline">\(\delta= \varepsilon/ M\)</span>. <!-- inline-ok --></p>
+<p><strong>An eigenvalue that is not negative.</strong> Suppose that <span class="math inline">\(\lambda_{i} \ge 0\)</span> for some <span class="math inline">\(i\)</span>, and let <span class="math inline">\(c &gt; 0\)</span>. By <a href="#/thm-linear-system-solution" class="quarto-xref">Theorem&nbsp;3</a>, the solution from <span class="math inline">\(c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}\)</span> is <span class="math inline">\(c\,{\operatorname{exp}\mathopen{}\left\{\lambda_{i} t\right\}\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}\)</span>. Its length is at least <span class="math inline">\(c \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}_{i}\right\rVert\mathclose{}\)</span> at every <span class="math inline">\(t \ge 0\)</span>, so it does not go to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. Since <span class="math inline">\(c\)</span> can be as small as we like, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is not <a href="#/def-asymptotically-stable-equilibrium">asymptotically stable</a>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius --><div id="exm-linear-stability" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (One system settles and one escapes)</strong></span> By <a href="#/sol-linear-system" class="quarto-xref">Solution&nbsp;5</a>, <span class="math inline">\(\begin{bmatrix} -2 &amp; 1 \\ 1 &amp; -2 \end{bmatrix}\)</span> has <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue" class="cross-site-xref">eigenvalues</a> <span class="math inline">\(-1\)</span> and <span class="math inline">\(-3\)</span>. Both are negative, so by <a href="#/thm-linear-stability" class="quarto-xref">Theorem&nbsp;4</a> every <a href="#/def-ode-solution">solution</a> goes to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</p>
+<p>The <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> <span class="math inline">\(\begin{bmatrix} 1 &amp; 2 \\ 2 &amp; 1 \end{bmatrix}\)</span> has the same <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector" class="cross-site-xref">eigenvectors</a>. The eigenvalue is <span class="math inline">\(3\)</span> for <span class="math inline">\({\mathopen{}\left(1, 1\right)\mathclose{}}^{\top}\)</span> and <span class="math inline">\(-1\)</span> for <span class="math inline">\({\mathopen{}\left(1, -1\right)\mathclose{}}^{\top}\)</span>. One is positive, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> is not <a href="#/def-asymptotically-stable-equilibrium">asymptotically stable</a>. Only the curves that start on the line through <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and <span class="math inline">\({\mathopen{}\left(1, -1\right)\mathclose{}}^{\top}\)</span> go to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. <a href="#/fig-linear-stability" class="quarto-xref">Figure&nbsp;3</a> draws both systems.</p>
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius -->
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-label="1"></a>ls_angles_pf <span class="ot">&lt;-</span> (<span class="dv">0</span><span class="sc">:</span><span class="dv">11</span>) <span class="sc">*</span> pi <span class="sc">/</span> <span class="dv">6</span> <span class="sc">+</span> pi <span class="sc">/</span> <span class="dv">12</span></span>
+<span id="cb5-2"><a aria-label="2"></a>ls_systems_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb5-3"><a aria-label="3"></a>  <span class="sc">~</span>system, <span class="sc">~</span>rate_up, <span class="sc">~</span>rate_down,</span>
+<span id="cb5-4"><a aria-label="4"></a>  <span class="st">"Eigenvalues -1 and -3"</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="dv">3</span>,</span>
+<span id="cb5-5"><a aria-label="5"></a>  <span class="st">"Eigenvalues 3 and -1"</span>, <span class="dv">3</span>, <span class="sc">-</span><span class="dv">1</span></span>
+<span id="cb5-6"><a aria-label="6"></a>)</span>
+<span id="cb5-7"><a aria-label="7"></a>ls_time_pf <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">4</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb5-8"><a aria-label="8"></a>ls_paths_pf <span class="ot">&lt;-</span> ls_systems_pf <span class="sc">|&gt;</span></span>
+<span id="cb5-9"><a aria-label="9"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">angle =</span> ls_angles_pf) <span class="sc">|&gt;</span></span>
+<span id="cb5-10"><a aria-label="10"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">time =</span> ls_time_pf) <span class="sc">|&gt;</span></span>
+<span id="cb5-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb5-12"><a aria-label="12"></a>    <span class="at">up =</span> (<span class="fu">cos</span>(angle) <span class="sc">+</span> <span class="fu">sin</span>(angle)) <span class="sc">*</span> <span class="fu">exp</span>(rate_up <span class="sc">*</span> time),</span>
+<span id="cb5-13"><a aria-label="13"></a>    <span class="at">down =</span> (<span class="fu">cos</span>(angle) <span class="sc">-</span> <span class="fu">sin</span>(angle)) <span class="sc">*</span> <span class="fu">exp</span>(rate_down <span class="sc">*</span> time),</span>
+<span id="cb5-14"><a aria-label="14"></a>    <span class="at">x1 =</span> (up <span class="sc">+</span> down) <span class="sc">/</span> <span class="dv">2</span>,</span>
+<span id="cb5-15"><a aria-label="15"></a>    <span class="at">x2 =</span> (up <span class="sc">-</span> down) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb5-16"><a aria-label="16"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-17"><a aria-label="17"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(<span class="fu">abs</span>(x1) <span class="sc">&lt;=</span> <span class="fl">1.5</span>, <span class="fu">abs</span>(x2) <span class="sc">&lt;=</span> <span class="fl">1.5</span>)</span>
+<span id="cb5-18"><a aria-label="18"></a>ls_paths_pf <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb5-19"><a aria-label="19"></a>  ls_paths_pf,</span>
+<span id="cb5-20"><a aria-label="20"></a>  <span class="at">x1 =</span> <span class="st">"First coordinate"</span>,</span>
+<span id="cb5-21"><a aria-label="21"></a>  <span class="at">x2 =</span> <span class="st">"Second coordinate"</span></span>
+<span id="cb5-22"><a aria-label="22"></a>)</span>
+<span id="cb5-23"><a aria-label="23"></a>ls_head_pf <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.08</span>, <span class="st">"inches"</span>)</span>
+<span id="cb5-24"><a aria-label="24"></a>ls_arrow_pf <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> ls_head_pf, <span class="at">type =</span> <span class="st">"closed"</span>)</span>
+<span id="cb5-25"><a aria-label="25"></a>ls_starts_pf <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(ls_paths_pf, time <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb5-26"><a aria-label="26"></a>ls_paths_pf <span class="sc">|&gt;</span></span>
+<span id="cb5-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2, <span class="at">group =</span> angle) <span class="sc">+</span></span>
+<span id="cb5-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">arrow =</span> ls_arrow_pf) <span class="sc">+</span></span>
+<span id="cb5-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> ls_starts_pf, <span class="at">colour =</span> <span class="st">"#D55E00"</span>) <span class="sc">+</span></span>
+<span id="cb5-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(ggplot2<span class="sc">::</span><span class="fu">vars</span>(system)) <span class="sc">+</span></span>
+<span id="cb5-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb6-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb6-3"><a aria-label="3"></a></span>
+<span id="cb6-4"><a aria-label="4"></a>ls_angles_pf <span class="op">=</span> np.arange(<span class="dv">12</span>) <span class="op">*</span> np.pi <span class="op">/</span> <span class="dv">6</span> <span class="op">+</span> np.pi <span class="op">/</span> <span class="dv">12</span></span>
+<span id="cb6-5"><a aria-label="5"></a>ls_systems_pf <span class="op">=</span> [</span>
+<span id="cb6-6"><a aria-label="6"></a>    (<span class="st">"Eigenvalues -1 and -3"</span>, <span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">3</span>),</span>
+<span id="cb6-7"><a aria-label="7"></a>    (<span class="st">"Eigenvalues 3 and -1"</span>, <span class="dv">3</span>, <span class="op">-</span><span class="dv">1</span>),</span>
+<span id="cb6-8"><a aria-label="8"></a>]</span>
+<span id="cb6-9"><a aria-label="9"></a>ls_time_pf <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">401</span>)</span>
+<span id="cb6-10"><a aria-label="10"></a>ls_style_pf <span class="op">=</span> {<span class="st">"arrowstyle"</span>: <span class="st">"-|&gt;"</span>, <span class="st">"color"</span>: <span class="st">"#0072B2"</span>}</span>
+<span id="cb6-11"><a aria-label="11"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb6-12"><a aria-label="12"></a>ls_panels_pf <span class="op">=</span> <span class="bu">zip</span>(axes, ls_systems_pf)</span>
+<span id="cb6-13"><a aria-label="13"></a><span class="cf">for</span> ax, (system, rate_up, rate_down) <span class="kw">in</span> ls_panels_pf:</span>
+<span id="cb6-14"><a aria-label="14"></a>    <span class="cf">for</span> angle <span class="kw">in</span> ls_angles_pf:</span>
+<span id="cb6-15"><a aria-label="15"></a>        cosine, sine <span class="op">=</span> np.cos(angle), np.sin(angle)</span>
+<span id="cb6-16"><a aria-label="16"></a>        up <span class="op">=</span> (cosine <span class="op">+</span> sine) <span class="op">*</span> np.exp(rate_up <span class="op">*</span> ls_time_pf)</span>
+<span id="cb6-17"><a aria-label="17"></a>        down <span class="op">=</span> (cosine <span class="op">-</span> sine) <span class="op">*</span> np.exp(rate_down <span class="op">*</span> ls_time_pf)</span>
+<span id="cb6-18"><a aria-label="18"></a>        path <span class="op">=</span> np.array([up <span class="op">+</span> down, up <span class="op">-</span> down]) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb6-19"><a aria-label="19"></a>        reach <span class="op">=</span> np.<span class="bu">abs</span>(path).<span class="bu">max</span>(axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb6-20"><a aria-label="20"></a>        path <span class="op">=</span> path[:, reach <span class="op">&lt;=</span> <span class="fl">1.5</span>]</span>
+<span id="cb6-21"><a aria-label="21"></a>        ax.plot(<span class="op">*</span>path, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb6-22"><a aria-label="22"></a>        ax.annotate(</span>
+<span id="cb6-23"><a aria-label="23"></a>            <span class="st">""</span>, xy<span class="op">=</span>path[:, <span class="op">-</span><span class="dv">1</span>], xytext<span class="op">=</span>path[:, <span class="op">-</span><span class="dv">2</span>], arrowprops<span class="op">=</span>ls_style_pf</span>
+<span id="cb6-24"><a aria-label="24"></a>        )</span>
+<span id="cb6-25"><a aria-label="25"></a>        ax.plot(<span class="op">*</span>path[:, <span class="dv">0</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb6-26"><a aria-label="26"></a>    ax.set_title(system)</span>
+<span id="cb6-27"><a aria-label="27"></a>    ax.set_xlabel(<span class="st">"First coordinate"</span>)</span>
+<span id="cb6-28"><a aria-label="28"></a>    ax.set_ylabel(<span class="st">"Second coordinate"</span>)</span>
+<span id="cb6-29"><a aria-label="29"></a>    ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb6-30"><a aria-label="30"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-linear-stability" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-linear-stability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Paths of two <a href="#/def-linear-dynamical-system">linear dynamical systems</a> with the same <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector" class="cross-site-xref">eigenvectors</a>, from twelve starting <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">points</a> (dots) on a <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle" class="cross-site-xref">circle</a>. When both <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue" class="cross-site-xref">eigenvalues</a> are negative, every path ends at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. When one is positive, the paths leave along its eigenvector or bend toward its <a href="./vector-calculus-gradients.html#def-direction">direction</a>, except the two that start on the line of the other eigenvector.
+</figcaption><div aria-describedby="fig-linear-stability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-3" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-3-1">R</a></li>
+<li><a href="#tabset-3-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-3-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="differential-equations_files/figure-revealjs/linear-stability-plot-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;3: Paths of two linear dynamical systems with the same eigenvectors, from twelve starting points (dots) on a circle. When both eigenvalues are negative, every path ends at \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}. When one is positive, the paths leave along its eigenvector or bend toward its direction, except the two that start on the line of the other eigenvector."><img data-src="differential-equations_files/figure-revealjs/linear-stability-plot-r-3.png" alt="Two panels of paths from the same twelve starting points on a circle. In the left panel, for eigenvalues -1 and -3, every path ends at the origin, and most bend toward the rising diagonal on the way. In the right panel, for eigenvalues 3 and -1, the two paths that start on the falling diagonal end at the origin, and the other ten leave the picture, along the rising diagonal or bending toward its direction." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-3-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="differential-equations_files/figure-revealjs/linear-stability-plot-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;3: Paths of two linear dynamical systems with the same eigenvectors, from twelve starting points (dots) on a circle. When both eigenvalues are negative, every path ends at \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}. When one is positive, the paths leave along its eigenvector or bend toward its direction, except the two that start on the line of the other eigenvector."><img data-src="differential-equations_files/figure-revealjs/linear-stability-plot-python-1.png" alt="Two panels of paths from the same twelve starting points on a circle. In the left panel, for eigenvalues -1 and -3, every path ends at the origin, and most bend toward the rising diagonal on the way. In the right panel, for eigenvalues 3 and -1, the two paths that start on the falling diagonal end at the origin, and the other ten leave the picture, along the rising diagonal or bending toward its direction." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section id="sec-ode-linearization" class="slide level2" data-number="5"><h2>
+<span class="header-section-number">5</span> Testing stability with the Jacobian matrix</h2>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius --><div id="exr-double-well" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 6 (Find the equilibria of a gradient flow)</strong></span> &nbsp;</p>
+<!-- no-figure: a figure would give away the answer -->
+<p>Let <span class="math inline">\({f\mathopen{}\left(x_1, x_2\right)\mathclose{}} = \tfrac{1}{4} {\mathopen{}\left(x_1^2 - 1\right)\mathclose{}}^{2} + \tfrac{1}{2} x_2^2\)</span>.</p>
+<p>Find every <a href="#/def-equilibrium">equilibrium</a> of the <a href="./optimization-gradient-descent.html#def-gradient-flow">gradient flow</a> of <span class="math inline">\(f\)</span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius --><div id="sol-double-well" class="proof solution">
+<p><span class="proof-title"><em>Solution 6</em> (Find the equilibria of a gradient flow). </span></p>
+<!-- no-figure: the solution solves an equation -->
+<p>Differentiating in each coordinate gives the <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a></p>
+<p><span id="eq-double-well-gradient"><span class="math display">\[
+\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \begin{bmatrix} x_1^3 - x_1 \\ x_2 \end{bmatrix}.
+\tag{44}\]</span></span></p>
+<p>The <a href="./optimization-gradient-descent.html#def-gradient-flow">gradient flow</a> stops where this gradient is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>:</p>
+<ul>
+<li>
+<span class="math inline">\(x_2 = 0\)</span>, and</li>
+<li>
+<span class="math inline">\(x_1^3 - x_1 = x_1 (x_1 - 1)(x_1 + 1) = 0\)</span>.</li>
+</ul>
+<p>So the <a href="#/def-equilibrium">equilibria</a> are <span class="math inline">\({\mathopen{}\left(-1, 0\right)\mathclose{}}^{\top}\)</span>, <span class="math inline">\({\mathopen{}\left(0, 0\right)\mathclose{}}^{\top}\)</span>, and <span class="math inline">\({\mathopen{}\left(1, 0\right)\mathclose{}}^{\top}\)</span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius --><div id="thm-linearized-stability" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (An equilibrium is asymptotically stable when its Jacobian matrix is symmetric with negative eigenvalues)</strong></span> &nbsp;</p>
+<!-- check-example-placement: allow: the example after its corollary applies it -->
+<p>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}: \mathbb{R}^{p} \to \mathbb{R}^{p}\)</span> have <a href="./vector-calculus-hessian.html#def-continuous-several">continuous</a> <a href="./vector-calculus-gradients.html#def-partial-derivative">partial derivatives</a>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> be an <a href="#/def-equilibrium">equilibrium</a> of <span class="math inline">\(\frac{d \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)}{d t} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t)\right)\mathclose{}\)</span>. If the <a href="./vector-calculus-derivative-rules.html#def-jacobian-matrix">Jacobian matrix</a> <span class="math inline">\(\mathbf{J}\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> is <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix" class="cross-site-xref">symmetric</a> and every <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue" class="cross-site-xref">eigenvalue</a> of <span class="math inline">\(\mathbf{J}\)</span> is negative, then <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> is <a href="#/def-asymptotically-stable-equilibrium">asymptotically stable</a>: every <a href="#/def-ode-solution">solution</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> that starts close enough to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> satisfies</p>
+<p><span id="eq-linearized-stability"><span class="math display">\[
+\lim_{t \to \infty} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*.
+\tag{45}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\({\lambda_{\max}}&lt; 0\)</span> be the largest <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue" class="cross-site-xref">eigenvalue</a> of <span class="math inline">\(\mathbf{J}\)</span>, let <span class="math inline">\(m \stackrel{\text{def}}{=}-{\lambda_{\max}}/ 2\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right)\mathclose{} - \mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span>.</p>
+<p><strong>The remainder is small near <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span>.</strong> The <a href="./vector-calculus-gradients.html#def-partial-derivative">partial derivatives</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\)</span> are <a href="./vector-calculus-hessian.html#def-continuous-several">continuous</a>, so <span class="math inline">\(\mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> approximates the change in <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\)</span> from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span>: the difference is small compared with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> <span class="citation" data-cites="rudin1976principles"><a href="#/references" role="doc-biblioref" onclick="">[8]</a>, theorem 9.21</span>. Since <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right)\mathclose{} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, that difference is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})\)</span>, and the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio" class="cross-site-xref">ratio</a> <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})\right\rVert\mathclose{} / \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}\)</span> goes to <span class="math inline">\(0\)</span> as <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> goes to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. So there is a radius <span class="math inline">\(r &gt; 0\)</span> such that, for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> of <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-norm" class="cross-site-xref">length</a> at most <span class="math inline">\(r\)</span>,</p>
+<p><span id="eq-linearized-stability-remainder"><span class="math display">\[
+\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})\right\rVert\mathclose{} \le m \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}.
+\tag{46}\]</span></span></p>
+<p><strong>The distance to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> shrinks.</strong> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> be a <a href="#/def-ode-solution">solution</a>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}(t) \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span>. The smallest eigenvalue of <span class="math inline">\(-\mathbf{J}\)</span> is <span class="math inline">\(-{\lambda_{\max}}\)</span>, so by <a href="./optimization-optimality.html#lem-qf-eigen-bound">Lemma&nbsp;1 in Optimality Conditions in Several Variables</a> every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> satisfies</p>
+<p><span id="eq-linearized-stability-quadratic"><span class="math display">\[
+{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top} \mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \le {\lambda_{\max}}{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2.
+\tag{47}\]</span></span></p>
+<p>At every time when <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}(t)\right\rVert\mathclose{} \le r\)</span>, leaving out the <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument" class="cross-site-xref">argument</a> <span class="math inline">\(t\)</span>,</p>
+<p><span id="eq-linearized-stability-decay"><span class="math display">\[
+\begin{aligned}
+\frac{d }{d t} {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2
+&amp;= 2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \cdot \frac{d \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}{d t}
+&amp;&amp; \text{(chain rule)}
+\\
+&amp;= 2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^* + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right)\mathclose{}
+&amp;&amp; \text{(differential equation)}
+\\
+&amp;= 2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \cdot \mathopen{}\left\{\mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})\right\}\mathclose{}
+&amp;&amp; \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}\text{)}
+\\
+&amp;= 2\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}}^{\top} \mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} + 2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})
+&amp;&amp; \text{(distribute)}
+\\
+&amp;\le 2 {\lambda_{\max}}{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2 + 2\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})
+&amp;&amp; \text{(}\href{#eq-linearized-stability-quadratic}{\text{Equation~47}}\text{)}
+\\
+&amp;\le 2 {\lambda_{\max}}{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2 + 2 \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{} \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}})\right\rVert\mathclose{}
+&amp;&amp; \text{(Cauchy-Schwarz)}
+\\
+&amp;\le 2 {\lambda_{\max}}{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2 + 2 m {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2
+&amp;&amp; \text{(}\href{#eq-linearized-stability-remainder}{\text{Equation~46}}\text{)}
+\\
+&amp;= -4 m {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2 + 2 m {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2
+&amp;&amp; \text{(} {\lambda_{\max}}= -2m \text{)}
+\\
+&amp;= -2 m {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\right\rVert\mathclose{}}^2.
+&amp;&amp; \text{(add)}
+\end{aligned}
+\tag{48}\]</span></span></p>
+<p>By <a href="#/lem-distance-decay" class="quarto-xref">Lemma&nbsp;1</a>, every such solution that starts closer than <span class="math inline">\(r\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> then satisfies</p>
+<p><span id="eq-linearized-stability-bound"><span class="math display">\[
+\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{} \le {\operatorname{exp}\mathopen{}\left\{-mt\right\}\mathclose{}} \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(0) - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{}.
+\tag{49}\]</span></span></p>
+<p><strong>A solution starts at every <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">point</a> closer than <span class="math inline">\(r\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span>.</strong> Since the partial derivatives of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\)</span> are continuous, a curve that satisfies the <a href="#/def-differential-equation">differential equation</a> starts at every point, and it can stop existing at some time only if it is not <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded" class="cross-site-xref">bounded</a> before that time <span class="citation" data-cites="wikipedia_ordinary_differential_equation"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>. The proof of <a href="#/lem-distance-decay" class="quarto-xref">Lemma&nbsp;1</a> up to a time <span class="math inline">\(t\)</span> uses the curve only up to that time, so <a href="#/eq-linearized-stability-bound" class="quarto-xref">Equation&nbsp;49</a> holds at every time that the curve reaches, and a curve that starts closer than <span class="math inline">\(r\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> stays within <span class="math inline">\(r\)</span> of it. Therefore it never stops, and it is a solution.</p>
+<p><strong>The point <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> is <a href="#/def-asymptotically-stable-equilibrium">asymptotically stable</a>.</strong> For a radius <span class="math inline">\(\varepsilon&gt; 0\)</span>, take <span class="math inline">\(\delta= \min\mathopen{}\left\{\varepsilon, r\right\}\mathclose{}\)</span>, <!-- inline-ok --> so that <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> is <a href="#/def-stable-equilibrium">stable</a>. The right side of <a href="#/eq-linearized-stability-bound" class="quarto-xref">Equation&nbsp;49</a> also goes to <span class="math inline">\(0\)</span> as <span class="math inline">\(t\)</span> grows, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> is asymptotically stable.</p>
+</div>
+</section><section class="slide level2"><div id="rem-jacobian-not-symmetric" class="proof remark">
+<p><span class="proof-title"><em>Remark 2</em> (A Jacobian matrix that is not symmetric). </span>The conclusion of <a href="#/thm-linearized-stability" class="quarto-xref">Theorem&nbsp;5</a> also holds for a <a href="./vector-calculus-derivative-rules.html#def-jacobian-matrix">Jacobian matrix</a> that is not <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix" class="cross-site-xref">symmetric</a>, when every <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue" class="cross-site-xref">eigenvalue</a>, <a href="https://morrison-lab.github.io/lads/linear-algebra-complex.html#def-complex-eigenvalue" class="cross-site-xref">complex</a> ones included, has a negative <a href="https://morrison-lab.github.io/mds/algebra-complex.html#def-real-part" class="cross-site-xref">real part</a> <span class="citation" data-cites="wikipedia_lyapunov_stability"><a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius --><div id="cor-gradient-flow-stability" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corollary 1 (A point with zero gradient and a positive definite Hessian is asymptotically stable for gradient flow)</strong></span> Let <span class="math inline">\(f: \mathbb{R}^{p} \to \mathbb{R}\)</span> have <a href="./vector-calculus-hessian.html#def-continuous-several">continuous</a> <a href="./vector-calculus-hessian.html#def-second-partial-derivative">second partial derivatives</a>. If the <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> of <span class="math inline">\(f\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and the <a href="./vector-calculus-hessian.html#def-hessian">Hessian</a> <span class="math inline">\({\mathbf{H}_{f}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right)\mathclose{}}\)</span> is <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite" class="cross-site-xref">positive definite</a>, then <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> is an <a href="#/def-asymptotically-stable-equilibrium">asymptotically stable equilibrium</a> of the <a href="./optimization-gradient-descent.html#def-gradient-flow">gradient flow</a> of <span class="math inline">\(f\)</span>: every flow <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> that starts close enough to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> satisfies</p>
+<p><span id="eq-gradient-flow-stability"><span class="math display">\[
+\lim_{t \to \infty} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}(t) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*.
+\tag{50}\]</span></span></p>
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>A <a href="./optimization-gradient-descent.html#def-gradient-flow">gradient flow</a> is a <a href="#/def-ode-solution">solution of</a> the <a href="#/def-differential-equation">differential equation</a> whose <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate of change</a> is</p>
+<p><span id="eq-gradient-flow-stability-rate"><span class="math display">\[
+\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = -\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}.
+\tag{51}\]</span></span></p>
+<p>It is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span>, so <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> is an <a href="#/def-equilibrium">equilibrium</a>. The <a href="./vector-calculus-derivative-rules.html#def-jacobian-matrix">Jacobian matrix</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\)</span> is <span class="math inline">\(-{\mathbf{H}_{f}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right)\mathclose{}}\)</span>, which is <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix" class="cross-site-xref">symmetric</a> because the <a href="./vector-calculus-hessian.html#def-second-partial-derivative">second partial derivatives</a> are <a href="./vector-calculus-hessian.html#def-continuous-several">continuous</a>. Every <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue" class="cross-site-xref">eigenvalue</a> of a <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite" class="cross-site-xref">positive definite matrix</a> is positive, so every eigenvalue of <span class="math inline">\(-{\mathbf{H}_{f}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right)\mathclose{}}\)</span> is negative. Therefore <a href="#/thm-linearized-stability" class="quarto-xref">Theorem&nbsp;5</a> applies.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the macros have no symbol for time, a state in one variable, its rate function, or a radius --><div id="exm-gradient-flow-stability" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (Two valleys and the ridge between them)</strong></span> By <a href="#/exr-double-well" class="quarto-xref">Exercise&nbsp;6</a>, the <a href="./optimization-gradient-descent.html#def-gradient-flow">gradient flow</a> of <span class="math inline">\({f\mathopen{}\left(x_1, x_2\right)\mathclose{}} = \tfrac{1}{4} {\mathopen{}\left(x_1^2 - 1\right)\mathclose{}}^{2} + \tfrac{1}{2} x_2^2\)</span> has three <a href="#/def-equilibrium">equilibria</a>. The <a href="./vector-calculus-hessian.html#def-hessian">Hessian</a> of <span class="math inline">\(f\)</span> is</p>
+<p><span id="eq-double-well-hessian"><span class="math display">\[
+{\mathbf{H}_{f}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \begin{bmatrix} 3 x_1^2 - 1 &amp; 0 \\ 0 &amp; 1 \end{bmatrix}.
+\tag{52}\]</span></span></p>
+<ul>
+<li>At <span class="math inline">\({\mathopen{}\left(-1, 0\right)\mathclose{}}^{\top}\)</span> and <span class="math inline">\({\mathopen{}\left(1, 0\right)\mathclose{}}^{\top}\)</span> its <a href="https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue" class="cross-site-xref">eigenvalues</a> are <span class="math inline">\(2\)</span> and <span class="math inline">\(1\)</span>, so it is <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite" class="cross-site-xref">positive definite</a>. By <a href="#/cor-gradient-flow-stability" class="quarto-xref">Corollary&nbsp;1</a>, both of these equilibria are <a href="#/def-asymptotically-stable-equilibrium">asymptotically stable</a>.</li>
+<li>At <span class="math inline">\({\mathopen{}\left(0, 0\right)\mathclose{}}^{\top}\)</span> one eigenvalue is <span class="math inline">\(-1\)</span>, so the corollary does not apply. In <a href="#/fig-gradient-flow-stability" class="quarto-xref">Figure&nbsp;4</a>, paths that start near the vertical axis turn away from that <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">point</a> on both sides.</li>
+</ul>
+<p><a href="./optimization-gradient-descent.html#def-gradient-descent">Gradient descent</a> with equal steps is <a href="#/def-euler-method">Euler’s method</a> for this flow, so it stays close to these paths into the two valleys when the steps are short.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>gw_starts1_pf <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.7</span>, <span class="sc">-</span><span class="fl">0.6</span>, <span class="sc">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="fl">0.6</span>, <span class="fl">1.7</span>)</span>
+<span id="cb7-2"><a aria-label="2"></a>gw_starts2_pf <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.1</span>, <span class="fl">1.1</span>)</span>
+<span id="cb7-3"><a aria-label="3"></a>gw_starts_pf <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">x1 =</span> gw_starts1_pf, <span class="at">x2 =</span> gw_starts2_pf)</span>
+<span id="cb7-4"><a aria-label="4"></a>gw_time_pf <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">8</span>, <span class="at">by =</span> <span class="fl">0.02</span>)</span>
+<span id="cb7-5"><a aria-label="5"></a><span class="co"># The flow has a closed form: x1^2 follows a logistic curve, and x2 decays.</span></span>
+<span id="cb7-6"><a aria-label="6"></a>gw_paths_pf <span class="ot">&lt;-</span> gw_starts_pf <span class="sc">|&gt;</span></span>
+<span id="cb7-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">path =</span> dplyr<span class="sc">::</span><span class="fu">row_number</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb7-8"><a aria-label="8"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">time =</span> gw_time_pf) <span class="sc">|&gt;</span></span>
+<span id="cb7-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb7-10"><a aria-label="10"></a>    <span class="at">x1 =</span> x1 <span class="sc">/</span> <span class="fu">sqrt</span>(x1<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> (<span class="dv">1</span> <span class="sc">-</span> x1<span class="sc">^</span><span class="dv">2</span>) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> time)),</span>
+<span id="cb7-11"><a aria-label="11"></a>    <span class="at">x2 =</span> x2 <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>time)</span>
+<span id="cb7-12"><a aria-label="12"></a>  )</span>
+<span id="cb7-13"><a aria-label="13"></a>gw_paths_pf <span class="ot">&lt;-</span> labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb7-14"><a aria-label="14"></a>  gw_paths_pf,</span>
+<span id="cb7-15"><a aria-label="15"></a>  <span class="at">x1 =</span> <span class="st">"First coordinate"</span>,</span>
+<span id="cb7-16"><a aria-label="16"></a>  <span class="at">x2 =</span> <span class="st">"Second coordinate"</span></span>
+<span id="cb7-17"><a aria-label="17"></a>)</span>
+<span id="cb7-18"><a aria-label="18"></a>gw_rest1_pf <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb7-19"><a aria-label="19"></a>gw_rest_pf <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x1 =</span> gw_rest1_pf, <span class="at">x2 =</span> <span class="dv">0</span>)</span>
+<span id="cb7-20"><a aria-label="20"></a>gw_fills_pf <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"white"</span>, <span class="st">"black"</span>)</span>
+<span id="cb7-21"><a aria-label="21"></a>gw_paths_pf <span class="sc">|&gt;</span></span>
+<span id="cb7-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
+<span id="cb7-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">group =</span> path), <span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb7-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> gw_starts_pf, <span class="at">colour =</span> <span class="st">"#D55E00"</span>) <span class="sc">+</span></span>
+<span id="cb7-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb7-27"><a aria-label="27"></a>    <span class="at">data =</span> gw_rest_pf,</span>
+<span id="cb7-28"><a aria-label="28"></a>    <span class="at">shape =</span> <span class="dv">21</span>,</span>
+<span id="cb7-29"><a aria-label="29"></a>    <span class="at">size =</span> <span class="dv">4</span>,</span>
+<span id="cb7-30"><a aria-label="30"></a>    <span class="at">fill =</span> gw_fills_pf</span>
+<span id="cb7-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb8-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb8-3"><a aria-label="3"></a></span>
+<span id="cb8-4"><a aria-label="4"></a>gw_time_pf <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">8</span>, <span class="dv">401</span>)</span>
+<span id="cb8-5"><a aria-label="5"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">4.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb8-6"><a aria-label="6"></a><span class="co"># The flow has a closed form: x1^2 follows a logistic curve, and x2 decays.</span></span>
+<span id="cb8-7"><a aria-label="7"></a><span class="cf">for</span> start1 <span class="kw">in</span> [<span class="op">-</span><span class="fl">1.7</span>, <span class="op">-</span><span class="fl">0.6</span>, <span class="op">-</span><span class="fl">0.1</span>, <span class="fl">0.1</span>, <span class="fl">0.6</span>, <span class="fl">1.7</span>]:</span>
+<span id="cb8-8"><a aria-label="8"></a>    <span class="cf">for</span> start2 <span class="kw">in</span> [<span class="op">-</span><span class="fl">1.1</span>, <span class="fl">1.1</span>]:</span>
+<span id="cb8-9"><a aria-label="9"></a>        fade <span class="op">=</span> np.exp(<span class="op">-</span><span class="dv">2</span> <span class="op">*</span> gw_time_pf)</span>
+<span id="cb8-10"><a aria-label="10"></a>        path1 <span class="op">=</span> start1 <span class="op">/</span> np.sqrt(start1<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> start1<span class="op">**</span><span class="dv">2</span>) <span class="op">*</span> fade)</span>
+<span id="cb8-11"><a aria-label="11"></a>        path2 <span class="op">=</span> start2 <span class="op">*</span> np.exp(<span class="op">-</span>gw_time_pf)</span>
+<span id="cb8-12"><a aria-label="12"></a>        ax.plot(path1, path2, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb8-13"><a aria-label="13"></a>        ax.plot(start1, start2, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb8-14"><a aria-label="14"></a><span class="cf">for</span> rest, fill <span class="kw">in</span> [(<span class="op">-</span><span class="dv">1</span>, <span class="st">"black"</span>), (<span class="dv">0</span>, <span class="st">"white"</span>), (<span class="dv">1</span>, <span class="st">"black"</span>)]:</span>
+<span id="cb8-15"><a aria-label="15"></a>    ax.plot(rest, <span class="dv">0</span>, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"black"</span>, markerfacecolor<span class="op">=</span>fill, markersize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb8-16"><a aria-label="16"></a>ax.set_xlabel(<span class="st">"First coordinate"</span>)</span>
+<span id="cb8-17"><a aria-label="17"></a>ax.set_ylabel(<span class="st">"Second coordinate"</span>)</span>
+<span id="cb8-18"><a aria-label="18"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb8-19"><a aria-label="19"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-gradient-flow-stability" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gradient-flow-stability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The <a href="./optimization-gradient-descent.html#def-gradient-flow">gradient flow</a> of the function in <a href="#/exr-double-well" class="quarto-xref">Exercise&nbsp;6</a> follows these paths from twelve starting <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">points</a> (small dots). Every path ends at one of the two <a href="#/def-asymptotically-stable-equilibrium">asymptotically stable equilibria</a> (filled <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle" class="cross-site-xref">circles</a>), and none ends at the third (open circle).
+</figcaption><div aria-describedby="fig-gradient-flow-stability-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-4" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-4-1">R</a></li>
+<li><a href="#tabset-4-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-4-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="differential-equations_files/figure-revealjs/gradient-flow-stability-plot-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;4: The gradient flow of the function in Exercise&nbsp;6 follows these paths from twelve starting points (small dots). Every path ends at one of the two asymptotically stable equilibria (filled circles), and none ends at the third (open circle)."><img data-src="differential-equations_files/figure-revealjs/gradient-flow-stability-plot-r-3.png" alt="Twelve paths in the plane, with filled circles at (-1, 0) and (1, 0) and an open circle at the origin. Paths that start left of the vertical axis end at (-1, 0), and paths that start right of it end at (1, 0)." width="624"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-4-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="differential-equations_files/figure-revealjs/gradient-flow-stability-plot-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;4: The gradient flow of the function in Exercise&nbsp;6 follows these paths from twelve starting points (small dots). Every path ends at one of the two asymptotically stable equilibria (filled circles), and none ends at the third (open circle)."><img data-src="differential-equations_files/figure-revealjs/gradient-flow-stability-plot-python-1.png" alt="Twelve paths in the plane, with filled circles at (-1, 0) and (1, 0) and an open circle at the origin. Paths that start left of the vertical axis end at (-1, 0), and paths that start right of it end at (1, 0)." width="624"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section id="sec-ode-reading" class="slide level2" data-number="6"><h2>
+<span class="header-section-number">6</span> Further reading</h2>
 </section><section class="slide level2"><ul>
 <li>
-<span class="citation" data-cites="garfinkel2022teaching">Garfinkel et al. <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span> describe a course that teaches biology students calculus and linear algebra through <a href="#/def-differential-equation">differential equations</a>. Its textbook is <a href="https://doi.org/10.1007/978-3-319-59731-7"><em>Modeling Life</em></a>, and <a href="https://modelinginbiology.github.io/Videos/">its lecture videos</a> are free to watch.</li>
+<span class="citation" data-cites="garfinkel2022teaching">Garfinkel et al. <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span> describe a course that teaches biology students calculus and linear algebra through <a href="#/def-differential-equation">differential equations</a>. Its textbook is <a href="https://doi.org/10.1007/978-3-319-59731-7"><em>Modeling Life</em></a>, and <a href="https://modelinginbiology.github.io/Videos/">its lecture videos</a> are free to watch.</li>
 </ul></section><section id="references" class="slide level2 unnumbered"><h2>References</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
 <div id="ref-wikipedia_autonomous_system" class="csl-entry" role="listitem">
@@ -906,8 +1314,22 @@ u(t)^2 \ge {\operatorname{exp}\mathopen{}\left\{2mt\right\}\mathclose{}} u(0)^2.
 <div class="csl-right-inline">Wikipedia contributors, <span>“Lyapunov stability — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Lyapunov_stability">https://en.wikipedia.org/wiki/Lyapunov_stability</a>
 </div>
 </div>
-<div id="ref-garfinkel2022teaching" class="csl-entry" role="listitem">
+<div id="ref-wikipedia_linear_dynamical_system" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Linear dynamical system — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Linear_dynamical_system">https://en.wikipedia.org/wiki/Linear_dynamical_system</a>
+</div>
+</div>
+<div id="ref-rudin1976principles" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div>
+<div class="csl-right-inline">W. Rudin, <em>Principles of mathematical analysis</em>, 3rd ed. in International series in pure and applied mathematics. New York: McGraw-Hill, 1976.</div>
+</div>
+<div id="ref-wikipedia_ordinary_differential_equation" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Ordinary differential equation — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Ordinary_differential_equation">https://en.wikipedia.org/wiki/Ordinary_differential_equation</a>
+</div>
+</div>
+<div id="ref-garfinkel2022teaching" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">A. Garfinkel, S. Bennoun, E. Deeds, and B. Van Valkenburgh, <span>“Teaching dynamics to biology undergraduates: The <span>UCLA</span> experience,”</span> <em>Bulletin of Mathematical Biology</em>, vol. 84, no. 3, 2022, doi: <a href="https://doi.org/10.1007/s11538-022-00999-4">10.1007/s11538-022-00999-4</a>.</div>
 </div>
 </div>

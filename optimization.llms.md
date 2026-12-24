@@ -4,7 +4,9 @@ Code
 
 Published
 
-Last modified: 2026-12-23 19:26:09 (PST)
+Last modified: 2026-12-24 06:02:43 (PST)
+
+# 1 Topics by page
 
 The optimization notes are split across these pages:
 
@@ -17,11 +19,12 @@ The optimization notes are split across these pages:
 - The [Gradient Descent](optimization-gradient-descent.llms.md) page: descent directions, gradient flow, and stopping rules.
 - The [Hard Cost Surfaces](optimization-hard-surfaces.llms.md) page: the failure modes of gradient descent on the Rosenbrock function, surfaces with several wells, plateaus, cliffs, and mountains.
 - The [Step Length and Momentum](optimization-step-length.llms.md) page: line search, step lengths, momentum, adaptive steps, and step-length schedules.
+- The [Differential Equations and Stability](differential-equations.llms.md) page: following a solution step by step, and testing whether it settles.
 - [Quasi-Newton Methods](optimization-quasi-newton.llms.md): the secant condition, the BFGS update, and L-BFGS.
 
 A link to a section, theorem or definition on this page from before the split goes on to the page that now holds it.
 
-# 1 Further reading
+# 2 Further reading
 
 - Boyd and Vandenberghe [\[1\]](#ref-boyd2004convex) is the standard reference on convex optimization, covering convex sets, convex functions, convex optimization problems, duality, unconstrained minimization, and interior-point methods.
 - Nocedal and Wright [\[2\]](#ref-nocedal2006numerical) is a comprehensive reference on continuous numerical optimization, covering line search methods, trust-region methods, conjugate gradient methods, quasi-Newton methods, and nonlinear equations.

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 19:26:09 (PST)
+Last modified: 2026-12-24 06:02:43 (PST)
 
 # 1 Critical points and optimization
 

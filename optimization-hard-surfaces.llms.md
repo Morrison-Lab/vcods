@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 19:26:09 (PST)
+Last modified: 2026-12-24 06:02:43 (PST)
 
 # 1 Crossing a narrow valley
 
@@ -418,7 +418,7 @@ Last modified: 2026-12-23 19:26:09 (PST)
 > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > grid_bf = np.linspace(-1.6, 1.6, 321)
 > ax.plot(grid_bf, basin_cost_bf(grid_bf), color="grey")
-> #> [<matplotlib.lines.Line2D object at 0x7f1641c6c910>]
+> #> [<matplotlib.lines.Line2D object at 0x7f193cf9c910>]
 > for start in sorted(basin_starts_bs[:6], reverse=True):
 >     x = [start]
 >     for _ in range(30):
@@ -430,18 +430,18 @@ Last modified: 2026-12-23 19:26:09 (PST)
 >             marker="o" if above else "^",
 >             label=("start above 0" if above else "start below 0")
 >             if abs(start) == 0.1 else None)
-> #> [<matplotlib.lines.Line2D object at 0x7f1641c6ca50>]
-> #> [<matplotlib.lines.Line2D object at 0x7f1641c6cb90>]
-> #> [<matplotlib.lines.Line2D object at 0x7f1641c6ccd0>]
-> #> [<matplotlib.lines.Line2D object at 0x7f1641c6ce10>]
-> #> [<matplotlib.lines.Line2D object at 0x7f1641c6cf50>]
-> #> [<matplotlib.lines.Line2D object at 0x7f1641c6d090>]
+> #> [<matplotlib.lines.Line2D object at 0x7f193cf9ca50>]
+> #> [<matplotlib.lines.Line2D object at 0x7f193cf9cb90>]
+> #> [<matplotlib.lines.Line2D object at 0x7f193cf9ccd0>]
+> #> [<matplotlib.lines.Line2D object at 0x7f193cf9ce10>]
+> #> [<matplotlib.lines.Line2D object at 0x7f193cf9cf50>]
+> #> [<matplotlib.lines.Line2D object at 0x7f193cf9d090>]
 > ax.set_xlabel("x")
 > #> Text(0.5, 0, 'x')
 > ax.set_ylabel("f(x)")
 > #> Text(0, 0.5, 'f(x)')
 > fig.legend(loc="outside lower center", ncol=2)
-> #> <matplotlib.legend.Legend object at 0x7f1641c6d1d0>
+> #> <matplotlib.legend.Legend object at 0x7f193cf9d1d0>
 > plt.show()
 > ```
 >
@@ -531,19 +531,19 @@ Last modified: 2026-12-23 19:26:09 (PST)
 > >             solid_capstyle="butt")
 > >     ax.plot([dwf_cut_py, 8], [dwf_i_py] * 2, color="#D55E00", lw=8,
 > >             solid_capstyle="butt")
-> > #> [<matplotlib.lines.Line2D object at 0x7f1641b01950>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f1641b01a90>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f1641b01bd0>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f1641b01d10>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f1641b01e50>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f1641b01f90>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f1641b020d0>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f1641b02210>]
-> > #> [<matplotlib.lines.Line2D object at 0x7f1641b02350>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193ce35950>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193ce35a90>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193ce35bd0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193ce35d10>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193ce35e50>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193ce35f90>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193ce360d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193ce36210>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193ce36350>]
 > > ax.axvline(4, linestyle=":", color="black")
-> > #> <matplotlib.lines.Line2D object at 0x7f1641b02490>
+> > #> <matplotlib.lines.Line2D object at 0x7f193ce36490>
 > > ax.set_yticks(range(3), [str(s) for s in dwf_step_py])
-> > #> [<matplotlib.axis.YTick object at 0x7f1641cbfd90>, <matplotlib.axis.YTick object at 0x7f1641b02710>, <matplotlib.axis.YTick object at 0x7f1641b02e90>]
+> > #> [<matplotlib.axis.YTick object at 0x7f193cfefd90>, <matplotlib.axis.YTick object at 0x7f193ce36710>, <matplotlib.axis.YTick object at 0x7f193ce36e90>]
 > > ax.set_xlabel("starting point")
 > > #> Text(0.5, 0, 'starting point')
 > > ax.set_ylabel("step length")
@@ -633,7 +633,7 @@ Last modified: 2026-12-23 19:26:09 (PST)
 > > ssp_flat1_sp = ssp_p1_sp.ravel()
 > > ssp_flat2_sp = ssp_p2_sp.ravel()
 > > ax.plot(ssp_flat1_sp, ssp_flat2_sp, "o", color="#D55E00")
-> > #> [<matplotlib.lines.Line2D object at 0x7f1641b39810>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193ce71810>]
 > > ax.set_aspect("equal")
 > > ax.set_xlabel("first coordinate, x1")
 > > #> Text(0.5, 0, 'first coordinate, x1')
@@ -917,10 +917,10 @@ Last modified: 2026-12-23 19:26:09 (PST)
 > plateau_marks_pf = np.array([0, 10])
 > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > ax.plot(plateau_grid_pf, 1 / (1 + np.exp(plateau_grid_pf)), color="#0072B2")
-> #> [<matplotlib.lines.Line2D object at 0x7f1641bed810>]
+> #> [<matplotlib.lines.Line2D object at 0x7f193cd25810>]
 > ax.plot(plateau_marks_pf, 1 / (1 + np.exp(plateau_marks_pf)),
 >         color="#D55E00", marker="^", markersize=8, linestyle="")
-> #> [<matplotlib.lines.Line2D object at 0x7f1641bed950>]
+> #> [<matplotlib.lines.Line2D object at 0x7f193cd25950>]
 > ax.set_yscale("log")
 > ax.set_xlabel("x")
 > #> Text(0.5, 0, 'x')
@@ -1028,23 +1028,23 @@ Last modified: 2026-12-23 19:26:09 (PST)
 > > cliff_next_cs = cliff_start_cs + 0.01 * (10 * np.exp(5) + 1)
 > > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > > ax.plot(cliff_x_cs, cliff_f_cs(cliff_x_cs), color="grey")
-> > #> [<matplotlib.lines.Line2D object at 0x7f1641990190>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193ccec190>]
 > > ax.annotate("", xy=(cliff_next_cs, cliff_f_cs(cliff_next_cs)),
 > >             xytext=(cliff_start_cs, cliff_f_cs(cliff_start_cs)),
 > >             arrowprops=dict(arrowstyle="->", linestyle="--"))
 > > #> Text(-0.5, 148.6631591025766, '')
 > > ax.plot(cliff_start_cs, cliff_f_cs(cliff_start_cs), "o", color="#0072B2",
 > >         markersize=8, label="start")
-> > #> [<matplotlib.lines.Line2D object at 0x7f16419902d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193ccec2d0>]
 > > ax.plot(cliff_next_cs, cliff_f_cs(cliff_next_cs), "^", color="#D55E00",
 > >         markersize=8, label="next iterate")
-> > #> [<matplotlib.lines.Line2D object at 0x7f1641990410>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193ccec410>]
 > > ax.set_xlabel("input, x")
 > > #> Text(0.5, 0, 'input, x')
 > > ax.set_ylabel("function value, f(x)")
 > > #> Text(0, 0.5, 'function value, f(x)')
 > > fig.legend(loc="outside lower center", ncol=2)
-> > #> <matplotlib.legend.Legend object at 0x7f1641990550>
+> > #> <matplotlib.legend.Legend object at 0x7f193ccec550>
 > > plt.show()
 > > ```
 > >
@@ -1096,9 +1096,9 @@ Last modified: 2026-12-23 19:26:09 (PST)
 > > cliff_size_cf = np.abs(-10 * np.exp(-10 * cliff_x_cf) + 2 * cliff_x_cf)
 > > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > > ax.axvspan(-0.5, -0.2, color="#D55E00", alpha=0.25)
-> > #> <matplotlib.patches.Rectangle object at 0x7f16418c4190>
+> > #> <matplotlib.patches.Rectangle object at 0x7f193cc04190>
 > > ax.plot(cliff_x_cf, cliff_size_cf, color="black")
-> > #> [<matplotlib.lines.Line2D object at 0x7f16418c42d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193cc042d0>]
 > > ax.set_xlabel("input, x")
 > > #> Text(0.5, 0, 'input, x')
 > > ax.set_ylabel("size of the derivative")
@@ -1229,21 +1229,21 @@ Last modified: 2026-12-23 19:26:09 (PST)
 > > mtn_grid_mf = np.linspace(-8, 8, 801)
 > > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > > ax.plot(mtn_grid_mf, mtn_f_mf(mtn_grid_mf), color="grey")
-> > #> [<matplotlib.lines.Line2D object at 0x7f1641727110>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193ca6f110>]
 > > ax.axhline(1, color="black", linestyle="--")
-> > #> <matplotlib.lines.Line2D object at 0x7f1641727250>
+> > #> <matplotlib.lines.Line2D object at 0x7f193ca6f250>
 > > ax.plot(mtn_x_mf[1:], mtn_f_mf(mtn_x_mf[1:]), "^", color="#D55E00",
 > >         label="later iterates")
-> > #> [<matplotlib.lines.Line2D object at 0x7f1641727390>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193ca6f390>]
 > > ax.plot(mtn_x_mf[0], mtn_f_mf(mtn_x_mf[0]), "o", color="#0072B2",
 > >         label="start")
-> > #> [<matplotlib.lines.Line2D object at 0x7f16417274d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193ca6f4d0>]
 > > ax.set_xlabel("input, x")
 > > #> Text(0.5, 0, 'input, x')
 > > ax.set_ylabel("function value, f(x)")
 > > #> Text(0, 0.5, 'function value, f(x)')
 > > fig.legend(loc="outside lower center", ncol=2)
-> > #> <matplotlib.legend.Legend object at 0x7f1641727610>
+> > #> <matplotlib.legend.Legend object at 0x7f193ca6f610>
 > > plt.show()
 > > ```
 > >
@@ -1297,9 +1297,9 @@ Last modified: 2026-12-23 19:26:09 (PST)
 > > mtn_f_mr = 3 / (1 + mtn_x_mr**2) + 1 / (1 + np.exp(mtn_x_mr))
 > > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > > ax.axvspan(-1, 1, color="#D55E00", alpha=0.25)
-> > #> <matplotlib.patches.Rectangle object at 0x7f16417a4410>
+> > #> <matplotlib.patches.Rectangle object at 0x7f193cae4410>
 > > ax.plot(mtn_x_mr, mtn_f_mr, color="black")
-> > #> [<matplotlib.lines.Line2D object at 0x7f16417a42d0>]
+> > #> [<matplotlib.lines.Line2D object at 0x7f193cae42d0>]
 > > ax.set_xlabel("input, x")
 > > #> Text(0.5, 0, 'input, x')
 > > ax.set_ylabel("function value, f(x)")
