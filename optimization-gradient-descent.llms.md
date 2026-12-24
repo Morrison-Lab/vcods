@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-23 13:32:21 (PST)
+Last modified: 2026-12-23 16:37:05 (PST)
 
 # 1 Defining gradient descent
 
