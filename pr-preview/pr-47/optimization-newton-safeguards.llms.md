@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 12:54:14 (PST)
+Last modified: 2026-12-25 13:22:05 (PST)
 
 > **NOTE:**
 >
@@ -152,7 +152,7 @@ Each failure has a remedy on this page. The two work together: a [shift](#def-sh
 
 > **NOTE:**
 >
-> **Definition 1 (Damped Newton’s method)** Let $c_1\in (0, 1/2)$, let $\beta\in (0, 1)$ be a shrink factor, and let the [iterate](optimization-newton.llms.md#def-iterate) ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}$ have a [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) [Hessian](vector-calculus-hessian.llms.md#def-hessian), [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}$, and [Newton step](optimization-newton.llms.md#def-newton-step) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}$. **Damped Newton’s method** is [Newton’s method](optimization-newton.llms.md#def-newton-method) with the [length](optimization-gradient-descent.llms.md#def-gradient-descent) of each step chosen by [backtracking line search](optimization-step-length.llms.md#def-backtracking-line-search) from $1$ along $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}$ [\[2, Sec. 9.5\]](#ref-boyd2004convex):
+> **Definition 1 (Damped Newton’s method)** Let $c_1\in (0, 1/2)$, let $\beta\in (0, 1)$ be a shrink factor, and let the [iterate](optimization-newton.llms.md#def-iterate) ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}$ have a [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) [Hessian](vector-calculus-hessian.llms.md#def-hessian), [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}$, and [Newton step](optimization-newton.llms.md#def-newton-step) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}$. **Damped Newton’s method** is [Newton’s method](optimization-newton.llms.md#def-newton-method) with each [step length](optimization-gradient-descent.llms.md#def-gradient-descent) chosen by [backtracking line search](optimization-step-length.llms.md#def-backtracking-line-search) from $1$ along $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}$ [\[2, Sec. 9.5\]](#ref-boyd2004convex):
 >
 > $$\begin{aligned}
 > {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+ 1)}} &\stackrel{\text{def}}{=}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} + {{s}^{(t)}} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}},
