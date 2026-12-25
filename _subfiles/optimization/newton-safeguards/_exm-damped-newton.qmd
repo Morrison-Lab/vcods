@@ -1,0 +1,22 @@
+::: {#exm-damped-newton}
+#### Damping repairs the step that was too long
+
+Take $\optfnf{\decvar} = \sqrt{1 + \decvar^2}$ and $\iterpoint{\decvar}{0} = 2$ from @exm-newton-overshoot,
+with $\armijo = 1/4$ and $\shrinkfac = 1/2$.
+The [Newton step](optimization-newton.qmd#def-newton-step) is $-10$.
+The [derivative](@mds:def-derivative) is $\optfn'(2) = 2 / \sqrt{5}$.
+The condition on the [step length](optimization-gradient-descent.qmd#def-gradient-descent) $\steplen$ is therefore
+
+$$\optfnf{2 - 10 \steplen} \leq \sqrt{5} - \frac{5 \steplen}{\sqrt{5}}$$ {#eq-damped-newton-example}
+
+@tbl-damped-newton shows the three step lengths that are tried,
+and @fig-damped-newton shows where each one leads.
+The third is accepted, so $\iterpoint{\decvar}{1} = -1/2$.
+From there the full step, to $-(-1/2)^3 = 1/8$, is accepted at once,
+and the [iterates](optimization-newton.qmd#def-iterate) approach the [minimizer](@mds:def-global-minimizer) $0$.
+
+{{< include /vcods/_subfiles/optimization/newton-safeguards/_tbl-damped-newton.qmd >}}
+
+{{< include /vcods/_subfiles/optimization/newton-safeguards/_fig-damped-newton.qmd >}}
+
+:::

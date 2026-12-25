@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: H is the Hessian, nu the Newton decrement, tau the shift, and h a function of the step length -->
+
+::: {#exm-newton-decrement}
+#### The Newton decrement of a function of one variable
+
+For $\optfnf{\decvar} = \sqrt{1 + \decvar^2}$ (@exm-newton-overshoot), the squared [Newton decrement](#def-newton-decrement) is
+
+$$
+\ba
+\nu(\decvar)^2
+&= \frac{\sqf{\optfn'(\decvar)}}{\optfn''(\decvar)}
+&& \text{(@def-newton-decrement, one variable)}
+\\
+&= \decvar^2 \sqrt{1 + \decvar^2}
+&& \text{(substitute the derivatives)}
+\ea
+$$ {#eq-newton-decrement-example}
+
+so $\nu(1/2) = 0.53$ and $\nu(2) = 2.99$.
+
+<!-- no-figure: the example evaluates one formula at two values -->
+
+:::

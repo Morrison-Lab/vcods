@@ -1,0 +1,77 @@
+---
+title: "Safeguards for Newton's Method"
+format:
+  html: default
+  revealjs:
+    output-file: optimization-newton-safeguards-slides.html
+  pdf:
+    output-file: optimization-newton-safeguards-handout.pdf
+  docx:
+    output-file: optimization-newton-safeguards.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- c("numpy", "pandas", "matplotlib")
+reticulate::py_require(py_packages)
+```
+
+{{< include vcods/_subfiles/optimization/newton-safeguards/_prose-source.qmd >}}
+
+# A Newton step that is too long {#sec-newton-too-long}
+
+{{< include vcods/_subfiles/optimization/newton-safeguards/_thm-newton-step-descent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/newton-safeguards/_exm-newton-overshoot.qmd >}}
+
+# Shortening the step {#sec-damped-newton}
+
+{{< include vcods/_subfiles/optimization/newton-safeguards/_def-damped-newton-method.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/newton-safeguards/_rem-damped-newton-armijo.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/newton-safeguards/_exm-damped-newton.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/newton-safeguards/_thm-damped-newton-decrease.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/newton-safeguards/_def-newton-decrement.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/newton-safeguards/_exm-newton-decrement.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/newton-safeguards/_thm-newton-decrement.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/newton-safeguards/_exm-newton-decrement-gap.qmd >}}
+
+# Shifting the Hessian {#sec-shifted-newton}
+
+{{< include vcods/_subfiles/optimization/newton-safeguards/_def-shifted-newton-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/newton-safeguards/_exm-shifted-newton.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/newton-safeguards/_thm-shifted-newton-descent.qmd >}}
+
+# Further reading {#sec-newton-safeguards-reading}
+
+{{< include vcods/_subfiles/optimization/newton-safeguards/_prose-reading.qmd >}}

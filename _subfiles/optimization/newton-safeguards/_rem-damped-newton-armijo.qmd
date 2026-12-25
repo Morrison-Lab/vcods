@@ -1,0 +1,8 @@
+::: {#rem-damped-newton-armijo}
+#### The line search follows the Newton step
+
+[Backtracking line search](optimization-step-length.qmd#def-backtracking-line-search) is defined for steps along $-\vg$.
+[Damped Newton's method](#def-damped-newton-method) searches along the [Newton step](optimization-newton.qmd#def-newton-step) $\stepvec$ instead.
+So $\dprod{\vg}{\stepvec}$ takes the place of $-\norm{\vg}^2$ in the [Armijo condition](optimization-step-length.qmd#def-armijo-condition).
+
+:::

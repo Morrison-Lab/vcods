@@ -1,0 +1,42 @@
+<!-- check-literal-math-letters: ignore-file: H is the Hessian, nu the Newton decrement, tau the shift, and h a function of the step length -->
+
+::: {#thm-newton-decrement}
+#### Half the squared Newton decrement is the decrease that the quadratic approximation predicts
+
+Let $\vg$ and $\matr{H}$ be the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) and [Hessian](vector-calculus-hessian.qmd#def-hessian) of $\optfn$ at $\vx$,
+let $\matr{H}$ be [positive definite](@lads:def-positive-definite),
+let $\quadmodel$ be the [quadratic approximation](optimization-newton.qmd#def-quadratic-model) there,
+let $\stepvec$ be the [Newton step](optimization-newton.qmd#def-newton-step),
+and let $\nu(\vx)$ be the [Newton decrement](#def-newton-decrement).
+Then the approximation decreases by $\nu(\vx)^2 / 2$ from $\vx$ to the end of the Newton step:
+
+$$\optfnf{\vx} - \quadmodelf{\stepvec} = \frac{\nu(\vx)^2}{2}$$ {#eq-newton-decrement-decrease}
+
+:::
+
+::: proof
+
+$$
+\ba
+\optfnf{\vx} - \quadmodelf{\stepvec}
+&= -\dprod{\vg}{\stepvec} - \frac{1}{2} \qform{\matr{H}}{\stepvec}
+&& \text{(definition of } \quadmodel \text{)}
+\\
+&= \qform{\invn{\matr{H}}}{\vg} - \frac{1}{2} \qform{\matr{H}}{\stepvec}
+&& \text{(} \stepvec = -\invn{\matr{H}} \vg \text{)}
+\\
+&= \qform{\invn{\matr{H}}}{\vg} + \frac{1}{2} \dprod{\stepvec}{\vg}
+&& \text{(} \matr{H} \stepvec = -\vg \text{)}
+\\
+&= \qform{\invn{\matr{H}}}{\vg} - \frac{1}{2} \qform{\invn{\matr{H}}}{\vg}
+&& \text{(} \stepvec = -\invn{\matr{H}} \vg \text{)}
+\\
+&= \frac{1}{2} \qform{\invn{\matr{H}}}{\vg}
+&& \text{(subtract)}
+\\
+&= \frac{\nu(\vx)^2}{2}
+&& \text{(@def-newton-decrement)}
+\ea
+$$ {#eq-newton-decrement-decrease-steps}
+
+:::

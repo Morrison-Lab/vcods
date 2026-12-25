@@ -1,0 +1,78 @@
+::: {#fig-damped-newton}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: damped-newton-r
+#| code-fold: true
+#| fig-alt: >-
+#|   The function square root of 1 plus x squared, a smooth V shape with its
+#|   minimum at 0. A black point marks the start at x equal to 2. Three
+#|   triangles mark the points reached with step lengths 1, one half and one
+#|   quarter, at x equal to -8, -3 and -0.5. The first two are higher than
+#|   the start, and the third is lower.
+#| fig-height: 4
+damped_curve <- tibble::tibble(x = overshoot_x) |>
+  dplyr::mutate(value = sqrt(1 + x^2)) |>
+  labelled::set_variable_labels(x = "Variable, x", value = "Value")
+damped_labels <- damped_trials |>
+  dplyr::mutate(label = paste("step length", step_length))
+damped_start <- tibble::tibble(x = 2) |>
+  dplyr::mutate(value = sqrt(1 + x^2))
+
+damped_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = value) +
+  ggplot2::geom_line(color = "#0072B2") +
+  ggplot2::geom_point(data = damped_start, size = 3) +
+  ggplot2::geom_point(
+    data = damped_labels, color = "#D55E00", shape = 17, size = 3
+  ) +
+  ggplot2::geom_text(
+    data = damped_labels,
+    ggplot2::aes(label = label),
+    hjust = 0, nudge_x = 0.3, nudge_y = 0.3
+  )
+```
+
+### Python
+
+```{python}
+#| label: damped-newton-python
+#| code-fold: true
+#| fig-alt: >-
+#|   The function square root of 1 plus x squared, a smooth V shape with its
+#|   minimum at 0. A black point marks the start at x equal to 2. Three
+#|   triangles mark the points reached with step lengths 1, one half and one
+#|   quarter, at x equal to -8, -3 and -0.5. The first two are higher than
+#|   the start, and the third is lower.
+#| fig-height: 4
+import matplotlib.pyplot as plt
+import numpy as np
+
+damped_x = np.linspace(-9, 4, 301)
+damped_lengths = np.array([1, 0.5, 0.25])
+damped_points = 2 - 10 * damped_lengths
+damped_function = np.sqrt(1 + damped_x**2)
+damped_start_value = np.sqrt(5)
+damped_values = np.sqrt(1 + damped_points**2)
+damped_trials = zip(damped_lengths, damped_points, damped_values)
+fig, ax = plt.subplots(layout="constrained")
+ax.plot(damped_x, damped_function, color="#0072B2")
+ax.plot(2, damped_start_value, "o", color="black")
+ax.plot(damped_points, damped_values, "^", color="#D55E00")
+for length, point, value in damped_trials:
+    ax.annotate(f"step length {length:g}", (point, value),
+                xytext=(8, 8), textcoords="offset points")
+ax.set_xlabel("Variable, x")
+ax.set_ylabel("Value")
+plt.show();
+```
+
+:::
+
+The [points](@lads:def-real-coordinate-space) that [damped Newton's method](#def-damped-newton-method) tries from $\decvar = 2$ on $\sqrt{1 + \decvar^2}$
+
+:::

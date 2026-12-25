@@ -1,0 +1,44 @@
+<!-- check-literal-math-letters: ignore-file: H is the Hessian, nu the Newton decrement, tau the shift, and h a function of the step length -->
+
+::: {#thm-damped-newton-decrease}
+#### Damped Newton's method decreases the function at every step
+
+Let $\optfn$ have [second partial derivatives](vector-calculus-hessian.qmd#def-second-partial-derivative) that are [continuous on](vector-calculus-hessian.qmd#def-continuous-on) $\reals^{\coorddim}$,
+and let the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) $\vg$ at $\iterpoint{\vx}{\iter}$ be nonzero and the [Hessian](vector-calculus-hessian.qmd#def-hessian) there be [positive definite](@lads:def-positive-definite).
+Then some [step length](optimization-gradient-descent.qmd#def-gradient-descent) in $1, \shrinkfac, \shrinkfac^2, \ldots$ meets the condition in @eq-damped-newton,
+and the step of [damped Newton's method](#def-damped-newton-method) decreases $\optfn$:
+
+$$\optfnf{\iterpoint{\vx}{\iter + 1}} < \optfnf{\iterpoint{\vx}{\iter}}$$ {#eq-damped-newton-decrease}
+
+<!-- check-example-placement: allow: the example right before this theorem shows the decrease -->
+
+:::
+
+::: proof
+
+Let $h(\steplen) \eqdef \optfnf{\iterpoint{\vx}{\iter} + \steplen \stepvec}$.
+By the [vector chain rule](vector-calculus-derivative-rules.qmd#thm-chain-vec), $h'(0) = \dprod{\vg}{\stepvec}$,
+which is negative by @thm-newton-step-descent.
+Since $\armijo < 1$, $\armijo h'(0) > h'(0)$.
+The [difference quotient](@mds:def-derivative) $(h(\steplen) - h(0)) / \steplen$ tends to $h'(0)$ as $\steplen \to 0$,
+so there is a $\bar{\steplen} > 0$ such that for every $\steplen \in (0, \bar{\steplen})$
+
+$$\frac{h(\steplen) - h(0)}{\steplen} < \armijo h'(0)$$ {#eq-damped-newton-quotient}
+
+Since $\steplen > 0$, that is the condition in @eq-damped-newton.
+Because $\shrinkfac \in (0, 1)$, some [power](@mds:def-power) of $\shrinkfac$ is less than $\bar{\steplen}$,
+so the search ends.
+For the [step length](optimization-gradient-descent.qmd#def-gradient-descent) that it returns,
+
+$$
+\ba
+\optfnf{\iterpoint{\vx}{\iter + 1}}
+&\leq \optfnf{\iterpoint{\vx}{\iter}} + \armijo \iterpoint{\steplen}{\iter} \dprod{\vg}{\stepvec}
+&& \text{(the condition holds)}
+\\
+&< \optfnf{\iterpoint{\vx}{\iter}}
+&& \text{(} \dprod{\vg}{\stepvec} < 0 \text{)}
+\ea
+$$ {#eq-damped-newton-decrease-steps}
+
+:::

@@ -1,0 +1,26 @@
+::: {#tbl-damped-newton}
+
+```{r}
+#| label: damped-newton-trials
+#| code-fold: true
+damped_trials <- tibble::tibble(step_length = 2^(0:-2)) |>
+  dplyr::mutate(
+    x = 2 - 10 * step_length,
+    value = sqrt(1 + x^2),
+    largest_accepted = sqrt(5) - 5 * step_length / sqrt(5),
+    accepted = dplyr::if_else(value <= largest_accepted, "yes", "no")
+  )
+damped_trials |>
+  dplyr::rename(
+    "Step length" = step_length,
+    "New point" = x,
+    "Function there" = value,
+    "Largest accepted value" = largest_accepted,
+    "Accepted" = accepted
+  ) |>
+  knitr::kable(format = "pipe", digits = 3)
+```
+
+The [step lengths](optimization-gradient-descent.qmd#def-gradient-descent) tried by [damped Newton's method](#def-damped-newton-method) on $\sqrt{1 + \decvar^2}$ from $\decvar = 2$
+
+:::

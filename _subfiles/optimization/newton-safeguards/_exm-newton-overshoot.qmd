@@ -1,0 +1,36 @@
+::: {#exm-newton-overshoot}
+#### A Newton step can go downhill at first and still increase the function
+
+Let $\optfnf{\decvar} = \sqrt{1 + \decvar^2}$, whose [minimizer](@mds:def-global-minimizer) is $0$.
+Its first two [derivatives](@mds:def-derivative) are $\optfn'(\decvar) = \decvar / \sqrt{1 + \decvar^2}$ and $\optfn''(\decvar) = 1 / \paren{1 + \decvar^2}^{3/2}$.
+The second is positive at every $\decvar$,
+so by @thm-newton-step-descent the [Newton step](optimization-newton.qmd#def-newton-step) from anywhere except $0$ is a [descent direction](optimization-gradient-descent.qmd#def-descent-direction).
+The next [iterate](optimization-newton.qmd#def-iterate) is
+
+$$
+\ba
+\iterpoint{\decvar}{\iter + 1}
+&= \decvar - \frac{\optfn'(\decvar)}{\optfn''(\decvar)}
+&& \text{(Newton's method at } \decvar = \iterpoint{\decvar}{\iter} \text{)}
+\\
+&= \decvar - \decvar \paren{1 + \decvar^2}
+&& \text{(divide the two powers of } 1 + \decvar^2 \text{)}
+\\
+&= \decvar - \decvar - \decvar^3
+&& \text{(distribute)}
+\\
+&= -\decvar^3
+&& \text{(cancel } \decvar \text{)}
+\ea
+$$ {#eq-newton-overshoot}
+
+From $\iterpoint{\decvar}{0} = 2$ the iterates are $-8, 512, \ldots$,
+and $\optfn$ rises from $\sqrt{5} \approx 2.24$ to $\sqrt{65} \approx 8.06$ on the first step.
+@fig-newton-overshoot shows why:
+$\optfn$ curves little at $2$ and much more near $0$.
+The [quadratic approximation](optimization-newton.qmd#def-quadratic-model) at $2$ keeps the small curvature,
+so it goes on falling past $0$, where $\optfn$ turns up.
+
+{{< include /vcods/_subfiles/optimization/newton-safeguards/_fig-newton-overshoot.qmd >}}
+
+:::

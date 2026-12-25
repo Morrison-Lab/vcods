@@ -1,0 +1,14 @@
+::: {#exm-newton-decrement-gap}
+#### The predicted decrease is accurate only near the minimizer
+
+The function $\optfnf{\decvar} = \sqrt{1 + \decvar^2}$ (@exm-newton-decrement) is smallest at its [minimizer](@mds:def-global-minimizer) $0$, where it is $1$.
+At $\decvar = 1/2$, half the squared [Newton decrement](#def-newton-decrement) is $0.14$, near the decrease that is left, $\optfnf{1/2} - \optfnf{0} = 0.12$.
+At $\decvar = 2$ it is $4.47$, far from the $1.24$ that is left,
+because the [quadratic approximation](optimization-newton.qmd#def-quadratic-model) is poor there.
+The approximation is accurate near a minimizer,
+so there a small decrement signals that little decrease is left,
+and @boyd2004convex use it as the stopping rule.
+
+<!-- no-figure: the example compares two pairs of numbers -->
+
+:::
