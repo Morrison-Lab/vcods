@@ -1,4 +1,3 @@
-<!-- check-literal-math-letters: ignore-file: H is the Hessian, nu the Newton decrement, tau the shift, and h a function of the step length -->
 
 ::: {#fig-shifted-newton-3d}
 

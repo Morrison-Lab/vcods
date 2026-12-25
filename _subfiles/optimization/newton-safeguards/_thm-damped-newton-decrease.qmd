@@ -1,10 +1,11 @@
-<!-- check-literal-math-letters: ignore-file: H is the Hessian, nu the Newton decrement, tau the shift, and h a function of the step length -->
+<!-- check-literal-math-letters: ignore-file: h is a function of the step length; the macros file has no macro for it -->
 
 ::: {#thm-damped-newton-decrease}
 #### Damped Newton's method decreases the function at every step
 
 Let $\optfn$ have [second partial derivatives](vector-calculus-hessian.qmd#def-second-partial-derivative) that are [continuous on](vector-calculus-hessian.qmd#def-continuous-on) $\reals^{\coorddim}$,
-and let the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) $\vg$ at $\iterpoint{\vx}{\iter}$ be nonzero and the [Hessian](vector-calculus-hessian.qmd#def-hessian) there be [positive definite](@lads:def-positive-definite).
+and let the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) $\vg$ at $\iterpoint{\vx}{\iter}$ be nonzero
+and the [Hessian](vector-calculus-hessian.qmd#def-hessian) there be [positive definite](@lads:def-positive-definite).
 Then some [step length](optimization-gradient-descent.qmd#def-gradient-descent) in $1, \shrinkfac, \shrinkfac^2, \ldots$ meets the condition in @eq-damped-newton,
 and the step of [damped Newton's method](#def-damped-newton-method) decreases $\optfn$:
 

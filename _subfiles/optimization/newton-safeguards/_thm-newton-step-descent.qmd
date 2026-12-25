@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: H is the Hessian, nu the Newton decrement, tau the shift, and h a function of the step length -->
+<!-- check-literal-math-letters: ignore-file: H is the Hessian; the macros file has no macro for it -->
 
 ::: {#thm-newton-step-descent}
 #### With a positive definite Hessian, the Newton step is a descent direction

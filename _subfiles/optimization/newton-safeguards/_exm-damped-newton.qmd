@@ -11,8 +11,10 @@ $$\optfnf{2 - 10 \steplen} \leq \sqrt{5} - \frac{5 \steplen}{\sqrt{5}}$$ {#eq-da
 
 @tbl-damped-newton shows the three step lengths that are tried,
 and @fig-damped-newton shows where each one leads.
-The third is accepted, so $\iterpoint{\decvar}{1} = -1/2$.
-From there the full step, to $-(-1/2)^3 = 1/8$, is accepted at once,
+The third is accepted,
+so $\iterpoint{\decvar}{1} = -1/2$.
+From there the full step, to $-(-1/2)^3 = 1/8$,
+is accepted at once,
 and the [iterates](optimization-newton.qmd#def-iterate) approach the [minimizer](@mds:def-global-minimizer) $0$.
 
 {{< include /vcods/_subfiles/optimization/newton-safeguards/_tbl-damped-newton.qmd >}}

@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: H is the Hessian, nu the Newton decrement, tau the shift, and h a function of the step length -->
+<!-- check-literal-math-letters: ignore-file: nu is the Newton decrement; the macros file has no macro for it -->
 
 ::: {#exm-newton-decrement}
 #### The Newton decrement of a function of one variable

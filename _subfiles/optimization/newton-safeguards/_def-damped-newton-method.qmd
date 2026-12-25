@@ -1,11 +1,16 @@
 ::: {#def-damped-newton-method}
 #### Damped Newton's method
 
-Let $\armijo \in (0, 1/2)$, let $\shrinkfac \in (0, 1)$ be a shrink factor,
-and let the [iterate](optimization-newton.qmd#def-iterate) $\iterpoint{\vx}{\iter}$ have a [positive definite](@lads:def-positive-definite) [Hessian](vector-calculus-hessian.qmd#def-hessian),
+Let $\armijo \in (0, 1/2)$,
+let $\shrinkfac \in (0, 1)$ be a shrink factor,
+and let the [iterate](optimization-newton.qmd#def-iterate) $\iterpoint{\vx}{\iter}$
+have a [positive definite](@lads:def-positive-definite) [Hessian](vector-calculus-hessian.qmd#def-hessian),
 [gradient](vector-calculus-gradients.qmd#def-vector-derivative) $\vg$,
 and [Newton step](optimization-newton.qmd#def-newton-step) $\stepvec$.
-**Damped Newton's method** is [Newton's method](optimization-newton.qmd#def-newton-method) with the [length](optimization-gradient-descent.qmd#def-gradient-descent) of each step chosen by [backtracking line search](optimization-step-length.qmd#def-backtracking-line-search) from $1$ along $\stepvec$ [@boyd2004convex, Section 9.5]:
+**Damped Newton's method** is [Newton's method](optimization-newton.qmd#def-newton-method)
+with each [step length](optimization-gradient-descent.qmd#def-gradient-descent)
+chosen by [backtracking line search](optimization-step-length.qmd#def-backtracking-line-search) from $1$ along $\stepvec$
+[@boyd2004convex, Section 9.5]:
 
 $$
 \ba
