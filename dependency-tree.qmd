@@ -28,7 +28,7 @@ with a box below each box on the same page that it uses.
 The menus above the tree switch the layout and the grouping.
 Arrows between pages are fainter than arrows within a page.
 Hover over a dot or box to see its name,
-and click it to open its page.
+and double-click it to open its page.
 
 ::: {#dependency-graph-site}
 :::
