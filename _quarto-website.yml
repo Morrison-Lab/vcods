@@ -52,6 +52,8 @@ website:
   repo-url: https://github.com/Morrison-Lab/vcods
   repo-actions: [edit, issue, source]
   navbar:
+    # Shorter than the site title, so three menus fit on one line at 1300 pixels.
+    title: "Vector Calculus and Optimization"
     left:
       # One menu per module. The menus mirror the sidebar's sections below
       # one-for-one (same modules, order and pages): edit the two together.
