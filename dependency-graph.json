@@ -68,6 +68,10 @@
      "title": "Discrete Dynamical Systems"
     },
     {
+     "page": "optimization-newton-safeguards",
+     "title": "Safeguards for Newton's Method"
+    },
+    {
      "page": "optimization-quasi-newton",
      "title": "Quasi-Newton Methods"
     }
@@ -1924,6 +1928,76 @@
    "title": "Newton's method minimizes a quadratic in one step",
    "external": false,
    "position": 12
+  },
+  {
+   "id": "vcods/optimization-newton-safeguards#def-damped-newton-method",
+   "site": "vcods",
+   "page": "optimization-newton-safeguards",
+   "div": "def-damped-newton-method",
+   "kind": "def",
+   "title": "Damped Newton's method",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/optimization-newton-safeguards#def-newton-decrement",
+   "site": "vcods",
+   "page": "optimization-newton-safeguards",
+   "div": "def-newton-decrement",
+   "kind": "def",
+   "title": "Newton decrement",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/optimization-newton-safeguards#def-shifted-newton-step",
+   "site": "vcods",
+   "page": "optimization-newton-safeguards",
+   "div": "def-shifted-newton-step",
+   "kind": "def",
+   "title": "Shifted Newton step",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/optimization-newton-safeguards#thm-damped-newton-decrease",
+   "site": "vcods",
+   "page": "optimization-newton-safeguards",
+   "div": "thm-damped-newton-decrease",
+   "kind": "thm",
+   "title": "Damped Newton's method decreases the function at every step",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/optimization-newton-safeguards#thm-newton-decrement",
+   "site": "vcods",
+   "page": "optimization-newton-safeguards",
+   "div": "thm-newton-decrement",
+   "kind": "thm",
+   "title": "Half the squared Newton decrement is the decrease that the quadratic approximation predicts",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/optimization-newton-safeguards#thm-newton-step-descent",
+   "site": "vcods",
+   "page": "optimization-newton-safeguards",
+   "div": "thm-newton-step-descent",
+   "kind": "thm",
+   "title": "With a positive definite Hessian, the Newton step is a descent direction",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/optimization-newton-safeguards#thm-shifted-newton-descent",
+   "site": "vcods",
+   "page": "optimization-newton-safeguards",
+   "div": "thm-shifted-newton-descent",
+   "kind": "thm",
+   "title": "A large enough shift turns the Newton step into a descent direction",
+   "external": false,
+   "position": 6
   },
   {
    "id": "vcods/optimization-optimality#def-local-maximizer",
@@ -4058,6 +4132,134 @@
   [
    "vcods/optimization-newton#thm-newton-quadratic",
    "vcods/vector-calculus-hessian#thm-hessian-quadratic"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#def-damped-newton-method",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#def-damped-newton-method",
+   "vcods/optimization-newton#def-iterate"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#def-damped-newton-method",
+   "vcods/optimization-newton#def-newton-method"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#def-damped-newton-method",
+   "vcods/optimization-newton#def-newton-step"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#def-damped-newton-method",
+   "vcods/optimization-step-length#def-backtracking-line-search"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#def-damped-newton-method",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#def-damped-newton-method",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#def-newton-decrement",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#def-newton-decrement",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#def-shifted-newton-step",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#def-shifted-newton-step",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-damped-newton-decrease",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-damped-newton-decrease",
+   "vcods/optimization-newton-safeguards#def-damped-newton-method"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-damped-newton-decrease",
+   "vcods/optimization-newton-safeguards#thm-newton-step-descent"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-damped-newton-decrease",
+   "vcods/vector-calculus-derivative-rules#thm-chain-vec"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-damped-newton-decrease",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-damped-newton-decrease",
+   "vcods/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-damped-newton-decrease",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-damped-newton-decrease",
+   "vcods/vector-calculus-hessian#def-second-partial-derivative"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-newton-decrement",
+   "vcods/optimization-newton#def-newton-step"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-newton-decrement",
+   "vcods/optimization-newton#def-quadratic-model"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-newton-decrement",
+   "vcods/optimization-newton-safeguards#def-newton-decrement"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-newton-decrement",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-newton-decrement",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-newton-step-descent",
+   "vcods/optimization-gradient-descent#def-descent-direction"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-newton-step-descent",
+   "vcods/optimization-newton#def-newton-step"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-newton-step-descent",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-newton-step-descent",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-shifted-newton-descent",
+   "vcods/optimization-gradient-descent#def-descent-direction"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-shifted-newton-descent",
+   "vcods/optimization-newton-safeguards#def-shifted-newton-step"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-shifted-newton-descent",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-shifted-newton-descent",
+   "vcods/vector-calculus-hessian#def-hessian"
   ],
   [
    "vcods/optimization-optimality#def-local-maximizer",
