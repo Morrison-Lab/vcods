@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#def-lorenz-system}
+
+#### Lorenz system
+
+Let $\sigma$, $\rho$, and $\beta$ be positive numbers.
+The **Lorenz system** is the [differential equation](differential-equations.qmd#def-differential-equation) for a [point](@lads:def-real-coordinate-space) $(x, y, z) \in \reals^3$ that changes with time $t$ by
+
+<!-- def-equiv-ok: three equations, one for each coordinate, make up the system -->
+
+$$
+\ba
+\dif{x(t)}{t} &= \sigma\,\cb{y(t) - x(t)}
+\\
+\dif{y(t)}{t} &= x(t)\,\cb{\rho - z(t)} - y(t)
+\\
+\dif{z(t)}{t} &= x(t)\,y(t) - \beta\,z(t)
+\ea
+$$ {#eq-lorenz-system}
+
+[@wikipedia_lorenz_system].
+
+:::

@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#exm-sensitive-dependence}
+
+#### Doubling separates every two states
+
+<!-- no-figure: the distance has a one-line formula -->
+
+The [function](@mcs:def-function) $g(x) = 2x$ on $\reals$ doubles the distance between two states at every step:
+
+$$
+\abs{\iterpoint{x}{\tidx} - \iterpoint{y}{\tidx}} = 2^{\tidx} \abs{\iterpoint{x}{0} - \iterpoint{y}{0}}.
+$$ {#eq-doubling-distance}
+
+So however close two different states start, their distance passes $c = 1$ at some step,
+and $g$ has [sensitive dependence](#def-sensitive-dependence).
+
+:::

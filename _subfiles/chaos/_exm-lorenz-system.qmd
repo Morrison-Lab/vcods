@@ -1,0 +1,86 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#exm-lorenz-system}
+
+#### Two almost equal starts for a model of the weather
+
+@lorenz1963deterministic studied the [Lorenz system](#def-lorenz-system) as a simple model of moving air, with
+
+$$
+\sigma = 10,
+\qquad
+\rho = 28,
+\qquad
+\beta = \frac{8}{3}.
+$$ {#eq-lorenz-parameters}
+
+The figures show two runs of [Euler's method](differential-equations.qmd#def-euler-method) for this system, with time step $0.001$.
+One starts at $(1, 1, 1)$ and the other at $(1.00001, 1, 1)$.
+
+In @fig-lorenz-distance, the distance between them hardly grows at first.
+From about time $12$ to time $25$ it grows more than a millionfold.
+On the logarithmic axis that climb is roughly a straight line,
+which is [exponential growth](@mds:def-exponential-growth).
+It stops
+when the distance is about as large as the region where the two runs move.
+
+{{< include /vcods/_subfiles/chaos/_fig-lorenz-distance.qmd >}}
+
+By then the two runs no longer follow each other in @fig-lorenz-3d,
+although both keep tracing the same two wings.
+
+{{< include /vcods/_subfiles/chaos/_fig-lorenz-3d.qmd >}}
+
+Neither run stays close to the exact [solution](differential-equations.qmd#def-ode-solution) with the same start.
+Every step of Euler's method lands a little away from the solution,
+and those small distances grow as the difference between the two starts does.
+@tbl-lorenz-error compares the first run with a more accurate method, the classical fourth-order Runge--Kutta method [@wikipedia_runge_kutta_methods], with the same time step.
+
+```{r}
+#| label: tbl-lorenz-error
+#| tbl-cap: >-
+#|   The first time at which the Euler run from (1, 1, 1) is more than
+#|   each distance away from a fourth-order Runge--Kutta run
+#| code-fold: true
+lorenz_change <- function(p) {
+  c(
+    10 * (p[2] - p[1]),
+    p[1] * (28 - p[3]) - p[2],
+    p[1] * p[2] - 8 / 3 * p[3]
+  )
+}
+runge_kutta_step <- function(p, step) {
+  k1 <- lorenz_change(p)
+  k2 <- lorenz_change(p + 0.0005 * k1)
+  k3 <- lorenz_change(p + 0.0005 * k2)
+  k4 <- lorenz_change(p + 0.001 * k3)
+  p + 0.001 / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+}
+accurate_points <- purrr::accumulate(
+  lorenz_steps,
+  runge_kutta_step,
+  .init = lorenz_first
+)
+accurate_run <- accurate_points[lorenz_kept] |>
+  purrr::map(\(p) tibble::tibble(x = p[1], y = p[2], z = p[3])) |>
+  purrr::list_rbind() |>
+  dplyr::mutate(time = 0.001 * (lorenz_kept - 1))
+euler_gap <- lorenz_runs[[1]] - accurate_run
+euler_error <- lorenz_runs[[1]] |>
+  dplyr::mutate(
+    error = sqrt(euler_gap$x^2 + euler_gap$y^2 + euler_gap$z^2)
+  )
+over_one <- euler_error |>
+  dplyr::filter(error > 1) |>
+  dplyr::slice_head(n = 1)
+over_five <- euler_error |>
+  dplyr::filter(error > 5) |>
+  dplyr::slice_head(n = 1)
+dplyr::bind_rows("1" = over_one, "5" = over_five, .id = "distance") |>
+  dplyr::select(distance, time) |>
+  knitr::kable(digits = 1, col.names = c("Distance", "Time"))
+```
+
+So the figures show how the Lorenz system behaves,
+not where a solution is at time $25$.
+
+:::

@@ -37,6 +37,8 @@ The optimization notes are split across these pages:
   following a solution step by step, and testing whether it settles.
 - The [Discrete Dynamical Systems](discrete-dynamical-systems.qmd) page:
   what happens when one function is applied again and again, as gradient descent does. <!-- check-forward-crossrefs: allow: a summary of the linked page, which defines the term -->
+- The [Chaos](chaos.qmd) page:
+  rules without randomness whose results nobody can predict far ahead.
 - The [Safeguards for Newton's Method](optimization-newton-safeguards.qmd) page:
   what to do when a step is too long or the Hessian is not positive definite. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
 - [Quasi-Newton Methods](optimization-quasi-newton.qmd):

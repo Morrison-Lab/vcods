@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#def-lyapunov-exponent}
+
+#### Lyapunov exponent
+
+<!-- check-example-placement: allow: the theorem right after it says what the exponent measures, and an example follows that -->
+
+Let $g : S \to S$ be a [function](@mcs:def-function) on a [set](@mcs:def-set) of [real numbers](@mcs:def-real-numbers),
+with [derivative](@mds:def-derivative) $g'(x)$ at each state $x$,
+and let the derivative be nonzero at every state that the [orbit](discrete-dynamical-systems.qmd#def-orbit) of $\iterpoint{x}{0}$ visits.
+The **Lyapunov exponent** of that orbit is the long-run [average](@lads:def-mean) of the [logarithm](@mds:def-logarithm) of the size of the derivative $g'$ along it,
+when this [limit exists](@mds:def-limit):
+
+$$
+\lambda\paren{\iterpoint{x}{0}} = \lim_{K \to \infty} \frac{1}{K} \sum_{\tidx = 0}^{K - 1} \logf{\abs{g'\paren{\iterpoint{x}{\tidx}}}}
+$$ {#eq-lyapunov-exponent}
+
+[@wiktionary_lyapunov_exponent; @wikipedia_lyapunov_exponent].
+
+:::

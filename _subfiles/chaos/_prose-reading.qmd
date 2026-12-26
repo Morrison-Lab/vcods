@@ -1,0 +1,2 @@
+- @strogatz2018nonlinear covers the [Lorenz system](#def-lorenz-system) in Chapter 9 and the [Lyapunov exponent](#def-lyapunov-exponent) of a map in Chapter 10.
+- @lorenz1963deterministic is the paper that found [sensitive dependence](#def-sensitive-dependence) in a model of the weather, and asked what that implies for long-range forecasts.

@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#def-chaotic-function}
+
+#### Chaotic function, chaos
+
+<!-- wiktionary-link: allow: the Wikipedia article cited here is about this mathematical sense -->
+
+Let $S \subseteq \reals$ be an [interval](@mcs:def-interval).
+<!-- def-prose-ok: chaos is defined by three properties, each with its own equation in its own definition -->
+
+A [function](@mcs:def-function) $g : S \to S$ is **chaotic** if it has all of these properties [@wikipedia_chaos_theory]:
+
+- it is [topologically transitive](#def-topologically-transitive);
+- every [open interval](@mcs:def-open-interval) that contains a state of $S$ contains a [periodic point](discrete-dynamical-systems.qmd#def-periodic-point) of $g$;
+- it has [sensitive dependence on initial conditions](#def-sensitive-dependence).
+
+:::

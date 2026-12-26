@@ -1,0 +1,76 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#thm-logistic-map-chaotic}
+
+#### A logistic map with growth parameter 4 is chaotic
+
+The [logistic map](discrete-dynamical-systems.qmd#def-logistic-map) with growth parameter $4$,
+which is the [function](@mcs:def-function)
+
+$$
+g : [0, 1] \to [0, 1],
+\qquad
+g(x) = 4x\,(1 - x),
+$$ {#eq-logistic-map-chaotic}
+
+is [chaotic](#def-chaotic-function).
+
+:::
+
+::: proof
+
+**An [interval](@mcs:def-interval) of states holds an interval of [angles](@mds:def-radian).**
+Let $U$ be an [open interval](@mcs:def-open-interval) that contains a state of $[0, 1]$.
+That state is $\sin^2(\pi \theta_0)$ for some number $\theta_0$.
+The [function](@mcs:def-function) $\sin^2(\pi \theta)$ of $\theta$ is [continuous](@mds:def-continuous),
+so there are numbers $a < b$ such that
+
+$$
+\sin^2(\pi \theta) \in U
+\quad \text{for every } \theta \in [a, b].
+$$ {#eq-chaotic-angles}
+
+By @lem-logistic-angle, the [orbit](discrete-dynamical-systems.qmd#def-orbit) of the state with angle $\pi\theta$ is at $\sin^2(2^{\tidx} \pi \theta)$ after $\tidx$ steps.
+
+**Orbits from $U$ reach every state.**
+Choose $\tidx$ so large that $2^{\tidx} (b - a) \ge 1$.
+As $\theta$ runs over $[a, b]$, the angle $2^{\tidx} \pi \theta$ runs over an interval at least $\pi$ long,
+and the squared [sine](@mds:def-sine) takes every value in $[0, 1]$ on such an interval.
+So for every $y \in [0, 1]$, some orbit that starts in $U$ has $\iterpoint{x}{\tidx} = y$.
+
+**The map is [topologically transitive](#def-topologically-transitive).**
+Let $V$ be another open interval that contains a state $y$ of $[0, 1]$.
+Some orbit that starts in $U$ reaches $y$,
+so it visits $V$.
+
+**$U$ contains a [periodic point](discrete-dynamical-systems.qmd#def-periodic-point).**
+Choose $\tidx \ge 1$ so large that $(2^{\tidx} - 1)(b - a) \ge 1$.
+Then there is a $\theta \in [a, b]$
+for which $n = (2^{\tidx} - 1)\,\theta$ is an [integer](@mcs:def-integers), and
+
+$$
+\ba
+\iterpoint{x}{\tidx}
+&= \sin^2(2^{\tidx} \pi \theta)
+&& \text{(@lem-logistic-angle)}
+\\
+&= \sin^2\paren{\pi \theta + n \pi}
+&& \text{(definition of } n \text{)}
+\\
+&= \sin^2\paren{\pi \theta}
+&& \text{(} \sin^2 \text{ repeats every } \pi \text{)}
+\\
+&= \iterpoint{x}{0}.
+&& \text{(starting state)}
+\ea
+$$ {#eq-chaotic-periodic}
+
+So this orbit returns to its start,
+which is a [periodic point](discrete-dynamical-systems.qmd#def-periodic-point) in $U$.
+
+**Nearby orbits separate.**
+Let $\iterpoint{x}{0} \in [0, 1]$, and let $U$ be any [ball](vector-calculus-hessian.qmd#def-ball) around it.
+At some step $\tidx$, one orbit that starts in $U$ is at $0$ and another is at $1$.
+The state $\iterpoint{x}{\tidx}$ is at least $1/2$ away from one of them. <!-- inline-ok -->
+So $g$ has [sensitive dependence on initial conditions](#def-sensitive-dependence), with $c = 1/2$. <!-- inline-ok -->
+
+:::

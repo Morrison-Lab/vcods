@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#exm-lyapunov-logistic}
+
+#### Growth parameters that make orbits separate
+
+@fig-lyapunov-logistic estimates the [Lyapunov exponent](#def-lyapunov-exponent) of the [logistic map](discrete-dynamical-systems.qmd#def-logistic-map) for growth parameters from $2.5$ to $4$.
+
+- Where it is negative, nearby [orbits](discrete-dynamical-systems.qmd#def-orbit) come together.
+  For those growth parameters the [bifurcation diagram](discrete-dynamical-systems.qmd#fig-bifurcation-diagram) shows a few separate sizes.
+- Where it is positive, nearby orbits separate.
+  For those growth parameters the bifurcation diagram shows filled bands.
+
+At growth parameter $4$ the estimate is close to $\logf{2} \approx 0.693$:
+a typical step doubles the distance,
+in the sense that the [average](@lads:def-mean) of the [logarithm](@mds:def-logarithm) of the factor is $\logf{2}$. <!-- inline-ok -->
+@lem-logistic-angle explains why,
+since each step doubles the [angle](@mds:def-radian).
+
+{{< include /vcods/_subfiles/chaos/_fig-lyapunov-logistic.qmd >}}
+
+:::

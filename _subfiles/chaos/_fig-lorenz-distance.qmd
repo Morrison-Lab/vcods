@@ -1,0 +1,94 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#fig-lorenz-distance}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: lorenz-distance-r
+#| code-fold: true
+#| fig-alt: >-
+#|   Line plot of the distance between two runs against time from 0 to
+#|   30, on a logarithmic distance axis. The distance starts at 0.00001,
+#|   and after a short spike stays near that size until time 12. It then
+#|   climbs, with many ups and downs, to about 20 at time 25. After that it
+#|   stops growing and swings between about 8 and 40.
+#| fig-height: 4
+lorenz_steps <- seq_len(30000)
+lorenz_kept <- seq(1, 30001, by = 10)
+lorenz_first <- c(1, 1, 1)
+lorenz_second <- c(1.00001, 1, 1)
+lorenz_starts <- list(lorenz_first, lorenz_second)
+lorenz_runs <- purrr::map(lorenz_starts, \(start) {
+  points <- purrr::accumulate(
+    lorenz_steps,
+    \(p, step) {
+      change <- c(
+        10 * (p[2] - p[1]),
+        p[1] * (28 - p[3]) - p[2],
+        p[1] * p[2] - 8 / 3 * p[3]
+      )
+      p + 0.001 * change
+    },
+    .init = start
+  )
+  points[lorenz_kept] |>
+    purrr::map(\(p) tibble::tibble(x = p[1], y = p[2], z = p[3])) |>
+    purrr::list_rbind() |>
+    dplyr::mutate(time = 0.001 * (lorenz_kept - 1))
+})
+lorenz_gap <- lorenz_runs[[1]] - lorenz_runs[[2]]
+lorenz_distance <- lorenz_runs[[1]] |>
+  dplyr::mutate(
+    distance = sqrt(lorenz_gap$x^2 + lorenz_gap$y^2 + lorenz_gap$z^2)
+  ) |>
+  labelled::set_variable_labels(time = "Time", distance = "Distance")
+
+lorenz_distance |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = time, y = distance) +
+  ggplot2::geom_line(color = "#0072B2") +
+  ggplot2::scale_y_log10()
+```
+
+### Python
+
+```{python}
+#| label: lorenz-distance-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Line plot of the distance between two runs against time from 0 to
+#|   30, on a logarithmic distance axis. The distance starts at 0.00001,
+#|   and after a short spike stays near that size until time 12. It then
+#|   climbs, with many ups and downs, to about 20 at time 25. After that it
+#|   stops growing and swings between about 8 and 40.
+#| fig-height: 4
+import matplotlib.pyplot as plt
+import numpy as np
+
+lorenz_points = np.array([[1, 1, 1], [1.00001, 1, 1]])
+lorenz_path = [lorenz_points]
+for step in range(30000):
+    x, y, z = lorenz_points.T
+    change = np.column_stack(
+        [10 * (y - x), x * (28 - z) - y, x * y - 8 / 3 * z]
+    )
+    lorenz_points = lorenz_points + 0.001 * change
+    lorenz_path.append(lorenz_points)
+lorenz_path = np.array(lorenz_path)[::10]
+lorenz_time = 0.01 * np.arange(3001)
+lorenz_gap = lorenz_path[:, 0] - lorenz_path[:, 1]
+lorenz_distance = np.linalg.norm(lorenz_gap, axis=1)
+fig, ax = plt.subplots(layout="constrained")
+ax.semilogy(lorenz_time, lorenz_distance, color="#0072B2")
+ax.set_xlabel("Time")
+ax.set_ylabel("Distance")
+plt.show();
+```
+
+:::
+
+The distance between two runs of [Euler's method](differential-equations.qmd#def-euler-method) for the [Lorenz system](#def-lorenz-system) that start $0.00001$ apart
+
+:::

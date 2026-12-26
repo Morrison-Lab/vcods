@@ -1,0 +1,100 @@
+---
+title: "Chaos"
+format:
+  html: default
+  revealjs:
+    output-file: chaos-slides.html
+  pdf:
+    output-file: chaos-handout.pdf
+  docx:
+    output-file: chaos.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- c("numpy", "matplotlib")
+reticulate::py_require(py_packages)
+```
+
+# Orbits that separate {#sec-sensitive-dependence}
+
+{{< include vcods/_subfiles/chaos/_exr-close-starts.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/chaos/_sol-close-starts.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/chaos/_def-sensitive-dependence.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/chaos/_exm-sensitive-dependence.qmd >}}
+
+# Defining chaos {#sec-defining-chaos}
+
+{{< include vcods/_subfiles/chaos/_def-topologically-transitive.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/chaos/_exm-topologically-transitive.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/chaos/_def-chaotic-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/chaos/_exm-not-chaotic.qmd >}}
+
+# Proving that a logistic map is chaotic {#sec-logistic-map-chaotic}
+
+{{< include vcods/_subfiles/chaos/_lem-logistic-angle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/chaos/_exm-logistic-angle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/chaos/_thm-logistic-map-chaotic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/chaos/_exm-logistic-map-spreads.qmd >}}
+
+# Measuring how fast orbits separate {#sec-lyapunov-exponent}
+
+{{< include vcods/_subfiles/chaos/_def-lyapunov-exponent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/chaos/_prp-lyapunov-separation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/chaos/_exm-lyapunov-logistic.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/chaos/_exm-forecast-horizon.qmd >}}
+
+# Finding chaos in a differential equation {#sec-lorenz-system}
+
+{{< include vcods/_subfiles/chaos/_def-lorenz-system.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/chaos/_exm-lorenz-system.qmd >}}
+
+# Further reading {#sec-chaos-reading}
+
+{{< include vcods/_subfiles/chaos/_prose-reading.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

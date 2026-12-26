@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#exm-logistic-map-spreads}
+
+#### A short interval of starting sizes spreads over every size
+
+@fig-logistic-map-spreads starts $200$ populations in $[0.1, 0.1001]$ and runs the [logistic map](discrete-dynamical-systems.qmd#def-logistic-map) with growth parameter $4$.
+For several years they look like one population.
+From year $14$ on they are spread over all of $[0, 1]$.
+A forecaster who knows only that the population started in $[0.1, 0.1001]$ can say its size in year $5$,
+but nothing useful about year $15$,
+although the rule has no randomness in it.
+
+{{< include /vcods/_subfiles/chaos/_fig-logistic-map-spreads.qmd >}}
+
+:::
