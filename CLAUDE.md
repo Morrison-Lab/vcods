@@ -41,6 +41,8 @@ Authoritative style guides:
   - `cross-page-refs.lua` turns a citation of an id on another page of this site into a link to that page.
     The citation can be `@def-foo` or `[text](#def-foo)`
   - `a11y.lua` adds the lab's accessibility fixes to the web pages
+  - `fit-equations.lua` keeps wide display equations on the page in PDF output
+  - `apostrophes.lua` fixes the apostrophe after a link, as in `[Name](url)'s`
   - `breakable-code-figures.lua`, listed under `format: pdf:`, lets a figure that shows its code break across pages
 - `tabset-code-in-tabs.html` --- HTML and revealjs include (`include-after-body`) that moves each folded code cell into the language tab it belongs to, since Quarto hoists a cross-referenced figure's code fold out of its tabset (the same file as in `Morrison-Lab/mds`)
 - `styles.css` --- website styling; `styles-reveal.scss`, `qwt-reveal-toggle.html` (the same four-theme dropdown for slides), and the `revealjs-*.lua` filters drive the reveal.js slide output
