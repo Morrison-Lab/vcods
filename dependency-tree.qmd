@@ -18,7 +18,8 @@ by how many of the others use it, directly or through a chain:
 the more that do,
 the nearer the center it sits and the bigger its dot.
 So each one sits inside everything that uses it.
-Each wedge is a module, in the order of the sidebar,
+Each wedge is a module, in the order of the sidebar
+(the Optimization module has one wedge for each of its four parts),
 and each shaded part of a wedge is a page.
 The rings layout puts each module on a ring outside every module it uses;
 modules that use none of each other share a ring, each taking an arc of it.
