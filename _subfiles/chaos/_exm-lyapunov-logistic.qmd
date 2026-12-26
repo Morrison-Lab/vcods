@@ -13,7 +13,8 @@
 At growth parameter $4$ the estimate is close to $\logf{2} \approx 0.693$:
 a typical step doubles the distance,
 in the sense that the [average](@lads:def-mean) of the [logarithm](@mds:def-logarithm) of the factor is $\logf{2}$. <!-- inline-ok -->
-@lem-logistic-angle explains why, since each step doubles the [angle](@mds:def-radian).
+@lem-logistic-angle explains why,
+since each step doubles the [angle](@mds:def-radian).
 
 {{< include /vcods/_subfiles/chaos/_fig-lyapunov-logistic.qmd >}}
 

@@ -1,20 +1,23 @@
 <!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
 ::: {#exm-forecast-horizon}
 
-#### A better measurement buys only a few more steps
+#### Measuring ten times more precisely extends the forecast by about three steps
 
 <!-- no-figure: the figure in the first exercise draws these two runs -->
 
 Suppose that a starting state is known to within $\tolin$,
-and that the distance between nearby [orbits](discrete-dynamical-systems.qmd#def-orbit) grows by the factor $\expf{\lambda}$ at each step while it is small.
-It then reaches a size $c$ after about $\tidx$ steps, where $\tolin\,\expf{\lambda \tidx} = c$, so <!-- inline-ok -->
+and that the distance between nearby [orbits](discrete-dynamical-systems.qmd#def-orbit) grows by the factor $\expf{\lambda}$ at each step
+while it is small.
+It then reaches a size $c$ after about $\tidx$ steps,
+where $\tolin\,\expf{\lambda \tidx} = c$, <!-- inline-ok -->
+so
 
 $$
 \tidx \approx \frac{\logf{c / \tolin}}{\lambda}.
 $$ {#eq-forecast-horizon}
 
-In @exr-close-starts, $\tolin = 0.000001$ and $c = 0.5$,
-and @exm-lyapunov-logistic gives $\lambda \approx \logf{2}$: <!-- inline-ok -->
+In @exr-close-starts, $\tolin = 0.000001$ and $c = 0.5$. <!-- inline-ok -->
+@exm-lyapunov-logistic gives $\lambda \approx \logf{2}$: <!-- inline-ok -->
 
 $$
 \tidx \approx \frac{\logf{500\,000}}{\logf{2}} \approx 18.9.

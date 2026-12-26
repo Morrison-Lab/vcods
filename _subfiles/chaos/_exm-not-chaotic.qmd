@@ -8,7 +8,8 @@
 The [function](@mcs:def-function) $g(x) = 2x$ on $\reals$ has [sensitive dependence](#def-sensitive-dependence), by @exm-sensitive-dependence,
 but it is not [topologically transitive](#def-topologically-transitive), by @exm-topologically-transitive.
 So it is not [chaotic](#def-chaotic-function).
-Its [orbits](discrete-dynamical-systems.qmd#def-orbit) separate, but every orbit has a simple description:
+Its [orbits](discrete-dynamical-systems.qmd#def-orbit) separate,
+but every orbit has a simple description:
 it moves away from $0$, or stays there.
 
 :::

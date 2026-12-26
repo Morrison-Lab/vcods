@@ -18,8 +18,10 @@ One starts at $(1, 1, 1)$ and the other at $(1.00001, 1, 1)$.
 
 In @fig-lorenz-distance, the distance between them hardly grows at first.
 From about time $12$ to time $25$ it grows more than a millionfold.
-On the logarithmic axis that climb is roughly a straight line, which is [exponential growth](@mds:def-exponential-growth).
-It stops when the distance is about as large as the region where the two runs move.
+On the logarithmic axis that climb is roughly a straight line,
+which is [exponential growth](@mds:def-exponential-growth).
+It stops
+when the distance is about as large as the region where the two runs move.
 
 {{< include /vcods/_subfiles/chaos/_fig-lorenz-distance.qmd >}}
 
@@ -76,6 +78,7 @@ dplyr::bind_rows("1" = over_one, "5" = over_five, .id = "distance") |>
   knitr::kable(digits = 1, col.names = c("Distance", "Time"))
 ```
 
-So the figures show how the Lorenz system behaves, not where a solution is at time $25$.
+So the figures show how the Lorenz system behaves,
+not where a solution is at time $25$.
 
 :::

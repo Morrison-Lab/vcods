@@ -6,7 +6,8 @@
 <!-- no-figure: the orbit has only two different states -->
 
 Take $\theta = 1/5$. <!-- inline-ok -->
-By @lem-logistic-angle, the [orbit](discrete-dynamical-systems.qmd#def-orbit) of $\sin^2(\pi/5) \approx 0.345$ under the [logistic map](discrete-dynamical-systems.qmd#def-logistic-map) with growth parameter $4$ continues with <!-- inline-ok -->
+By @lem-logistic-angle, the [orbit](discrete-dynamical-systems.qmd#def-orbit) of $\sin^2(\pi/5) \approx 0.345$ under the [logistic map](discrete-dynamical-systems.qmd#def-logistic-map) with growth parameter $4$
+continues with <!-- inline-ok -->
 
 $$
 \ba

@@ -83,6 +83,7 @@ plt.show();
 :::
 
 The [Lyapunov exponent](#def-lyapunov-exponent) of the [logistic map](discrete-dynamical-systems.qmd#def-logistic-map), estimated from years $101$ to $2100$ of the [orbit](discrete-dynamical-systems.qmd#def-orbit) of $0.1$.
-The axis stops at $-2$, which cuts off a dip near growth parameter $3.24$.
+The axis stops at $-2$,
+which cuts off a dip near growth parameter $3.24$.
 
 :::

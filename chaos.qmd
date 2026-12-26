@@ -72,7 +72,7 @@ reticulate::py_require(py_packages)
 
 {{< slidebreak >}}
 
-{{< include vcods/_subfiles/chaos/_thm-lyapunov-separation.qmd >}}
+{{< include vcods/_subfiles/chaos/_prp-lyapunov-separation.qmd >}}
 
 {{< slidebreak >}}
 

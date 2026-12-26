@@ -1,5 +1,5 @@
 <!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
-::: {#thm-lyapunov-separation}
+::: {#prp-lyapunov-separation}
 
 #### The Lyapunov exponent measures how fast the distance between nearby orbits grows
 
