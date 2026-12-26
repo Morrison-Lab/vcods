@@ -1,0 +1,88 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#fig-lyapunov-logistic}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: lyapunov-logistic-r
+#| code-fold: true
+#| fig-alt: >-
+#|   Line plot of the average log derivative against the growth parameter
+#|   from 2.5 to 4, with a dashed line at 0. The curve starts below 0, touches
+#|   0 at growth parameter 3 and again near 3.45, and dips between them. From
+#|   about 3.57 on it is mostly above 0, with sharp dips below 0, the widest
+#|   near 3.84. It ends at about 0.69 at growth parameter 4. The axis stops
+#|   at -2, which cuts off a dip near growth parameter 3.24.
+#| fig-height: 4
+exponent_rates <- seq(2.5, 4, by = 0.002)
+exponent_years <- seq_len(2100)
+exponent_start <- 0 * exponent_rates + 0.1
+exponent_sizes <- purrr::accumulate(
+  exponent_years,
+  \(previous, year) exponent_rates * previous * (1 - previous),
+  .init = exponent_start
+)
+exponent_logs <- exponent_sizes |>
+  tail(2000) |>
+  purrr::map(\(size) {
+    slope <- abs(exponent_rates * (1 - 2 * size))
+    log(slope)
+  })
+exponent_totals <- purrr::reduce(exponent_logs, `+`)
+exponent_data <- tibble::tibble(rate = exponent_rates) |>
+  dplyr::mutate(exponent = exponent_totals / 2000) |>
+  labelled::set_variable_labels(
+    rate = "Growth parameter, r", exponent = "Lyapunov exponent"
+  )
+
+exponent_window <- c(-2, 1)
+exponent_data |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = rate, y = exponent) +
+  ggplot2::geom_hline(yintercept = 0, linetype = "dashed") +
+  ggplot2::geom_line(color = "#0072B2") +
+  ggplot2::coord_cartesian(ylim = exponent_window)
+```
+
+### Python
+
+```{python}
+#| label: lyapunov-logistic-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Line plot of the average log derivative against the growth parameter
+#|   from 2.5 to 4, with a dashed line at 0. The curve starts below 0, touches
+#|   0 at growth parameter 3 and again near 3.45, and dips between them. From
+#|   about 3.57 on it is mostly above 0, with sharp dips below 0, the widest
+#|   near 3.84. It ends at about 0.69 at growth parameter 4. The axis stops
+#|   at -2, which cuts off a dip near growth parameter 3.24.
+#| fig-height: 4
+import matplotlib.pyplot as plt
+import numpy as np
+
+exponent_rates = np.linspace(2.5, 4, 751)
+exponent_sizes = np.full_like(exponent_rates, 0.1)
+exponent_totals = np.zeros_like(exponent_rates)
+for year in range(2101):
+    if year > 100:
+        slopes = np.abs(exponent_rates * (1 - 2 * exponent_sizes))
+        exponent_totals += np.log(slopes)
+    exponent_sizes = exponent_rates * exponent_sizes * (1 - exponent_sizes)
+exponents = exponent_totals / 2000
+fig, ax = plt.subplots(layout="constrained")
+ax.axhline(0, color="black", linestyle="--")
+ax.plot(exponent_rates, exponents, color="#0072B2")
+ax.set_ylim(-2, 1)
+ax.set_xlabel("Growth parameter, r")
+ax.set_ylabel("Lyapunov exponent")
+plt.show();
+```
+
+:::
+
+The [Lyapunov exponent](#def-lyapunov-exponent) of the [logistic map](discrete-dynamical-systems.qmd#def-logistic-map), estimated from years $101$ to $2100$ of the [orbit](discrete-dynamical-systems.qmd#def-orbit) of $0.1$.
+The axis stops at $-2$, which cuts off a dip near growth parameter $3.24$.
+
+:::

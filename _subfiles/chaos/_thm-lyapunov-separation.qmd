@@ -1,0 +1,36 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#thm-lyapunov-separation}
+
+#### The Lyapunov exponent measures how fast the distance between nearby orbits grows
+
+Let $g : \reals \to \reals$ be [differentiable](@mds:def-differentiable),
+and let the [orbit](discrete-dynamical-systems.qmd#def-orbit) of $\iterpoint{x}{0}$ have a [Lyapunov exponent](#def-lyapunov-exponent) $\lambda$.
+Let $h_K$ be the [function](@mcs:def-function) that applies $g$ to a starting state $K$ times,
+so that $h_K'\paren{\iterpoint{x}{0}}$ is the factor by which $K$ steps multiply a very small starting distance.
+Then this factor grows at the speed that $\lambda$ gives:
+its [logarithm](@mds:def-logarithm) changes by $\lambda$ per step, on [average](@lads:def-mean):
+
+$$
+\lim_{K \to \infty} \frac{1}{K} \logf{\abs{h_K'\paren{\iterpoint{x}{0}}}} = \lambda.
+$$ {#eq-lyapunov-separation}
+
+:::
+
+::: proof
+
+By the [chain rule](@mds:thm-chain-rule), the [derivative](@mds:def-derivative) of $K$ repeats of $g$ has one factor for each step:
+
+$$
+h_K'\paren{\iterpoint{x}{0}} = \prod_{\tidx = 0}^{K - 1} g'\paren{\iterpoint{x}{\tidx}}.
+$$ {#eq-lyapunov-chain}
+
+Taking the [logarithm](@mds:def-logarithm) of the size of both sides turns the factors into terms of a [sum](@mds:def-summation), so
+
+$$
+\frac{1}{K} \logf{\abs{h_K'\paren{\iterpoint{x}{0}}}}
+= \frac{1}{K} \sum_{\tidx = 0}^{K - 1} \logf{\abs{g'\paren{\iterpoint{x}{\tidx}}}}.
+$$ {#eq-lyapunov-log}
+
+As $K$ grows, the right side tends to $\lambda$, by @def-lyapunov-exponent.
+
+:::

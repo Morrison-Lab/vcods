@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#exm-logistic-angle}
+
+#### An orbit that returns after two steps
+
+<!-- no-figure: the orbit has only two different states -->
+
+Take $\theta = 1/5$. <!-- inline-ok -->
+By @lem-logistic-angle, the [orbit](discrete-dynamical-systems.qmd#def-orbit) of $\sin^2(\pi/5) \approx 0.345$ under the [logistic map](discrete-dynamical-systems.qmd#def-logistic-map) with growth parameter $4$ continues with <!-- inline-ok -->
+
+$$
+\ba
+\iterpoint{x}{1} &= \sin^2(2\pi/5) \approx 0.905,
+\\
+\iterpoint{x}{2} &= \sin^2(4\pi/5) = \sin^2(\pi/5) \approx 0.345.
+\ea
+$$ {#eq-logistic-angle-example}
+
+So $\sin^2(\pi/5)$ is a [periodic point](discrete-dynamical-systems.qmd#def-periodic-point) with period $2$. <!-- inline-ok -->
+
+:::

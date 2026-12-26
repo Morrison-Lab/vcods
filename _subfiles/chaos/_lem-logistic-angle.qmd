@@ -1,0 +1,41 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#lem-logistic-angle}
+
+#### A logistic map with growth parameter 4 doubles an angle at every step
+
+Let $\theta$ be a [real number](@mcs:def-real-numbers),
+and start the [logistic map](discrete-dynamical-systems.qmd#def-logistic-map) with growth parameter $4$ from $\iterpoint{x}{0} = \sin^2(\pi \theta)$.
+Then each step doubles the [angle](@mds:def-radian) inside the [sine](@mds:def-sine):
+
+$$
+\iterpoint{x}{\tidx} = \sin^2(2^{\tidx} \pi \theta)
+\quad \text{for every } \tidx \in \nonnegints.
+$$ {#eq-logistic-angle}
+
+:::
+
+::: proof
+
+@eq-logistic-angle holds at $\tidx = 0$.
+One step from $\sin^2 a$, for any [angle](@mds:def-radian) $a$, gives
+
+$$
+\ba
+4 \sin^2 a \devof{1}{\sin^2 a}
+&= 4 \sin^2 a \cos^2 a
+&& \text{(} \sin^2 a + \cos^2 a = 1 \text{)}
+\\
+&= \paren{2 \sin a \cos a}^2
+&& \text{(collect the squares)}
+\\
+&= \sin^2 (2a).
+&& \text{(double-angle identity)}
+\ea
+$$ {#eq-logistic-angle-step}
+
+The last step uses $\sin(2a) = 2 \sin a \cos a$ [@wikipedia_trigonometric_identities]. <!-- inline-ok -->
+So if @eq-logistic-angle holds at step $\tidx$,
+then taking $a = 2^{\tidx} \pi \theta$ shows that it holds at step $\tidx + 1$.
+By [induction](@mcs:def-proof-by-induction), it holds at every step.
+
+:::

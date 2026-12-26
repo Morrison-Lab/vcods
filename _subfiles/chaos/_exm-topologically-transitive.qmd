@@ -1,0 +1,12 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#exm-topologically-transitive}
+
+#### Doubling is not topologically transitive
+
+<!-- no-figure: the example only compares signs -->
+
+Under $g(x) = 2x$ on $\reals$, a positive state stays positive.
+So no [orbit](discrete-dynamical-systems.qmd#def-orbit) that starts in $U = (1, 2)$ visits $V = (-2, -1)$.
+Therefore doubling is not [topologically transitive](#def-topologically-transitive).
+
+:::

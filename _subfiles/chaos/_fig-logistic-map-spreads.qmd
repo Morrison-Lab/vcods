@@ -1,0 +1,68 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#fig-logistic-map-spreads}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: logistic-map-spreads-r
+#| code-fold: true
+#| fig-alt: >-
+#|   A scatter plot of population size against year from 0 to 20, for 200
+#|   populations that all start between 0.1 and 0.1001. In each of the first
+#|   six years the points sit on top of each other as one dot. The dots then
+#|   stretch into longer and longer vertical streaks, and from year 14 on the
+#|   points are spread over the whole range from 0 to 1.
+#| fig-height: 4
+spread_starts <- seq(0.1, 0.1001, length.out = 200)
+spread_years <- seq_len(20)
+spread_runs <- purrr::map(spread_starts, \(start) {
+  size <- purrr::accumulate(
+    spread_years,
+    \(previous, year) 4 * previous * (1 - previous),
+    .init = start
+  )
+  tibble::tibble(year = 0:20, size = size)
+})
+spread_data <- spread_runs |>
+  purrr::list_rbind() |>
+  labelled::set_variable_labels(year = "Year", size = "Population size")
+
+spread_data |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = year, y = size) +
+  ggplot2::geom_point(color = "#0072B2", size = 1, alpha = 0.4)
+```
+
+### Python
+
+```{python}
+#| label: logistic-map-spreads-python
+#| code-fold: true
+#| fig-alt: >-
+#|   A scatter plot of population size against year from 0 to 20, for 200
+#|   populations that all start between 0.1 and 0.1001. In each of the first
+#|   six years the points sit on top of each other as one dot. The dots then
+#|   stretch into longer and longer vertical streaks, and from year 14 on the
+#|   points are spread over the whole range from 0 to 1.
+#| fig-height: 4
+import matplotlib.pyplot as plt
+import numpy as np
+
+spread_sizes = np.linspace(0.1, 0.1001, 200)
+fig, ax = plt.subplots(layout="constrained")
+for year in range(21):
+    spread_year = np.full(200, year)
+    ax.scatter(spread_year, spread_sizes, s=6, alpha=0.4, color="#0072B2")
+    spread_sizes = 4 * spread_sizes * (1 - spread_sizes)
+ax.set_xlabel("Year")
+ax.set_ylabel("Population size")
+plt.show();
+```
+
+:::
+
+$200$ populations under the [logistic map](discrete-dynamical-systems.qmd#def-logistic-map) with growth parameter $4$, all started in $[0.1, 0.1001]$
+
+:::

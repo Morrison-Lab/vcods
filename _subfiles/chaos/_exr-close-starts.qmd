@@ -1,0 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#exr-close-starts}
+
+#### Follow two almost equal populations
+
+Two populations both follow the [logistic map](discrete-dynamical-systems.qmd#def-logistic-map) with growth parameter $4$.
+One starts at $0.1$ and the other at $0.100001$.
+
+In which year do their sizes first differ by more than $0.5$?
+
+:::

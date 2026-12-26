@@ -1,0 +1,65 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#fig-close-starts}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: close-starts-r
+#| code-fold: true
+#| fig-alt: >-
+#|   A line plot of population size against year, from 0 to 30, with one line
+#|   for each of two populations, which start at 0.1 and 0.100001. A blue
+#|   solid line and an orange dashed line cover each other until about
+#|   year 15, and then separate. In year 19 one is at 0.71 and the other at
+#|   0.02. They meet again by chance around years 28 to 30.
+#| fig-height: 4
+close_colors <- c("#0072B2", "#D55E00")
+close_data |>
+  dplyr::rename("0.1" = first, "0.100001" = second) |>
+  tidyr::pivot_longer(-year, names_to = "start", values_to = "size") |>
+  labelled::set_variable_labels(
+    year = "Year", size = "Population size", start = "Starting size"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = year, y = size, color = start, linetype = start) +
+  ggplot2::geom_line() +
+  ggplot2::scale_color_manual(values = close_colors) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: close-starts-python
+#| code-fold: true
+#| fig-alt: >-
+#|   A line plot of population size against year, from 0 to 30, with one line
+#|   for each of two populations, which start at 0.1 and 0.100001. A blue
+#|   solid line and an orange dashed line cover each other until about
+#|   year 15, and then separate. In year 19 one is at 0.71 and the other at
+#|   0.02. They meet again by chance around years 28 to 30.
+#| fig-height: 4
+import matplotlib.pyplot as plt
+import numpy as np
+
+close_styles = [(0.1, "#0072B2", "-"), (0.100001, "#D55E00", "--")]
+fig, ax = plt.subplots(layout="constrained")
+for start, color, dash in close_styles:
+    sizes = [start]
+    for year in range(30):
+        previous = sizes[-1]
+        sizes.append(4 * previous * (1 - previous))
+    ax.plot(sizes, color=color, linestyle=dash, label=start)
+ax.set_xlabel("Year")
+ax.set_ylabel("Population size")
+fig.legend(loc="outside lower center", ncols=2, title="Starting size")
+plt.show();
+```
+
+:::
+
+Two populations under the [logistic map](discrete-dynamical-systems.qmd#def-logistic-map) with growth parameter $4$, started $0.000001$ apart
+
+:::

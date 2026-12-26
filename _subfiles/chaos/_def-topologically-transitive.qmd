@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#def-topologically-transitive}
+
+#### Topologically transitive function
+
+Let $S \subseteq \reals$.
+A [function](@mcs:def-function) $g : S \to S$ is **topologically transitive**
+if for every two [open intervals](@mcs:def-open-interval) $U$ and $V$ that each contain a state of $S$,
+some [orbit](discrete-dynamical-systems.qmd#def-orbit) that starts in $S \cap U$ visits $V$ at some step $\tidx$:
+
+$$
+\iterpoint{x}{0} \in S \cap U,
+\qquad
+\iterpoint{x}{\tidx} \in V
+$$ {#eq-topologically-transitive}
+
+[@wikipedia_chaos_theory].
+
+:::

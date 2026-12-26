@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#def-sensitive-dependence}
+
+#### Sensitive dependence on initial conditions
+
+Let $S \subseteq \reals$.
+A [function](@mcs:def-function) $g : S \to S$ has **sensitive dependence on initial conditions**
+if there is a distance $c > 0$
+such that every state $\iterpoint{x}{0} \in S$ has, in every [ball](vector-calculus-hessian.qmd#def-ball) around it,
+a state $\iterpoint{y}{0} \in S$ whose [orbit](discrete-dynamical-systems.qmd#def-orbit) is at least $c$ away from the orbit of $\iterpoint{x}{0}$ at some step $\tidx$:
+
+$$
+\abs{\iterpoint{x}{\tidx} - \iterpoint{y}{\tidx}} \ge c
+$$ {#eq-sensitive-dependence}
+
+[@wikipedia_butterfly_effect].
+
+:::

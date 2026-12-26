@@ -1,0 +1,40 @@
+<!-- check-literal-math-letters: ignore-file: the macros have no symbol for a state in one variable, the map, a distance, an angle, a Lyapunov exponent, or the parameters of the Lorenz system -->
+::: {#sol-close-starts}
+
+##### Follow two almost equal populations
+
+```{r}
+#| label: tbl-close-starts
+#| tbl-cap: "The first year in which the two sizes differ by more than 0.5"
+#| code-fold: true
+close_years <- seq_len(30)
+close_starts <- c(0.1, 0.100001)
+close_sizes <- purrr::map(close_starts, \(start) {
+  purrr::accumulate(
+    close_years,
+    \(previous, year) 4 * previous * (1 - previous),
+    .init = start
+  )
+})
+close_data <- tibble::tibble(
+  year = 0:30,
+  first = close_sizes[[1]],
+  second = close_sizes[[2]]
+)
+close_far <- close_data |>
+  dplyr::filter(abs(first - second) > 0.5) |>
+  dplyr::slice_head(n = 1)
+close_far |>
+  knitr::kable(
+    digits = 3,
+    col.names = c("Year", "Size from 0.1", "Size from 0.100001")
+  )
+```
+
+@tbl-close-starts shows that their sizes first differ by more than $0.5$ in year `r close_far$year`,
+when one is `r round(close_far$first, 3)` and the other is `r round(close_far$second, 3)`.
+@fig-close-starts shows both runs.
+
+{{< include /vcods/_subfiles/chaos/_fig-close-starts.qmd >}}
+
+:::

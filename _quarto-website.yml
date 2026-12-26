@@ -77,6 +77,7 @@ website:
           - href: optimization-step-length.qmd
           - href: differential-equations.qmd
           - href: discrete-dynamical-systems.qmd
+          - href: chaos.qmd
           - href: optimization-newton-safeguards.qmd
           - href: optimization-quasi-newton.qmd
       - text: "Dependency Tree"
@@ -121,6 +122,7 @@ website:
           - optimization-step-length.qmd
           - differential-equations.qmd
           - discrete-dynamical-systems.qmd
+          - chaos.qmd
           - optimization-newton-safeguards.qmd
           - optimization-quasi-newton.qmd
       - dependency-tree.qmd
