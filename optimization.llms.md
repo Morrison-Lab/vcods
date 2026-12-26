@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-25 16:07:55 (PST)
+Last modified: 2026-12-25 17:37:16 (PST)
 
 # 1 Topics by page
 
@@ -21,6 +21,7 @@ The optimization notes are split across these pages:
 - The [Step Length and Momentum](optimization-step-length.llms.md) page: line search, step lengths, momentum, adaptive steps, and step-length schedules.
 - The [Differential Equations and Stability](differential-equations.llms.md) page: following a solution step by step, and testing whether it settles.
 - The [Discrete Dynamical Systems](discrete-dynamical-systems.llms.md) page: what happens when one function is applied again and again, as gradient descent does.
+- The [Chaos](chaos.llms.md) page: rules without randomness whose results nobody can predict far ahead.
 - The [Safeguards for Newton’s Method](optimization-newton-safeguards.llms.md) page: what to do when a step is too long or the Hessian is not positive definite.
 - [Quasi-Newton Methods](optimization-quasi-newton.llms.md): the secant condition, the BFGS update, and L-BFGS.
 

@@ -68,6 +68,10 @@
      "title": "Discrete Dynamical Systems"
     },
     {
+     "page": "chaos",
+     "title": "Chaos"
+    },
+    {
      "page": "optimization-newton-safeguards",
      "title": "Safeguards for Newton's Method"
     },
@@ -928,6 +932,86 @@
    "title": "continuous on interval",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval"
+  },
+  {
+   "id": "vcods/chaos#def-chaotic-function",
+   "site": "vcods",
+   "page": "chaos",
+   "div": "def-chaotic-function",
+   "kind": "def",
+   "title": "Chaotic function, chaos",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/chaos#def-lorenz-system",
+   "site": "vcods",
+   "page": "chaos",
+   "div": "def-lorenz-system",
+   "kind": "def",
+   "title": "Lorenz system",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "vcods/chaos#def-lyapunov-exponent",
+   "site": "vcods",
+   "page": "chaos",
+   "div": "def-lyapunov-exponent",
+   "kind": "def",
+   "title": "Lyapunov exponent",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/chaos#def-sensitive-dependence",
+   "site": "vcods",
+   "page": "chaos",
+   "div": "def-sensitive-dependence",
+   "kind": "def",
+   "title": "Sensitive dependence on initial conditions",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/chaos#def-topologically-transitive",
+   "site": "vcods",
+   "page": "chaos",
+   "div": "def-topologically-transitive",
+   "kind": "def",
+   "title": "Topologically transitive function",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/chaos#lem-logistic-angle",
+   "site": "vcods",
+   "page": "chaos",
+   "div": "lem-logistic-angle",
+   "kind": "lem",
+   "title": "A logistic map with growth parameter 4 doubles an angle at every step",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/chaos#prp-lyapunov-separation",
+   "site": "vcods",
+   "page": "chaos",
+   "div": "prp-lyapunov-separation",
+   "kind": "prp",
+   "title": "The Lyapunov exponent measures how fast the distance between nearby orbits grows",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/chaos#thm-logistic-map-chaotic",
+   "site": "vcods",
+   "page": "chaos",
+   "div": "thm-logistic-map-chaotic",
+   "kind": "thm",
+   "title": "A logistic map with growth parameter 4 is chaotic",
+   "external": false,
+   "position": 4
   },
   {
    "id": "vcods/differential-equations#cor-gradient-flow-stability",
@@ -2801,6 +2885,82 @@
   }
  ],
  "edges": [
+  [
+   "vcods/chaos#def-chaotic-function",
+   "vcods/chaos#def-sensitive-dependence"
+  ],
+  [
+   "vcods/chaos#def-chaotic-function",
+   "vcods/chaos#def-topologically-transitive"
+  ],
+  [
+   "vcods/chaos#def-chaotic-function",
+   "vcods/discrete-dynamical-systems#def-periodic-point"
+  ],
+  [
+   "vcods/chaos#def-lorenz-system",
+   "vcods/differential-equations#def-differential-equation"
+  ],
+  [
+   "vcods/chaos#def-lyapunov-exponent",
+   "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/chaos#def-sensitive-dependence",
+   "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/chaos#def-sensitive-dependence",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/chaos#def-topologically-transitive",
+   "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/chaos#lem-logistic-angle",
+   "vcods/discrete-dynamical-systems#def-logistic-map"
+  ],
+  [
+   "vcods/chaos#prp-lyapunov-separation",
+   "vcods/chaos#def-lyapunov-exponent"
+  ],
+  [
+   "vcods/chaos#prp-lyapunov-separation",
+   "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/chaos#thm-logistic-map-chaotic",
+   "vcods/chaos#def-chaotic-function"
+  ],
+  [
+   "vcods/chaos#thm-logistic-map-chaotic",
+   "vcods/chaos#def-sensitive-dependence"
+  ],
+  [
+   "vcods/chaos#thm-logistic-map-chaotic",
+   "vcods/chaos#def-topologically-transitive"
+  ],
+  [
+   "vcods/chaos#thm-logistic-map-chaotic",
+   "vcods/chaos#lem-logistic-angle"
+  ],
+  [
+   "vcods/chaos#thm-logistic-map-chaotic",
+   "vcods/discrete-dynamical-systems#def-logistic-map"
+  ],
+  [
+   "vcods/chaos#thm-logistic-map-chaotic",
+   "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/chaos#thm-logistic-map-chaotic",
+   "vcods/discrete-dynamical-systems#def-periodic-point"
+  ],
+  [
+   "vcods/chaos#thm-logistic-map-chaotic",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
   [
    "vcods/differential-equations#cor-gradient-flow-stability",
    "vcods/differential-equations#def-asymptotically-stable-equilibrium"
