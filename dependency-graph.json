@@ -21,7 +21,7 @@
    ]
   },
   {
-   "title": "2. Optimization",
+   "title": "2.1. Conditions for a minimum",
    "pages": [
     {
      "page": "optimization-critical-points",
@@ -30,7 +30,12 @@
     {
      "page": "optimization-optimality",
      "title": "Optimality Conditions in Several Variables"
-    },
+    }
+   ]
+  },
+  {
+   "title": "2.2. Convexity and constraints",
+   "pages": [
     {
      "page": "optimization-convex-sets",
      "title": "Convex Sets and Functions"
@@ -42,7 +47,12 @@
     {
      "page": "optimization-constrained",
      "title": "Quadratic Minimization under Linear Constraints"
-    },
+    }
+   ]
+  },
+  {
+   "title": "2.3. Newton's method and gradient descent",
+   "pages": [
     {
      "page": "optimization-newton",
      "title": "Newton's Method"
@@ -58,7 +68,25 @@
     {
      "page": "optimization-step-length",
      "title": "Step Length and Momentum"
+    }
+   ]
+  },
+  {
+   "title": "2.4. Refinements of Newton's method",
+   "pages": [
+    {
+     "page": "optimization-newton-safeguards",
+     "title": "Safeguards for Newton's Method"
     },
+    {
+     "page": "optimization-quasi-newton",
+     "title": "Quasi-Newton Methods"
+    }
+   ]
+  },
+  {
+   "title": "3. Dynamical systems",
+   "pages": [
     {
      "page": "differential-equations",
      "title": "Differential Equations and Stability"
@@ -70,14 +98,6 @@
     {
      "page": "chaos",
      "title": "Chaos"
-    },
-    {
-     "page": "optimization-newton-safeguards",
-     "title": "Safeguards for Newton's Method"
-    },
-    {
-     "page": "optimization-quasi-newton",
-     "title": "Quasi-Newton Methods"
     }
    ]
   }

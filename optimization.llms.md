@@ -4,28 +4,42 @@ Code
 
 Published
 
-Last modified: 2026-12-25 17:37:16 (PST)
+Last modified: 2026-12-25 20:08:37 (PST)
 
 # 1 Topics by page
 
-The optimization notes are split across these pages:
+The optimization notes are split across several pages, in four groups. Related pages from another module come after them. A link to a section, theorem or definition on this page from before the split goes on to the page that now holds it.
+
+## 1.1 Conditions for a minimum
 
 - The [Critical Points and Optimization](optimization-critical-points.llms.md) page: flat points, critical points, the second derivative test, and inflection points.
 - The [Optimality Conditions in Several Variables](optimization-optimality.llms.md) page: Fermat’s theorem, stationary points, Taylor approximations, the first- and second-order conditions, and saddle points.
+
+## 1.2 Convexity and constraints
+
 - The [Convex Sets and Functions](optimization-convex-sets.llms.md) page: convex sets and functions, convex hulls, and epigraphs.
 - The [Convexity Tests in Several Variables](optimization-convexity.llms.md) page: tangent planes and the first-order and Hessian characterizations of convexity.
 - [Quadratic Minimization under Linear Constraints](optimization-constrained.llms.md): minimization problems, optimization algorithms, the Lagrangian, and the sensitivity of the minimum to the constraints.
+
+## 1.3 Newton’s method and gradient descent
+
 - [Newton’s Method](optimization-newton.llms.md): iterative methods, the quadratic approximation, and quadratic convergence.
 - The [Gradient Descent](optimization-gradient-descent.llms.md) page: descent directions, gradient flow, and stopping rules.
 - The [Hard Cost Surfaces](optimization-hard-surfaces.llms.md) page: the failure modes of gradient descent on the Rosenbrock function, surfaces with several wells, plateaus, cliffs, and mountains.
 - The [Step Length and Momentum](optimization-step-length.llms.md) page: line search, step lengths, momentum, adaptive steps, and step-length schedules.
-- The [Differential Equations and Stability](differential-equations.llms.md) page: following a solution step by step, and testing whether it settles.
-- The [Discrete Dynamical Systems](discrete-dynamical-systems.llms.md) page: what happens when one function is applied again and again, as gradient descent does.
-- The [Chaos](chaos.llms.md) page: rules without randomness whose results nobody can predict far ahead.
+
+## 1.4 Refinements of Newton’s method
+
 - The [Safeguards for Newton’s Method](optimization-newton-safeguards.llms.md) page: what to do when a step is too long or the Hessian is not positive definite.
 - [Quasi-Newton Methods](optimization-quasi-newton.llms.md): the secant condition, the BFGS update, and L-BFGS.
 
-A link to a section, theorem or definition on this page from before the split goes on to the page that now holds it.
+## 1.5 Related pages on dynamical systems
+
+[Gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) applies one update again and again, so it is also a [discrete dynamical system](discrete-dynamical-systems.llms.md#def-discrete-dynamical-system). The [dynamical systems](discrete-dynamical-systems.llms.md#def-discrete-dynamical-system) module covers systems that change in steps or continuously:
+
+- The [Differential Equations and Stability](differential-equations.llms.md) page: following a solution step by step, and testing whether it settles.
+- The [Discrete Dynamical Systems](discrete-dynamical-systems.llms.md) page: what happens when one function is applied again and again, as gradient descent does.
+- The [Chaos](chaos.llms.md) page: rules without randomness whose results nobody can predict far ahead.
 
 # 2 Further reading
 
