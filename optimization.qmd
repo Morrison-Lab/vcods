@@ -53,8 +53,9 @@ goes on to the page that now holds it.
 
 ## Related pages on dynamical systems
 
-Gradient descent applies one update again and again, so it is also a [discrete dynamical system](discrete-dynamical-systems.qmd#def-discrete-dynamical-system). <!-- check-forward-crossrefs: allow: a summary of the linked page, which defines the term -->
-The dynamical systems module covers systems that change in steps or continuously:
+[Gradient descent](optimization-gradient-descent.qmd#def-gradient-descent) applies one update again and again, <!-- check-forward-crossrefs: allow: a summary of the linked page, which defines the term -->
+so it is also a [discrete dynamical system](discrete-dynamical-systems.qmd#def-discrete-dynamical-system). <!-- check-forward-crossrefs: allow: a summary of the linked page, which defines the term -->
+The [dynamical systems](discrete-dynamical-systems.qmd#def-discrete-dynamical-system) module covers systems that change in steps or continuously: <!-- check-forward-crossrefs: allow: a summary of the linked page, which defines the term -->
 
 - The [Differential Equations and Stability](differential-equations.qmd) page:
   following a solution step by step, and testing whether it settles.
