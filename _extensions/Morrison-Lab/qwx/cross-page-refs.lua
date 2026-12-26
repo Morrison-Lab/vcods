@@ -62,6 +62,31 @@ local function read_file(file)
   return text
 end
 
+-- The `output-file` a page names for its HTML output in its front matter: a
+-- top-level key, or the one under `format: html:`. One under `pdf:` or any
+-- other format does not rename the HTML page.
+local function html_output_file(front)
+  local section, format_name, format_indent
+  for line in front:gmatch("[^\n]+") do
+    local indent = #line:match("^ *")
+    local key, value = line:match("^%s*([%w%-]+):%s*(.-)%s*$")
+    if key then
+      if indent == 0 then
+        section, format_name = key, nil
+        if key == "output-file" and value ~= "" then
+          return (value:gsub("^[\"']", ""):gsub("[\"']$", ""))
+        end
+      elseif section == "format" and (format_name == nil or indent <= format_indent) then
+        format_name, format_indent = key, indent
+      elseif section == "format" and format_name == "html" and key == "output-file"
+        and value ~= "" then
+        return (value:gsub("^[\"']", ""):gsub("[\"']$", ""))
+      end
+    end
+  end
+  return nil
+end
+
 local function exists(file)
   local f = io.open(file, "r")
   if f then
@@ -70,13 +95,24 @@ local function exists(file)
   return f ~= nil
 end
 
--- Record each id that `file` defines, with its title, as found on `page`.
+-- The ids a div's `aliases` attribute names, such as
+-- `::: {#def-nonnegative-integers aliases="def-natural-numbers"}`.
+local function alias_list(value)
+  local out = {}
+  for name in (value or ""):gmatch("[^%s,]+") do
+    table.insert(out, name)
+  end
+  return out
+end
+
+-- Record each id that `file` defines, with its title, as found on `page`,
+-- and in `aliases` each other id that names the same div.
 -- Includes are followed relative to the file that holds them, or else
 -- relative to the page, which is how the mds pages write theirs
 -- (`mds/_subfiles/...`, through mds's `mds -> .` link). An include that
 -- starts with "/" is relative to `site_root`, the root of the site whose
 -- page this is, as Quarto reads it (mds writes `/mds/_subfiles/...`).
-local function scan(file, page, found, seen, page_dir, site_root)
+local function scan(file, page, found, seen, page_dir, site_root, aliases)
   page_dir = page_dir or path.directory(file)
   if seen[file] then
     return
@@ -95,7 +131,20 @@ local function scan(file, page, found, seen, page_dir, site_root)
   for line in (text .. "\n"):gmatch("(.-)\n") do
     table.insert(lines, line)
   end
+  -- A div in a fenced code block is an example of Markdown, not a definition.
+  local fence
   for i, line in ipairs(lines) do
+    local mark = line:match("^%s*(```+)") or line:match("^%s*(~~~+)")
+    if fence then
+      if mark and mark:sub(1, 1) == fence:sub(1, 1) and #mark >= #fence
+        and line:match("^%s*[`~]+%s*$") then
+        fence = nil
+      end
+      goto continue
+    elseif mark then
+      fence = mark
+      goto continue
+    end
     local include = line:match("{{<%s*include%s+(%S+)%s*>}}")
     -- The math macros define no ids, and mds's own copy is a nested
     -- submodule that a non-recursive checkout leaves empty.
@@ -109,11 +158,17 @@ local function scan(file, page, found, seen, page_dir, site_root)
       if not exists(target) then
         target = path.normalize(path.join({ page_dir, include }))
       end
-      scan(target, page, found, seen, page_dir, site_root)
+      scan(target, page, found, seen, page_dir, site_root, aliases)
     end
     local id = line:match("^%s*:::+%s*{#(%a+%-[%w%-_]+)")
     local title
     if id then
+      for _, alias in ipairs(alias_list(line:match('aliases="([^"]*)"'))) do
+        if aliases[alias] and aliases[alias] ~= id then
+          warn(alias .. " is an alias of both " .. aliases[alias] .. " and " .. id)
+        end
+        aliases[alias] = aliases[alias] or id
+      end
       title = line:match('title="([^"]*)"')
       local nxt = lines[i + 1]
       if not title and nxt then
@@ -128,24 +183,30 @@ local function scan(file, page, found, seen, page_dir, site_root)
     if id and not found[id] then
       found[id] = title or ""
     end
+    ::continue::
   end
 end
 
--- The pages the website config excludes from the render, such as
+-- The pages the project or website config excludes from the render, such as
 -- `- "!references.qmd"`; an id on one of them has no page to link to.
 local function excluded_pages(root)
   local out = {}
-  local text = read_file(path.join({ root, "_quarto-website.yml" })) or ""
-  for name in text:gmatch("\n%s*%-%s*[\"']?!([^\"'%s]+%.qmd)") do
-    out[name] = true
+  for _, config in ipairs({ "_quarto.yml", "_quarto-website.yml" }) do
+    local text = read_file(path.join({ root, config })) or ""
+    -- A block list entry (`- "!x.qmd"`) or an item of a flow list (`["*.qmd", "!x.qmd"]`).
+    for name in text:gmatch("[%-%[,]%s*[\"']?!([^\"'%s,%]]+%.qmd)") do
+      out[name] = true
+    end
   end
   return out
 end
 
 -- Index every rendered page in `dirs` under `root`. An id defined on more
--- than one page maps to all of them, so a citation can say so.
+-- than one page maps to all of them, so a citation can say so. The second
+-- result maps each alias to the id of the div that names it.
 local function build_index(root, dirs)
   local index = {}
+  local aliases = {}
   local skip = excluded_pages(root)
   for _, dir in ipairs(dirs) do
     local full = dir == "" and root or path.join({ root, dir })
@@ -158,15 +219,26 @@ local function build_index(root, dirs)
       local page = dir == "" and name or (dir .. "/" .. name)
       if name:match("%.qmd$") and not name:match("^_") and not skip[page] then
         local found = {}
-        scan(path.normalize(path.join({ root, page })), page, found, {}, nil, root)
+        local file = path.normalize(path.join({ root, page }))
+        scan(file, page, found, {}, nil, root, aliases)
+        -- A page may name its own output file in its front matter.
+        local front = (read_file(file) or ""):match("^%-%-%-\n(.-)\n%-%-%-")
+        local out = front and html_output_file(front)
         for id, title in pairs(found) do
           index[id] = index[id] or {}
-          table.insert(index[id], { page = page, title = title })
+          table.insert(index[id], { page = page, title = title, out = out })
         end
       end
     end
   end
-  return index
+  -- An alias that is also a real id is that id, not an alias.
+  for alias in pairs(aliases) do
+    if index[alias] then
+      warn(alias .. " is both an alias of " .. aliases[alias] .. " and an id; keeping the id")
+      aliases[alias] = nil
+    end
+  end
+  return index, aliases
 end
 
 -- The site-url, read from the project files: a filter does not see the
@@ -191,9 +263,10 @@ function Pandoc(doc)
   end
   root = path.normalize(root)
   -- Pages are named with "/" in links, whatever the platform.
+  local separator = path.separator:gsub("%p", "%%%0")
   local current = path.make_relative(path.normalize(input), root)
-    :gsub(path.separator, "/")
-  local index = build_index(root, PAGE_DIRS)
+    :gsub(separator, "/")
+  local index, aliases = build_index(root, PAGE_DIRS)
   -- The lab sites this one includes subfiles from, each a submodule of
   -- this repository, in the order they are tried. A submodule that is not
   -- checked out is skipped.
@@ -307,7 +380,10 @@ function Pandoc(doc)
         entry = p
       end
     end
-    return base .. entry.page:gsub("%.qmd$", ".html") .. "#" .. id, entry
+    local target = entry.out
+      and (entry.page:match("^(.*/)") or "") .. entry.out
+      or entry.page:gsub("%.qmd$", ".html")
+    return base .. target .. "#" .. id, entry
   end
 
   -- A citation of another site is followed only for the div types the scan
@@ -326,11 +402,64 @@ function Pandoc(doc)
     return false
   end
 
+  -- A key the bibliography holds is a citation, whatever its shape.
+  local bibkeys = {}
+  local ok, refs = pcall(pandoc.utils.references, doc)
+  if ok and refs then
+    for _, ref in ipairs(refs) do
+      bibkeys[ref.id] = true
+    end
+  end
+
+  -- A div may name other ids it answers to: `aliases="def-old"`. A
+  -- citation of or link to an alias goes to the div, as if it named the
+  -- div's own id, so `@def-old` is numbered like `@def-new`; and an empty
+  -- span with the alias id lands an old `#def-old` URL on the div. The span's
+  -- `data-alias-of` tells the anchor index which id it stands for.
+  doc = doc:walk({
+    Div = function(div)
+      local value = div.attributes.aliases
+      if not value then
+        return nil
+      end
+      div.attributes.aliases = nil
+      local spans = {}
+      for _, alias in ipairs(alias_list(value)) do
+        local canonical = aliases[alias]
+        if canonical then
+          table.insert(spans, pandoc.Span({}, { id = alias, ["data-alias-of"] = canonical }))
+        end
+      end
+      if #spans > 0 then
+        div.content:insert(1, pandoc.Plain(spans))
+      end
+      return div
+    end,
+    Cite = function(cite)
+      local changed = false
+      for _, c in ipairs(cite.citations) do
+        if aliases[c.id] and not bibkeys[c.id] then
+          c.id = aliases[c.id]
+          changed = true
+        end
+      end
+      return changed and cite or nil
+    end,
+    Link = function(link)
+      local file, id = link.target:match("^([^#]*)#(.+)$")
+      if id and aliases[id] then
+        link.target = file .. "#" .. aliases[id]
+        return link
+      end
+      return nil
+    end,
+  })
+
   return doc:walk({
     Cite = function(cite)
       local away = {}
       for _, c in ipairs(cite.citations) do
-        if (index[c.id] or in_fallback(c.id)) and not on_this_page(c.id) then
+        if not bibkeys[c.id] and (index[c.id] or in_fallback(c.id)) and not on_this_page(c.id) then
           table.insert(away, c.id)
         end
       end
