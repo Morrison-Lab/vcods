@@ -13,11 +13,13 @@ format:
 # Welcome {.unnumbered}
 
 These notes collect the vector calculus and optimization that data science courses assume,
-in two modules.
+in three modules.
 
 - [Vector calculus](vector-calculus.qmd): gradients, Jacobians and derivative rules, and Hessians.
 - [Optimization](optimization.qmd): critical points, optimality conditions, convexity,
   constrained problems, and Newton's method, gradient descent and quasi-Newton methods.
+- [Dynamical systems](discrete-dynamical-systems.qmd#def-discrete-dynamical-system): [differential equations and stability](differential-equations.qmd), <!-- check-forward-crossrefs: allow: the home page lists each module and links its first term -->
+  [discrete dynamical systems](discrete-dynamical-systems.qmd), and [chaos](chaos.qmd).
 
 They moved here from [Math for Data Science](https://morrison-lab.github.io/mds/),
 which covers the algebra and single-variable calculus they build on,
