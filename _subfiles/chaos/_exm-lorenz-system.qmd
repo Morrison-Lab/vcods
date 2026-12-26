@@ -37,7 +37,9 @@ and those small distances grow as the difference between the two starts does.
 
 ```{r}
 #| label: tbl-lorenz-error
-#| tbl-cap: "The first time at which the Euler run from (1, 1, 1) is more than each distance away from a fourth-order Runge--Kutta run"
+#| tbl-cap: >-
+#|   The first time at which the Euler run from (1, 1, 1) is more than
+#|   each distance away from a fourth-order Runge--Kutta run
 #| code-fold: true
 lorenz_change <- function(p) {
   c(
