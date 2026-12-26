@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: H is the Hessian; tau is the shift; the macros file has no macro for these -->
+
+::: {#def-shifted-newton-step}
+#### Shifted Newton step
+
+Let $\vg$ and $\matr{H}$ be the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) and [Hessian](vector-calculus-hessian.qmd#def-hessian) of $\optfn$ at $\vx \in \reals^{\coorddim}$,
+and let $\tau \geq 0$ make $\matr{H} + \tau \matr{I}_{\coorddim}$ [positive definite](@lads:def-positive-definite).
+The **shifted Newton step** at $\vx$ with shift $\tau$ is [@nocedal2006numerical, Section 3.4]
+
+$$\stepvec_\tau \eqdef -\inv{\matr{H} + \tau \matr{I}_{\coorddim}} \vg$$ {#eq-shifted-newton-step}
+
+<!-- wiktionary-link: allow: the phrase has no entry, and the entry for "shifted" is not about it -->
+
+:::

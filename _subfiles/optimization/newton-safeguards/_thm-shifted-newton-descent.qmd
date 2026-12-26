@@ -1,0 +1,51 @@
+<!-- check-literal-math-letters: ignore-file: H is the Hessian; tau is the shift; the macros file has no macro for these -->
+
+::: {#thm-shifted-newton-descent}
+#### A large enough shift turns the Newton step into a descent direction
+
+Let $\vg$ and $\matr{H}$ be the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) and [Hessian](vector-calculus-hessian.qmd#def-hessian) of $\optfn$ at $\vx \in \reals^{\coorddim}$,
+let $\vg$ be nonzero,
+let $\matr{H}$ be [symmetric](@lads:def-symmetric-matrix) with smallest [eigenvalue](@lads:def-eigenvalue) $\eigval_{\min}$,
+and let the [shift](#def-shifted-newton-step) $\tau$ be nonnegative and greater than the negative of that eigenvalue, $\tau > -\eigval_{\min}$.
+Then $\matr{H} + \tau \matr{I}_{\coorddim}$ is [positive definite](@lads:def-positive-definite),
+and the [shifted Newton step](#def-shifted-newton-step) is a [descent direction](optimization-gradient-descent.qmd#def-descent-direction):
+
+$$\dprod{\vg}{\stepvec_\tau} < 0$$ {#eq-shifted-newton-descent}
+
+<!-- check-example-placement: allow: the example right before this theorem uses such a shift -->
+
+:::
+
+::: proof
+
+Each [eigenvalue](@lads:def-eigenvalue) $\eigval$ of $\matr{H}$ [gives the eigenvalue $\eigval + \tau$](@lads:thm-eigen-shift-power) of $\matr{H} + \tau \matr{I}_{\coorddim}$, with the same [eigenvector](@lads:def-eigenvector),
+and the eigenvectors in the [eigendecomposition](@lads:def-eigendecomposition) of $\matr{H}$ give all of them.
+Every one is positive:
+
+$$
+\ba
+\eigval + \tau
+&\geq \eigval_{\min} + \tau
+&& \text{(} \eigval_{\min} \text{ is the smallest)}
+\\
+&> 0
+&& \text{(} \tau > -\eigval_{\min} \text{)}
+\ea
+$$ {#eq-shifted-eigenvalues}
+
+A [symmetric matrix](@lads:def-symmetric-matrix) whose eigenvalues are all positive is [positive definite](@lads:thm-definite-eigenvalues),
+and so is its [inverse](@lads:thm-pd-inverse).
+Therefore
+
+$$
+\ba
+\dprod{\vg}{\stepvec_\tau}
+&= -\qform{\inv{\matr{H} + \tau \matr{I}_{\coorddim}}}{\vg}
+&& \text{(@def-shifted-newton-step)}
+\\
+&< 0
+&& \text{(the inverse is positive definite and } \vg \neq \vzero \text{)}
+\ea
+$$ {#eq-shifted-newton-descent-steps}
+
+:::

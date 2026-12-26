@@ -1,0 +1,55 @@
+::: {#tbl-shifted-newton}
+
+```{r}
+#| label: shifted-newton-table
+#| code-fold: true
+smallest_eigenvalue <- 0.5
+iterates <- tibble::tribble(
+  ~method, ~iteration, ~x1, ~x2,
+  "Newton", 0, 0.3, 1,
+  "Shifted Newton", 0, 0.3, 1
+)
+
+for (step in 1:4) {
+  next_iterates <- iterates |>
+    dplyr::filter(iteration == step - 1) |>
+    dplyr::mutate(
+      iteration = step,
+      curvature = 3 * x1^2 - 1,
+      needed_shift = pmax(0, smallest_eigenvalue - pmin(curvature, 1)),
+      shift = dplyr::if_else(method == "Newton", 0, needed_shift),
+      x1 = x1 - (x1^3 - x1) / (curvature + shift),
+      x2 = x2 - x2 / (1 + shift)
+    ) |>
+    dplyr::select("method", "iteration", "x1", "x2", "shift")
+  iterates <- dplyr::bind_rows(iterates, next_iterates)
+}
+
+iterates <- iterates |>
+  dplyr::mutate(value = x1^4 / 4 - x1^2 / 2 + x2^2 / 2) |>
+  labelled::set_variable_labels(
+    x1 = "First coordinate",
+    x2 = "Second coordinate",
+    method = "Method"
+  )
+
+iterates |>
+  dplyr::arrange(method, iteration) |>
+  dplyr::mutate(
+    shift_label = sprintf("%.2f", shift),
+    shift = dplyr::if_else(iteration == 0, "", shift_label)
+  ) |>
+  dplyr::select(
+    Method = method,
+    Step = iteration,
+    Shift = shift,
+    "First coordinate" = x1,
+    "Second coordinate" = x2,
+    Value = value
+  ) |>
+  knitr::kable(format = "pipe", digits = 3, align = "lrrrrr")
+```
+
+The first four steps of [Newton's method](optimization-newton.qmd#def-newton-method) and of the [shifted Newton steps](#def-shifted-newton-step) from $(0.3, 1)$
+
+:::

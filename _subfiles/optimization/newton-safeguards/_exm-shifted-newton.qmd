@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: H is the Hessian; tau is the shift; the macros file has no macro for these -->
+
+::: {#exm-shifted-newton}
+#### Newton's method finds a saddle point, and the shifted step finds a minimizer
+
+Let $\optfnf{\vx} = \frac{x_1^4}{4} - \frac{x_1^2}{2} + \frac{x_2^2}{2}$.
+Differentiating once and twice gives the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) and the [Hessian](vector-calculus-hessian.qmd#def-hessian):
+
+$$
+\gradf{\optfn}(\vx) = \begin{bmatrix} x_1^3 - x_1 \\ x_2 \end{bmatrix},
+\quad
+\matr{H}_{\optfn}(\vx) = \begin{bmatrix} 3 x_1^2 - 1 & 0 \\ 0 & 1 \end{bmatrix}
+$$ {#eq-saddle-example}
+
+[Completing the square](https://en.wikipedia.org/wiki/Completing_the_square) gives $\optfnf{\vx} = \frac{(x_1^2 - 1)^2}{4} + \frac{x_2^2}{2} - \frac{1}{4}$, <!-- inline-ok -->
+so $\optfn$ has [minimizers](@mds:def-global-minimizer) at $(1, 0)$ and $(-1, 0)$.
+It has a [saddle point](optimization-optimality.qmd#def-saddle-point) at $(0, 0)$,
+where the gradient is zero and the Hessian has one negative and one positive [eigenvalue](@lads:def-eigenvalue).
+Start both methods at $(0.3, 1)$,
+where the smallest [eigenvalue](@lads:def-eigenvalue) of $\matr{H}$ is $3 (0.3)^2 - 1 = -0.73$.
+For the [shifted step](#def-shifted-newton-step), use the smallest $\tau \geq 0$ that makes every eigenvalue of $\matr{H} + \tau \matr{I}_2$ at least $1/2$:
+
+{{< include /vcods/_subfiles/optimization/newton-safeguards/_tbl-shifted-newton.qmd >}}
+
+@tbl-shifted-newton shows the first four steps.
+The [shift](#def-shifted-newton-step) is positive only on the first step,
+and after that the two methods take the same kind of step.
+[Newton's method](optimization-newton.qmd#def-newton-method) approaches the saddle point,
+and the shifted steps approach the minimizer $(1, 0)$ (@fig-shifted-newton and @fig-shifted-newton-3d).
+
+{{< include /vcods/_subfiles/optimization/newton-safeguards/_fig-shifted-newton.qmd >}}
+
+{{< include /vcods/_subfiles/optimization/newton-safeguards/_fig-shifted-newton-3d.qmd >}}
+
+:::

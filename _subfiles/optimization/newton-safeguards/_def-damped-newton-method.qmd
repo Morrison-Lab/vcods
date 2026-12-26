@@ -1,0 +1,26 @@
+::: {#def-damped-newton-method}
+#### Damped Newton's method
+
+Let $\armijo \in (0, 1/2)$,
+let $\shrinkfac \in (0, 1)$ be a shrink factor,
+and let the [iterate](optimization-newton.qmd#def-iterate) $\iterpoint{\vx}{\iter}$
+have a [positive definite](@lads:def-positive-definite) [Hessian](vector-calculus-hessian.qmd#def-hessian),
+[gradient](vector-calculus-gradients.qmd#def-vector-derivative) $\vg$,
+and [Newton step](optimization-newton.qmd#def-newton-step) $\stepvec$.
+**Damped Newton's method** is [Newton's method](optimization-newton.qmd#def-newton-method)
+with each [step length](optimization-gradient-descent.qmd#def-gradient-descent)
+chosen by [backtracking line search](optimization-step-length.qmd#def-backtracking-line-search) from $1$ along $\stepvec$
+[@boyd2004convex, Section 9.5]:
+
+$$
+\ba
+\iterpoint{\vx}{\iter + 1} &\eqdef \iterpoint{\vx}{\iter} + \iterpoint{\steplen}{\iter} \stepvec,
+\\
+\text{where } \iterpoint{\steplen}{\iter} &\eqdef \max \cb{\steplen \in \cb{1, \shrinkfac, \shrinkfac^2, \ldots} :
+\optfnf{\iterpoint{\vx}{\iter} + \steplen \stepvec} \leq \optfnf{\iterpoint{\vx}{\iter}} + \armijo \steplen \dprod{\vg}{\stepvec}}
+\ea
+$$ {#eq-damped-newton}
+
+<!-- wiktionary-link: allow: Wiktionary's entries for the single words are not about the method, which the cited book defines -->
+
+:::

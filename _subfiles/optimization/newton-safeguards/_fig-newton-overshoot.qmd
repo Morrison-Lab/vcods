@@ -1,0 +1,102 @@
+::: {#fig-newton-overshoot}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: newton-overshoot-r
+#| code-fold: true
+#| fig-alt: >-
+#|   The function square root of 1 plus x squared, a smooth V shape with its
+#|   minimum at 0, in blue, and its quadratic approximation at x equal to 2,
+#|   a wide dashed vermilion parabola. The approximation touches the function
+#|   at 2 and is lowest at -8, where the function is about 8.06. Points mark
+#|   the start at 2 and the function's value at -8, which is higher.
+#| fig-height: 4
+overshoot_start <- 2
+overshoot_value <- sqrt(5)
+overshoot_slope <- 2 / sqrt(5)
+overshoot_curvature <- 5^(-3 / 2)
+overshoot_names <- c("Function", "Quadratic approximation")
+overshoot_colors <- c("#0072B2", "#D55E00")
+overshoot_x <- seq(-9, 4, length.out = 301)
+
+overshoot_curves <- tibble::tibble(x = overshoot_x) |>
+  dplyr::mutate(
+    change = x - overshoot_start,
+    Function = sqrt(1 + x^2),
+    "Quadratic approximation" = overshoot_value + overshoot_slope * change +
+      0.5 * overshoot_curvature * change^2
+  ) |>
+  tidyr::pivot_longer(
+    cols = tidyselect::all_of(overshoot_names),
+    names_to = "curve",
+    values_to = "value"
+  ) |>
+  labelled::set_variable_labels(
+    x = "Variable, x",
+    value = "Value",
+    curve = "Curve"
+  )
+
+overshoot_points <- tibble::tribble(
+  ~x, ~value_squared,
+  2, 5,
+  -8, 65
+) |>
+  dplyr::mutate(value = sqrt(value_squared))
+
+overshoot_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = value) +
+  ggplot2::geom_line(
+    ggplot2::aes(color = curve, linetype = curve)
+  ) +
+  ggplot2::geom_point(data = overshoot_points, size = 3) +
+  ggplot2::scale_color_manual(values = overshoot_colors) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: newton-overshoot-python
+#| code-fold: true
+#| fig-alt: >-
+#|   The function square root of 1 plus x squared, a smooth V shape with its
+#|   minimum at 0, in blue, and its quadratic approximation at x equal to 2,
+#|   a wide dashed vermilion parabola. The approximation touches the function
+#|   at 2 and is lowest at -8, where the function is about 8.06. Points mark
+#|   the start at 2 and the function's value at -8, which is higher.
+#| fig-height: 4
+import matplotlib.pyplot as plt
+import numpy as np
+
+overshoot_x = np.linspace(-9, 4, 301)
+overshoot_change = overshoot_x - 2
+overshoot_model = (
+    np.sqrt(5)
+    + 2 / np.sqrt(5) * overshoot_change
+    + 0.5 * 5 ** (-3 / 2) * overshoot_change**2
+)
+overshoot_function = np.sqrt(1 + overshoot_x**2)
+overshoot_ends = np.array([2, -8])
+overshoot_end_values = np.sqrt(1 + overshoot_ends**2)
+fig, ax = plt.subplots(layout="constrained")
+ax.plot(overshoot_x, overshoot_function, color="#0072B2",
+        label="Function")
+ax.plot(overshoot_x, overshoot_model, "--", color="#D55E00",
+        label="Quadratic approximation")
+ax.plot(overshoot_ends, overshoot_end_values, "o", color="black")
+ax.set_xlabel("Variable, x")
+ax.set_ylabel("Value")
+fig.legend(loc="outside lower center", ncols=2)
+plt.show();
+```
+
+:::
+
+The function $\sqrt{1 + \decvar^2}$ and its [quadratic approximation](optimization-newton.qmd#def-quadratic-model) at $\decvar = 2$, with the [points](@lads:def-real-coordinate-space) before and after one [Newton step](optimization-newton.qmd#def-newton-step)
+
+:::

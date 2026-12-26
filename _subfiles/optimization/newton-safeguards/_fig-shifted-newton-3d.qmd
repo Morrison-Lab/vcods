@@ -1,0 +1,92 @@
+
+::: {#fig-shifted-newton-3d}
+
+```{r}
+#| label: shifted-newton-surface
+#| code-fold: true
+#| echo: !expr knitr::is_html_output()
+#| eval: !expr knitr::is_html_output()
+#| fig-alt: >-
+#|   Surface plot of a function with two valleys, around (1, 0) and
+#|   (-1, 0), and a saddle point at the origin. Two paths start at (0.3, 1).
+#|   The blue path of Newton's method goes down to the
+#|   saddle point. The dashed vermilion path of the shifted steps goes right
+#|   to about (0.85, 0.55) and then to the minimizer at (1, 0).
+saddle_rows <- length(saddle_x2)
+saddle_matrix <- matrix(saddle_surface$value, nrow = saddle_rows)
+saddle_stops <- c(0, 1)
+saddle_greys <- c("#E5E5E5", "#808080")
+saddle_scale <- list(saddle_stops, saddle_greys)
+saddle_eye <- list(x = 0.7, y = -2.4, z = 1.1)
+saddle_camera <- list(eye = saddle_eye)
+first_axis <- list(title = "First coordinate")
+second_axis <- list(title = "Second coordinate")
+value_axis <- list(title = "Value")
+saddle_scene <- list(
+  xaxis = first_axis,
+  yaxis = second_axis,
+  zaxis = value_axis,
+  camera = saddle_camera,
+  aspectmode = "cube"
+)
+saddle_legend <- list(orientation = "h")
+path_dashes <- c("solid", "dash")
+
+saddle_widget <- plotly::plot_ly(colors = path_colors, height = 480) |>
+  plotly::add_surface(
+    x = saddle_x1,
+    y = saddle_x2,
+    z = saddle_matrix,
+    colorscale = saddle_scale,
+    showscale = FALSE,
+    opacity = 0.7
+  ) |>
+  plotly::add_trace(
+    data = iterates,
+    x = ~x1,
+    y = ~x2,
+    z = ~value,
+    color = ~method,
+    linetype = ~method,
+    linetypes = path_dashes,
+    type = "scatter3d",
+    mode = "lines+markers"
+  ) |>
+  plotly::layout(scene = saddle_scene, legend = saddle_legend)
+saddle_alt <- knitr::opts_current$get("fig.alt")
+htmltools::div(role = "img", "aria-label" = saddle_alt, saddle_widget)
+```
+
+```{python}
+#| label: shifted-newton-surface-static
+#| code-fold: true
+#| echo: !expr isFALSE(knitr::is_html_output())
+#| eval: !expr isFALSE(knitr::is_html_output())
+#| fig-alt: >-
+#|   Surface plot of a function with two valleys, around (1, 0) and
+#|   (-1, 0), and a saddle point at the origin. Two paths start at (0.3, 1).
+#|   The blue path of Newton's method goes down to the
+#|   saddle point. The dashed vermilion path of the shifted steps goes right
+#|   to about (0.85, 0.55) and then to the minimizer at (1, 0).
+#| fig-height: 4.5
+fig = plt.figure(figsize=(6, 4.5))
+ax = fig.add_subplot(projection="3d", computed_zorder=False)
+ax.plot_surface(saddle_x1, saddle_x2, saddle_value, color="grey", alpha=0.4)
+for method, color, marker, dash in [
+    ("Newton", "#0072B2", "o", "-"), ("Shifted Newton", "#D55E00", "D", "--")
+]:
+    x1, x2 = paths[method].T
+    value = x1**4 / 4 - x1**2 / 2 + x2**2 / 2
+    ax.plot(
+        x1, x2, value, color=color, marker=marker, linestyle=dash, label=method
+    )
+ax.set_xlabel("First coordinate")
+ax.set_ylabel("Second coordinate")
+ax.set_zlabel("Value")
+ax.legend(loc="upper right")
+plt.show();
+```
+
+The [graph](@mcs:def-graph) of the function in @exm-shifted-newton, with the [iterates](optimization-newton.qmd#def-iterate) in @fig-shifted-newton on it
+
+:::

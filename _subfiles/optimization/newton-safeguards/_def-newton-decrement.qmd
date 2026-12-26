@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: H is the Hessian; nu is the Newton decrement; the macros file has no macro for these -->
+
+::: {#def-newton-decrement}
+#### Newton decrement
+
+Let $\vg$ be the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) of $\optfn$ at $\vx$,
+and let its [Hessian](vector-calculus-hessian.qmd#def-hessian) $\matr{H}$ there be [positive definite](@lads:def-positive-definite).
+The **Newton decrement** of $\optfn$ at $\vx$ is [@boyd2004convex, Section 9.5]
+
+$$\nu(\vx) \eqdef \sqrt{\qform{\invn{\matr{H}}}{\vg}}$$ {#eq-newton-decrement}
+
+<!-- wiktionary-link: allow: neither Wiktionary nor Wikipedia has an entry for the Newton decrement -->
+
+:::

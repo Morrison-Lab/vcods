@@ -1,0 +1,18 @@
+::: {.callout-note collapse="true"}
+#### Source
+
+Two remedies for the failures of [Newton's method](optimization-newton.qmd#def-newton-method) are to shorten the [Newton step](optimization-newton.qmd#def-newton-step) and to replace the [Hessian](vector-calculus-hessian.qmd#def-hessian).
+Both are in @zhou2024optim.
+The definitions follow Section 9.5 of @boyd2004convex and Section 3.4 of @nocedal2006numerical.
+The proofs, examples, and figures were written for this page.
+
+:::
+
+[Newton's method](optimization-newton.qmd#def-newton-method) can fail in two ways when it starts far from a [minimizer](@mds:def-global-minimizer):
+
+- the step goes downhill but is too long, so the function increases;
+- the [Hessian](vector-calculus-hessian.qmd#def-hessian) is not [positive definite](@lads:def-positive-definite), so the step can go uphill or toward a [saddle point](optimization-optimality.qmd#def-saddle-point).
+
+Each failure has a remedy on this page.
+The two work together:
+a [shift](#def-shifted-newton-step) makes the step go downhill, and [backtracking](optimization-step-length.qmd#def-backtracking-line-search) along that step then makes sure that the function decreases [@nocedal2006numerical, Section 3.4].

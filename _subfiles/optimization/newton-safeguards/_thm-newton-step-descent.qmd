@@ -1,0 +1,30 @@
+<!-- check-literal-math-letters: ignore-file: H is the Hessian; the macros file has no macro for it -->
+
+::: {#thm-newton-step-descent}
+#### With a positive definite Hessian, the Newton step is a descent direction
+
+Let $\vg$ be the [gradient](vector-calculus-gradients.qmd#def-vector-derivative) of $\optfn$ at $\vx$, and let it be nonzero,
+let its [Hessian](vector-calculus-hessian.qmd#def-hessian) $\matr{H}$ at $\vx$ be [positive definite](@lads:def-positive-definite),
+and let $\stepvec = -\invn{\matr{H}} \vg$ be the [Newton step](optimization-newton.qmd#def-newton-step).
+Then $\stepvec$ is a [descent direction](optimization-gradient-descent.qmd#def-descent-direction):
+
+$$\dprod{\vg}{\stepvec} < 0$$ {#eq-newton-step-descent}
+
+:::
+
+::: proof
+
+The [inverse](@lads:def-matrix-inverse) of a [positive definite matrix](@lads:def-positive-definite) is [positive definite](@lads:thm-pd-inverse), so
+
+$$
+\ba
+\dprod{\vg}{\stepvec}
+&= -\qform{\invn{\matr{H}}}{\vg}
+&& \text{(definition of } \stepvec \text{)}
+\\
+&< 0
+&& \text{(} \invn{\matr{H}} \text{ is positive definite and } \vg \neq \vzero \text{)}
+\ea
+$$ {#eq-newton-step-descent-steps}
+
+:::

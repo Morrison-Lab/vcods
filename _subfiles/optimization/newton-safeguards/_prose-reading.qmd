@@ -1,0 +1,6 @@
+- @boyd2004convex, Section 9.5,
+  proves that [damped Newton's method](#def-damped-newton-method) [converges](@mds:def-convergent-sequence)
+  when the [eigenvalues](@lads:def-eigenvalue) of the [Hessian](vector-calculus-hessian.qmd#def-hessian) stay above a positive number
+  and the Hessian does not change too fast.
+- @nocedal2006numerical, Section 3.4, compares ways to modify the [Hessian](vector-calculus-hessian.qmd#def-hessian), including the [shift](#def-shifted-newton-step) used here.
+- [Quasi-Newton methods](optimization-quasi-newton.qmd) replace the Hessian altogether, with a [positive definite matrix](@lads:def-positive-definite) built from [gradients](vector-calculus-gradients.qmd#def-vector-derivative).

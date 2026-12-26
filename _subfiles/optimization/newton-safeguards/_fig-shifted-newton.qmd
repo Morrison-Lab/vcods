@@ -1,0 +1,91 @@
+
+<!-- no-3d: the 3D surface with the same paths is the next figure of the example -->
+
+::: {#fig-shifted-newton}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: shifted-newton-paths-r
+#| code-fold: true
+#| fig-alt: >-
+#|   Contour plot of a function with two low regions, around (1, 0) and
+#|   (-1, 0), and a saddle point at the origin. Two paths start at (0.3, 1).
+#|   The blue path of Newton's method goes down and slightly left to the
+#|   saddle point. The dashed vermilion path of the shifted steps goes right
+#|   to about (0.85, 0.55) and then to the minimizer at (1, 0).
+#| fig-height: 4.5
+saddle_x1 <- seq(-1.5, 1.5, length.out = 121)
+saddle_x2 <- seq(-0.5, 1.2, length.out = 101)
+saddle_surface <- tidyr::expand_grid(x1 = saddle_x1, x2 = saddle_x2) |>
+  dplyr::mutate(value = x1^4 / 4 - x1^2 / 2 + x2^2 / 2)
+path_colors <- c("#0072B2", "#D55E00")
+method_aes <- ggplot2::aes(color = method, linetype = method, shape = method)
+saddle_surface |>
+  labelled::set_variable_labels(
+    x1 = "First coordinate",
+    x2 = "Second coordinate"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x1, y = x2) +
+  ggplot2::geom_contour(ggplot2::aes(z = value), color = "grey70", bins = 20) +
+  ggplot2::geom_path(data = iterates, method_aes) +
+  ggplot2::geom_point(data = iterates, method_aes, size = 2) +
+  ggplot2::scale_color_manual(values = path_colors) +
+  ggplot2::coord_equal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: shifted-newton-paths-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Contour plot of a function with two low regions, around (1, 0) and
+#|   (-1, 0), and a saddle point at the origin. Two paths start at (0.3, 1).
+#|   The blue path of Newton's method goes down and slightly left to the
+#|   saddle point. The dashed vermilion path of the shifted steps goes right
+#|   to about (0.85, 0.55) and then to the minimizer at (1, 0).
+#| fig-height: 4.5
+import matplotlib.pyplot as plt
+import numpy as np
+
+saddle_first = np.linspace(-1.5, 1.5, 121)
+saddle_second = np.linspace(-0.5, 1.2, 101)
+saddle_x1, saddle_x2 = np.meshgrid(saddle_first, saddle_second)
+saddle_value = saddle_x1**4 / 4 - saddle_x1**2 / 2 + saddle_x2**2 / 2
+paths = {}
+for method, floor in [("Newton", None), ("Shifted Newton", 0.5)]:
+    x1, x2 = 0.3, 1.0
+    path = [(x1, x2)]
+    for step in range(4):
+        curvature = 3 * x1**2 - 1
+        shift = 0 if floor is None else max(0, floor - min(curvature, 1))
+        x1 = x1 - (x1**3 - x1) / (curvature + shift)
+        x2 = x2 - x2 / (1 + shift)
+        path.append((x1, x2))
+    paths[method] = np.array(path)
+
+fig, ax = plt.subplots(figsize=(7, 4.5), layout="constrained")
+ax.contour(saddle_x1, saddle_x2, saddle_value, levels=20, colors="0.7",
+           negative_linestyles="solid")
+ax.plot(*paths["Newton"].T, "o-", color="#0072B2", label="Newton")
+ax.plot(*paths["Shifted Newton"].T, "^--", color="#D55E00",
+        label="Shifted Newton")
+ax.set_aspect("equal")
+ax.set_xlabel("First coordinate")
+ax.set_ylabel("Second coordinate")
+fig.legend(loc="outside lower center", ncols=2)
+plt.show();
+```
+
+:::
+
+[Level curves](vector-calculus-gradients.qmd#def-level-set) of the function in @exm-shifted-newton, with the [iterates](optimization-newton.qmd#def-iterate) of [Newton's method](optimization-newton.qmd#def-newton-method) and of the [shifted Newton steps](#def-shifted-newton-step).
+We chose 20 bins of values for the curves:
+enough to show both valleys, and few enough to leave the paths readable.
+
+:::
