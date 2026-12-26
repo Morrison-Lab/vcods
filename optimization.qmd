@@ -9,7 +9,8 @@ format:
 
 # Topics by page
 
-The optimization notes are split across several pages, in four groups, with related pages on dynamical systems after them.
+The optimization notes are split across several pages, in four groups.
+Related pages from another module come after them.
 A link to a section, theorem or definition on this page from before the split
 goes on to the page that now holds it.
 
