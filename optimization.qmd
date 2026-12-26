@@ -9,13 +9,20 @@ format:
 
 # Topics by page
 
-The optimization notes are split across these pages:
+The optimization notes are split across several pages, in four groups.
+A link to a section, theorem or definition on this page from before the split
+goes on to the page that now holds it.
+
+## Conditions for a minimum
 
 - The [Critical Points and Optimization](optimization-critical-points.qmd) page:
   flat points, critical points, the second derivative test, and inflection points. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
 - The [Optimality Conditions in Several Variables](optimization-optimality.qmd) page:
   Fermat's theorem, stationary points, Taylor approximations, <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
   the first- and second-order conditions, and saddle points. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
+
+## Convexity and constraints
+
 - The [Convex Sets and Functions](optimization-convex-sets.qmd) page:
   convex sets and functions, convex hulls, and epigraphs. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
 - The [Convexity Tests in Several Variables](optimization-convexity.qmd) page:
@@ -24,6 +31,9 @@ The optimization notes are split across these pages:
 - [Quadratic Minimization under Linear Constraints](optimization-constrained.qmd):
   minimization problems, optimization algorithms, the Lagrangian, <!-- check-term-links: allow -->
   and the sensitivity of the minimum to the constraints. <!-- check-term-links: allow -->
+
+## Newton's method and gradient descent
+
 - [Newton's Method](optimization-newton.qmd):
   iterative methods, the quadratic approximation, and quadratic convergence. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
 - The [Gradient Descent](optimization-gradient-descent.qmd) page:
@@ -33,19 +43,25 @@ The optimization notes are split across these pages:
   surfaces with several wells, plateaus, cliffs, and mountains. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
 - The [Step Length and Momentum](optimization-step-length.qmd) page:
   line search, step lengths, momentum, adaptive steps, and step-length schedules. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
+
+## Refinements of Newton's method
+
+- The [Safeguards for Newton's Method](optimization-newton-safeguards.qmd) page:
+  what to do when a step is too long or the Hessian is not positive definite. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
+- [Quasi-Newton Methods](optimization-quasi-newton.qmd):
+  the secant condition, the BFGS update, and L-BFGS. <!-- check-term-links: allow -->
+
+## Related pages on dynamical systems
+
+Gradient descent applies one update again and again, so it is also a [discrete dynamical system](discrete-dynamical-systems.qmd#def-discrete-dynamical-system). <!-- check-forward-crossrefs: allow: a summary of the linked page, which defines the term -->
+The dynamical systems module covers systems that change in steps or continuously:
+
 - The [Differential Equations and Stability](differential-equations.qmd) page:
   following a solution step by step, and testing whether it settles.
 - The [Discrete Dynamical Systems](discrete-dynamical-systems.qmd) page:
   what happens when one function is applied again and again, as gradient descent does. <!-- check-forward-crossrefs: allow: a summary of the linked page, which defines the term -->
 - The [Chaos](chaos.qmd) page:
   rules without randomness whose results nobody can predict far ahead.
-- The [Safeguards for Newton's Method](optimization-newton-safeguards.qmd) page:
-  what to do when a step is too long or the Hessian is not positive definite. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
-- [Quasi-Newton Methods](optimization-quasi-newton.qmd):
-  the secant condition, the BFGS update, and L-BFGS. <!-- check-term-links: allow -->
-
-A link to a section, theorem or definition on this page from before the split
-goes on to the page that now holds it.
 
 # Further reading {#sec-additional-resources}
 

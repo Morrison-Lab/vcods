@@ -55,6 +55,7 @@ website:
     left:
       # One menu per module. The menus mirror the sidebar's sections below
       # one-for-one (same modules, order and pages): edit the two together.
+      # The Optimization menu shows its submodules as headers, each after a separator.
       - text: "Vector calculus"
         menu:
           - text: "Overview"
@@ -66,20 +67,30 @@ website:
         menu:
           - text: "Overview"
             href: optimization.qmd
+          - text: "---"
+          - text: "Conditions for a minimum"
           - href: optimization-critical-points.qmd
           - href: optimization-optimality.qmd
+          - text: "---"
+          - text: "Convexity and constraints"
           - href: optimization-convex-sets.qmd
           - href: optimization-convexity.qmd
           - href: optimization-constrained.qmd
+          - text: "---"
+          - text: "Newton's method and gradient descent"
           - href: optimization-newton.qmd
           - href: optimization-gradient-descent.qmd
           - href: optimization-hard-surfaces.qmd
           - href: optimization-step-length.qmd
+          - text: "---"
+          - text: "Refinements of Newton's method"
+          - href: optimization-newton-safeguards.qmd
+          - href: optimization-quasi-newton.qmd
+      - text: "Dynamical systems"
+        menu:
           - href: differential-equations.qmd
           - href: discrete-dynamical-systems.qmd
           - href: chaos.qmd
-          - href: optimization-newton-safeguards.qmd
-          - href: optimization-quasi-newton.qmd
       - text: "Dependency Tree"
         href: dependency-tree.qmd
     right:
@@ -90,6 +101,7 @@ website:
   # Keep the sidebar in the same order as the navbar: it sets the reading
   # order for the previous/next links. Add each new page to both, in its module.
   # The modules keep the pages in reading order, each after what it builds on.
+  # Optimization groups its pages into submodules, one nested section each.
   # Every navbar link is also in the sidebar, which on its own makes Quarto
   # highlight the first navbar link ("Vector calculus") on every page;
   # page-navigation.html (included under format.html) corrects that.
@@ -111,20 +123,30 @@ website:
       - section: "2. Optimization"
         href: optimization.qmd
         contents:
-          - optimization-critical-points.qmd
-          - optimization-optimality.qmd
-          - optimization-convex-sets.qmd
-          - optimization-convexity.qmd
-          - optimization-constrained.qmd
-          - optimization-newton.qmd
-          - optimization-gradient-descent.qmd
-          - optimization-hard-surfaces.qmd
-          - optimization-step-length.qmd
+          - section: "2.1. Conditions for a minimum"
+            contents:
+              - optimization-critical-points.qmd
+              - optimization-optimality.qmd
+          - section: "2.2. Convexity and constraints"
+            contents:
+              - optimization-convex-sets.qmd
+              - optimization-convexity.qmd
+              - optimization-constrained.qmd
+          - section: "2.3. Newton's method and gradient descent"
+            contents:
+              - optimization-newton.qmd
+              - optimization-gradient-descent.qmd
+              - optimization-hard-surfaces.qmd
+              - optimization-step-length.qmd
+          - section: "2.4. Refinements of Newton's method"
+            contents:
+              - optimization-newton-safeguards.qmd
+              - optimization-quasi-newton.qmd
+      - section: "3. Dynamical systems"
+        contents:
           - differential-equations.qmd
           - discrete-dynamical-systems.qmd
           - chaos.qmd
-          - optimization-newton-safeguards.qmd
-          - optimization-quasi-newton.qmd
       - dependency-tree.qmd
 
 # Each type below gets a title bar (type, number, name) apart from the body,
