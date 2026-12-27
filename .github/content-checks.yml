@@ -14,12 +14,19 @@ defaults:
 checks:
   check-avoided-words: false
   check-citation-authors: false
+  # Citations here print as numbers, so locator text that is not in braces can
+  # land after the closing bracket (gha#2686).
+  check-citation-locators:
+    whole-locator: true
   check-def-commentary: false
   check-definite-antecedents: false
   check-div-ids: false
   check-double-inequalities: false
   check-equation-labels: false
   check-fform-paren: false
+  # The sites after this one in the course sequence (gha#2608).
+  check-forward-crossrefs:
+    later-sites: 'pds sds lds rme'
   check-heading-siblings: false
   check-index-parens: false
   check-local-macros: false
