@@ -10,7 +10,7 @@ $$
 \end{aligned}
 $$
 
-is a $q \times 1$ vector-valued function
+is a $q \times 1$ [vector-valued function](@lads:def-vector-valued)
 of the $p \times 1$ vector $\vcoef$,
 its **derivative with respect to** $\vcoef$
 is the $p \times q$ matrix whose $(i, j)$ entry is

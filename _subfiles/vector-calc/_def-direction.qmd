@@ -1,7 +1,7 @@
 :::{#def-direction}
 #### Direction
 
-A **direction** in $\reals^p$ is given by a nonzero vector $\vecf{d} \in \reals^p$:
+A **direction** in $\reals^p$ is given by a nonzero [vector](@lads:def-column-vector) $\vecf{d} \in \reals^p$:
 moving from a point $\vx$ in the direction $\vecf{d}$
 means moving to the points $\vx + t \vecf{d}$ with $t > 0$.
 For any $c > 0$, $c \vecf{d}$ reaches the same points (with $t / c$ in place of $t$),

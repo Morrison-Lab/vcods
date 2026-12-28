@@ -2,28 +2,11 @@
 #### Iterative method
 
 An **iterative method**
-[@wikipedia_iterative_method]
-starts from a point $\vx^{(0)}$
-and computes $\vx^{(t+1)}$ from $\vx^{(t)}$ by a fixed rule, for $t = 0, 1, 2, \ldots$.
+is an [algorithm](@mcs:def-algorithm) that starts from a [vector](@lads:def-column-vector) $\iterpoint{\vx}{0}$
+and computes $\iterpoint{\vx}{\iter+1}$ from $\iterpoint{\vx}{\iter}$ by a fixed rule,
+for $\iter = 0, 1, 2, \ldots$
+[@wikipedia_iterative_method].
 
-:::
-
-{{< slidebreak >}}
-
-:::{#def-iterate}
-#### Iterate
-
-In an iterative method (@def-iterative-method),
-the points $\vx^{(t)}$ are its **iterates**.
-
-:::
-
-{{< slidebreak >}}
-
-:::{#def-iterate-error}
-#### Error of an iterate
-
-For a point $\vx^*$ that an iterative method (@def-iterative-method) is meant to reach,
-$\norm{\vx^{(t)} - \vx^*}$ is the **error** of the iterate $\vx^{(t)}$ (@def-iterate).
+<!-- def-prose-ok: each method has its own rule -->
 
 :::

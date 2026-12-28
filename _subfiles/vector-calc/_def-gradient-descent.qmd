@@ -1,7 +1,7 @@
 :::{#def-gradient-descent}
 #### Gradient descent
 
-Let $f : \reals^p \to \reals$ have first partial derivatives,
+Let $f : \reals^p \to \reals$ have first [partial derivatives](#def-partial-derivative),
 let $\vx^{(0)}$ be a starting point,
 and let $s^{(0)}, s^{(1)}, \ldots$ be positive **step lengths**.
 **Gradient descent**

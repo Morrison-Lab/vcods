@@ -1,0 +1,19 @@
+:::{#def-half-plane}
+#### Half-plane
+
+[]{#def-half-space-inequality}
+Let $\vecf{a} \in \reals^2$ be a [vector](@lads:def-column-vector) other than the [zero vector](@lads:def-zero-vector),
+and let $c$ be a [real number](@mcs:def-real-numbers).
+A **half-plane** is a [closed half-space](@lads:def-closed-half-space) of $\reals^2$
+[@wikipedia_half_space_geometry; @wiktionary_half_plane]:
+
+$$
+H \eqdef \cb{\vx \in \reals^2 : \dprod{\vecf{a}}{\vx} \ge c}.
+$$ {#eq-half-plane}
+
+It is one side of the line $\cb{\vx \in \reals^2 : \dprod{\vecf{a}}{\vx} = c}$,
+together with the line.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: a, c and H name a generic line and its half-plane; the macros file has no macro for these -->

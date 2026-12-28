@@ -1,7 +1,7 @@
 :::{#def-rosenbrock-function}
 #### Rosenbrock function
 
-The **Rosenbrock function** on $\reals^2$ is
+The **Rosenbrock function** is the [polynomial](@mds:def-polynomial) on $\reals^2$
 
 $$
 f(\vx) \eqdef 100\paren{x_2 - x_1^2}^2 + \paren{1 - x_1}^2,

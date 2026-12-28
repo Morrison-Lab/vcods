@@ -1,0 +1,10 @@
+:::{#def-iterate-error}
+#### Error of an iterate
+
+For a [vector](@lads:def-column-vector) $\vx^*$ that an [iterative method](#def-iterative-method) is meant to reach,
+the **error** of the [iterate](#def-iterate) $\iterpoint{\vx}{\iter}$
+is the [norm](@lads:def-euclidean-norm) $\norm{\iterpoint{\vx}{\iter} - \vx^*}$.
+
+<!-- def-prose-ok: one short expression -->
+
+:::

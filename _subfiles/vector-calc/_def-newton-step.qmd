@@ -1,0 +1,13 @@
+:::{#def-newton-step}
+#### Newton step
+
+At the [iterate](#def-iterate) $\iterpoint{\vx}{\iter}$,
+the **Newton step** of [Newton's method](#def-newton-method) is the [vector](@lads:def-column-vector)
+
+$$
+\stepvec \eqdef -\sb{\matr{H}_f(\iterpoint{\vx}{\iter})}^{-1} \deriv{\vx} f(\iterpoint{\vx}{\iter}).
+$$ {#eq-newton-step}
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: f is the function to minimize and H is its Hessian; the macros file has no macro for these -->

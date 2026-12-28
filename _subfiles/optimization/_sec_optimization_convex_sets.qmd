@@ -1,6 +1,6 @@
 {{< include /vcods/_subfiles/vector-calc/_prose-convexity-attribution.qmd >}}
 
-{{< slidebreak >}}
+# Convex sets {#sec-convex-sets}
 
 {{< include /vcods/_subfiles/vector-calc/_def-convex-set.qmd >}}
 
@@ -18,7 +18,7 @@
 
 {{< slidebreak >}}
 
-{{< include /vcods/_subfiles/vector-calc/_def-half-space.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_def-half-plane.qmd >}}
 
 {{< slidebreak >}}
 
@@ -44,7 +44,7 @@
 
 {{< include /vcods/_subfiles/vector-calc/_thm-open-ball-convex.qmd >}}
 
-{{< slidebreak >}}
+# Functions that are convex on a set {#sec-functions-convex-on-set}
 
 {{< include /vcods/_subfiles/vector-calc/_def-convex-on.qmd >}}
 
@@ -68,7 +68,7 @@
 
 {{< include /vcods/_subfiles/vector-calc/_fig-convex-max.qmd >}}
 
-{{< slidebreak >}}
+# Epigraphs {#sec-epigraphs}
 
 {{< include /vcods/_subfiles/vector-calc/_def-epigraph.qmd >}}
 

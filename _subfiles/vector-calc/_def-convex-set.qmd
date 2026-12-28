@@ -1,10 +1,14 @@
 :::{#def-convex-set}
 #### Convex set
 
-A set $K \subseteq \reals^p$ is **convex** if
-[@wikipedia_convex_set]
+A [set](@mcs:def-set) $K \subseteq \reals^p$ is **convex** if
 for all $\vx, \vy \in K$ and all $t \in [0, 1]$,
 the point $t \vx + (1 - t) \vy$ is in $K$:
-$K$ contains the whole line segment between any two of its points.
+$K$ contains the whole [line segment](@mds:def-line-segment) between any two of its points
+[@wikipedia_convex_set].
+
+<!-- def-prose-ok: a property of a set, not a quantity -->
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: K is a generic set; the macros file has no macro for it -->
