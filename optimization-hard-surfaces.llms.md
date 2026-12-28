@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 18:41:37 (PST)
+Last modified: 2026-12-27 20:13:42 (PST)
 
 # 1 Crossing a narrow valley
 
@@ -360,100 +360,90 @@ Last modified: 2026-12-27 18:41:37 (PST)
 >
 > # Three steps from 4: the iterates grow in size.
 > basin_far_bs = [4.0]
-> for _ in range(3):
+> for step in range(3):
 >     basin_far_bs.append(basin_next_bs(basin_far_bs[-1]))
 > print([float(f"{v:.3g}") for v in basin_far_bs])
 > #> [4.0, -8.0, 92.8, -160000.0]
 > ```
 >
 > Each of the six starts between $-1.5$ and $1.5$ ends at $-1$ or $1$, whichever lies on its own side of $0$, so for these starts the sign of the starting point decides which of the two the run reaches. A run from $0$ itself never moves, because $\frac{\partial}{\partial x} f(0) = 0$. The [basin of attraction](#def-basin-of-attraction) of $1$ is not all of $(0, \infty)$: the first step from ${{x}^{(0)}} = 3$ lands at $-1.8$, on the other side of $0$, and the run ends at $-1$. From ${{x}^{(0)}} = 4$ the [iterates](optimization-newton.llms.md#def-iterate), starting with ${{x}^{(0)}}$ itself, are $4$, $-8$, $92.8$ and $-1.6\times 10^{5}$, which grow in [absolute value](https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value) at every step shown. Both of these starts are far from $0$, where the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) is large and so the step $s\frac{\partial}{\partial x} f(x)$ is long. From ${{x}^{(0)}} = 3$ that step is $96\,s$ long, so the first step stays on the positive side of $0$ only when $s$ is below $0.03125$. So the basin of $1$ depends on $s$, and with $s= 0.05$ the basin is not a half-line.
-
-[Figure 3](#fig-basin-of-attraction) shows the runs that stay on their own side of $0$.
-
-> **NOTE:**
 >
-> Show code
+> [Figure 3](#fig-basin-of-attraction) shows the runs that stay on their own side of $0$.
 >
-> ``` downlit
-> # Uses basin_step_bs and basin_starts_bs from the example above.
-> basin_runs_bf <- matrix(0, nrow = 31, ncol = 6)
-> basin_runs_bf[1, ] <- basin_starts_bs[1:6]
-> for (i in 1:30) {
->   basin_prev_bf <- basin_runs_bf[i, ]
->   basin_slope_bf <- 4 * basin_prev_bf^3 - 4 * basin_prev_bf
->   basin_runs_bf[i + 1, ] <- basin_prev_bf - basin_step_bs * basin_slope_bf
-> }
-> basin_side_bf <- ifelse(
->   basin_starts_bs[1:6] > 0, "start above 0", "start below 0"
-> )
-> basin_x_bf <- as.vector(basin_runs_bf)
-> basin_side_all_bf <- rep(basin_side_bf, each = 31)
-> basin_paths_bf <- tibble::tibble(x = basin_x_bf, side = basin_side_all_bf)
-> basin_paths_bf$cost <- basin_paths_bf$x^4 - 2 * basin_paths_bf$x^2
-> basin_grid_bf <- seq(-1.6, 1.6, length.out = 321)
-> basin_curve_bf <- tibble::tibble(
->   x = basin_grid_bf, cost = basin_grid_bf^4 - 2 * basin_grid_bf^2
-> )
-> basin_colours_bf <- c("start above 0" = "#0072B2", "start below 0" = "#D55E00")
-> ggplot2::ggplot(basin_curve_bf, ggplot2::aes(x, cost)) +
->   ggplot2::geom_line(colour = "grey60") +
->   ggplot2::geom_point(
->     data = basin_paths_bf,
->     ggplot2::aes(colour = side, shape = side), alpha = 0.7
->   ) +
->   ggplot2::scale_colour_manual(values = basin_colours_bf) +
->   ggplot2::labs(x = "x", y = "f(x)", colour = NULL, shape = NULL) +
->   ggplot2::theme(legend.position = "bottom")
-> ```
->
-> Show code
->
-> ``` python
-> import matplotlib.pyplot as plt
-> import numpy as np
->
-> def basin_cost_bf(x):
->     return x ** 4 - 2 * x ** 2
->
-> fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
-> grid_bf = np.linspace(-1.6, 1.6, 321)
-> ax.plot(grid_bf, basin_cost_bf(grid_bf), color="grey")
-> #> [<matplotlib.lines.Line2D object at 0x7fe338454910>]
-> for start in sorted(basin_starts_bs[:6], reverse=True):
->     x = [start]
->     for _ in range(30):
->         x.append(basin_next_bs(x[-1]))
->     x = np.array(x)
->     above = start > 0
->     ax.plot(x, basin_cost_bf(x), linestyle="", alpha=0.7,
->             color="#0072B2" if above else "#D55E00",
->             marker="o" if above else "^",
->             label=("start above 0" if above else "start below 0")
->             if abs(start) == 0.1 else None)
-> #> [<matplotlib.lines.Line2D object at 0x7fe338454a50>]
-> #> [<matplotlib.lines.Line2D object at 0x7fe338454b90>]
-> #> [<matplotlib.lines.Line2D object at 0x7fe338454cd0>]
-> #> [<matplotlib.lines.Line2D object at 0x7fe338454e10>]
-> #> [<matplotlib.lines.Line2D object at 0x7fe338454f50>]
-> #> [<matplotlib.lines.Line2D object at 0x7fe338455090>]
-> ax.set_xlabel("x")
-> #> Text(0.5, 0, 'x')
-> ax.set_ylabel("f(x)")
-> #> Text(0, 0.5, 'f(x)')
-> fig.legend(loc="outside lower center", ncol=2)
-> #> <matplotlib.legend.Legend object at 0x7fe3384551d0>
-> plt.show()
-> ```
->
-> ## R
->
-> [![Plot of the double-well function x to the fourth minus 2 x squared for x from -1.6 to 1.6, a grey W-shaped curve with minima of -1 at x of -1 and 1 and a local maximum of 0 at x of 0. Points mark the gradient descent iterates from six starting values, three positive and three negative. Positive starts, drawn as blue circles, slide down the right well to 1. Negative starts, drawn as orange triangles, slide down the left well to -1.](optimization-hard-surfaces_files/figure-html/basin-iterates-r-1.png)](optimization-hard-surfaces_files/figure-html/basin-iterates-r-1.png "Figure 3: Gradient descent with step length 0.05 on the double-well function of Example 2, from six starting points between -1.5 and 1.5. Each run settles at the local minimizer on its own side of the local maximizer at 0.")
->
-> ## Python
->
-> [![Plot of the double-well function x to the fourth minus 2 x squared for x from -1.6 to 1.6, a grey W-shaped curve with minima of -1 at x of -1 and 1 and a local maximum of 0 at x of 0. Points mark the gradient descent iterates from six starting values, three positive and three negative. Positive starts, drawn as blue circles, slide down the right well to 1. Negative starts, drawn as orange triangles, slide down the left well to -1.](optimization-hard-surfaces_files/figure-html/basin-iterates-python-1.png)](optimization-hard-surfaces_files/figure-html/basin-iterates-python-1.png "Figure 3: Gradient descent with step length 0.05 on the double-well function of Example 2, from six starting points between -1.5 and 1.5. Each run settles at the local minimizer on its own side of the local maximizer at 0.")
->
-> Figure 3: [Gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) with [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $0.05$ on the double-well [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Example 2](#exm-basin-of-attraction), from six starting points between $-1.5$ and $1.5$. Each run settles at the [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer) on its own side of the [local maximizer](optimization-optimality.llms.md#def-local-maximizer) at $0$.
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > # Uses basin_step_bs and basin_starts_bs from the example above.
+> > basin_runs_bf <- matrix(0, nrow = 31, ncol = 6)
+> > basin_runs_bf[1, ] <- basin_starts_bs[1:6]
+> > for (i in 1:30) {
+> >   basin_prev_bf <- basin_runs_bf[i, ]
+> >   basin_slope_bf <- 4 * basin_prev_bf^3 - 4 * basin_prev_bf
+> >   basin_runs_bf[i + 1, ] <- basin_prev_bf - basin_step_bs * basin_slope_bf
+> > }
+> > basin_side_bf <- ifelse(
+> >   basin_starts_bs[1:6] > 0, "start above 0", "start below 0"
+> > )
+> > basin_x_bf <- as.vector(basin_runs_bf)
+> > basin_side_all_bf <- rep(basin_side_bf, each = 31)
+> > basin_paths_bf <- tibble::tibble(x = basin_x_bf, side = basin_side_all_bf)
+> > basin_paths_bf$cost <- basin_paths_bf$x^4 - 2 * basin_paths_bf$x^2
+> > basin_grid_bf <- seq(-1.6, 1.6, length.out = 321)
+> > basin_curve_bf <- tibble::tibble(
+> >   x = basin_grid_bf, cost = basin_grid_bf^4 - 2 * basin_grid_bf^2
+> > )
+> > basin_colours_bf <- c("start above 0" = "#0072B2", "start below 0" = "#D55E00")
+> > ggplot2::ggplot(basin_curve_bf, ggplot2::aes(x, cost)) +
+> >   ggplot2::geom_line(colour = "grey60") +
+> >   ggplot2::geom_point(
+> >     data = basin_paths_bf,
+> >     ggplot2::aes(colour = side, shape = side), alpha = 0.7
+> >   ) +
+> >   ggplot2::scale_colour_manual(values = basin_colours_bf) +
+> >   ggplot2::labs(x = "x", y = "f(x)", colour = NULL, shape = NULL) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > def basin_cost_bf(x):
+> >     return x ** 4 - 2 * x ** 2
+> >
+> > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
+> > grid_bf = np.linspace(-1.6, 1.6, 321)
+> > ax.plot(grid_bf, basin_cost_bf(grid_bf), color="grey")
+> > for start in sorted(basin_starts_bs[:6], reverse=True):
+> >     x = [start]
+> >     for step in range(30):
+> >         x.append(basin_next_bs(x[-1]))
+> >     x = np.array(x)
+> >     above = start > 0
+> >     ax.plot(x, basin_cost_bf(x), linestyle="", alpha=0.7,
+> >             color="#0072B2" if above else "#D55E00",
+> >             marker="o" if above else "^",
+> >             label=("start above 0" if above else "start below 0")
+> >             if abs(start) == 0.1 else None)
+> > ax.set_xlabel("x")
+> > ax.set_ylabel("f(x)")
+> > fig.legend(loc="outside lower center", ncol=2)
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Plot of the double-well function x to the fourth minus 2 x squared for x from -1.6 to 1.6, a grey W-shaped curve with minima of -1 at x of -1 and 1 and a local maximum of 0 at x of 0. Points mark the gradient descent iterates from six starting values, three positive and three negative. Positive starts, drawn as blue circles, slide down the right well to 1. Negative starts, drawn as orange triangles, slide down the left well to -1.](optimization-hard-surfaces_files/figure-html/basin-iterates-r-1.png)](optimization-hard-surfaces_files/figure-html/basin-iterates-r-1.png "Figure 3: Gradient descent with step length 0.05 on the double-well function of Example 2, from six starting points between -1.5 and 1.5. Each run settles at the local minimizer on its own side of the local maximizer at 0.")
+> >
+> > ## Python
+> >
+> > [![Plot of the double-well function x to the fourth minus 2 x squared for x from -1.6 to 1.6, a grey W-shaped curve with minima of -1 at x of -1 and 1 and a local maximum of 0 at x of 0. Points mark the gradient descent iterates from six starting values, three positive and three negative. Positive starts, drawn as blue circles, slide down the right well to 1. Negative starts, drawn as orange triangles, slide down the left well to -1.](optimization-hard-surfaces_files/figure-html/basin-iterates-python-1.png)](optimization-hard-surfaces_files/figure-html/basin-iterates-python-1.png "Figure 3: Gradient descent with step length 0.05 on the double-well function of Example 2, from six starting points between -1.5 and 1.5. Each run settles at the local minimizer on its own side of the local maximizer at 0.")
+> >
+> > Figure 3: [Gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) with [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $0.05$ on the double-well [function](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Example 2](#exm-basin-of-attraction), from six starting points between $-1.5$ and $1.5$. Each run settles at the [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer) on its own side of the [local maximizer](optimization-optimality.llms.md#def-local-maximizer) at $0$.
 
 > **NOTE:**
 >
@@ -531,23 +521,10 @@ Last modified: 2026-12-27 18:41:37 (PST)
 > >             solid_capstyle="butt")
 > >     ax.plot([dwf_cut_py, 8], [dwf_i_py] * 2, color="#D55E00", lw=8,
 > >             solid_capstyle="butt")
-> > #> [<matplotlib.lines.Line2D object at 0x7fe3384e9950>]
-> > #> [<matplotlib.lines.Line2D object at 0x7fe3384e9a90>]
-> > #> [<matplotlib.lines.Line2D object at 0x7fe3384e9bd0>]
-> > #> [<matplotlib.lines.Line2D object at 0x7fe3384e9d10>]
-> > #> [<matplotlib.lines.Line2D object at 0x7fe3384e9e50>]
-> > #> [<matplotlib.lines.Line2D object at 0x7fe3384e9f90>]
-> > #> [<matplotlib.lines.Line2D object at 0x7fe3384ea0d0>]
-> > #> [<matplotlib.lines.Line2D object at 0x7fe3384ea210>]
-> > #> [<matplotlib.lines.Line2D object at 0x7fe3384ea350>]
 > > ax.axvline(4, linestyle=":", color="black")
-> > #> <matplotlib.lines.Line2D object at 0x7fe3384ea490>
 > > ax.set_yticks(range(3), [str(s) for s in dwf_step_py])
-> > #> [<matplotlib.axis.YTick object at 0x7fe3384a7d90>, <matplotlib.axis.YTick object at 0x7fe3384ea710>, <matplotlib.axis.YTick object at 0x7fe3384eae90>]
 > > ax.set_xlabel("starting point")
-> > #> Text(0.5, 0, 'starting point')
 > > ax.set_ylabel("step length")
-> > #> Text(0, 0.5, 'step length')
 > > plt.show();
 > > ```
 > >
@@ -629,16 +606,12 @@ Last modified: 2026-12-27 18:41:37 (PST)
 > > lines = ax.contour(ssp_x1_sp, ssp_x2_sp, ssp_f_sp, levels=[0.25, 1, 1.5, 4],
 > >                    cmap="viridis", vmax=5)
 > > ax.clabel(lines, fmt="%g")
-> > #> <a list of 9 text.Text objects>
 > > ssp_flat1_sp = ssp_p1_sp.ravel()
 > > ssp_flat2_sp = ssp_p2_sp.ravel()
 > > ax.plot(ssp_flat1_sp, ssp_flat2_sp, "o", color="#D55E00")
-> > #> [<matplotlib.lines.Line2D object at 0x7fe338319810>]
 > > ax.set_aspect("equal")
 > > ax.set_xlabel("first coordinate, x1")
-> > #> Text(0.5, 0, 'first coordinate, x1')
 > > ax.set_ylabel("second coordinate, x2")
-> > #> Text(0, 0.5, 'second coordinate, x2')
 > > plt.show()
 > > ```
 > >
@@ -917,15 +890,11 @@ Last modified: 2026-12-27 18:41:37 (PST)
 > plateau_marks_pf = np.array([0, 10])
 > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > ax.plot(plateau_grid_pf, 1 / (1 + np.exp(plateau_grid_pf)), color="#0072B2")
-> #> [<matplotlib.lines.Line2D object at 0x7fe3383d5810>]
 > ax.plot(plateau_marks_pf, 1 / (1 + np.exp(plateau_marks_pf)),
 >         color="#D55E00", marker="^", markersize=8, linestyle="")
-> #> [<matplotlib.lines.Line2D object at 0x7fe3383d5950>]
 > ax.set_yscale("log")
 > ax.set_xlabel("x")
-> #> Text(0.5, 0, 'x')
 > ax.set_ylabel("Size of the gradient (log scale)")
-> #> Text(0, 0.5, 'Size of the gradient (log scale)')
 > plt.show()
 > ```
 >
@@ -1028,23 +997,16 @@ Last modified: 2026-12-27 18:41:37 (PST)
 > > cliff_next_cs = cliff_start_cs + 0.01 * (10 * np.exp(5) + 1)
 > > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > > ax.plot(cliff_x_cs, cliff_f_cs(cliff_x_cs), color="grey")
-> > #> [<matplotlib.lines.Line2D object at 0x7fe338180190>]
 > > ax.annotate("", xy=(cliff_next_cs, cliff_f_cs(cliff_next_cs)),
 > >             xytext=(cliff_start_cs, cliff_f_cs(cliff_start_cs)),
 > >             arrowprops=dict(arrowstyle="->", linestyle="--"))
-> > #> Text(-0.5, 148.6631591025766, '')
 > > ax.plot(cliff_start_cs, cliff_f_cs(cliff_start_cs), "o", color="#0072B2",
 > >         markersize=8, label="start")
-> > #> [<matplotlib.lines.Line2D object at 0x7fe3381802d0>]
 > > ax.plot(cliff_next_cs, cliff_f_cs(cliff_next_cs), "^", color="#D55E00",
 > >         markersize=8, label="next iterate")
-> > #> [<matplotlib.lines.Line2D object at 0x7fe338180410>]
 > > ax.set_xlabel("input, x")
-> > #> Text(0.5, 0, 'input, x')
 > > ax.set_ylabel("function value, f(x)")
-> > #> Text(0, 0.5, 'function value, f(x)')
 > > fig.legend(loc="outside lower center", ncol=2)
-> > #> <matplotlib.legend.Legend object at 0x7fe338180550>
 > > plt.show()
 > > ```
 > >
@@ -1096,13 +1058,9 @@ Last modified: 2026-12-27 18:41:37 (PST)
 > > cliff_size_cf = np.abs(-10 * np.exp(-10 * cliff_x_cf) + 2 * cliff_x_cf)
 > > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > > ax.axvspan(-0.5, -0.2, color="#D55E00", alpha=0.25)
-> > #> <matplotlib.patches.Rectangle object at 0x7fe3380b0190>
 > > ax.plot(cliff_x_cf, cliff_size_cf, color="black")
-> > #> [<matplotlib.lines.Line2D object at 0x7fe3380b02d0>]
 > > ax.set_xlabel("input, x")
-> > #> Text(0.5, 0, 'input, x')
 > > ax.set_ylabel("size of the derivative")
-> > #> Text(0, 0.5, 'size of the derivative')
 > > plt.show()
 > > ```
 > >
@@ -1223,27 +1181,20 @@ Last modified: 2026-12-27 18:41:37 (PST)
 > >
 > >
 > > mtn_x_mf = [-1.0]
-> > for _ in range(30):
+> > for step in range(30):
 > >     mtn_x_mf.append(mtn_x_mf[-1] - 0.5 * mtn_slope_mf(mtn_x_mf[-1]))
 > > mtn_x_mf = np.array(mtn_x_mf)
 > > mtn_grid_mf = np.linspace(-8, 8, 801)
 > > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > > ax.plot(mtn_grid_mf, mtn_f_mf(mtn_grid_mf), color="grey")
-> > #> [<matplotlib.lines.Line2D object at 0x7fe337f0f110>]
 > > ax.axhline(1, color="black", linestyle="--")
-> > #> <matplotlib.lines.Line2D object at 0x7fe337f0f250>
 > > ax.plot(mtn_x_mf[1:], mtn_f_mf(mtn_x_mf[1:]), "^", color="#D55E00",
 > >         label="later iterates")
-> > #> [<matplotlib.lines.Line2D object at 0x7fe337f0f390>]
 > > ax.plot(mtn_x_mf[0], mtn_f_mf(mtn_x_mf[0]), "o", color="#0072B2",
 > >         label="start")
-> > #> [<matplotlib.lines.Line2D object at 0x7fe337f0f4d0>]
 > > ax.set_xlabel("input, x")
-> > #> Text(0.5, 0, 'input, x')
 > > ax.set_ylabel("function value, f(x)")
-> > #> Text(0, 0.5, 'function value, f(x)')
 > > fig.legend(loc="outside lower center", ncol=2)
-> > #> <matplotlib.legend.Legend object at 0x7fe337f0f610>
 > > plt.show()
 > > ```
 > >
@@ -1297,13 +1248,9 @@ Last modified: 2026-12-27 18:41:37 (PST)
 > > mtn_f_mr = 3 / (1 + mtn_x_mr**2) + 1 / (1 + np.exp(mtn_x_mr))
 > > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
 > > ax.axvspan(-1, 1, color="#D55E00", alpha=0.25)
-> > #> <matplotlib.patches.Rectangle object at 0x7fe337f88410>
 > > ax.plot(mtn_x_mr, mtn_f_mr, color="black")
-> > #> [<matplotlib.lines.Line2D object at 0x7fe337f882d0>]
 > > ax.set_xlabel("input, x")
-> > #> Text(0.5, 0, 'input, x')
 > > ax.set_ylabel("function value, f(x)")
-> > #> Text(0, 0.5, 'function value, f(x)')
 > > ax.set_ylim(bottom=0)
 > > #> (0.0, 3.6781421915279586)
 > > plt.show()

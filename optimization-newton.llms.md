@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 18:41:37 (PST)
+Last modified: 2026-12-27 20:13:42 (PST)
 
 > **NOTE:**
 >
@@ -493,6 +493,8 @@ Last modified: 2026-12-27 18:41:37 (PST)
 >
 > So near $2$ the error is roughly squared and divided by $4$ at each step: the errors are $0.05$, then $0.00061$, then $0.000000093$, and $0.05^2 / (2 \cdot 2.05) \approx 0.00061$. The iterates converge quadratically ([Definition 9](#def-quadratic-convergence)): $C = \tfrac{1}{2}$ works for every $x^{(t)} \ge 1$, since then $\tfrac{1}{2 x^{(t)}} \le \tfrac{1}{2}$, and every iterate from $2.5$ is at least $2$, since the identity makes $x^{(t+1)} - 2 \ge 0$ whenever $x^{(t)} > 0$. Zhou [\[1\]](#ref-zhou2024optim) states such a bound for Newton’s method in general; it holds from starting points close enough to a minimizer where the Hessian is positive definite, when near that minimizer the Hessian changes by at most a constant times the distance moved, which is not proved here.
 
+[Figure 3](#fig-newton-convergence) shows the [errors](#def-iterate-error) of the first three steps.
+
 > **NOTE:**
 >
 > Show code
@@ -518,18 +520,14 @@ Last modified: 2026-12-27 18:41:37 (PST)
 > import matplotlib.pyplot as plt
 >
 > nc_x_ax = [2.5]
-> for _ in range(3):
+> for step in range(3):
 >     nc_x_ax.append(0.5 * (nc_x_ax[-1] + 4 / nc_x_ax[-1]))
 > nc_err_ax = [x - 2 for x in nc_x_ax]
 > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
 > ax.semilogy(range(4), nc_err_ax, "o-", color="#0072B2")
-> #> [<matplotlib.lines.Line2D object at 0x7f30a4b31bd0>]
 > ax.set_xlabel("iteration t")
-> #> Text(0.5, 0, 'iteration t')
 > ax.set_ylabel("error of the iterate")
-> #> Text(0, 0.5, 'error of the iterate')
 > ax.set_xticks(range(4))
-> #> [<matplotlib.axis.XTick object at 0x7f30a4aff610>, <matplotlib.axis.XTick object at 0x7f30a4b31d10>, <matplotlib.axis.XTick object at 0x7f30a4b32490>, <matplotlib.axis.XTick object at 0x7f30a4b32c10>]
 > plt.show();
 > ```
 >
@@ -601,21 +599,14 @@ Last modified: 2026-12-27 18:41:37 (PST)
 > > nx_f_max_py = (-2)**3 / 3 - 4 * (-2)
 > > fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
 > > ax.plot(nx_x_py, nx_f_py, color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f30a2993ed0>]
 > > ax.plot(nx_x_py, nx_q_py, "--", color="#D55E00")
-> > #> [<matplotlib.lines.Line2D object at 0x7f30a28bc050>]
 > > ax.plot([-2.5], [nx_f0_py], "o", color="#D55E00")
-> > #> [<matplotlib.lines.Line2D object at 0x7f30a28bc190>]
 > > ax.plot([-2.05], [nx_q_step_py], "^", color="#D55E00")
-> > #> [<matplotlib.lines.Line2D object at 0x7f30a28bc2d0>]
 > > ax.plot([-2], [nx_f_max_py], "s", color="#0072B2")
-> > #> [<matplotlib.lines.Line2D object at 0x7f30a28bc410>]
 > > ax.set_ylim(-2, 6.5)
 > > #> (-2.0, 6.5)
 > > ax.set_xlabel("x")
-> > #> Text(0.5, 0, 'x')
 > > ax.set_ylabel("value")
-> > #> Text(0, 0.5, 'value')
 > > plt.show();
 > > ```
 > >
@@ -723,20 +714,14 @@ Last modified: 2026-12-27 18:41:37 (PST)
 > > nq_z_py = (nq_xx_py**2 + 3 * nq_yy_py**2) / 2
 > > fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
 > > ax.contour(nq_xx_py, nq_yy_py, nq_z_py, levels=10, colors="#0072B2")
-> > #> <matplotlib.contour.QuadContourSet object at 0x7f30a4edfcb0>
 > > ax.annotate("", xy=(0.764, -1.236), xytext=(3, 1),
 > >             arrowprops={"arrowstyle": "->", "color": "grey"})
-> > #> Text(3, 1, '')
 > > ax.annotate("", xy=(0, 0), xytext=(3, 1),
 > >             arrowprops={"arrowstyle": "->", "color": "#D55E00"})
-> > #> Text(3, 1, '')
 > > ax.plot([3], [1], "ko")
-> > #> [<matplotlib.lines.Line2D object at 0x7f30a273ca50>]
 > > ax.set_aspect("equal")
 > > ax.set_xlabel("x1")
-> > #> Text(0.5, 0, 'x1')
 > > ax.set_ylabel("x2")
-> > #> Text(0, 0.5, 'x2')
 > > plt.show();
 > > ```
 > >
@@ -826,19 +811,12 @@ Last modified: 2026-12-27 18:41:37 (PST)
 > > fig = plt.figure(figsize=(6, 4.5))
 > > ax = fig.add_subplot(projection="3d")
 > > ax.plot_surface(nq_x1_3d, nq_x2_3d, nq_z_3d, color="#0072B2", alpha=0.6)
-> > #> <mpl_toolkits.mplot3d.art3d.Poly3DCollection object at 0x7f30a4b75a90>
 > > ax.scatter([3], [1], [6], color="#D55E00", label="start")
-> > #> <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7f30a4b74d70>
 > > ax.scatter([0], [0], [0], color="black", label="minimizer")
-> > #> <mpl_toolkits.mplot3d.art3d.Path3DCollection object at 0x7f30a2992490>
 > > ax.set_xlabel("x1")
-> > #> Text(0.5, 0, 'x1')
 > > ax.set_ylabel("x2")
-> > #> Text(0.5, 0.5, 'x2')
 > > ax.set_zlabel("f(x)")
-> > #> Text(0.5, 0, 'f(x)')
 > > ax.legend(loc="upper right")
-> > #> <matplotlib.legend.Legend object at 0x7f30a4b74ec0>
 > > plt.show();
 > > ```
 > >
