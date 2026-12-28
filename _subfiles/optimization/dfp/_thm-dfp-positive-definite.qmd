@@ -1,0 +1,93 @@
+<!-- check-literal-math-letters: ignore-file: H is the approximate inverse Hessian; the macros file has no macro for it -->
+
+::: {#thm-dfp-positive-definite}
+#### The DFP update keeps the matrix positive definite
+
+Let $\matr{H}$ be a $p \times p$ [positive definite matrix](@lads:def-positive-definite),
+and let $\vecf{s}, \vy \in \reals^p$ satisfy $\dprod{\vy}{\vecf{s}} > 0$.
+Then the [DFP update](#def-dfp-update) $\matr{H}^+$ is [positive definite](@lads:def-positive-definite):
+
+$$\qform{\matr{H}^+}{\vv} > 0, \quad \all \vv \neq \vzero$$ {#eq-dfp-positive-definite}
+
+:::
+
+::: proof
+
+Each term of @eq-dfp-update is [symmetric](@lads:def-symmetric-matrix),
+so $\matr{H}^+$ is too.
+Let $\vv \neq \vzero$.
+Remove from $\vv$ a multiple of $\vy$:
+
+$$
+c \eqdef \frac{\bform{\matr{H}}{\vy}{\vv}}{\qform{\matr{H}}{\vy}},
+\quad
+\vw \eqdef \vv - c \vy
+$$ {#eq-dfp-pd-remainder}
+
+The [quadratic form](@lads:def-quadratic-form) of $\matr{H}$ at $\vw$ gives the first two terms of the update:
+
+$$
+\ba
+\qform{\matr{H}}{\vw}
+&= \qform{\matr{H}}{\vv} - 2 c \, \bform{\matr{H}}{\vy}{\vv}
+\\
+&\quad + c^2 \, \qform{\matr{H}}{\vy}
+&& \text{(expand)}
+\\
+&= \qform{\matr{H}}{\vv} - 2 c \, \bform{\matr{H}}{\vy}{\vv}
+\\
+&\quad + c \, \bform{\matr{H}}{\vy}{\vv}
+&& \text{(value of } c \text{)}
+\\
+&= \qform{\matr{H}}{\vv} - c \, \bform{\matr{H}}{\vy}{\vv}
+&& \text{(add)}
+\\
+&= \qform{\matr{H}}{\vv} - \frac{\paren{\bform{\matr{H}}{\vy}{\vv}}^2}{\qform{\matr{H}}{\vy}}
+&& \text{(value of } c \text{)}
+\ea
+$$ {#eq-dfp-pd-square}
+
+The quadratic form of the update is therefore a sum of two terms:
+
+$$
+\ba
+\qform{\matr{H}^+}{\vv}
+&= \qform{\matr{H}}{\vv}
+- \frac{\paren{\bform{\matr{H}}{\vy}{\vv}}^2}{\qform{\matr{H}}{\vy}}
+\\
+&\quad + \frac{\paren{\dprod{\vecf{s}}{\vv}}^2}{\dprod{\vy}{\vecf{s}}}
+&& \text{(@def-dfp-update)}
+\\
+&= \qform{\matr{H}}{\vw}
++ \frac{\paren{\dprod{\vecf{s}}{\vv}}^2}{\dprod{\vy}{\vecf{s}}}
+&& \text{(@eq-dfp-pd-square)}
+\ea
+$$ {#eq-dfp-pd-sum}
+
+Neither term is negative:
+the first is a quadratic form of a [positive definite matrix](@lads:def-positive-definite),
+and the second is a [square](@mds:def-square) divided by a positive number.
+One of them is positive:
+
+- **If $\vw \neq \vzero$:** the first term is positive,
+  because $\matr{H}$ is [positive definite](@lads:def-positive-definite).
+- **If $\vw = \vzero$:** then $\vv = c \vy$,
+  and $c \neq 0$
+  because $\vv \neq \vzero$.
+  The second term is then positive:
+
+$$
+\ba
+\frac{\paren{\dprod{\vecf{s}}{\vv}}^2}{\dprod{\vy}{\vecf{s}}}
+&= \frac{c^2 \paren{\dprod{\vecf{s}}{\vy}}^2}{\dprod{\vy}{\vecf{s}}}
+&& \text{(} \vv = c \vy \text{)}
+\\
+&= c^2 \, \dprod{\vy}{\vecf{s}}
+&& \text{(simplify)}
+\\
+&> 0
+&& \text{(} c \neq 0 \text{ and } \dprod{\vy}{\vecf{s}} > 0 \text{)}
+\ea
+$$ {#eq-dfp-pd-parallel}
+
+:::

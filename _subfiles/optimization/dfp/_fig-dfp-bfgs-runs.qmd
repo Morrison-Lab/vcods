@@ -1,0 +1,130 @@
+<!-- check-literal-math-letters: ignore-file: H is the approximate inverse Hessian; the macros file has no macro for it -->
+
+::: {#fig-dfp-bfgs-runs}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: dfp-bfgs-runs-r
+#| code-fold: true
+#| fig-alt: >-
+#|   Two falling curves on a logarithmic vertical axis, one per method,
+#|   against the step number. They start together. The blue BFGS curve soon
+#|   turns down steeply and ends at step 11.
+#|   The vermilion DFP curve comes down gradually and ends at step 29.
+#| fig-height: 4
+# Q and b are the matrix and vector of the quasi-Newton step example.
+dfp_start_entries <- c(1 / 4, 1 / 100)
+dfp_max_steps <- 100
+dfp_solution <- solve(Q, b)
+dfp_methods <- c("BFGS", "DFP")
+dfp_colours <- c(BFGS = "#0072B2", DFP = "#D55E00")
+dfp_runs <- list()
+dfp_counts <- list()
+for (method in dfp_methods) {
+  h_run <- diag(dfp_start_entries)
+  x_run <- c(0, 0)
+  grad_run <- drop(Q %*% x_run) - b
+  gap_run <- numeric()
+  for (iteration in seq_len(dfp_max_steps)) {
+    error_run <- x_run - dfp_solution
+    q_error <- drop(Q %*% error_run)
+    gap_now <- 0.5 * sum(error_run * q_error)
+    gap_run <- append(gap_run, gap_now)
+    grad_square <- sum(grad_run^2)
+    is_done <- sqrt(grad_square) < 1e-8
+    if (is_done) break
+    s_run <- -drop(h_run %*% grad_run)
+    y_run <- drop(Q %*% s_run)
+    x_run <- x_run + s_run
+    grad_run <- grad_run + y_run
+    sy_run <- sum(s_run * y_run)
+    is_bfgs <- method == "BFGS"
+    if (is_bfgs) {
+      left_run <- diag(2) - s_run %*% t(y_run) / sy_run
+      h_run <- left_run %*% h_run %*% t(left_run)
+    } else {
+      hy_run <- h_run %*% y_run
+      h_run <- h_run - hy_run %*% t(hy_run) / sum(y_run * hy_run)
+    }
+    h_run <- h_run + s_run %*% t(s_run) / sy_run
+  }
+  dfp_steps <- seq_along(gap_run) - 1
+  dfp_counts[[method]] <- max(dfp_steps)
+  dfp_runs[[method]] <- tibble::tibble(step = dfp_steps, gap = gap_run)
+}
+
+dfp_runs |>
+  dplyr::bind_rows(.id = "method") |>
+  labelled::set_variable_labels(
+    method = "Update",
+    step = "Step",
+    gap = "Value above the minimum"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = step, y = gap, colour = method, shape = method) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point() +
+  ggplot2::scale_y_log10() +
+  ggplot2::scale_colour_manual(values = dfp_colours)
+```
+
+### Python
+
+```{python}
+#| label: dfp-bfgs-runs-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Two falling curves on a logarithmic vertical axis, one per method,
+#|   against the step number. They start together. The blue BFGS curve soon
+#|   turns down steeply and ends at step 11.
+#|   The vermilion DFP curve comes down gradually and ends at step 29.
+#| fig-height: 4
+import matplotlib.pyplot as plt
+import numpy as np
+
+# The matrix and vector of the quasi-Newton step example.
+dfp_q = np.array([[4.0, 1.0], [1.0, 3.0]])
+dfp_b = np.array([1.0, 2.0])
+dfp_solution = np.linalg.solve(dfp_q, dfp_b)
+dfp_styles = {"BFGS": ("#0072B2", "o"), "DFP": ("#D55E00", "^")}
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+for method, (color, marker) in dfp_styles.items():
+    h_run = np.diag([1 / 4, 1 / 100])
+    x_run = np.zeros(2)
+    grad_run = dfp_q @ x_run - dfp_b
+    gaps = []
+    for iteration in range(100):
+        error_run = x_run - dfp_solution
+        gap_now = 0.5 * error_run @ dfp_q @ error_run
+        gaps.append(gap_now)
+        grad_norm = np.linalg.norm(grad_run)
+        if grad_norm < 1e-8:
+            break
+        s_run = -h_run @ grad_run
+        y_run = dfp_q @ s_run
+        x_run = x_run + s_run
+        grad_run = grad_run + y_run
+        sy_run = s_run @ y_run
+        if method == "BFGS":
+            left_run = np.eye(2) - np.outer(s_run, y_run) / sy_run
+            h_run = left_run @ h_run @ left_run.T
+        else:
+            hy_run = h_run @ y_run
+            h_run = h_run - np.outer(hy_run, hy_run) / (y_run @ hy_run)
+        h_run = h_run + np.outer(s_run, s_run) / sy_run
+    ax.semilogy(gaps, color=color, marker=marker, markersize=4,
+                label=method)
+ax.set_xlabel("Step")
+ax.set_ylabel("Value above the minimum")
+ax.legend(title="Update")
+plt.show();
+```
+
+:::
+
+The difference between the function value and its [minimum](@mds:def-minimum), at each step of two [quasi-Newton](#def-quasi-newton-method) runs that start from the same [point](@lads:def-real-coordinate-space) and the same [matrix](@lads:def-matrix)
+
+:::

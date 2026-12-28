@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: H is the approximate inverse Hessian; the macros file has no macro for it -->
+
+::: {#thm-dfp-secant}
+#### The DFP update turns the change in the gradient into the step
+
+Let $\matr{H}^+$ be the [DFP update](#def-dfp-update) of $\matr{H}$ for the pair $\vecf{s}$ and $\vy$.
+Then the update turns $\vy$ into $\vecf{s}$,
+as a [quasi-Newton method](#def-quasi-newton-method) requires:
+
+$$\matr{H}^+ \vy = \vecf{s}$$ {#eq-dfp-secant}
+
+<!-- check-example-placement: allow: the example right before this theorem computes this product -->
+
+:::
+
+::: proof
+
+$$
+\ba
+\matr{H}^+ \vy
+&= \matr{H} \vy
+- \frac{\matr{H} \vy \paren{\qform{\matr{H}}{\vy}}}{\qform{\matr{H}}{\vy}}
+\\
+&\quad + \frac{\vecf{s} \paren{\dprod{\vecf{s}}{\vy}}}{\dprod{\vy}{\vecf{s}}}
+&& \text{(@def-dfp-update)}
+\\
+&= \matr{H} \vy - \matr{H} \vy + \vecf{s}
+&& \text{(simplify)}
+\\
+&= \vecf{s}
+&& \text{(subtract)}
+\ea
+$$ {#eq-dfp-secant-steps}
+
+:::

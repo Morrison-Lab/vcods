@@ -1,0 +1,30 @@
+<!-- check-literal-math-letters: ignore-file: H is the approximate inverse Hessian; the macros file has no macro for it -->
+
+::: {#exm-dfp-step}
+#### A DFP update from the quasi-Newton step
+
+Continue @exm-quasi-newton-step,
+with the same $\matr{H}$, $\vecf{s}$, and $\vy$ that @exm-bfgs-step uses.
+This code computes the [DFP update](#def-dfp-update):
+
+```{r}
+#| label: dfp-step
+#| code-fold: show
+h_y <- H0 %*% y
+removed <- h_y %*% t(h_y) / sum(y * h_y)
+added <- s %*% t(s) / sum(y * s)
+H1_dfp <- H0 - removed + added
+H1_dfp
+drop(H1_dfp %*% y)
+```
+
+Multiplying $\vy$ by the updated [matrix](@lads:def-matrix) gives $(`{r} round(H1_dfp %*% y, 6)[1]`, `{r} round(H1_dfp %*% y, 6)[2]`)$,
+which is $\vecf{s}$.
+Its smallest [eigenvalue](@lads:def-eigenvalue) is `{r} min(eigen(H1_dfp)$values)`,
+so it is [positive definite](@lads:def-positive-definite).
+The entries differ from those of the [BFGS update](#def-bfgs-update) in @exm-bfgs-step,
+although both start from the same three inputs.
+
+<!-- no-figure: one update of a two-by-two matrix, which the printed entries show in full -->
+
+:::

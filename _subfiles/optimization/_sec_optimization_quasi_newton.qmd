@@ -1,8 +1,10 @@
 {{< include /vcods/_subfiles/vector-calc/_prose-quasinewton-attribution.qmd >}}
 
+# Secant condition {#sec-secant-condition}
+
 {{< include /vcods/_subfiles/vector-calc/_def-secant-condition.qmd >}}
 
-{{< slidebreak >}}
+# Quasi-Newton steps {#sec-quasi-newton-steps}
 
 {{< include /vcods/_subfiles/vector-calc/_def-quasi-newton-method.qmd >}}
 
@@ -20,7 +22,7 @@
 
 {{< include /vcods/_subfiles/vector-calc/_rem-quasi-newton-cost.qmd >}}
 
-{{< slidebreak >}}
+# BFGS update {#sec-bfgs-update}
 
 {{< include /vcods/_subfiles/vector-calc/_def-bfgs-update.qmd >}}
 
@@ -32,7 +34,31 @@
 
 {{< include /vcods/_subfiles/vector-calc/_rem-bfgs-curvature.qmd >}}
 
+# DFP update {#sec-dfp-update}
+
+{{< include /vcods/_subfiles/optimization/dfp/_def-dfp-update.qmd >}}
+
 {{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/dfp/_exm-dfp-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/dfp/_thm-dfp-secant.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/dfp/_thm-dfp-positive-definite.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/dfp/_exm-dfp-negative-curvature.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/dfp/_exm-dfp-bfgs-runs.qmd >}}
+
+# Limited-memory BFGS {#sec-lbfgs}
 
 {{< include /vcods/_subfiles/vector-calc/_def-lbfgs.qmd >}}
 
