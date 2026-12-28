@@ -3,8 +3,9 @@
 
 <!-- no-figure: the function takes four inputs -->
 
-In @thm-gradient-of-linear, take $m = 2$, $n = 2$, and $A = \sbmat{1 & 0 \\ 2 & -1}$.
-For a $2 \times 2$ [matrix](@lads:def-matrix) $W$, the function is $g(W) = W_{11} + 2 W_{21} - W_{22}$.
+In @thm-gradient-of-linear, let $W$ be a $2 \times 2$ [matrix](@lads:def-matrix),
+and let $A = \sbmat{1 & 0 \\ 2 & -1}$.
+The function is then $g(W) = W_{11} + 2 W_{21} - W_{22}$.
 Its [partial derivatives](#def-partial-derivative) with respect to $W_{11}$, $W_{12}$, $W_{21}$, and $W_{22}$ are $1$, $0$, $2$, and $-1$.
 Put in the positions of the entries of $W$, they are the entries of $A$.
 
