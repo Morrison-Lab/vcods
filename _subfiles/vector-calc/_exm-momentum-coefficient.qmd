@@ -3,7 +3,7 @@
 
 Unrolling the recursion, the [vector](@lads:def-column-vector) $\iterpoint{\vg}{\iter - k}$ enters $\iterpoint{\vv}{\iter}$ with factor $\beta^k$, for $k < \iter$.
 These factors add up to at most $\sum_{k=0}^{\infty} \beta^k = 1 / (1 - \beta)$.
-The [velocity](#def-velocity) therefore has at most the total factor of $1 / (1 - \beta)$ vectors that each enter with factor $1$.
+So the factors in the [velocity](#def-velocity) add up to no more than those of $1 / (1 - \beta)$ vectors that each have factor $1$.
 
 ::: {.panel-tabset group="language"}
 
