@@ -24,7 +24,7 @@
   so it is in the closed unit ball but not the open one.
 - For $p = 1$, the open ball of radius $r$ around $c$ is the open interval $(c - r, c + r)$.
 
-@fig-unit-ball draws the two [vectors](@lads:def-column-vector) of the plane.
+@fig-unit-ball draws $\tp{(0.5, 0.5)}$ and $\tp{(0.6, 0.8)}$ as [points](@lads:def-real-coordinate-space) of the plane.
 
 ::: {#fig-unit-ball}
 
@@ -97,7 +97,8 @@ plt.show()
 :::
 
 The [unit circle](@mds:def-unit-circle) is the edge that the [closed ball](#def-closed-ball) holds and the [open ball](#def-ball) does not.
-One dot is inside the unit circle and the other is on it.
+The dot at $\tp{(0.5, 0.5)}$ is inside the unit circle.
+The dot at $\tp{(0.6, 0.8)}$ is on it.
 
 :::
 

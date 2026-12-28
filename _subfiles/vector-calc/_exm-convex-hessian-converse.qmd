@@ -15,7 +15,8 @@ $$ {#eq-exm-convex-hessian-converse}
 at every $\vx$.
 For any $\vv = \tp{(v_1, v_2)}$, the [quadratic form](@lads:def-quadratic-form) $\qform{\matr{H}}{\vv}$ is $2 (v_1 + v_2)^2$,
 which is never negative.
-So the Hessian is [positive semidefinite](@lads:def-positive-semidefinite), as @thm-convex-hessian-converse says.
+So the Hessian is [positive semidefinite](@lads:def-positive-semidefinite),
+as @thm-convex-hessian-converse says.
 
 :::
 

@@ -5,7 +5,8 @@
 
 Take the [step length](#def-gradient-descent) $\steplen = 0.1$.
 The right-hand side in @prp-double-well-divergence is then $1 + 1 / 0.2 = 6$,
-and the start $\iterpoint{x}{0} = 2.5$ is past it, because $2.5^2 = 6.25$.
+and the start $\iterpoint{x}{0} = 2.5$ is past it,
+because $2.5^2 = 6.25$.
 [Gradient descent](#def-gradient-descent) moves to
 
 $$
