@@ -74,7 +74,7 @@ grid_bf = np.linspace(-1.6, 1.6, 321)
 ax.plot(grid_bf, basin_cost_bf(grid_bf), color="grey")
 for start in sorted(basin_starts_bs[:6], reverse=True):
     x = [start]
-    for _ in range(30):
+    for step in range(30):
         x.append(basin_next_bs(x[-1]))
     x = np.array(x)
     above = start > 0

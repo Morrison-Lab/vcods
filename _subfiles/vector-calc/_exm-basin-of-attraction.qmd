@@ -68,7 +68,7 @@ for start in basin_starts_bs:
 
 # Three steps from 4: the iterates grow in size.
 basin_far_bs = [4.0]
-for _ in range(3):
+for step in range(3):
     basin_far_bs.append(basin_next_bs(basin_far_bs[-1]))
 print([float(f"{v:.3g}") for v in basin_far_bs])
 ```
