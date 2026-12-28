@@ -2,9 +2,19 @@
 
 Code
 
+- [Show All Code](javascript:void(0))
+
+- [Hide All Code](javascript:void(0))
+
+- 
+
+  ------------------------------------------------------------------------
+
+- [View Source](javascript:void(0))
+
 Published
 
-Last modified: 2026-12-28 10:21:56 (PST)
+Last modified: 2026-12-28 12:03:26 (PST)
 
 > **NOTE:**
 >
@@ -18,7 +28,9 @@ Last modified: 2026-12-28 10:21:56 (PST)
 > >
 > > THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 >
-> From the source, this section takes the order of ideas: the cost of Newton’s method, the secant condition, and the BFGS and limited-memory BFGS updates. The source states the updates as solutions of nearest-matrix problems without proof; here the BFGS update is written out. The Davidon-Fletcher-Powell and rank-1 updates, the nearest-matrix derivation, the history, and the Julia code are not part of this section.
+> From the source, this section takes the order of ideas: the cost of Newton’s method, the secant condition, and the BFGS and limited-memory BFGS updates. The source states the updates as solutions of nearest-matrix problems without proof. Here the BFGS and Davidon-Fletcher-Powell updates are written out. The two theorems about the Davidon-Fletcher-Powell update and its comparison with BFGS are not from the source. The rank-1 update, the nearest-matrix derivation, the history, and the Julia code are not part of this section.
+
+# 1 Secant condition
 
 > **NOTE:**
 >
@@ -43,6 +55,8 @@ Last modified: 2026-12-28 10:21:56 (PST)
 > \end{aligned}$$
 >
 > So the [Hessian](vector-calculus-hessian.llms.md#def-hessian) $\mathbf{Q}$ of the [quadratic function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) satisfies the [secant condition](#def-secant-condition) for every step. For a general $f$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\approx \mathbf{H}_f \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}$ holds for a short step, with $\mathbf{H}_f$ the Hessian of $f$ near the step, which is why a [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) that satisfies the secant condition is a reasonable stand-in for the Hessian.
+
+# 2 Quasi-Newton steps
 
 > **NOTE:**
 >
@@ -305,6 +319,8 @@ Last modified: 2026-12-28 10:21:56 (PST)
 >
 > *Remark 1* (Why a quasi-Newton method is used). Because $\mathbf{H}^{(t)}$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), $-\mathbf{H}^{(t)} \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)})$ is a [descent direction](optimization-gradient-descent.llms.md#def-descent-direction), so, when the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) is not $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, a [line search](optimization-gradient-descent.llms.md#def-line-search) finds a step that decreases $f$. [Newton’s method](optimization-newton.llms.md#def-newton-method) needs the Hessian and the solution of a system of equations at every iteration, which costs about $p^3$ operations for a dense $p \times p$ Hessian, and requires the formulas for its entries. A [quasi-Newton method](#def-quasi-newton-method) needs only the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) and an update of $\mathbf{H}^{(t)}$ costing about $p^2$ operations. Near a minimizer the method speeds up superlinearly: faster than [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent), slower than Newton’s method [\[2, Ch. 6\]](#ref-nocedal2006numerical). Replacing $\mathbf{H}^{(t)}$ by $\mathbf{I}_p$ in the step formula gives [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent).
 
+# 3 BFGS update
+
 > **NOTE:**
 >
 > **Definition 3 (BFGS update (Broyden-Fletcher-Goldfarb-Shanno))** Let $\mathbf{H}$, an approximation of the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) [Hessian](vector-calculus-hessian.llms.md#def-hessian), be a $p \times p$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p$ satisfy $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} > 0$. With $\rho \stackrel{\text{def}}{=}1 / \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}$, the **BFGS update** [\[2, Ch. 6\]](#ref-nocedal2006numerical) of $\mathbf{H}$ is
@@ -347,13 +363,289 @@ Last modified: 2026-12-28 10:21:56 (PST)
 >
 > so $0 > -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}$. For a general $f$, a [line search](optimization-gradient-descent.llms.md#def-line-search) that enforces a curvature condition on the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) (the Wolfe conditions [\[2, Ch. 3\]](#ref-nocedal2006numerical)) guarantees $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} > 0$. Such a step can be found along a [descent direction](optimization-gradient-descent.llms.md#def-descent-direction) when $f$ cannot keep decreasing forever.
 
-> **NOTE:**
->
-> **Definition 4 (Limited-memory BFGS (L-BFGS))** **Limited-memory BFGS** (**L-BFGS**) [\[2, Ch. 7\]](#ref-nocedal2006numerical) is the [quasi-Newton method](#def-quasi-newton-method) that never forms $\mathbf{H}^{(t)}$. It stores only the $m$ most recent pairs $(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}^{(j)}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}^{(j)})$, with $m$ small, such as $5$ or $20$, and obtains $\mathbf{H}^{(t)} \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)})$ implicitly, through a few vector operations, as if the [BFGS update](#def-bfgs-update) for those $m$ pairs were applied to a simple starting [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), such as a multiple of $\mathbf{I}_p$.
+# 4 DFP update
 
 > **NOTE:**
 >
-> **Example 4 (L-BFGS applies the update without forming the matrix)**  
+> **Definition 4 (DFP update, Davidon-Fletcher-Powell update)** Let $\mathbf{H}$, an approximation of the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) [Hessian](vector-calculus-hessian.llms.md#def-hessian), be a $p \times p$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p$ satisfy $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} > 0$. The **DFP update** of $\mathbf{H}$, also called the **Davidon-Fletcher-Powell update**, is [\[3\]](#ref-fletcher1963rapidly)
+>
+> $$\mathbf{H}^+
+> \stackrel{\text{def}}{=}\mathbf{H}
+> - \frac{\mathopen{}\left(\mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{} {\mathopen{}\left(\mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}^{\top}}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}
+> + \frac{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}}^{\top}}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}}
+> \tag{2}$$
+
+> **NOTE:**
+>
+> **Example 4 (A DFP update from the quasi-Newton step)** Continue [Example 2](#exm-quasi-newton-step), with the same $\mathbf{H}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ that [Example 3](#exm-bfgs-step) uses. This code computes the [DFP update](#def-dfp-update):
+>
+> Show code
+>
+> ``` downlit
+> h_y <- H0 %*% y
+> removed <- h_y %*% t(h_y) / sum(y * h_y)
+> added <- s %*% t(s) / sum(y * s)
+> H1_dfp <- H0 - removed + added
+> H1_dfp
+> #>            [,1]       [,2]
+> #> [1,]  0.6264706 -0.3941176
+> #> [2,] -0.3941176  0.6235294
+> drop(H1_dfp %*% y)
+> #> [1] 0.25 0.50
+> ```
+>
+> Multiplying $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ by the updated [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) gives $(0.25, 0.5)$, which is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}$. Its smallest [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue) is 0.2308796, so it is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). The entries differ from those of the [BFGS update](#def-bfgs-update) in [Example 3](#exm-bfgs-step), although both start from the same three inputs.
+
+> **NOTE:**
+>
+> **Theorem 1 (The DFP update turns the change in the gradient into the step)** Let $\mathbf{H}^+$ be the [DFP update](#def-dfp-update) of $\mathbf{H}$ for the pair $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. Then the update turns $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ into $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}$, as a [quasi-Newton method](#def-quasi-newton-method) requires:
+>
+> $$\mathbf{H}^+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} \tag{3}$$
+
+> **NOTE:**
+>
+> *Proof*. $$\begin{aligned}
+> \mathbf{H}^+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> &= \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> - \frac{\mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}
+> \\
+> &\quad + \frac{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}}
+> && \text{(}\href{#def-dfp-update}{\text{Definition~4}}\text{)}
+> \\
+> &= \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}
+> && \text{(simplify)}
+> \\
+> &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}
+> && \text{(subtract)}
+> \end{aligned}
+> \tag{4}$$
+
+> **NOTE:**
+>
+> **Theorem 2 (The DFP update keeps the matrix positive definite)** Let $\mathbf{H}$ be a $p \times p$ [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in \mathbb{R}^p$ satisfy $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} > 0$. Then the [DFP update](#def-dfp-update) $\mathbf{H}^+$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite):
+>
+> $${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathbf{H}^+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} > 0, \quad \forall\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} \tag{5}$$
+
+> **NOTE:**
+>
+> *Proof*. Each term of [Equation 2](#eq-dfp-update) is [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix), so $\mathbf{H}^+$ is too. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. Remove from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}$ a multiple of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$:
+>
+> $$c \stackrel{\text{def}}{=}\frac{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}},
+> \quad
+> \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}- c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> \tag{6}$$
+>
+> The [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) of $\mathbf{H}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}$ gives the first two terms of the update:
+>
+> $$\begin{aligned}
+> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - 2 c \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+> \\
+> &\quad + c^2 \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
+> && \text{(expand)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - 2 c \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+> \\
+> &\quad + c \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+> && \text{(value of } c \text{)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - c \, {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+> && \text{(add)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} - \frac{\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right)\mathclose{}^2}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}
+> && \text{(value of } c \text{)}
+> \end{aligned}
+> \tag{7}$$
+>
+> The quadratic form of the update is therefore a sum of two terms:
+>
+> $$\begin{aligned}
+> {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathbf{H}^+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+> - \frac{\mathopen{}\left({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right)\mathclose{}^2}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}
+> \\
+> &\quad + \frac{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right)\mathclose{}^2}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}}
+> && \text{(}\href{#def-dfp-update}{\text{Definition~4}}\text{)}
+> \\
+> &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}}^{\top} \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}
+> + \frac{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right)\mathclose{}^2}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}}
+> && \text{(}\href{#eq-dfp-pd-square}{\text{Equation~7}}\text{)}
+> \end{aligned}
+> \tag{8}$$
+>
+> Neither term is negative: the first is a quadratic form of a [positive definite matrix](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), and the second is a [square](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) divided by a positive number. One of them is positive:
+>
+> - **If** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}\neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$: the first term is positive, because $\mathbf{H}$ is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite).
+> - **If** $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{w}}\vphantom{w}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$: then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$, and $c \neq 0$ because $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. The second term is then positive:
+>
+> $$\begin{aligned}
+> \frac{\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right)\mathclose{}^2}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}}
+> &= \frac{c^2 \mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\right)\mathclose{}^2}{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}}
+> && \text{(} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}= c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\text{)}
+> \\
+> &= c^2 \, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}
+> && \text{(simplify)}
+> \\
+> &> 0
+> && \text{(} c \neq 0 \text{ and } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} > 0 \text{)}
+> \end{aligned}
+> \tag{9}$$
+
+> **NOTE:**
+>
+> **Example 5 (Without the curvature condition, the DFP formula can lose positive definiteness)** Take ${f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = \frac{x_2^2 - x_1^2}{2}$, whose [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is ${(-x_1, x_2)}^{\top}$. The step from ${(1, 0)}^{\top}$ to ${(2, 0)}^{\top}$ is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} = {(1, 0)}^{\top}$, and the gradient changes by $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= {(-1, 0)}^{\top}$. Here $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}} = -1$, so [Theorem 2](#thm-dfp-positive-definite) does not apply. With $\mathbf{H} = \mathbf{I}_2$, the formula in [Equation 2](#eq-dfp-update) gives
+>
+> $$\begin{aligned}
+> \mathbf{H}^+
+> &= \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}
+> \\
+> &\quad - \frac{1}{1} \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}
+> + \frac{1}{-1} \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}
+> && \text{(use values)}
+> \\
+> &= \begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix}
+> && \text{(add)}
+> \end{aligned}
+> \tag{10}$$
+>
+> Multiplying $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ by this [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) still gives $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}$. It is not [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), because its first diagonal entry is negative. [Remark 2](#rem-bfgs-curvature) says how a [line search](optimization-gradient-descent.llms.md#def-line-search) avoids such a step.
+
+> **NOTE:**
+>
+> **Example 6 (DFP repairs a poor starting matrix more slowly than BFGS)** Minimize the [quadratic function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) of [Example 2](#exm-quasi-newton-step) from ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, with [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $1$ at every step. Start from a [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) whose second diagonal entry is far too small:
+>
+> $${{\mathbf{H}}^{(0)}} \stackrel{\text{def}}{=}
+> \begin{bmatrix} 1/4 & 0 \\ 0 & 1/100 \end{bmatrix}
+> \tag{11}$$
+>
+> This matrix approximates the [inverse](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse) of the [Hessian](vector-calculus-hessian.llms.md#def-hessian), whose second diagonal entry is $4/11$. The first steps therefore barely change the second coordinate.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > # Q and b are the matrix and vector of the quasi-Newton step example.
+> > dfp_start_entries <- c(1 / 4, 1 / 100)
+> > dfp_max_steps <- 100
+> > dfp_solution <- solve(Q, b)
+> > dfp_methods <- c("BFGS", "DFP")
+> > dfp_colours <- c(BFGS = "#0072B2", DFP = "#D55E00")
+> > dfp_runs <- list()
+> > dfp_counts <- list()
+> > for (method in dfp_methods) {
+> >   h_run <- diag(dfp_start_entries)
+> >   x_run <- c(0, 0)
+> >   grad_run <- drop(Q %*% x_run) - b
+> >   gap_run <- numeric()
+> >   for (iteration in seq_len(dfp_max_steps)) {
+> >     error_run <- x_run - dfp_solution
+> >     q_error <- drop(Q %*% error_run)
+> >     gap_now <- 0.5 * sum(error_run * q_error)
+> >     gap_run <- append(gap_run, gap_now)
+> >     grad_square <- sum(grad_run^2)
+> >     is_done <- sqrt(grad_square) < 1e-8
+> >     if (is_done) break
+> >     s_run <- -drop(h_run %*% grad_run)
+> >     y_run <- drop(Q %*% s_run)
+> >     x_run <- x_run + s_run
+> >     grad_run <- grad_run + y_run
+> >     sy_run <- sum(s_run * y_run)
+> >     is_bfgs <- method == "BFGS"
+> >     if (is_bfgs) {
+> >       left_run <- diag(2) - s_run %*% t(y_run) / sy_run
+> >       h_run <- left_run %*% h_run %*% t(left_run)
+> >     } else {
+> >       hy_run <- h_run %*% y_run
+> >       h_run <- h_run - hy_run %*% t(hy_run) / sum(y_run * hy_run)
+> >     }
+> >     h_run <- h_run + s_run %*% t(s_run) / sy_run
+> >   }
+> >   dfp_steps <- seq_along(gap_run) - 1
+> >   dfp_counts[[method]] <- max(dfp_steps)
+> >   dfp_runs[[method]] <- tibble::tibble(step = dfp_steps, gap = gap_run)
+> > }
+> >
+> > dfp_runs |>
+> >   dplyr::bind_rows(.id = "method") |>
+> >   labelled::set_variable_labels(
+> >     method = "Update",
+> >     step = "Step",
+> >     gap = "Value above the minimum"
+> >   ) |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = step, y = gap, colour = method, shape = method) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::geom_point() +
+> >   ggplot2::scale_y_log10() +
+> >   ggplot2::scale_colour_manual(values = dfp_colours)
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > # The matrix and vector of the quasi-Newton step example.
+> > dfp_q = np.array([[4.0, 1.0], [1.0, 3.0]])
+> > dfp_b = np.array([1.0, 2.0])
+> > dfp_solution = np.linalg.solve(dfp_q, dfp_b)
+> > dfp_styles = {"BFGS": ("#0072B2", "o"), "DFP": ("#D55E00", "^")}
+> > fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+> > for method, (color, marker) in dfp_styles.items():
+> >     h_run = np.diag([1 / 4, 1 / 100])
+> >     x_run = np.zeros(2)
+> >     grad_run = dfp_q @ x_run - dfp_b
+> >     gaps = []
+> >     for iteration in range(100):
+> >         error_run = x_run - dfp_solution
+> >         gap_now = 0.5 * error_run @ dfp_q @ error_run
+> >         gaps.append(gap_now)
+> >         grad_norm = np.linalg.norm(grad_run)
+> >         if grad_norm < 1e-8:
+> >             break
+> >         s_run = -h_run @ grad_run
+> >         y_run = dfp_q @ s_run
+> >         x_run = x_run + s_run
+> >         grad_run = grad_run + y_run
+> >         sy_run = s_run @ y_run
+> >         if method == "BFGS":
+> >             left_run = np.eye(2) - np.outer(s_run, y_run) / sy_run
+> >             h_run = left_run @ h_run @ left_run.T
+> >         else:
+> >             hy_run = h_run @ y_run
+> >             h_run = h_run - np.outer(hy_run, hy_run) / (y_run @ hy_run)
+> >         h_run = h_run + np.outer(s_run, s_run) / sy_run
+> >     ax.semilogy(gaps, color=color, marker=marker, markersize=4,
+> >                 label=method)
+> > ax.set_xlabel("Step")
+> > ax.set_ylabel("Value above the minimum")
+> > ax.legend(title="Update")
+> > plt.show();
+> > ```
+> >
+> > ## R
+> >
+> > [![Two falling curves on a logarithmic vertical axis, one per method, against the step number. They start together. The blue BFGS curve soon turns down steeply and ends at step 11. The vermilion DFP curve comes down gradually and ends at step 29.](optimization-quasi-newton_files/figure-html/dfp-bfgs-runs-r-1.png)](optimization-quasi-newton_files/figure-html/dfp-bfgs-runs-r-1.png "Figure 3: The difference between the function value and its minimum, at each step of two quasi-Newton runs that start from the same point and the same matrix")
+> >
+> > ## Python
+> >
+> > [![Two falling curves on a logarithmic vertical axis, one per method, against the step number. They start together. The blue BFGS curve soon turns down steeply and ends at step 11. The vermilion DFP curve comes down gradually and ends at step 29.](optimization-quasi-newton_files/figure-html/dfp-bfgs-runs-python-1.png)](optimization-quasi-newton_files/figure-html/dfp-bfgs-runs-python-1.png "Figure 3: The difference between the function value and its minimum, at each step of two quasi-Newton runs that start from the same point and the same matrix")
+> >
+> > Figure 3: The difference between the function value and its [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum), at each step of two [quasi-Newton](#def-quasi-newton-method) runs that start from the same [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) and the same [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix)
+>
+> In [Figure 3](#fig-dfp-bfgs-runs), the [BFGS](#def-bfgs-update) run needs 11 steps to bring the [Euclidean norm](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-norm) of the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) below $10^{-8}$, and the [DFP](#def-dfp-update) run needs 29. Both updates satisfy the [secant condition](#def-secant-condition) at every step. The runs differ only in how fast each update corrects the entry that is too small. Powell [\[4\]](#ref-powell1986bad) studies this setting, a quadratic function of two variables with unit step lengths, and finds that DFP performs far worse than BFGS there. Powell gives this result as a reason why BFGS is often the more suitable method in general.
+
+# 5 Limited-memory BFGS
+
+> **NOTE:**
+>
+> **Definition 5 (Limited-memory BFGS (L-BFGS))** **Limited-memory BFGS** (**L-BFGS**) [\[2, Ch. 7\]](#ref-nocedal2006numerical) is the [quasi-Newton method](#def-quasi-newton-method) that never forms $\mathbf{H}^{(t)}$. It stores only the $m$ most recent pairs $(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}^{(j)}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}^{(j)})$, with $m$ small, such as $5$ or $20$, and obtains $\mathbf{H}^{(t)} \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)})$ implicitly, through a few vector operations, as if the [BFGS update](#def-bfgs-update) for those $m$ pairs were applied to a simple starting [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), such as a multiple of $\mathbf{I}_p$.
+
+> **NOTE:**
+>
+> **Example 7 (L-BFGS applies the update without forming the matrix)**  
 >
 > Continue [Example 3](#exm-bfgs-step) with $m = 1$ stored pair $(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{s}}\vphantom{s}}^{(0)}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}^{(0)})$ and starting [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) $\mathbf{I}_2$. Below, $\mathbf{H}^+ \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(1)})$ is formed from [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) alone, starting from `H0`, then compared with the [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult).
 >
@@ -376,7 +668,8 @@ Last modified: 2026-12-28 10:21:56 (PST)
 - [Definition 1 (Secant condition)](#def-secant-condition)
 - [Definition 2 (Quasi-Newton method)](#def-quasi-newton-method)
 - [Definition 3 (BFGS update (Broyden-Fletcher-Goldfarb-Shanno))](#def-bfgs-update)
-- [Definition 4 (Limited-memory BFGS (L-BFGS))](#def-lbfgs)
+- [Definition 4 (DFP update, Davidon-Fletcher-Powell update)](#def-dfp-update)
+- [Definition 5 (Limited-memory BFGS (L-BFGS))](#def-lbfgs)
 
 Back to top
 
@@ -389,3 +682,11 @@ H. Zhou, “Quasi-Newton methods.” Lecture notes for Biostat 257, Statistical 
 \[2\]
 
 J. Nocedal and S. J. Wright, *Numerical optimization*, 2nd ed. in Springer series in operations research and financial engineering. Springer, 2006. doi: [10.1007/978-0-387-40065-5](https://doi.org/10.1007/978-0-387-40065-5).
+
+\[3\]
+
+R. Fletcher and M. J. D. Powell, “A rapidly convergent descent method for minimization,” *The Computer Journal*, vol. 6, no. 2, pp. 163–168, 1963, doi: [10.1093/comjnl/6.2.163](https://doi.org/10.1093/comjnl/6.2.163).
+
+\[4\]
+
+M. J. D. Powell, “How bad are the BFGS and DFP methods when the objective function is quadratic?” *Mathematical Programming*, vol. 34, no. 1, pp. 34–47, 1986, doi: [10.1007/BF01582161](https://doi.org/10.1007/BF01582161).

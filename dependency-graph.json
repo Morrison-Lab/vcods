@@ -2224,6 +2224,16 @@
    "position": 2
   },
   {
+   "id": "vcods/optimization-quasi-newton#def-dfp-update",
+   "site": "vcods",
+   "page": "optimization-quasi-newton",
+   "div": "def-dfp-update",
+   "kind": "def",
+   "title": "DFP update, Davidon-Fletcher-Powell update",
+   "external": false,
+   "position": 3
+  },
+  {
    "id": "vcods/optimization-quasi-newton#def-lbfgs",
    "site": "vcods",
    "page": "optimization-quasi-newton",
@@ -2231,7 +2241,7 @@
    "kind": "def",
    "title": "Limited-memory BFGS (L-BFGS)",
    "external": false,
-   "position": 3
+   "position": 6
   },
   {
    "id": "vcods/optimization-quasi-newton#def-quasi-newton-method",
@@ -2252,6 +2262,26 @@
    "title": "Secant condition",
    "external": false,
    "position": 0
+  },
+  {
+   "id": "vcods/optimization-quasi-newton#thm-dfp-positive-definite",
+   "site": "vcods",
+   "page": "optimization-quasi-newton",
+   "div": "thm-dfp-positive-definite",
+   "kind": "thm",
+   "title": "The DFP update keeps the matrix positive definite",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/optimization-quasi-newton#thm-dfp-secant",
+   "site": "vcods",
+   "page": "optimization-quasi-newton",
+   "div": "thm-dfp-secant",
+   "kind": "thm",
+   "title": "The DFP update turns the change in the gradient into the step",
+   "external": false,
+   "position": 4
   },
   {
    "id": "vcods/optimization-step-length#def-adam",
@@ -4726,6 +4756,18 @@
   [
    "vcods/optimization-quasi-newton#def-secant-condition",
    "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-quasi-newton#thm-dfp-positive-definite",
+   "vcods/optimization-quasi-newton#def-dfp-update"
+  ],
+  [
+   "vcods/optimization-quasi-newton#thm-dfp-secant",
+   "vcods/optimization-quasi-newton#def-dfp-update"
+  ],
+  [
+   "vcods/optimization-quasi-newton#thm-dfp-secant",
+   "vcods/optimization-quasi-newton#def-quasi-newton-method"
   ],
   [
    "vcods/optimization-step-length#def-adam",
