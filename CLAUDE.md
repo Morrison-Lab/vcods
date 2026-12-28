@@ -4,8 +4,12 @@ Project guidance for Claude Code (CLI, IDE, and the GitHub Action). The same con
 
 ## Project context
 
-`qwt` (Quarto Website Template) is a template repository for [Quarto](https://quarto.org/) websites maintained by the Morrison Lab.
-Downstream repos are created from this template via the GitHub "Use this template" button, so changes here propagate to new books.
+`vcods` is a notes repository: it holds *Vector Calculus and Optimization for Data Science*, as a [Quarto](https://quarto.org/) website at <https://morrison-lab.github.io/vcods/>.
+It covers gradients, Hessians, convex functions, gradient descent, Newton's method, and differential equations and dynamical systems.
+In the course sequence it follows [`lads`](https://github.com/Morrison-Lab/lads) and comes before [`pds`](https://github.com/Morrison-Lab/pds).
+Course sites link to its pages by URL, so a page's path and its `#id` anchors are an interface: renaming either breaks those links.
+It was made from the [`Morrison-Lab/qwt`](https://github.com/Morrison-Lab/qwt) template, so the layout below is qwt's.
+A fix to a file shared with qwt goes to qwt too, or the next refresh overwrites it.
 
 Authoritative style guides:
 
@@ -86,12 +90,10 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 `.claude/settings.json` declares the `Morrison-Lab` marketplace (source:
 [`Morrison-Lab/ai-config`](https://github.com/Morrison-Lab/ai-config)) and enables
 its `ai-config@Morrison-Lab` plugin, along with the `posit-dev-skills` and `sembr`
-marketplaces this template also carries, matching
+marketplaces, matching
 [`Morrison-Lab/qbt`](https://github.com/Morrison-Lab/qbt). Declaring is not
 installing: a local session still needs `claude plugin install ai-config@Morrison-Lab`
-once. Because this is a template repository, this declaration is copied once into
-every repo created from it --- an omission here silently ships to every downstream
-site.
+once.
 
 ## Pull request expectations
 
@@ -102,7 +104,7 @@ site.
 
 ## Things to avoid
 
-- Adding new top-level dependencies (R packages, Quarto extensions) without a clear reason; this is a template, so every dependency lands in every downstream book.
+- Adding new top-level dependencies (R packages, Quarto extensions) without a clear reason.
 - Reformatting unrelated files.
 - Inventing URLs or citations --- only use sources actually present in `references.bib` or explicitly provided.
 
