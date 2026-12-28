@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 07:44:18 (PST)
+Last modified: 2026-12-28 08:07:06 (PST)
 
 # 1 Open and closed balls
 
@@ -47,7 +47,7 @@ Last modified: 2026-12-28 07:44:18 (PST)
 >
 > - For $p = 1$, the open ball of radius $r$ around $c$ is the open interval $(c - r, c + r)$.
 >
-> [Figure 1](#fig-unit-ball) draws the two [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of the plane.
+> [Figure 1](#fig-unit-ball) draws ${(0.5, 0.5)}^{\top}$ and ${(0.6, 0.8)}^{\top}$ as [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of the plane.
 >
 > > **NOTE:**
 > >
@@ -103,13 +103,13 @@ Last modified: 2026-12-28 07:44:18 (PST)
 > >
 > > ## R
 > >
-> > [![A blue circle of radius 1 around the origin with light blue inside. A vermilion dot marks (0.5, 0.5) inside the circle, and another marks (0.6, 0.8) on it.](vector-calculus-hessian_files/figure-html/unit-ball-r-1.png)](vector-calculus-hessian_files/figure-html/unit-ball-r-1.png "Figure 1: The unit circle is the edge that the closed ball holds and the open ball does not. One dot is inside the unit circle and the other is on it.")
+> > [![A blue circle of radius 1 around the origin with light blue inside. A vermilion dot marks (0.5, 0.5) inside the circle, and another marks (0.6, 0.8) on it.](vector-calculus-hessian_files/figure-html/unit-ball-r-1.png)](vector-calculus-hessian_files/figure-html/unit-ball-r-1.png "Figure 1: The unit circle is the edge that the closed ball holds and the open ball does not. The dot at {(0.5, 0.5)}^{\top} is inside the unit circle. The dot at {(0.6, 0.8)}^{\top} is on it.")
 > >
 > > ## Python
 > >
-> > [![A blue circle of radius 1 around the origin with light blue inside. A vermilion dot marks (0.5, 0.5) inside the circle, and another marks (0.6, 0.8) on it.](vector-calculus-hessian_files/figure-html/unit-ball-python-1.png)](vector-calculus-hessian_files/figure-html/unit-ball-python-1.png "Figure 1: The unit circle is the edge that the closed ball holds and the open ball does not. One dot is inside the unit circle and the other is on it.")
+> > [![A blue circle of radius 1 around the origin with light blue inside. A vermilion dot marks (0.5, 0.5) inside the circle, and another marks (0.6, 0.8) on it.](vector-calculus-hessian_files/figure-html/unit-ball-python-1.png)](vector-calculus-hessian_files/figure-html/unit-ball-python-1.png "Figure 1: The unit circle is the edge that the closed ball holds and the open ball does not. The dot at {(0.5, 0.5)}^{\top} is inside the unit circle. The dot at {(0.6, 0.8)}^{\top} is on it.")
 > >
-> > Figure 1: The [unit circle](https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-unit-circle) is the edge that the [closed ball](#def-closed-ball) holds and the [open ball](#def-ball) does not. One dot is inside the unit circle and the other is on it.
+> > Figure 1: The [unit circle](https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-unit-circle) is the edge that the [closed ball](#def-closed-ball) holds and the [open ball](#def-ball) does not. The dot at ${(0.5, 0.5)}^{\top}$ is inside the unit circle. The dot at ${(0.6, 0.8)}^{\top}$ is on it.
 
 # 2 Second partial derivatives and the Hessian
 

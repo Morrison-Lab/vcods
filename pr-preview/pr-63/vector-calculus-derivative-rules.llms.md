@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 07:44:18 (PST)
+Last modified: 2026-12-28 08:07:06 (PST)
 
 # 1 Row-vector derivatives and Jacobians
 
@@ -986,7 +986,7 @@ See Felippa [\[9\]](#ref-felippa_ifem_matrix_calculus), and Wikipedia contributo
 >
 > **Example 22 (A two-by-two fixed matrix)**  
 >
-> Let $A = \begin{bmatrix}1 & 0 \\ 2 & -1\end{bmatrix}$. Then $g(W) = W_{11} + 2 W_{21} - W_{22}$. Its [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative) with respect to $W_{11}$, $W_{12}$, $W_{21}$, and $W_{22}$ are $1$, $0$, $2$, and $-1$. Put in the positions of the entries of $W$, they are the entries of $A$.
+> In [Theorem 10](#thm-gradient-of-linear), let $W$ be a $2 \times 2$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), and let $A = \begin{bmatrix}1 & 0 \\ 2 & -1\end{bmatrix}$. The function is then $g(W) = W_{11} + 2 W_{21} - W_{22}$. Its [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative) with respect to $W_{11}$, $W_{12}$, $W_{21}$, and $W_{22}$ are $1$, $0$, $2$, and $-1$. Put in the positions of the entries of $W$, they are the entries of $A$.
 
 # Definitions on this page
 
