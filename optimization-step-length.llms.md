@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 20:41:03 (PST)
+Last modified: 2026-12-28 07:21:20 (PST)
 
 # 1 Choosing the step length
 
@@ -925,15 +925,35 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Definition 3 (Momentum coefficient)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(1)}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(2)}, \ldots$ be vectors in $\mathbb{R}^p$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)}$ be a running **velocity** built from them. The **momentum coefficient** $\beta \in [0, 1)$ is the factor that multiplies the previous velocity in
+> **Definition 3 (Velocity)**  
 >
-> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)} \stackrel{\text{def}}{=}\beta\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t-1)} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t)},$$
+> Let ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{(1)}}, {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{(2)}}, \ldots$ be [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) in $\mathbb{R}^p$, and let $\beta \in [0, 1)$. Starting from ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{(0)}} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, the **velocity** after step $t= 1, 2, \ldots$ is
 >
-> for $t = 1, 2, \ldots$, with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(0)} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+> $${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{(t)}} \stackrel{\text{def}}{=}\beta\,{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{(t-1)}} + {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{(t)}}.
+> \tag{26}$$
 
 > **NOTE:**
 >
-> **Example 9 (How far back the velocity remembers)** Unrolling the recursion, the vector $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t-k)}$ enters $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)}$ with factor $\beta^k$, for $k < t$. These factors add up to at most $\sum_{k=0}^{\infty} \beta^k = 1 / (1 - \beta)$. As a rule of thumb, the [velocity](#def-momentum-coefficient) is therefore dominated by the last $1 / (1 - \beta)$ vectors.
+> **Example 9 (The same push three times)**  
+>
+> With $p = 1$ and $\beta = 0.5$, let ${{g}^{(1)}}$, ${{g}^{(2)}}$, and ${{g}^{(3)}}$ all be $1$. The [velocities](#def-velocity) are
+>
+> $$\begin{aligned}
+> {{v}^{(1)}} &= 0.5 \cdot 0 + 1, \\
+> {{v}^{(2)}} &= 0.5 \cdot 1 + 1, \\
+> {{v}^{(3)}} &= 0.5 \cdot 1.5 + 1.
+> \end{aligned}
+> \tag{27}$$
+>
+> They grow from $1$ to $1.5$ to $1.75$, because each one keeps half of the one before.
+
+> **NOTE:**
+>
+> **Definition 4 (Momentum coefficient)** The **momentum coefficient** $\beta \in [0, 1)$ is the factor that multiplies the previous [velocity](#def-velocity) in [Equation 26](#eq-velocity).
+
+> **NOTE:**
+>
+> **Example 10 (How far back the velocity remembers)** Unrolling the recursion, the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{(t- k)}}$ enters ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{(t)}}$ with factor $\beta^k$, for $k < t$. These factors add up to at most $\sum_{k=0}^{\infty} \beta^k = 1 / (1 - \beta)$. So the factors in the [velocity](#def-velocity) add up to no more than those of $1 / (1 - \beta)$ vectors that each have factor $1$.
 >
 > ## R
 >
@@ -965,11 +985,11 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > #> 0.99 0.9 100
 > ```
 >
-> At $\beta = 0$ the [velocity](#def-momentum-coefficient) is the current vector alone, and at $\beta = 0.99$ it combines about 100 vectors.
+> At $\beta = 0$ the [velocity](#def-velocity) is the current vector alone, and at $\beta = 0.99$ it combines about 100 vectors.
 
 > **NOTE:**
 >
-> **Definition 4 (Momentum (heavy-ball method))** Let $f : \mathbb{R}^p \to \mathbb{R}$ have first [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}$ be a starting point, let $s> 0$ be a [step length](optimization-gradient-descent.llms.md#def-gradient-descent), and let $\beta \in [0, 1)$ be a [momentum coefficient](#def-momentum-coefficient). **Momentum** (the **heavy-ball method**) updates, for $t = 1, 2, \ldots$, by
+> **Definition 5 (Momentum (heavy-ball method))** Let $f : \mathbb{R}^p \to \mathbb{R}$ have first [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}$ be a starting point, let $s> 0$ be a [step length](optimization-gradient-descent.llms.md#def-gradient-descent), and let $\beta \in [0, 1)$ be a [momentum coefficient](#def-momentum-coefficient). **Momentum** (the **heavy-ball method**) updates, for $t = 1, 2, \ldots$, by
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)} &\stackrel{\text{def}}{=}\beta\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t-1)} + \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)}) \\
@@ -980,7 +1000,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Momentum on a one-dimensional quadratic)** Let $f(x) = \tfrac{1}{2} x^2$, so $\frac{\partial}{\partial x} f(x) = x$. Start at $x^{(0)} = 1$ with $s= 0.1$, and take $20$ updates with $\beta = 0$, which is plain [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent), and with $\beta = 0.9$:
+> **Example 11 (Momentum on a one-dimensional quadratic)** Let $f(x) = \tfrac{1}{2} x^2$, so $\frac{\partial}{\partial x} f(x) = x$. Start at $x^{(0)} = 1$ with $s= 0.1$, and take $20$ updates with $\beta = 0$, which is plain [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent), and with $\beta = 0.9$:
 >
 > ## R
 >
@@ -1027,7 +1047,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Adaptive method)** Let $f : \mathbb{R}^p \to \mathbb{R}$ have first [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}$ be a starting point, let $s> 0$ be a [step length](optimization-gradient-descent.llms.md#def-gradient-descent), let $\rho \in [0, 1)$ be a decay factor, and let $\epsilon > 0$. Write $g_j^{(t)}$ for coordinate $j$ of $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)})$. An **adaptive method** is defined, for $t = 1, 2, \ldots$ and each coordinate $j = 1, \ldots, p$,
+> **Definition 6 (Adaptive method)** Let $f : \mathbb{R}^p \to \mathbb{R}$ have first [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative), let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}$ be a starting point, let $s> 0$ be a [step length](optimization-gradient-descent.llms.md#def-gradient-descent), let $\rho \in [0, 1)$ be a decay factor, and let $\epsilon > 0$. Write $g_j^{(t)}$ for coordinate $j$ of $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)})$. An **adaptive method** is defined, for $t = 1, 2, \ldots$ and each coordinate $j = 1, \ldots, p$,
 >
 > $$\begin{aligned}
 > u_j^{(t)} &\stackrel{\text{def}}{=}\rho\,u_j^{(t-1)} + (1 - \rho)\,\mathopen{}\left(g_j^{(t)}\right)\mathclose{}^2 \\
@@ -1038,7 +1058,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Example 11 (Two coordinates on very different scales)** Suppose the two coordinates of the gradient start at $g_1^{(1)} = 100$ and $g_2^{(1)} = 0.01$, and both shrink by a factor of $0.5$ at each update. Take $\rho = 0.9$, and look at the first $5$ updates. Dividing by the root of the running average gives the factor $g_j^{(t)} / \sqrt{u_j^{(t)}}$ that multiplies $s$ in the update of each coordinate:
+> **Example 12 (Two coordinates on very different scales)** Suppose the two coordinates of the gradient start at $g_1^{(1)} = 100$ and $g_2^{(1)} = 0.01$, and both shrink by a factor of $0.5$ at each update. Take $\rho = 0.9$, and look at the first $5$ updates. Dividing by the root of the running average gives the factor $g_j^{(t)} / \sqrt{u_j^{(t)}}$ that multiplies $s$ in the update of each coordinate:
 >
 > ## R
 >
@@ -1093,7 +1113,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Definition 6 (Adam)** Let $f$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}$, $s$ and $\epsilon$ be as in an [adaptive method](#def-adaptive-method), and let $\beta_1, \beta_2 \in [0, 1)$, where $\beta_2$ plays the role of the decay factor $\rho$. Write $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t)}$ for $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)})$. The **Adam** method [\[3\]](#ref-kingma2015adam) is defined, for $t = 1, 2, \ldots$,
+> **Definition 7 (Adam)** Let $f$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}$, $s$ and $\epsilon$ be as in an [adaptive method](#def-adaptive-method), and let $\beta_1, \beta_2 \in [0, 1)$, where $\beta_2$ plays the role of the decay factor $\rho$. Write $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t)}$ for $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)})$. The **Adam** method [\[3\]](#ref-kingma2015adam) is defined, for $t = 1, 2, \ldots$,
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}^{(t)} &\stackrel{\text{def}}{=}\beta_1\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}^{(t-1)} + (1 - \beta_1)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t)} \\
@@ -1107,7 +1127,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Example 12 (The first Adam step ignores the size of the gradient)** Let $f(x) = \tfrac{1}{2} x^2$, so $\frac{\partial}{\partial x} f(x) = x$, and take $s= 0.1$, $\beta_1 = 0.9$, $\beta_2 = 0.999$ and $\epsilon = 10^{-8}$. At $t = 1$ the corrections for the zero start of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ and $u_j$ cancel the factors $1 - \beta_1$ and $1 - \beta_2$, so $\hat{m}^{(1)} = g^{(1)}$ and $\hat{u}^{(1)} = \mathopen{}\left(g^{(1)}\right)\mathclose{}^2$. The first step is then $s\, g^{(1)} / (|g^{(1)}| + \epsilon)$, which is about $s$ in size. Start at $x^{(0)} = 2$ and at $x^{(0)} = 2000$:
+> **Example 13 (The first Adam step ignores the size of the gradient)** Let $f(x) = \tfrac{1}{2} x^2$, so $\frac{\partial}{\partial x} f(x) = x$, and take $s= 0.1$, $\beta_1 = 0.9$, $\beta_2 = 0.999$ and $\epsilon = 10^{-8}$. At $t = 1$ the corrections for the zero start of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}$ and $u_j$ cancel the factors $1 - \beta_1$ and $1 - \beta_2$, so $\hat{m}^{(1)} = g^{(1)}$ and $\hat{u}^{(1)} = \mathopen{}\left(g^{(1)}\right)\mathclose{}^2$. The first step is then $s\, g^{(1)} / (|g^{(1)}| + \epsilon)$, which is about $s$ in size. Start at $x^{(0)} = 2$ and at $x^{(0)} = 2000$:
 >
 > ## R
 >
@@ -1146,7 +1166,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Definition 7 (Piecewise constant schedule)** Let ${{s}^{(0)}} > 0$ be the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) before update $1$, let $\gamma\in (0, 1)$ be a drop factor, and let $t_1 < t_2 < \cdots$ be update counts. The **piecewise constant schedule** is
+> **Definition 8 (Piecewise constant schedule)** Let ${{s}^{(0)}} > 0$ be the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) before update $1$, let $\gamma\in (0, 1)$ be a drop factor, and let $t_1 < t_2 < \cdots$ be update counts. The **piecewise constant schedule** is
 >
 > $${{s}^{(t)}} \stackrel{\text{def}}{=}{{s}^{(0)}}\,\gamma^{k(t)},
 > \qquad
@@ -1154,7 +1174,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (A ten-fold drop twice)** Take ${{s}^{(0)}} = 0.1$ and $\gamma= 0.1$, with drops at $t_1 = 30$ and $t_2 = 60$. The [step length](#def-piecewise-constant-schedule) just before and at each drop is:
+> **Example 14 (A ten-fold drop twice)** Take ${{s}^{(0)}} = 0.1$ and $\gamma= 0.1$, with drops at $t_1 = 30$ and $t_2 = 60$. The [step length](#def-piecewise-constant-schedule) just before and at each drop is:
 >
 > ## R
 >
@@ -1188,7 +1208,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Definition 8 (Linear decay)** Let $\tau$ be a number of updates, and let ${{s}^{(0)}}, {{s}^{(\tau)}} > 0$ be the [step lengths](optimization-gradient-descent.llms.md#def-gradient-descent) before update $1$ and after update $\tau$. The **linear decay** schedule is
+> **Definition 9 (Linear decay)** Let $\tau$ be a number of updates, and let ${{s}^{(0)}}, {{s}^{(\tau)}} > 0$ be the [step lengths](optimization-gradient-descent.llms.md#def-gradient-descent) before update $1$ and after update $\tau$. The **linear decay** schedule is
 >
 > $${{s}^{(t)}} \stackrel{\text{def}}{=}\mathopen{}\left(1 - \zeta\right)\mathclose{}\,{{s}^{(0)}} + \zeta\,{{s}^{(\tau)}},
 > \qquad
@@ -1196,7 +1216,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Example 14 (Linear decay between two step lengths)** Take ${{s}^{(0)}} = 0.1$, ${{s}^{(\tau)}} = 0.001$ and $\tau= 90$. The [step length](#def-linear-decay) at $t = 0, 45, 90, 120$ is:
+> **Example 15 (Linear decay between two step lengths)** Take ${{s}^{(0)}} = 0.1$, ${{s}^{(\tau)}} = 0.001$ and $\tau= 90$. The [step length](#def-linear-decay) at $t = 0, 45, 90, 120$ is:
 >
 > ## R
 >
@@ -1227,13 +1247,13 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Definition 9 (Exponential decay)** Let ${{s}^{(0)}} > 0$ be the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) before update $1$, and let $\gamma\in (0, 1)$ be a decay factor. The **exponential decay** schedule is
+> **Definition 10 (Exponential decay)** Let ${{s}^{(0)}} > 0$ be the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) before update $1$, and let $\gamma\in (0, 1)$ be a decay factor. The **exponential decay** schedule is
 >
 > $${{s}^{(t)}} \stackrel{\text{def}}{=}{{s}^{(0)}}\,\gamma^t.$$
 
 > **NOTE:**
 >
-> **Example 15 (The same factor over two run lengths)** Take ${{s}^{(0)}} = 0.1$ and $\gamma= 0.99$. The [step length](#def-exponential-decay) at $t = 1000$ and at $t = 100000$ is:
+> **Example 16 (The same factor over two run lengths)** Take ${{s}^{(0)}} = 0.1$ and $\gamma= 0.99$. The [step length](#def-exponential-decay) at $t = 1000$ and at $t = 100000$ is:
 >
 > ## R
 >
@@ -1259,7 +1279,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Definition 10 (Cosine decay)** Let $\tau$ be a number of updates, and let ${{s}^{(0)}} > 0$ be the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) before update $1$. The **cosine decay** schedule [\[4\]](#ref-loshchilov2017sgdr) is
+> **Definition 11 (Cosine decay)** Let $\tau$ be a number of updates, and let ${{s}^{(0)}} > 0$ be the [step length](optimization-gradient-descent.llms.md#def-gradient-descent) before update $1$. The **cosine decay** schedule [\[4\]](#ref-loshchilov2017sgdr) is
 >
 > $${{s}^{(t)}} \stackrel{\text{def}}{=}\frac{{{s}^{(0)}}}{2}\mathopen{}\left(1 + \cos\frac{\pi t}{\tau}\right)\mathclose{},
 > \qquad
@@ -1267,7 +1287,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Example 16 (Cosine decay over a fixed run)** Take ${{s}^{(0)}} = 0.1$ and $\tau= 90$. The [step length](#def-cosine-decay) at $t = 0, 15, 45, 75, 90$ is:
+> **Example 17 (Cosine decay over a fixed run)** Take ${{s}^{(0)}} = 0.1$ and $\tau= 90$. The [step length](#def-cosine-decay) at $t = 0, 15, 45, 75, 90$ is:
 >
 > ## R
 >
@@ -1305,14 +1325,15 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 - [Definition 1 (Armijo condition)](#def-armijo-condition)
 - [Definition 2 (Backtracking line search)](#def-backtracking-line-search)
-- [Definition 3 (Momentum coefficient)](#def-momentum-coefficient)
-- [Definition 4 (Momentum (heavy-ball method))](#def-momentum)
-- [Definition 5 (Adaptive method)](#def-adaptive-method)
-- [Definition 6 (Adam)](#def-adam)
-- [Definition 7 (Piecewise constant schedule)](#def-piecewise-constant-schedule)
-- [Definition 8 (Linear decay)](#def-linear-decay)
-- [Definition 9 (Exponential decay)](#def-exponential-decay)
-- [Definition 10 (Cosine decay)](#def-cosine-decay)
+- [Definition 3 (Velocity)](#def-velocity)
+- [Definition 4 (Momentum coefficient)](#def-momentum-coefficient)
+- [Definition 5 (Momentum (heavy-ball method))](#def-momentum)
+- [Definition 6 (Adaptive method)](#def-adaptive-method)
+- [Definition 7 (Adam)](#def-adam)
+- [Definition 8 (Piecewise constant schedule)](#def-piecewise-constant-schedule)
+- [Definition 9 (Linear decay)](#def-linear-decay)
+- [Definition 10 (Exponential decay)](#def-exponential-decay)
+- [Definition 11 (Cosine decay)](#def-cosine-decay)
 
 Back to top
 

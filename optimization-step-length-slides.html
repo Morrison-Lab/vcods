@@ -353,7 +353,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-27 20:41:01 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 07:21:14 (PST)</p>
 </section><section class="slide level2"></section><section id="sec-gd-step-length" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Choosing the step length</h2>
 </section><section class="slide level2"><div id="exr-scaled-function-step" class="theorem exercise">
@@ -1346,15 +1346,33 @@ s^* = \frac{2}{1 + 9} = 0.2.
 </div>
 </section><section id="sec-gd-momentum-adaptive" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Adding momentum and adaptive steps</h2>
-</section><section class="slide level2"><div id="def-momentum-coefficient" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 3 (Momentum coefficient)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(1)}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(2)}, \ldots\)</span> be vectors in <span class="math inline">\(\mathbb{R}^p\)</span>, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)}\)</span> be a running <strong>velocity</strong> built from them. The <strong>momentum coefficient</strong> <span class="math inline">\(\beta \in [0, 1)\)</span> is the factor that multiplies the previous velocity in</p>
-<p><span id="eqn-1c4a5c73" class="equation-anchor-auto"><span class="math display">\[
-\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)} \stackrel{\text{def}}{=}\beta\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t-1)} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t)},
-\]</span></span></p>
-<p>for <span class="math inline">\(t = 1, 2, \ldots\)</span>, with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(0)} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</p>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: beta is the momentum coefficient; the macros file has no macro for it --><div id="def-velocity" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Velocity)</strong></span> &nbsp;</p>
+<!-- wiktionary-link: wrong-sense: velocity -->
+<p>Let <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{(1)}}, {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{(2)}}, \ldots\)</span> be <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vectors</a> in <span class="math inline">\(\mathbb{R}^p\)</span>, and let <span class="math inline">\(\beta \in [0, 1)\)</span>. Starting from <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{(0)}} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>, the <strong>velocity</strong> after step <span class="math inline">\(t= 1, 2, \ldots\)</span> is</p>
+<p><span id="eq-velocity"><span class="math display">\[
+{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{(t)}} \stackrel{\text{def}}{=}\beta\,{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{(t-1)}} + {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{(t)}}.
+\tag{26}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: beta is the momentum coefficient, g and v are one entry of the vectors; the macros file has no macro for these --><div id="exm-velocity" class="theorem example">
+<p><span class="theorem-title"><strong>Example 9 (The same push three times)</strong></span> &nbsp;</p>
+<!-- no-figure: three numbers -->
+<p>With <span class="math inline">\(p = 1\)</span> and <span class="math inline">\(\beta = 0.5\)</span>, let <span class="math inline">\({{g}^{(1)}}\)</span>, <span class="math inline">\({{g}^{(2)}}\)</span>, and <span class="math inline">\({{g}^{(3)}}\)</span> all be <span class="math inline">\(1\)</span>. The <a href="#/def-velocity">velocities</a> are</p>
+<p><span id="eq-exm-velocity"><span class="math display">\[
+\begin{aligned}
+{{v}^{(1)}} &amp;= 0.5 \cdot 0 + 1, \\
+{{v}^{(2)}} &amp;= 0.5 \cdot 1 + 1, \\
+{{v}^{(3)}} &amp;= 0.5 \cdot 1.5 + 1.
+\end{aligned}
+\tag{27}\]</span></span></p>
+<p>They grow from <span class="math inline">\(1\)</span> to <span class="math inline">\(1.5\)</span> to <span class="math inline">\(1.75\)</span>, because each one keeps half of the one before.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: beta is the momentum coefficient; the macros file has no macro for it --><div id="def-momentum-coefficient" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Momentum coefficient)</strong></span> The <strong>momentum coefficient</strong> <span class="math inline">\(\beta \in [0, 1)\)</span> is the factor that multiplies the previous <a href="#/def-velocity">velocity</a> in <a href="#/eq-velocity" class="quarto-xref">Equation&nbsp;26</a>.</p>
+<!-- def-prose-ok: @eq-velocity displays the factor -->
 </div>
 </section><section class="slide level2"><div id="exm-momentum-coefficient" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (How far back the velocity remembers)</strong></span> Unrolling the recursion, the vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t-k)}\)</span> enters <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)}\)</span> with factor <span class="math inline">\(\beta^k\)</span>, for <span class="math inline">\(k &lt; t\)</span>. These factors add up to at most <span class="math inline">\(\sum_{k=0}^{\infty} \beta^k = 1 / (1 - \beta)\)</span>. As a rule of thumb, the <a href="#/def-momentum-coefficient">velocity</a> is therefore dominated by the last <span class="math inline">\(1 / (1 - \beta)\)</span> vectors.</p>
+<p><span class="theorem-title"><strong>Example 10 (How far back the velocity remembers)</strong></span> Unrolling the recursion, the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}}^{(t- k)}}\)</span> enters <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{(t)}}\)</span> with factor <span class="math inline">\(\beta^k\)</span>, for <span class="math inline">\(k &lt; t\)</span>. These factors add up to at most <span class="math inline">\(\sum_{k=0}^{\infty} \beta^k = 1 / (1 - \beta)\)</span>. So the factors in the <a href="#/def-velocity">velocity</a> add up to no more than those of <span class="math inline">\(1 / (1 - \beta)\)</span> vectors that each have factor <span class="math inline">\(1\)</span>.</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-7" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-7-1">R</a></li>
@@ -1391,11 +1409,12 @@ s^* = \frac{2}{1 + 9} = 0.2.
 </div>
 </div>
 </div>
-<p>At <span class="math inline">\(\beta = 0\)</span> the <a href="#/def-momentum-coefficient">velocity</a> is the current vector alone, and at <span class="math inline">\(\beta = 0.99\)</span> it combines about 100 vectors.</p>
+<p>At <span class="math inline">\(\beta = 0\)</span> the <a href="#/def-velocity">velocity</a> is the current vector alone, and at <span class="math inline">\(\beta = 0.99\)</span> it combines about 100 vectors.</p>
 <!-- no-figure: the example tabulates weights -->
 </div>
+<!-- check-literal-math-letters: ignore-file: beta is the momentum coefficient and k counts steps back; the macros file has no macro for these -->
 </section><section class="slide level2"><div id="def-momentum" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 4 (Momentum (heavy-ball method))</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> have first <a href="./vector-calculus-gradients.html#def-partial-derivative">partial derivatives</a>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}\)</span> be a starting point, let <span class="math inline">\(s&gt; 0\)</span> be a <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a>, and let <span class="math inline">\(\beta \in [0, 1)\)</span> be a <a href="#/def-momentum-coefficient">momentum coefficient</a>. <strong>Momentum</strong> (the <strong>heavy-ball method</strong>) updates, for <span class="math inline">\(t = 1, 2, \ldots\)</span>, by</p>
+<p><span class="theorem-title"><strong>Definition 5 (Momentum (heavy-ball method))</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> have first <a href="./vector-calculus-gradients.html#def-partial-derivative">partial derivatives</a>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}\)</span> be a starting point, let <span class="math inline">\(s&gt; 0\)</span> be a <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a>, and let <span class="math inline">\(\beta \in [0, 1)\)</span> be a <a href="#/def-momentum-coefficient">momentum coefficient</a>. <strong>Momentum</strong> (the <strong>heavy-ball method</strong>) updates, for <span class="math inline">\(t = 1, 2, \ldots\)</span>, by</p>
 <p><span id="eqn-6c763780" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t)} &amp;\stackrel{\text{def}}{=}\beta\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(t-1)} + \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)}) \\
@@ -1405,7 +1424,7 @@ s^* = \frac{2}{1 + 9} = 0.2.
 <p>with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}^{(0)} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-momentum" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Momentum on a one-dimensional quadratic)</strong></span> Let <span class="math inline">\(f(x) = \tfrac{1}{2} x^2\)</span>, so <span class="math inline">\(\frac{\partial}{\partial x} f(x) = x\)</span>. Start at <span class="math inline">\(x^{(0)} = 1\)</span> with <span class="math inline">\(s= 0.1\)</span>, and take <span class="math inline">\(20\)</span> updates with <span class="math inline">\(\beta = 0\)</span>, which is plain <a href="./optimization-gradient-descent.html#def-gradient-descent">gradient descent</a>, and with <span class="math inline">\(\beta = 0.9\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 11 (Momentum on a one-dimensional quadratic)</strong></span> Let <span class="math inline">\(f(x) = \tfrac{1}{2} x^2\)</span>, so <span class="math inline">\(\frac{\partial}{\partial x} f(x) = x\)</span>. Start at <span class="math inline">\(x^{(0)} = 1\)</span> with <span class="math inline">\(s= 0.1\)</span>, and take <span class="math inline">\(20\)</span> updates with <span class="math inline">\(\beta = 0\)</span>, which is plain <a href="./optimization-gradient-descent.html#def-gradient-descent">gradient descent</a>, and with <span class="math inline">\(\beta = 0.9\)</span>:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-8" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-8-1">R</a></li>
@@ -1457,7 +1476,7 @@ s^* = \frac{2}{1 + 9} = 0.2.
 <!-- no-figure: a one-dimensional run summarized in two numbers per method -->
 </div>
 </section><section class="slide level2"><div id="def-adaptive-method" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 5 (Adaptive method)</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> have first <a href="./vector-calculus-gradients.html#def-partial-derivative">partial derivatives</a>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}\)</span> be a starting point, let <span class="math inline">\(s&gt; 0\)</span> be a <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a>, let <span class="math inline">\(\rho \in [0, 1)\)</span> be a decay factor, and let <span class="math inline">\(\epsilon &gt; 0\)</span>. Write <span class="math inline">\(g_j^{(t)}\)</span> for coordinate <span class="math inline">\(j\)</span> of <span class="math inline">\(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)})\)</span>. An <strong>adaptive method</strong> is defined, for <span class="math inline">\(t = 1, 2, \ldots\)</span> and each coordinate <span class="math inline">\(j = 1, \ldots, p\)</span>,</p>
+<p><span class="theorem-title"><strong>Definition 6 (Adaptive method)</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> have first <a href="./vector-calculus-gradients.html#def-partial-derivative">partial derivatives</a>, let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}\)</span> be a starting point, let <span class="math inline">\(s&gt; 0\)</span> be a <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a>, let <span class="math inline">\(\rho \in [0, 1)\)</span> be a decay factor, and let <span class="math inline">\(\epsilon &gt; 0\)</span>. Write <span class="math inline">\(g_j^{(t)}\)</span> for coordinate <span class="math inline">\(j\)</span> of <span class="math inline">\(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)})\)</span>. An <strong>adaptive method</strong> is defined, for <span class="math inline">\(t = 1, 2, \ldots\)</span> and each coordinate <span class="math inline">\(j = 1, \ldots, p\)</span>,</p>
 <p><span id="eqn-b5846d2c" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 u_j^{(t)} &amp;\stackrel{\text{def}}{=}\rho\,u_j^{(t-1)} + (1 - \rho)\,\mathopen{}\left(g_j^{(t)}\right)\mathclose{}^2 \\
@@ -1467,7 +1486,7 @@ x_j^{(t)} &amp;\stackrel{\text{def}}{=}x_j^{(t-1)} - s\,\frac{g_j^{(t)}}{\sqrt{u
 <p>with <span class="math inline">\(u_j^{(0)} \stackrel{\text{def}}{=}0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-adaptive-method" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (Two coordinates on very different scales)</strong></span> Suppose the two coordinates of the gradient start at <span class="math inline">\(g_1^{(1)} = 100\)</span> and <span class="math inline">\(g_2^{(1)} = 0.01\)</span>, <!-- check-term-links: allow --> and both shrink by a factor of <span class="math inline">\(0.5\)</span> at each update. Take <span class="math inline">\(\rho = 0.9\)</span>, and look at the first <span class="math inline">\(5\)</span> updates. Dividing by the root of the running average gives the factor <span class="math inline">\(g_j^{(t)} / \sqrt{u_j^{(t)}}\)</span> that multiplies <span class="math inline">\(s\)</span> in the update of each coordinate: <!-- check-term-links: allow --></p>
+<p><span class="theorem-title"><strong>Example 12 (Two coordinates on very different scales)</strong></span> Suppose the two coordinates of the gradient start at <span class="math inline">\(g_1^{(1)} = 100\)</span> and <span class="math inline">\(g_2^{(1)} = 0.01\)</span>, <!-- check-term-links: allow --> and both shrink by a factor of <span class="math inline">\(0.5\)</span> at each update. Take <span class="math inline">\(\rho = 0.9\)</span>, and look at the first <span class="math inline">\(5\)</span> updates. Dividing by the root of the running average gives the factor <span class="math inline">\(g_j^{(t)} / \sqrt{u_j^{(t)}}\)</span> that multiplies <span class="math inline">\(s\)</span> in the update of each coordinate: <!-- check-term-links: allow --></p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-9" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-9-1">R</a></li>
@@ -1526,7 +1545,7 @@ x_j^{(t)} &amp;\stackrel{\text{def}}{=}x_j^{(t-1)} - s\,\frac{g_j^{(t)}}{\sqrt{u
 <p><span class="proof-title"><em>Remark 1</em> (Early adaptive methods). </span>RMSProp is an early example of an <a href="#/def-adaptive-method">adaptive method</a> <span class="citation" data-cites="wikipedia_stochastic_gradient_descent"><a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>. AdaGrad, an earlier method, replaces the exponentially weighted average by a plain sum of squared gradients, <!-- check-term-links: allow --> <span class="math inline">\(u_j^{(t)} = u_j^{(t-1)} + \mathopen{}\left(g_j^{(t)}\right)\mathclose{}^2\)</span>. <!-- check-term-links: allow --></p>
 </div>
 </section><section class="slide level2"><div id="def-adam" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 6 (Adam)</strong></span> Let <span class="math inline">\(f\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}\)</span>, <span class="math inline">\(s\)</span> and <span class="math inline">\(\epsilon\)</span> be as in an <a href="#/def-adaptive-method">adaptive method</a>, and let <span class="math inline">\(\beta_1, \beta_2 \in [0, 1)\)</span>, where <span class="math inline">\(\beta_2\)</span> plays the role of the decay factor <span class="math inline">\(\rho\)</span>. Write <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t)}\)</span> for <span class="math inline">\(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)})\)</span>. The <strong>Adam</strong> method <span class="citation" data-cites="kingma2015adam"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> is defined, for <span class="math inline">\(t = 1, 2, \ldots\)</span>,</p>
+<p><span class="theorem-title"><strong>Definition 7 (Adam)</strong></span> Let <span class="math inline">\(f\)</span>, <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}\)</span>, <span class="math inline">\(s\)</span> and <span class="math inline">\(\epsilon\)</span> be as in an <a href="#/def-adaptive-method">adaptive method</a>, and let <span class="math inline">\(\beta_1, \beta_2 \in [0, 1)\)</span>, where <span class="math inline">\(\beta_2\)</span> plays the role of the decay factor <span class="math inline">\(\rho\)</span>. Write <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t)}\)</span> for <span class="math inline">\(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t-1)})\)</span>. The <strong>Adam</strong> method <span class="citation" data-cites="kingma2015adam"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> is defined, for <span class="math inline">\(t = 1, 2, \ldots\)</span>,</p>
 <p><span id="eqn-88dd5980" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}^{(t)} &amp;\stackrel{\text{def}}{=}\beta_1\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}^{(t-1)} + (1 - \beta_1)\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}^{(t)} \\
@@ -1539,7 +1558,7 @@ x_j^{(t)} &amp;\stackrel{\text{def}}{=}x_j^{(t-1)} - s\,\frac{\hat{m}_j^{(t)}}{\
 <p>for each coordinate <span class="math inline">\(j = 1, \ldots, p\)</span>, with <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}^{(0)} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> and <span class="math inline">\(u_j^{(0)} \stackrel{\text{def}}{=}0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-adam" class="theorem example">
-<p><span class="theorem-title"><strong>Example 12 (The first Adam step ignores the size of the gradient)</strong></span> Let <span class="math inline">\(f(x) = \tfrac{1}{2} x^2\)</span>, so <span class="math inline">\(\frac{\partial}{\partial x} f(x) = x\)</span>, and take <span class="math inline">\(s= 0.1\)</span>, <span class="math inline">\(\beta_1 = 0.9\)</span>, <span class="math inline">\(\beta_2 = 0.999\)</span> and <span class="math inline">\(\epsilon = 10^{-8}\)</span>. At <span class="math inline">\(t = 1\)</span> the corrections for the zero start of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\)</span> and <span class="math inline">\(u_j\)</span> cancel the factors <span class="math inline">\(1 - \beta_1\)</span> and <span class="math inline">\(1 - \beta_2\)</span>, so <span class="math inline">\(\hat{m}^{(1)} = g^{(1)}\)</span> and <span class="math inline">\(\hat{u}^{(1)} = \mathopen{}\left(g^{(1)}\right)\mathclose{}^2\)</span>. The first step is then <span class="math inline">\(s\, g^{(1)} / (|g^{(1)}| + \epsilon)\)</span>, which is about <span class="math inline">\(s\)</span> in size. Start at <span class="math inline">\(x^{(0)} = 2\)</span> and at <span class="math inline">\(x^{(0)} = 2000\)</span>:</p>
+<p><span class="theorem-title"><strong>Example 13 (The first Adam step ignores the size of the gradient)</strong></span> Let <span class="math inline">\(f(x) = \tfrac{1}{2} x^2\)</span>, so <span class="math inline">\(\frac{\partial}{\partial x} f(x) = x\)</span>, and take <span class="math inline">\(s= 0.1\)</span>, <span class="math inline">\(\beta_1 = 0.9\)</span>, <span class="math inline">\(\beta_2 = 0.999\)</span> and <span class="math inline">\(\epsilon = 10^{-8}\)</span>. At <span class="math inline">\(t = 1\)</span> the corrections for the zero start of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\mu}}\vphantom{\mu}}\)</span> and <span class="math inline">\(u_j\)</span> cancel the factors <span class="math inline">\(1 - \beta_1\)</span> and <span class="math inline">\(1 - \beta_2\)</span>, so <span class="math inline">\(\hat{m}^{(1)} = g^{(1)}\)</span> and <span class="math inline">\(\hat{u}^{(1)} = \mathopen{}\left(g^{(1)}\right)\mathclose{}^2\)</span>. The first step is then <span class="math inline">\(s\, g^{(1)} / (|g^{(1)}| + \epsilon)\)</span>, which is about <span class="math inline">\(s\)</span> in size. Start at <span class="math inline">\(x^{(0)} = 2\)</span> and at <span class="math inline">\(x^{(0)} = 2000\)</span>:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-10" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-10-1">R</a></li>
@@ -1583,7 +1602,7 @@ x_j^{(t)} &amp;\stackrel{\text{def}}{=}x_j^{(t-1)} - s\,\frac{\hat{m}_j^{(t)}}{\
 </section><section id="sec-gd-schedules" class="slide level2" data-number="3"><h2>
 <span class="header-section-number">3</span> Scheduling the step length</h2>
 </section><section class="slide level2"><div id="def-piecewise-constant-schedule" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 7 (Piecewise constant schedule)</strong></span> Let <span class="math inline">\({{s}^{(0)}} &gt; 0\)</span> be the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> before update <span class="math inline">\(1\)</span>, let <span class="math inline">\(\gamma\in (0, 1)\)</span> be a drop factor, and let <span class="math inline">\(t_1 &lt; t_2 &lt; \cdots\)</span> be update counts. The <strong>piecewise constant schedule</strong> is</p>
+<p><span class="theorem-title"><strong>Definition 8 (Piecewise constant schedule)</strong></span> Let <span class="math inline">\({{s}^{(0)}} &gt; 0\)</span> be the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> before update <span class="math inline">\(1\)</span>, let <span class="math inline">\(\gamma\in (0, 1)\)</span> be a drop factor, and let <span class="math inline">\(t_1 &lt; t_2 &lt; \cdots\)</span> be update counts. The <strong>piecewise constant schedule</strong> is</p>
 <p><span id="eqn-65882b6e" class="equation-anchor-auto"><span class="math display">\[
 {{s}^{(t)}} \stackrel{\text{def}}{=}{{s}^{(0)}}\,\gamma^{k(t)},
 \qquad
@@ -1591,7 +1610,7 @@ k(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{j : t_j \le t\
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-piecewise-constant-schedule" class="theorem example">
-<p><span class="theorem-title"><strong>Example 13 (A ten-fold drop twice)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span> and <span class="math inline">\(\gamma= 0.1\)</span>, with drops at <span class="math inline">\(t_1 = 30\)</span> and <span class="math inline">\(t_2 = 60\)</span>. The <a href="#/def-piecewise-constant-schedule">step length</a> just before and at each drop is:</p>
+<p><span class="theorem-title"><strong>Example 14 (A ten-fold drop twice)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span> and <span class="math inline">\(\gamma= 0.1\)</span>, with drops at <span class="math inline">\(t_1 = 30\)</span> and <span class="math inline">\(t_2 = 60\)</span>. The <a href="#/def-piecewise-constant-schedule">step length</a> just before and at each drop is:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-11" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-11-1">R</a></li>
@@ -1637,7 +1656,7 @@ k(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{j : t_j \le t\
 <!-- no-figure: the example tabulates six step lengths -->
 </div>
 </section><section class="slide level2"><div id="def-linear-decay" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 8 (Linear decay)</strong></span> Let <span class="math inline">\(\tau\)</span> be a number of updates, <!-- check-term-links: allow --> and let <span class="math inline">\({{s}^{(0)}}, {{s}^{(\tau)}} &gt; 0\)</span> be the <a href="./optimization-gradient-descent.html#def-gradient-descent">step lengths</a> before update <span class="math inline">\(1\)</span> and after update <span class="math inline">\(\tau\)</span>. The <strong>linear decay</strong> schedule is</p>
+<p><span class="theorem-title"><strong>Definition 9 (Linear decay)</strong></span> Let <span class="math inline">\(\tau\)</span> be a number of updates, <!-- check-term-links: allow --> and let <span class="math inline">\({{s}^{(0)}}, {{s}^{(\tau)}} &gt; 0\)</span> be the <a href="./optimization-gradient-descent.html#def-gradient-descent">step lengths</a> before update <span class="math inline">\(1\)</span> and after update <span class="math inline">\(\tau\)</span>. The <strong>linear decay</strong> schedule is</p>
 <p><span id="eqn-3d589a0b" class="equation-anchor-auto"><span class="math display">\[
 {{s}^{(t)}} \stackrel{\text{def}}{=}\mathopen{}\left(1 - \zeta\right)\mathclose{}\,{{s}^{(0)}} + \zeta\,{{s}^{(\tau)}},
 \qquad
@@ -1645,7 +1664,7 @@ k(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{j : t_j \le t\
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-linear-decay" class="theorem example">
-<p><span class="theorem-title"><strong>Example 14 (Linear decay between two step lengths)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span>, <span class="math inline">\({{s}^{(\tau)}} = 0.001\)</span> and <span class="math inline">\(\tau= 90\)</span>. The <a href="#/def-linear-decay">step length</a> at <span class="math inline">\(t = 0, 45, 90, 120\)</span> is:</p>
+<p><span class="theorem-title"><strong>Example 15 (Linear decay between two step lengths)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span>, <span class="math inline">\({{s}^{(\tau)}} = 0.001\)</span> and <span class="math inline">\(\tau= 90\)</span>. The <a href="#/def-linear-decay">step length</a> at <span class="math inline">\(t = 0, 45, 90, 120\)</span> is:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-12" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-12-1">R</a></li>
@@ -1688,13 +1707,13 @@ k(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{j : t_j \le t\
 <!-- no-figure: the example tabulates four step lengths -->
 </div>
 </section><section class="slide level2"><div id="def-exponential-decay" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 9 (Exponential decay)</strong></span> Let <span class="math inline">\({{s}^{(0)}} &gt; 0\)</span> be the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> before update <span class="math inline">\(1\)</span>, and let <span class="math inline">\(\gamma\in (0, 1)\)</span> be a decay factor. The <strong>exponential decay</strong> schedule is</p>
+<p><span class="theorem-title"><strong>Definition 10 (Exponential decay)</strong></span> Let <span class="math inline">\({{s}^{(0)}} &gt; 0\)</span> be the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> before update <span class="math inline">\(1\)</span>, and let <span class="math inline">\(\gamma\in (0, 1)\)</span> be a decay factor. The <strong>exponential decay</strong> schedule is</p>
 <p><span id="eqn-84fdfb34" class="equation-anchor-auto"><span class="math display">\[
 {{s}^{(t)}} \stackrel{\text{def}}{=}{{s}^{(0)}}\,\gamma^t.
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-exponential-decay" class="theorem example">
-<p><span class="theorem-title"><strong>Example 15 (The same factor over two run lengths)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span> and <span class="math inline">\(\gamma= 0.99\)</span>. The <a href="#/def-exponential-decay">step length</a> at <span class="math inline">\(t = 1000\)</span> and at <span class="math inline">\(t = 100000\)</span> is:</p>
+<p><span class="theorem-title"><strong>Example 16 (The same factor over two run lengths)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span> and <span class="math inline">\(\gamma= 0.99\)</span>. The <a href="#/def-exponential-decay">step length</a> at <span class="math inline">\(t = 1000\)</span> and at <span class="math inline">\(t = 100000\)</span> is:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-13" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-13-1">R</a></li>
@@ -1732,7 +1751,7 @@ k(t) \stackrel{\text{def}}{=}{\mathopen{}\left|{\mathopen{}\left\{j : t_j \le t\
 <!-- no-figure: the example tabulates two step lengths -->
 </div>
 </section><section class="slide level2"><div id="def-cosine-decay" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 10 (Cosine decay)</strong></span> Let <span class="math inline">\(\tau\)</span> be a number of updates, <!-- check-term-links: allow --> and let <span class="math inline">\({{s}^{(0)}} &gt; 0\)</span> be the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> before update <span class="math inline">\(1\)</span>. The <strong>cosine decay</strong> schedule <span class="citation" data-cites="loshchilov2017sgdr"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> is</p>
+<p><span class="theorem-title"><strong>Definition 11 (Cosine decay)</strong></span> Let <span class="math inline">\(\tau\)</span> be a number of updates, <!-- check-term-links: allow --> and let <span class="math inline">\({{s}^{(0)}} &gt; 0\)</span> be the <a href="./optimization-gradient-descent.html#def-gradient-descent">step length</a> before update <span class="math inline">\(1\)</span>. The <strong>cosine decay</strong> schedule <span class="citation" data-cites="loshchilov2017sgdr"><a href="#/references" role="doc-biblioref" onclick="">[4]</a></span> is</p>
 <p><span id="eqn-97ce6dc1" class="equation-anchor-auto"><span class="math display">\[
 {{s}^{(t)}} \stackrel{\text{def}}{=}\frac{{{s}^{(0)}}}{2}\mathopen{}\left(1 + \cos\frac{\pi t}{\tau}\right)\mathclose{},
 \qquad
@@ -1740,7 +1759,7 @@ t = 0, 1, \ldots, \tau.
 \]</span></span></p>
 </div>
 </section><section class="slide level2"><div id="exm-cosine-decay" class="theorem example">
-<p><span class="theorem-title"><strong>Example 16 (Cosine decay over a fixed run)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span> and <span class="math inline">\(\tau= 90\)</span>. The <a href="#/def-cosine-decay">step length</a> at <span class="math inline">\(t = 0, 15, 45, 75, 90\)</span> is:</p>
+<p><span class="theorem-title"><strong>Example 17 (Cosine decay over a fixed run)</strong></span> Take <span class="math inline">\({{s}^{(0)}} = 0.1\)</span> and <span class="math inline">\(\tau= 90\)</span>. The <a href="#/def-cosine-decay">step length</a> at <span class="math inline">\(t = 0, 15, 45, 75, 90\)</span> is:</p>
 <div class="panel-tabset" data-group="language">
 <ul id="tabset-14" class="panel-tabset-tabby">
 <li><a data-tabby-default="" href="#tabset-14-1">R</a></li>

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 20:41:03 (PST)
+Last modified: 2026-12-28 07:21:20 (PST)
 
 > **NOTE:**
 >
@@ -16,7 +16,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Feasible set)** In a problem that looks for a best point among some allowed points of $\mathbb{R}^p$, the set $F \subseteq \mathbb{R}^p$ of allowed points is the **feasible set**, [\[2\]](#ref-wikipedia_feasible_region) and its points are feasible.
+> **Definition 1 (Feasible set)** In a problem that looks for a best point among some allowed points of $\mathbb{R}^p$, the [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $F \subseteq \mathbb{R}^p$ of allowed points is the **feasible set**, [\[2\]](#ref-wikipedia_feasible_region) and its points are feasible.
 
 > **NOTE:**
 >
@@ -86,7 +86,7 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 
 > **NOTE:**
 >
-> **Definition 7 (Lagrangian)** For the problem of minimizing $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ over $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$ subject to ${\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$, with $\mathbf{A}$ a $p \times m$ matrix and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m$, the **Lagrangian** [\[4\]](#ref-wikipedia_lagrange_multiplier) is the function of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}\in \mathbb{R}^m$
+> **Definition 7 (Lagrangian)** For the [problem](#def-minimization-problem) of minimizing $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ over $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$ subject to ${\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$, with $\mathbf{A}$ a $p \times m$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m$, the **Lagrangian** [\[4\]](#ref-wikipedia_lagrange_multiplier) is the function of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}\in \mathbb{R}^m$
 >
 > $$L(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}) \stackrel{\text{def}}{=}f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\lambda}}\vphantom{\lambda}}}^{\top} \mathopen{}\left({\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}\right)\mathclose{}.$$
 
@@ -360,7 +360,7 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > &= 0.5.
 > \end{aligned}$$
 >
-> [Figure 3](#fig-quadratic-program) shows that it is the [minimizer](#def-minimizer-over-feasible-set): it is where the smallest contour [circle](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) of the objective touches the feasible [half-plane](optimization-convex-sets.llms.md#def-half-space-inequality).
+> [Figure 3](#fig-quadratic-program) shows that it is the [minimizer](#def-minimizer-over-feasible-set): it is where the smallest contour [circle](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) of the objective touches the feasible [half-plane](optimization-convex-sets.llms.md#def-half-plane).
 >
 > > **NOTE:**
 > >
@@ -401,7 +401,7 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > >
 > > [![Contour circles of x1 squared plus x2 squared around the origin, at heights 0.25, 0.5, 1 and 2, drawn on equal axes. The shaded region above the line x1 + x2 = 1 is the feasible half-plane. A dot at (0.5, 0.5) marks where the circle at height 0.5 touches the line.](optimization-constrained_files/figure-html/quadratic-program-plot-3.png)](optimization-constrained_files/figure-html/quadratic-program-plot-3.png "Figure 3: The objective x_1^2 + x_2^2 has circular contours at heights 0.25, 0.5, 1 and 2. The shaded half-plane satisfies x_1 + x_2 \ge 1, and the dot at (0.5, 0.5) is where the contour at height 0.5 touches its edge.")
 > >
-> > Figure 3: The [objective](#def-objective-function) $x_1^2 + x_2^2$ has circular contours at heights $0.25$, $0.5$, $1$ and $2$. The shaded [half-plane](optimization-convex-sets.llms.md#def-half-space-inequality) satisfies $x_1 + x_2 \ge 1$, and the dot at $(0.5, 0.5)$ is where the contour at height $0.5$ touches its edge.
+> > Figure 3: The [objective](#def-objective-function) $x_1^2 + x_2^2$ has circular contours at heights $0.25$, $0.5$, $1$ and $2$. The shaded [half-plane](optimization-convex-sets.llms.md#def-half-plane) satisfies $x_1 + x_2 \ge 1$, and the dot at $(0.5, 0.5)$ is where the contour at height $0.5$ touches its edge.
 >
 > [Figure 4](#fig-quadratic-program-3d) shows the same [function](https://morrison-lab.github.io/mcs/functions.html#def-function) as a surface.
 >
@@ -470,7 +470,7 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > >   plotly::layout(scene = qp_scene_sf, legend = qp_legend_sf)
 > > ```
 > >
-> > Figure 4: The [objective](#def-objective-function) $x_1^2 + x_2^2$ of [Example 7](#exm-quadratic-program) as a surface, whose [level curves](vector-calculus-gradients.llms.md#def-level-set) are the [circles](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) in [Figure 3](#fig-quadratic-program). The dashed curve lies above the edge $x_1 + x_2 = 1$ of the feasible [half-plane](optimization-convex-sets.llms.md#def-half-space-inequality), and its lowest point, at ${(0.5, 0.5)}^{\top}$ and height $0.5$, is the dot.
+> > Figure 4: The [objective](#def-objective-function) $x_1^2 + x_2^2$ of [Example 7](#exm-quadratic-program) as a surface, whose [level curves](vector-calculus-gradients.llms.md#def-level-set) are the [circles](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) in [Figure 3](#fig-quadratic-program). The dashed curve lies above the edge $x_1 + x_2 = 1$ of the feasible [half-plane](optimization-convex-sets.llms.md#def-half-plane), and its lowest point, at ${(0.5, 0.5)}^{\top}$ and height $0.5$, is the dot.
 
 > **NOTE:**
 >

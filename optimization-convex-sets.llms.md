@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 20:41:03 (PST)
+Last modified: 2026-12-28 07:21:20 (PST)
 
 > **NOTE:**
 >
@@ -14,9 +14,11 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > - intersections of infinitely many convex sets, and suprema of infinitely many convex functions
 > - its examples, exercises and figures, including the multivariate normal maximum likelihood example
 
+# 1 Convex sets
+
 > **NOTE:**
 >
-> **Definition 1 (Convex set)** A set $K \subseteq \mathbb{R}^p$ is **convex** if [\[2\]](#ref-wikipedia_convex_set) for all $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in K$ and all $t \in [0, 1]$, the point $t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is in $K$: $K$ contains the whole line segment between any two of its points.
+> **Definition 1 (Convex set)** A [set](https://morrison-lab.github.io/mcs/chapters/sets.html#def-set) $K \subseteq \mathbb{R}^p$ is **convex** if for all $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in K$ and all $t \in [0, 1]$, the point $t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is in $K$: $K$ contains the whole [line segment](https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment) between any two of its points [\[2\]](#ref-wikipedia_convex_set).
 
 > **NOTE:**
 >
@@ -105,11 +107,81 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Definition 2 (Half-space)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} \in \mathbb{R}^p$ be a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) other than the [zero vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector), and let $c$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). The set $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \ge c\right\}\mathclose{}$ is a (closed) **half-space**: the points on one side of the boundary $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = c\right\}\mathclose{}$, together with the boundary. In $\mathbb{R}^2$, a half-space is called a **half-plane**.
+> **Definition 2 (Half-plane)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} \in \mathbb{R}^2$ be a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) other than the [zero vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector), and let $c$ be a [real number](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers). A **half-plane** is a [closed half-space](https://morrison-lab.github.io/lads/linear-algebra-affine-subspaces.html#def-closed-half-space) of $\mathbb{R}^2$ [\[3\]](#ref-wikipedia_half_space_geometry), [\[4\]](#ref-wiktionary_half_plane):
+>
+> $$H \stackrel{\text{def}}{=}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \ge c\right\}\mathclose{}.
+> \tag{1}$$
+>
+> It is one side of the line $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2 : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} = c\right\}\mathclose{}$, together with the line.
 
 > **NOTE:**
 >
-> **Example 3 (The right half-plane)** With $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} = {(1, 0)}^{\top}$ and $c = 0$, the half-plane $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2 : x_1 \ge 0\right\}\mathclose{}$ is the set of points on or to the right of the $x_2$-axis. ${(1, 5)}^{\top}$ is in it, since $1 \ge 0$; ${(0, -3)}^{\top}$ is in it, on the boundary; and ${(-1, 0)}^{\top}$ is not, since $-1 < 0$.
+> **Example 3 (The right half-plane)** With $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} = {(1, 0)}^{\top}$ and $c = 0$, the [half-plane](#def-half-plane) $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2 : x_1 \ge 0\right\}\mathclose{}$ holds every [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) on or to the right of the $x_2$-axis. [Figure 2](#fig-half-plane) shows three vectors as dots:
+>
+> - ${(1, 5)}^{\top}$ is in the half-plane, since $1 \ge 0$.
+> - ${(0, -3)}^{\top}$ is in the half-plane, on its edge.
+> - ${(-1, 0)}^{\top}$ is not, since $-1 < 0$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > half_points <- tibble::tribble(
+> >   ~x1, ~x2, ~shape,
+> >   1, 5, 19,
+> >   0, -3, 19,
+> >   -1, 0, 1
+> > ) |>
+> >   labelled::set_variable_labels(
+> >     x1 = "First coordinate, x1",
+> >     x2 = "Second coordinate, x2"
+> >   )
+> > axis_limits <- c(-6, 6)
+> > half_points |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x1, y = x2, shape = shape) +
+> >   ggplot2::annotate(
+> >     "rect",
+> >     xmin = 0,
+> >     xmax = Inf,
+> >     ymin = -Inf,
+> >     ymax = Inf,
+> >     fill = "#0072B2",
+> >     alpha = 0.15
+> >   ) +
+> >   ggplot2::geom_vline(xintercept = 0, colour = "#0072B2") +
+> >   ggplot2::geom_point(colour = "#D55E00", size = 3) +
+> >   ggplot2::scale_shape_identity() +
+> >   ggplot2::coord_fixed(xlim = axis_limits, ylim = axis_limits)
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > fig, ax = plt.subplots(figsize=(4, 4), layout="constrained")
+> > ax.axvspan(0, 6, color="#0072B2", alpha=0.15)
+> > ax.axvline(0, color="#0072B2")
+> > ax.plot([1, 0], [5, -3], "o", color="#D55E00", markersize=8)
+> > ax.plot([-1], [0], "o", color="#D55E00", markersize=8, fillstyle="none")
+> > limits = ax.axis([-6, 6, -6, 6])
+> > ax.set_aspect("equal")
+> > ax.set_xlabel("First coordinate, x1")
+> > ax.set_ylabel("Second coordinate, x2")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![The right half of the plane is shaded light blue, and a vertical blue line at x1 equal to 0 marks its edge. Filled vermilion dots mark (1, 5) inside the shading and (0, -3) on the line. An open circle marks (-1, 0) to the left of the line.](optimization-convex-sets_files/figure-html/half-plane-r-3.png)](optimization-convex-sets_files/figure-html/half-plane-r-3.png "Figure 2: The right half-plane (shaded) holds its edge (blue line). The filled dots are in the half-plane, and the open one is not.")
+> >
+> > ## Python
+> >
+> > [![The right half of the plane is shaded light blue, and a vertical blue line at x1 equal to 0 marks its edge. Filled vermilion dots mark (1, 5) inside the shading and (0, -3) on the line. An open circle marks (-1, 0) to the left of the line.](optimization-convex-sets_files/figure-html/half-plane-python-1.png)](optimization-convex-sets_files/figure-html/half-plane-python-1.png "Figure 2: The right half-plane (shaded) holds its edge (blue line). The filled dots are in the half-plane, and the open one is not.")
+> >
+> > Figure 2: The right [half-plane](#def-half-plane) (shaded) holds its edge (blue line). The filled dots are in the half-plane, and the open one is not.
 
 > **NOTE:**
 >
@@ -121,9 +193,9 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Example 4 (Intersecting a ball with a half-plane)** The closed [unit ball](vector-calculus-hessian.llms.md#def-unit-ball) in $\mathbb{R}^2$ is [convex](optimization-convex-sets.llms.md#def-convex-set) ([Example 1](#exm-convex-set)), and so is the [half-plane](#def-half-space-inequality) $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: x_1 \ge 0\right\}\mathclose{}$: if $x_1 \ge 0$ and $y_1 \ge 0$, then $t x_1 + (1 - t) y_1 \ge 0$ for $t \in [0, 1]$. By [Theorem 1](#thm-convex-intersection), the closed half-disk $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} \le 1,\ x_1 \ge 0\right\}\mathclose{}$ is convex. A union need not be convex: $\mathopen{}\left\{x \in \mathbb{R}: x \le -1\right\}\mathclose{}$ and $\mathopen{}\left\{x \in \mathbb{R}: x \ge 1\right\}\mathclose{}$ are convex, but their union is the set of [Example 2](#exm-not-convex-set).
+> **Example 4 (Intersecting a ball with a half-plane)** The closed [unit ball](vector-calculus-hessian.llms.md#def-unit-ball) in $\mathbb{R}^2$ is [convex](optimization-convex-sets.llms.md#def-convex-set) ([Example 1](#exm-convex-set)), and so is the [half-plane](#def-half-plane) $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: x_1 \ge 0\right\}\mathclose{}$: if $x_1 \ge 0$ and $y_1 \ge 0$, then $t x_1 + (1 - t) y_1 \ge 0$ for $t \in [0, 1]$. By [Theorem 1](#thm-convex-intersection), the closed half-disk $\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} \le 1,\ x_1 \ge 0\right\}\mathclose{}$ is convex. A union need not be convex: $\mathopen{}\left\{x \in \mathbb{R}: x \le -1\right\}\mathclose{}$ and $\mathopen{}\left\{x \in \mathbb{R}: x \ge 1\right\}\mathclose{}$ are convex, but their union is the set of [Example 2](#exm-not-convex-set).
 >
-> [Figure 2](#fig-convex-intersection) shows the half-disk.
+> [Figure 3](#fig-convex-intersection) shows the half-disk.
 >
 > > **NOTE:**
 > >
@@ -177,17 +249,17 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > >
 > > ## R
 > >
-> > [![A circle of radius 1 centered at the origin, drawn as a grey outline, with the right half of the disk, where x1 is at least 0, shaded blue and outlined in blue. A vermilion vertical segment along the x2 axis from -1 to 1 marks the edge of the half-plane x1 equal to 0.](optimization-convex-sets_files/figure-html/convex-intersection-r-3.png)](optimization-convex-sets_files/figure-html/convex-intersection-r-3.png "Figure 2: The closed half-disk (blue) is the intersection of the unit ball with the half-plane x_1 \ge 0 of Example 4. The vermilion segment is the edge of the half-plane. The half-disk is convex, as Theorem 1 states.")
+> > [![A circle of radius 1 centered at the origin, drawn as a grey outline, with the right half of the disk, where x1 is at least 0, shaded blue and outlined in blue. A vermilion vertical segment along the x2 axis from -1 to 1 marks the edge of the half-plane x1 equal to 0.](optimization-convex-sets_files/figure-html/convex-intersection-r-3.png)](optimization-convex-sets_files/figure-html/convex-intersection-r-3.png "Figure 3: The closed half-disk (blue) is the intersection of the unit ball with the half-plane x_1 \ge 0 of Example 4. The vermilion segment is the edge of the half-plane. The half-disk is convex, as Theorem 1 states.")
 > >
 > > ## Python
 > >
-> > [![A circle of radius 1 centered at the origin, drawn as a grey outline, with the right half of the disk, where x1 is at least 0, shaded blue and outlined in blue. A vermilion vertical segment along the x2 axis from -1 to 1 marks the edge of the half-plane x1 equal to 0.](optimization-convex-sets_files/figure-html/convex-intersection-python-1.png)](optimization-convex-sets_files/figure-html/convex-intersection-python-1.png "Figure 2: The closed half-disk (blue) is the intersection of the unit ball with the half-plane x_1 \ge 0 of Example 4. The vermilion segment is the edge of the half-plane. The half-disk is convex, as Theorem 1 states.")
+> > [![A circle of radius 1 centered at the origin, drawn as a grey outline, with the right half of the disk, where x1 is at least 0, shaded blue and outlined in blue. A vermilion vertical segment along the x2 axis from -1 to 1 marks the edge of the half-plane x1 equal to 0.](optimization-convex-sets_files/figure-html/convex-intersection-python-1.png)](optimization-convex-sets_files/figure-html/convex-intersection-python-1.png "Figure 3: The closed half-disk (blue) is the intersection of the unit ball with the half-plane x_1 \ge 0 of Example 4. The vermilion segment is the edge of the half-plane. The half-disk is convex, as Theorem 1 states.")
 > >
-> > Figure 2: The closed half-disk (blue) is the [intersection](https://morrison-lab.github.io/mcs/sets.html#def-intersection) of the [unit ball](vector-calculus-hessian.llms.md#def-unit-ball) with the [half-plane](#def-half-space-inequality) $x_1 \ge 0$ of [Example 4](#exm-convex-intersection). The vermilion segment is the edge of the half-plane. The half-disk is [convex](optimization-convex-sets.llms.md#def-convex-set), as [Theorem 1](#thm-convex-intersection) states.
+> > Figure 3: The closed half-disk (blue) is the [intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-intersection) of the [unit ball](vector-calculus-hessian.llms.md#def-unit-ball) with the [half-plane](#def-half-plane) $x_1 \ge 0$ of [Example 4](#exm-convex-intersection). The vermilion segment is the edge of the half-plane. The half-disk is [convex](optimization-convex-sets.llms.md#def-convex-set), as [Theorem 1](#thm-convex-intersection) states.
 
 > **NOTE:**
 >
-> **Definition 3 (Convex hull, convex envelope)** The **convex hull** (or **convex envelope**) [\[3\]](#ref-wikipedia_convex_hull) of a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $S \subseteq \mathbb{R}^p$ is the set of points that lie in every [convex set](#def-convex-set) containing $S$:
+> **Definition 3 (Convex hull, convex envelope)** The **convex hull** (or **convex envelope**) [\[5\]](#ref-wikipedia_convex_hull) of a [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $S \subseteq \mathbb{R}^p$ is the set of points that lie in every [convex set](#def-convex-set) containing $S$:
 >
 > $$\operatorname{conv}(S) \stackrel{\text{def}}{=}\mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in K \text{ for every convex } K \subseteq \mathbb{R}^p \text{ with } S \subseteq K\right\}\mathclose{}.$$
 
@@ -195,7 +267,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 >
 > **Example 5 (The convex hull of three points is a triangle)** Let $S = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2\right\}\mathclose{} \subseteq \mathbb{R}^2$, with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 = {(1, 0)}^{\top}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2 = {(0, 1)}^{\top}$, and let $T = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^2 : x_1 \ge 0,\ x_2 \ge 0,\ x_1 + x_2 \le 1\right\}\mathclose{}$, the filled triangle with corners $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2$. Then $\operatorname{conv}(S) = T$: the [convex hull](#def-convex-hull) of $S$ is $T$.
 >
-> - **Inclusion** $\operatorname{conv}(S) \subseteq T$. $T$ is the [intersection](https://morrison-lab.github.io/mcs/sets.html#def-indexed-intersection) of three [half-planes](#def-half-space-inequality), with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} = {(1, 0)}^{\top}$, ${(0, 1)}^{\top}$ and ${(-1, -1)}^{\top}$, and $c = 0$, $0$ and $-1$. Each half-plane $H = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \ge c\right\}\mathclose{}$ is [convex](#def-convex-set): for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in H$ and $t \in [0, 1]$,
+> - **Inclusion** $\operatorname{conv}(S) \subseteq T$. $T$ is the [intersection](https://morrison-lab.github.io/mcs/chapters/set-operations.html#def-indexed-intersection) of three [half-planes](#def-half-plane), with $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} = {(1, 0)}^{\top}$, ${(0, 1)}^{\top}$ and ${(-1, -1)}^{\top}$, and $c = 0$, $0$ and $-1$. Each half-plane $H = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}: \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} \ge c\right\}\mathclose{}$ is [convex](#def-convex-set): for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in H$ and $t \in [0, 1]$,
 >
 >   $$\begin{aligned}
 >   \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{a}}\vphantom{a}} \cdot t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}
@@ -213,7 +285,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 >
 > - **Inclusion** $T \subseteq \operatorname{conv}(S)$. Let $K$ be a [convex set](#def-convex-set) containing $S$, let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in T$, and let $s = x_1 + x_2$, so $0 \le s \le 1$. If $s = 0$, then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\in K$. Otherwise $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{p}}\vphantom{p}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}/ s$ has $p_1 + p_2 = 1$ with $p_1, p_2 \ge 0$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{p}}\vphantom{p}} = p_1 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 + (1 - p_1) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2$ is in $K$, by convexity with $t = p_1$. Then $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{p}}\vphantom{p}} + (1 - s) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is in $K$, by convexity with $t = s$. So $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is in every convex set containing $S$.
 >
-> [Figure 3](#fig-convex-hull) shows $S$, $T$ and the two steps for one point of $T$.
+> [Figure 4](#fig-convex-hull) shows $S$, $T$ and the two steps for one point of $T$.
 >
 > > **NOTE:**
 > >
@@ -285,13 +357,13 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > >
 > > ## R
 > >
-> > [![A light blue filled triangle with blue corners at (0, 0), (1, 0) and (0, 1). A vermilion point p at (0.4, 0.6) sits on the edge from (1, 0) to (0, 1). A dashed vermilion segment runs from the origin to p, passing through a second vermilion point x at (0.2, 0.3), halfway along it.](optimization-convex-sets_files/figure-html/convex-hull-r-3.png)](optimization-convex-sets_files/figure-html/convex-hull-r-3.png "Figure 3: The three blue corners are the set S of Example 5. The shaded triangle T is its convex hull. The point \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0.2, 0.3)}^{\top} has s = 0.5. The point \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{p}}\vphantom{p}} = {(0.4, 0.6)}^{\top} lies on the segment between \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2, and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} lies on the segment between \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{p}}\vphantom{p}}.")
+> > [![A light blue filled triangle with blue corners at (0, 0), (1, 0) and (0, 1). A vermilion point p at (0.4, 0.6) sits on the edge from (1, 0) to (0, 1). A dashed vermilion segment runs from the origin to p, passing through a second vermilion point x at (0.2, 0.3), halfway along it.](optimization-convex-sets_files/figure-html/convex-hull-r-3.png)](optimization-convex-sets_files/figure-html/convex-hull-r-3.png "Figure 4: The three blue corners are the set S of Example 5. The shaded triangle T is its convex hull. The point \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0.2, 0.3)}^{\top} has s = 0.5. The point \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{p}}\vphantom{p}} = {(0.4, 0.6)}^{\top} lies on the segment between \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2, and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} lies on the segment between \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{p}}\vphantom{p}}.")
 > >
 > > ## Python
 > >
-> > [![A light blue filled triangle with blue corners at (0, 0), (1, 0) and (0, 1). A vermilion point p at (0.4, 0.6) sits on the edge from (1, 0) to (0, 1). A dashed vermilion segment runs from the origin to p, passing through a second vermilion point x at (0.2, 0.3), halfway along it.](optimization-convex-sets_files/figure-html/convex-hull-python-1.png)](optimization-convex-sets_files/figure-html/convex-hull-python-1.png "Figure 3: The three blue corners are the set S of Example 5. The shaded triangle T is its convex hull. The point \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0.2, 0.3)}^{\top} has s = 0.5. The point \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{p}}\vphantom{p}} = {(0.4, 0.6)}^{\top} lies on the segment between \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2, and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} lies on the segment between \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{p}}\vphantom{p}}.")
+> > [![A light blue filled triangle with blue corners at (0, 0), (1, 0) and (0, 1). A vermilion point p at (0.4, 0.6) sits on the edge from (1, 0) to (0, 1). A dashed vermilion segment runs from the origin to p, passing through a second vermilion point x at (0.2, 0.3), halfway along it.](optimization-convex-sets_files/figure-html/convex-hull-python-1.png)](optimization-convex-sets_files/figure-html/convex-hull-python-1.png "Figure 4: The three blue corners are the set S of Example 5. The shaded triangle T is its convex hull. The point \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0.2, 0.3)}^{\top} has s = 0.5. The point \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{p}}\vphantom{p}} = {(0.4, 0.6)}^{\top} lies on the segment between \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1 and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2, and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}} lies on the segment between \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{p}}\vphantom{p}}.")
 > >
-> > Figure 3: The three blue corners are the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $S$ of [Example 5](#exm-convex-hull). The shaded triangle $T$ is its [convex hull](#def-convex-hull). The point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0.2, 0.3)}^{\top}$ has $s = 0.5$. The point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{p}}\vphantom{p}} = {(0.4, 0.6)}^{\top}$ lies on the segment between $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ lies on the segment between $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{p}}\vphantom{p}}$.
+> > Figure 4: The three blue corners are the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) $S$ of [Example 5](#exm-convex-hull). The shaded triangle $T$ is its [convex hull](#def-convex-hull). The point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0.2, 0.3)}^{\top}$ has $s = 0.5$. The point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{p}}\vphantom{p}} = {(0.4, 0.6)}^{\top}$ lies on the segment between $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_1$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{e}}\vphantom{e}}_2$, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ lies on the segment between $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{p}}\vphantom{p}}$.
 
 > **NOTE:**
 >
@@ -314,6 +386,8 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > \end{aligned}$$
 >
 > so $t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in B$.
+
+# 2 Functions that are convex on a set
 
 > **NOTE:**
 >
@@ -342,7 +416,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 >
 >   which is greater than $\tfrac{1}{2} f(0) + \tfrac{1}{2} f(2) = \tfrac{1}{2}$, since $f(0) = 0$ and $f(2) = 1$.
 >
-> In [Figure 4](#fig-convex-on), the [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $0$ to $2$ passes below the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) at $1$, while every chord with both ends in $[-1, 1]$ lies on or above it.
+> In [Figure 5](#fig-convex-on), the [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $0$ to $2$ passes below the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) at $1$, while every chord with both ends in $[-1, 1]$ lies on or above it.
 >
 > > **NOTE:**
 > >
@@ -399,13 +473,13 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > >
 > > ## R
 > >
-> > [![The graph of f(x) = min(x^2, 1) for x from -2 to 2.5: a parabola between -1 and 1, flat at height 1 outside. The interval from -1 to 1 is shaded. A dashed vermilion chord joins (0, 0) and (2, 1) and passes through (1, 0.5), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-on-r-3.png)](optimization-convex-sets_files/figure-html/convex-on-r-3.png "Figure 4: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} from Example 6. On the shaded interval [-1, 1], f is x^2 and is convex on it. The dashed chord from 0 to 2 is at \tfrac{1}{2} above x = 1, below f(1) = 1.")
+> > [![The graph of f(x) = min(x^2, 1) for x from -2 to 2.5: a parabola between -1 and 1, flat at height 1 outside. The interval from -1 to 1 is shaded. A dashed vermilion chord joins (0, 0) and (2, 1) and passes through (1, 0.5), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-on-r-3.png)](optimization-convex-sets_files/figure-html/convex-on-r-3.png "Figure 5: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} from Example 6. On the shaded interval [-1, 1], f is x^2 and is convex on it. The dashed chord from 0 to 2 is at \tfrac{1}{2} above x = 1, below f(1) = 1.")
 > >
 > > ## Python
 > >
-> > [![The graph of f(x) = min(x^2, 1) for x from -2 to 2.5: a parabola between -1 and 1, flat at height 1 outside. The interval from -1 to 1 is shaded. A dashed vermilion chord joins (0, 0) and (2, 1) and passes through (1, 0.5), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-on-python-1.png)](optimization-convex-sets_files/figure-html/convex-on-python-1.png "Figure 4: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} from Example 6. On the shaded interval [-1, 1], f is x^2 and is convex on it. The dashed chord from 0 to 2 is at \tfrac{1}{2} above x = 1, below f(1) = 1.")
+> > [![The graph of f(x) = min(x^2, 1) for x from -2 to 2.5: a parabola between -1 and 1, flat at height 1 outside. The interval from -1 to 1 is shaded. A dashed vermilion chord joins (0, 0) and (2, 1) and passes through (1, 0.5), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-on-python-1.png)](optimization-convex-sets_files/figure-html/convex-on-python-1.png "Figure 5: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} from Example 6. On the shaded interval [-1, 1], f is x^2 and is convex on it. The dashed chord from 0 to 2 is at \tfrac{1}{2} above x = 1, below f(1) = 1.")
 > >
-> > Figure 4: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$ from [Example 6](#exm-convex-on). On the shaded [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) $[-1, 1]$, $f$ is $x^2$ and is [convex on](#def-convex-on) it. The dashed [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $0$ to $2$ is at $\tfrac{1}{2}$ above $x = 1$, below $f(1) = 1$.
+> > Figure 5: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$ from [Example 6](#exm-convex-on). On the shaded [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) $[-1, 1]$, $f$ is $x^2$ and is [convex on](#def-convex-on) it. The dashed [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $0$ to $2$ is at $\tfrac{1}{2}$ above $x = 1$, below $f(1) = 1$.
 
 > **NOTE:**
 >
@@ -433,7 +507,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 >
 >   so the defining inequality fails on every open ball around $1$.
 >
-> In [Figure 5](#fig-convex-at), the [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $1 - \varepsilon$ to $1 + \varepsilon$ passes below the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) at $1$.
+> In [Figure 6](#fig-convex-at), the [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $1 - \varepsilon$ to $1 + \varepsilon$ passes below the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) at $1$.
 >
 > > **NOTE:**
 > >
@@ -494,13 +568,13 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > >
 > > ## R
 > >
-> > [![The graph of f(x) = min(x^2, 1) for x from 0.4 to 1.6: rising as x^2 up to x = 1, then flat at height 1. The open ball of radius 0.5 around 1, the interval from 0.5 to 1.5, is shaded. A dashed vermilion chord joins (0.75, 0.5625) and (1.25, 1) and passes through (1, 0.78125), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-at-r-3.png)](optimization-convex-sets_files/figure-html/convex-at-r-3.png "Figure 5: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} near 1, from Example 7, with r = \tfrac{1}{2} and \varepsilon= \tfrac{1}{4}. The dashed chord from \tfrac{3}{4} to \tfrac{5}{4} stays inside the shaded open ball of radius r around 1, and is at \tfrac{25}{32} above x = 1, below f(1) = 1.")
+> > [![The graph of f(x) = min(x^2, 1) for x from 0.4 to 1.6: rising as x^2 up to x = 1, then flat at height 1. The open ball of radius 0.5 around 1, the interval from 0.5 to 1.5, is shaded. A dashed vermilion chord joins (0.75, 0.5625) and (1.25, 1) and passes through (1, 0.78125), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-at-r-3.png)](optimization-convex-sets_files/figure-html/convex-at-r-3.png "Figure 6: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} near 1, from Example 7, with r = \tfrac{1}{2} and \varepsilon= \tfrac{1}{4}. The dashed chord from \tfrac{3}{4} to \tfrac{5}{4} stays inside the shaded open ball of radius r around 1, and is at \tfrac{25}{32} above x = 1, below f(1) = 1.")
 > >
 > > ## Python
 > >
-> > [![The graph of f(x) = min(x^2, 1) for x from 0.4 to 1.6: rising as x^2 up to x = 1, then flat at height 1. The open ball of radius 0.5 around 1, the interval from 0.5 to 1.5, is shaded. A dashed vermilion chord joins (0.75, 0.5625) and (1.25, 1) and passes through (1, 0.78125), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-at-python-1.png)](optimization-convex-sets_files/figure-html/convex-at-python-1.png "Figure 5: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} near 1, from Example 7, with r = \tfrac{1}{2} and \varepsilon= \tfrac{1}{4}. The dashed chord from \tfrac{3}{4} to \tfrac{5}{4} stays inside the shaded open ball of radius r around 1, and is at \tfrac{25}{32} above x = 1, below f(1) = 1.")
+> > [![The graph of f(x) = min(x^2, 1) for x from 0.4 to 1.6: rising as x^2 up to x = 1, then flat at height 1. The open ball of radius 0.5 around 1, the interval from 0.5 to 1.5, is shaded. A dashed vermilion chord joins (0.75, 0.5625) and (1.25, 1) and passes through (1, 0.78125), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-at-python-1.png)](optimization-convex-sets_files/figure-html/convex-at-python-1.png "Figure 6: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} near 1, from Example 7, with r = \tfrac{1}{2} and \varepsilon= \tfrac{1}{4}. The dashed chord from \tfrac{3}{4} to \tfrac{5}{4} stays inside the shaded open ball of radius r around 1, and is at \tfrac{25}{32} above x = 1, below f(1) = 1.")
 > >
-> > Figure 5: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$ near $1$, from [Example 7](#exm-convex-at), with $r = \tfrac{1}{2}$ and $\varepsilon= \tfrac{1}{4}$. The dashed [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $\tfrac{3}{4}$ to $\tfrac{5}{4}$ stays inside the shaded [open ball](vector-calculus-hessian.llms.md#def-ball) of radius $r$ around $1$, and is at $\tfrac{25}{32}$ above $x = 1$, below $f(1) = 1$.
+> > Figure 6: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$ near $1$, from [Example 7](#exm-convex-at), with $r = \tfrac{1}{2}$ and $\varepsilon= \tfrac{1}{4}$. The dashed [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $\tfrac{3}{4}$ to $\tfrac{5}{4}$ stays inside the shaded [open ball](vector-calculus-hessian.llms.md#def-ball) of radius $r$ around $1$, and is at $\tfrac{25}{32}$ above $x = 1$, below $f(1) = 1$.
 
 > **NOTE:**
 >
@@ -616,17 +690,19 @@ Last modified: 2026-12-27 20:41:03 (PST)
 >
 > ## R
 >
-> [![Two panels over x. Left: the lines x and x squared in thin grey and their pointwise maximum in blue, a curve that is convex. Right: the curve g of x, the smaller of x squared and x minus 2 squared, in blue, a double dip with a peak of 1 at x of 1. A vermilion segment along the x-axis joins the points (0, 0) and (2, 0) on the curve, and a vermilion circle at (1, 1) lies above that segment.](optimization-convex-sets_files/figure-html/convex-max-r-3.png)](optimization-convex-sets_files/figure-html/convex-max-r-3.png "Figure 6: The functions of Example 8. The maximum of the two convex functions on the left is again one. The minimum on the right is not: g(1) = 1 is above \tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0, the height of the segment.")
+> [![Two panels over x. Left: the lines x and x squared in thin grey and their pointwise maximum in blue, a curve that is convex. Right: the curve g of x, the smaller of x squared and x minus 2 squared, in blue, a double dip with a peak of 1 at x of 1. A vermilion segment along the x-axis joins the points (0, 0) and (2, 0) on the curve, and a vermilion circle at (1, 1) lies above that segment.](optimization-convex-sets_files/figure-html/convex-max-r-3.png)](optimization-convex-sets_files/figure-html/convex-max-r-3.png "Figure 7: The functions of Example 8. The maximum of the two convex functions on the left is again one. The minimum on the right is not: g(1) = 1 is above \tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0, the height of the segment.")
 >
 > ## Python
 >
-> [![Two panels over x. Left: the lines x and x squared in thin grey and their pointwise maximum in blue, a curve that is convex. Right: the curve g of x, the smaller of x squared and x minus 2 squared, in blue, a double dip with a peak of 1 at x of 1. A vermilion segment along the x-axis joins the points (0, 0) and (2, 0) on the curve, and a vermilion circle at (1, 1) lies above that segment.](optimization-convex-sets_files/figure-html/convex-max-python-1.png)](optimization-convex-sets_files/figure-html/convex-max-python-1.png "Figure 6: The functions of Example 8. The maximum of the two convex functions on the left is again one. The minimum on the right is not: g(1) = 1 is above \tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0, the height of the segment.")
+> [![Two panels over x. Left: the lines x and x squared in thin grey and their pointwise maximum in blue, a curve that is convex. Right: the curve g of x, the smaller of x squared and x minus 2 squared, in blue, a double dip with a peak of 1 at x of 1. A vermilion segment along the x-axis joins the points (0, 0) and (2, 0) on the curve, and a vermilion circle at (1, 1) lies above that segment.](optimization-convex-sets_files/figure-html/convex-max-python-1.png)](optimization-convex-sets_files/figure-html/convex-max-python-1.png "Figure 7: The functions of Example 8. The maximum of the two convex functions on the left is again one. The minimum on the right is not: g(1) = 1 is above \tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0, the height of the segment.")
 >
-> Figure 6: The [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Example 8](#exm-convex-max). The [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the two [convex functions](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) on the left is again one. The [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) on the right is not: $g(1) = 1$ is above $\tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0$, the height of the segment.
+> Figure 7: The [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Example 8](#exm-convex-max). The [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the two [convex functions](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) on the left is again one. The [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) on the right is not: $g(1) = 1$ is above $\tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0$, the height of the segment.
+
+# 3 Epigraphs
 
 > **NOTE:**
 >
-> **Definition 6 (Epigraph)** The **epigraph** [\[4\]](#ref-wikipedia_epigraph_mathematics) of $f : \mathbb{R}^p \to \mathbb{R}$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points on or over its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph),
+> **Definition 6 (Epigraph)** The **epigraph** [\[6\]](#ref-wikipedia_epigraph_mathematics) of $f : \mathbb{R}^p \to \mathbb{R}$ is the [set](https://morrison-lab.github.io/mcs/sets.html#def-set) of points on or over its [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph),
 >
 > $$\operatorname{epi} f \stackrel{\text{def}}{=}\mathopen{}\left\{(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, s) : \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p,\ s \in \mathbb{R},\ f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \le s\right\}\mathclose{}.$$
 >
@@ -688,13 +764,13 @@ Last modified: 2026-12-27 20:41:03 (PST)
 >
 > ## R
 >
-> [![Plot of the parabola s equals x squared for x from -2 to 2. The region on and above the parabola is shaded light blue. A vermilion filled circle at (1, 2) lies in the shaded region, and a vermilion cross at (2, 1) lies below the parabola, outside it.](optimization-convex-sets_files/figure-html/epigraph-r-3.png)](optimization-convex-sets_files/figure-html/epigraph-r-3.png "Figure 7: The epigraph of f(x) = x^2 (Example 9): the shaded points on or above the parabola. (1, 2) is in it, and (2, 1) is not.")
+> [![Plot of the parabola s equals x squared for x from -2 to 2. The region on and above the parabola is shaded light blue. A vermilion filled circle at (1, 2) lies in the shaded region, and a vermilion cross at (2, 1) lies below the parabola, outside it.](optimization-convex-sets_files/figure-html/epigraph-r-3.png)](optimization-convex-sets_files/figure-html/epigraph-r-3.png "Figure 8: The epigraph of f(x) = x^2 (Example 9): the shaded points on or above the parabola. (1, 2) is in it, and (2, 1) is not.")
 >
 > ## Python
 >
-> [![Plot of the parabola s equals x squared for x from -2 to 2. The region on and above the parabola is shaded light blue. A vermilion filled circle at (1, 2) lies in the shaded region, and a vermilion cross at (2, 1) lies below the parabola, outside it.](optimization-convex-sets_files/figure-html/epigraph-python-1.png)](optimization-convex-sets_files/figure-html/epigraph-python-1.png "Figure 7: The epigraph of f(x) = x^2 (Example 9): the shaded points on or above the parabola. (1, 2) is in it, and (2, 1) is not.")
+> [![Plot of the parabola s equals x squared for x from -2 to 2. The region on and above the parabola is shaded light blue. A vermilion filled circle at (1, 2) lies in the shaded region, and a vermilion cross at (2, 1) lies below the parabola, outside it.](optimization-convex-sets_files/figure-html/epigraph-python-1.png)](optimization-convex-sets_files/figure-html/epigraph-python-1.png "Figure 8: The epigraph of f(x) = x^2 (Example 9): the shaded points on or above the parabola. (1, 2) is in it, and (2, 1) is not.")
 >
-> Figure 7: The [epigraph](#def-epigraph) of $f(x) = x^2$ ([Example 9](#exm-def-epigraph)): the shaded [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) on or above the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola). $(1, 2)$ is in it, and $(2, 1)$ is not.
+> Figure 8: The [epigraph](#def-epigraph) of $f(x) = x^2$ ([Example 9](#exm-def-epigraph)): the shaded [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) on or above the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola). $(1, 2)$ is in it, and $(2, 1)$ is not.
 
 > **NOTE:**
 >
@@ -731,7 +807,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 # Definitions on this page
 
 - [Definition 1 (Convex set)](#def-convex-set)
-- [Definition 2 (Half-space)](#def-half-space-inequality)
+- [Definition 2 (Half-plane)](#def-half-plane)
 - [Definition 3 (Convex hull, convex envelope)](#def-convex-hull)
 - [Definition 4 (Convex function on a set)](#def-convex-on)
 - [Definition 5 (Function convex at a point)](#def-convex-at)
@@ -751,8 +827,16 @@ Wikipedia contributors, “Convex set — Wikipedia, the free encyclopedia.” 2
 
 \[3\]
 
-Wikipedia contributors, “Convex hull — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Convex_hull>
+Wikipedia contributors, “Half-space (geometry) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Half-space_(geometry)>
 
 \[4\]
+
+Wiktionary contributors, “Half-plane — Wiktionary, the free dictionary.” 2026. Available: <https://en.wiktionary.org/wiki/half-plane>
+
+\[5\]
+
+Wikipedia contributors, “Convex hull — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Convex_hull>
+
+\[6\]
 
 Wikipedia contributors, “Epigraph (mathematics) — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Epigraph_(mathematics)>

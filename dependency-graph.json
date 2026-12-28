@@ -1494,12 +1494,12 @@
    "position": 8
   },
   {
-   "id": "vcods/optimization-convex-sets#def-half-space-inequality",
+   "id": "vcods/optimization-convex-sets#def-half-plane",
    "site": "vcods",
    "page": "optimization-convex-sets",
-   "div": "def-half-space-inequality",
+   "div": "def-half-plane",
    "kind": "def",
-   "title": "Half-space",
+   "title": "Half-plane",
    "external": false,
    "position": 1
   },
@@ -2261,7 +2261,7 @@
    "kind": "def",
    "title": "Adam",
    "external": false,
-   "position": 11
+   "position": 12
   },
   {
    "id": "vcods/optimization-step-length#def-adaptive-method",
@@ -2271,7 +2271,7 @@
    "kind": "def",
    "title": "Adaptive method",
    "external": false,
-   "position": 10
+   "position": 11
   },
   {
    "id": "vcods/optimization-step-length#def-armijo-condition",
@@ -2301,7 +2301,7 @@
    "kind": "def",
    "title": "Cosine decay",
    "external": false,
-   "position": 15
+   "position": 16
   },
   {
    "id": "vcods/optimization-step-length#def-exponential-decay",
@@ -2311,7 +2311,7 @@
    "kind": "def",
    "title": "Exponential decay",
    "external": false,
-   "position": 14
+   "position": 15
   },
   {
    "id": "vcods/optimization-step-length#def-linear-decay",
@@ -2321,7 +2321,7 @@
    "kind": "def",
    "title": "Linear decay",
    "external": false,
-   "position": 13
+   "position": 14
   },
   {
    "id": "vcods/optimization-step-length#def-momentum",
@@ -2331,7 +2331,7 @@
    "kind": "def",
    "title": "Momentum (heavy-ball method)",
    "external": false,
-   "position": 9
+   "position": 10
   },
   {
    "id": "vcods/optimization-step-length#def-momentum-coefficient",
@@ -2341,7 +2341,7 @@
    "kind": "def",
    "title": "Momentum coefficient",
    "external": false,
-   "position": 8
+   "position": 9
   },
   {
    "id": "vcods/optimization-step-length#def-piecewise-constant-schedule",
@@ -2351,7 +2351,17 @@
    "kind": "def",
    "title": "Piecewise constant schedule",
    "external": false,
-   "position": 12
+   "position": 13
+  },
+  {
+   "id": "vcods/optimization-step-length#def-velocity",
+   "site": "vcods",
+   "page": "optimization-step-length",
+   "div": "def-velocity",
+   "kind": "def",
+   "title": "Velocity",
+   "external": false,
+   "position": 8
   },
   {
    "id": "vcods/optimization-step-length#thm-armijo-quadratic",
@@ -3334,6 +3344,10 @@
    "vcods/optimization-constrained#def-lagrangian"
   ],
   [
+   "vcods/optimization-constrained#def-lagrangian",
+   "vcods/optimization-constrained#def-minimization-problem"
+  ],
+  [
    "vcods/optimization-constrained#def-minimization-problem",
    "vcods/optimization-constrained#def-constraints"
   ],
@@ -3476,18 +3490,6 @@
   [
    "vcods/optimization-convex-sets#def-epigraph",
    "mcs/sets#def-set"
-  ],
-  [
-   "vcods/optimization-convex-sets#def-half-space-inequality",
-   "lads/linear-algebra-vectors#def-column-vector"
-  ],
-  [
-   "vcods/optimization-convex-sets#def-half-space-inequality",
-   "lads/linear-algebra-vectors#def-zero-vector"
-  ],
-  [
-   "vcods/optimization-convex-sets#def-half-space-inequality",
-   "mcs/number-systems#def-real-numbers"
   ],
   [
    "vcods/optimization-convex-sets#thm-convex-intersection",
@@ -4171,6 +4173,10 @@
   ],
   [
    "vcods/optimization-newton#def-newton-step",
+   "vcods/optimization-newton#def-iterate"
+  ],
+  [
+   "vcods/optimization-newton#def-newton-step",
    "vcods/optimization-newton#def-newton-method"
   ],
   [
@@ -4744,6 +4750,10 @@
   [
    "vcods/optimization-step-length#def-momentum",
    "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-step-length#def-momentum-coefficient",
+   "vcods/optimization-step-length#def-velocity"
   ],
   [
    "vcods/optimization-step-length#thm-armijo-quadratic",

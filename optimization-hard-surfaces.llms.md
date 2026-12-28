@@ -4,13 +4,13 @@ Code
 
 Published
 
-Last modified: 2026-12-27 20:41:03 (PST)
+Last modified: 2026-12-28 07:21:20 (PST)
 
 # 1 Crossing a narrow valley
 
 > **NOTE:**
 >
-> **Definition 1 (Rosenbrock function)** The **Rosenbrock function** on $\mathbb{R}^2$ is
+> **Definition 1 (Rosenbrock function)** The **Rosenbrock function** is the [polynomial](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial) on $\mathbb{R}^2$
 >
 > $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \stackrel{\text{def}}{=}100\mathopen{}\left(x_2 - x_1^2\right)\mathclose{}^2 + \mathopen{}\left(1 - x_1\right)\mathclose{}^2,
 > \qquad \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(x_1, x_2)}^{\top}.$$

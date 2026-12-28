@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 20:41:03 (PST)
+Last modified: 2026-12-28 07:21:20 (PST)
 
 > **NOTE:**
 >
@@ -21,15 +21,15 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Definition 1 (Iterative method)** An **iterative method** [\[2\]](#ref-wikipedia_iterative_method) starts from a point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}$ and computes $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t+1)}$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)}$ by a fixed rule, for $t = 0, 1, 2, \ldots$.
+> **Definition 1 (Iterative method)** An **iterative method** is an [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) that starts from a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}$ and computes ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+1)}}$ from ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}$ by a fixed rule, for $t= 0, 1, 2, \ldots$ [\[2\]](#ref-wikipedia_iterative_method).
 
 > **NOTE:**
 >
-> **Definition 2 (Iterate)** In an iterative method ([Definition 1](#def-iterative-method)), the points $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)}$ are its **iterates**.
+> **Definition 2 (Iterate)** The **iterates** of an [iterative method](#def-iterative-method) are the [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(0)}}, {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(1)}}, {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(2)}}, \ldots$ that it reaches in turn.
 
 > **NOTE:**
 >
-> **Definition 3 (Error of an iterate)** For a point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ that an iterative method ([Definition 1](#def-iterative-method)) is meant to reach, $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{}$ is the **error** of the iterate $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)}$ ([Definition 2](#def-iterate)).
+> **Definition 3 (Error of an iterate)** For a [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ that an [iterative method](#def-iterative-method) is meant to reach, the **error** of the [iterate](#def-iterate) ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}$ is the [norm](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-norm) $\mathopen{}\left\lVert{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} - \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{}$.
 
 > **NOTE:**
 >
@@ -54,45 +54,51 @@ Last modified: 2026-12-27 20:41:03 (PST)
 
 > **NOTE:**
 >
-> **Definition 5 (Newton’s method for minimization)** Let $f : \mathbb{R}^p \to \mathbb{R}$ have first and second partial derivatives, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}$ be a starting point. **Newton’s method** [\[3\]](#ref-wikipedia_newtons_method_in_optimization) computes, for $t = 0, 1, 2, \ldots$, as long as $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)})$ is invertible,
+> **Definition 5 (Newton’s method for minimization)** Let $f : \mathbb{R}^p \to \mathbb{R}$ have first [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative) and [second partial derivatives](vector-calculus-hessian.llms.md#def-second-partial-derivative), and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(0)}$ be a starting point. **Newton’s method** [\[3\]](#ref-wikipedia_newtons_method_in_optimization) computes, for $t = 0, 1, 2, \ldots$, as long as $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)})$ is invertible,
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t+1)} \stackrel{\text{def}}{=}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)} - \mathopen{}\left[\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)})\right]\mathclose{}^{-1} \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)}).$$
 
 > **NOTE:**
 >
-> **Definition 6 (Newton step)** In Newton’s method ([Definition 5](#def-newton-method)), the vector $-\mathopen{}\left[\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)})\right]\mathclose{}^{-1} \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)})$ is the **Newton step** at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^{(t)}$.
+> **Definition 6 (Newton step)** At the [iterate](#def-iterate) ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}$, the **Newton step** of [Newton’s method](#def-newton-method) is the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector)
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}\stackrel{\text{def}}{=}-\mathopen{}\left[\mathbf{H}_f({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}})\right]\mathclose{}^{-1} \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} f({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}).
+> \tag{1}$$
 
 > **NOTE:**
 >
-> **Example 2 (Newton’s method for a cubic)** Let $f(x) = \tfrac{1}{3} x^3 - 4x$, so $f'(x) = x^2 - 4$ and $f''(x) = 2x$. For $x^{(t)} \ne 0$, one Newton step gives
+> **Example 2 (Newton’s method for a cubic)** Let $f(x) = \tfrac{1}{3} x^3 - 4x$, so $f'(x) = x^2 - 4$ and $f''(x) = 2x$. For ${{x}^{(t)}} \ne 0$, one [Newton step](#def-newton-step) gives
 >
 > $$\begin{aligned}
-> x^{(t+1)}
-> &= x^{(t)} - \frac{(x^{(t)})^2 - 4}{2 x^{(t)}}
+> {{x}^{(t+1)}}
+> &= {{x}^{(t)}} - \frac{({{x}^{(t)}})^2 - 4}{2 {{x}^{(t)}}}
 > && \text{(Newton's method with } p = 1 \text{)}
 > \\
-> &= \frac{2 (x^{(t)})^2 - (x^{(t)})^2 + 4}{2 x^{(t)}}
+> &= \frac{2 ({{x}^{(t)}})^2 - ({{x}^{(t)}})^2 + 4}{2 {{x}^{(t)}}}
 > && \text{(common denominator)}
 > \\
-> &= \frac{1}{2} \mathopen{}\left(x^{(t)} + \frac{4}{x^{(t)}}\right)\mathclose{}.
+> &= \frac{1}{2} \mathopen{}\left({{x}^{(t)}} + \frac{4}{{{x}^{(t)}}}\right)\mathclose{}.
 > && \text{(simplify)}
-> \end{aligned}$$
+> \end{aligned}
+> \tag{2}$$
 >
-> From $x^{(0)} = 2.5$:
+> Let the start be $2.5$. The first step gives
 >
-> - $$\begin{aligned}
->   x^{(1)} &= \tfrac{1}{2} (2.5 + 1.6) \\
->   &= 2.05;
->   \end{aligned}$$
+> $$\begin{aligned}
+> {{x}^{(1)}} &= \tfrac{1}{2} (2.5 + 1.6) \\
+> &= 2.05.
+> \end{aligned}
+> \tag{3}$$
 >
-> - $$\begin{aligned}
->   x^{(2)} &= \tfrac{1}{2} (2.05 + 1.951219\ldots) \\
->   &= 2.000610
->   \end{aligned}$$
+> The second step gives, to six decimals,
 >
->   (to six decimals);
+> $$\begin{aligned}
+> {{x}^{(2)}} &= \tfrac{1}{2} (2.05 + 1.951219\ldots) \\
+> &= 2.000610.
+> \end{aligned}
+> \tag{4}$$
 >
-> - $x^{(3)} = 2.0000001$ (to seven decimals).
+> To seven decimals, ${{x}^{(3)}} = 2.0000001$.
 >
 > The iterates ([Definition 2](#def-iterate)) approach $2$, the local minimizer of $f$ (a stationary point, since $f'(2) = 0$, with $f''(2) = 4 > 0$; [Theorem 5 in Optimality Conditions in Several Variables](optimization-optimality.llms.md#thm-second-order-condition)).
 
@@ -259,7 +265,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > **Definition 8 (Linear approximation of the gradient)** Let $f$ be as in [Newton’s method](#def-newton-method) and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be a point. The **linear approximation of the gradient** of $f$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the $p \times 1$ [vector-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-vector-valued) ${\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}_{q}}$ of a step $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}\in \mathbb{R}^p$ whose $j$th entry, for $j = 1, \ldots, p$, is the function whose [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) is the [tangent plane](optimization-convexity.llms.md#def-tangent-plane) to the graph of the [partial derivative](vector-calculus-gradients.llms.md#def-partial-derivative) $\frac{\partial}{\partial x_j} f$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, evaluated at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}$:
 >
 > $$\mathopen{}\left[{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}_{q}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}\right)\mathclose{}}\right]\mathclose{}_j \stackrel{\text{def}}{=}\frac{\partial}{\partial x_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + {\mathopen{}\left(\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} \mathopen{}\left(\frac{\partial}{\partial x_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}.
-> \tag{1}$$
+> \tag{5}$$
 
 > **NOTE:**
 >
@@ -268,7 +274,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > $$\begin{aligned}
 > \ell(\delta)
 > &= f'(-2.5) + f''(-2.5)\,\delta
-> && \text{(}\href{#eq-gradient-linear-approximation}{\text{Equation~1}}\text{ with } p = 1 \text{)}
+> && \text{(}\href{#eq-gradient-linear-approximation}{\text{Equation~5}}\text{ with } p = 1 \text{)}
 > \\
 > &= \mathopen{}\left((-2.5)^2 - 4\right)\mathclose{} + 2 (-2.5)\,\delta
 > && \text{(substitute } f' \text{ and } f'' \text{)}
@@ -276,7 +282,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > &= 2.25 - 5 \delta.
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{2}$$
+> \tag{6}$$
 >
 > [Figure 2](#fig-gradient-linear-approximation) shows $f'$ and $\ell$.
 >
@@ -335,13 +341,13 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > >
 > > ## R
 > >
-> > [![The derivative x squared minus 4 for x from minus 3 to minus 1.5 (blue), its tangent line at minus 2.5 (dashed vermilion, with a circle at the point of tangency, height 2.25) and a horizontal line at 0. The tangent line crosses 0 at minus 2.05 (vermilion triangle), near the root minus 2 of the derivative (blue square).](optimization-newton_files/figure-html/gradient-linear-approximation-r-3.png)](optimization-newton_files/figure-html/gradient-linear-approximation-r-3.png "Figure 2: The derivative f'(x) = x^2 - 4 of the cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its linear approximation at x = -2.5 (dashed, Equation 2). The tangent line crosses 0 at -2.05 (triangle marker), the next Newton iterate, near the root -2 of f' (square marker). ")
+> > [![The derivative x squared minus 4 for x from minus 3 to minus 1.5 (blue), its tangent line at minus 2.5 (dashed vermilion, with a circle at the point of tangency, height 2.25) and a horizontal line at 0. The tangent line crosses 0 at minus 2.05 (vermilion triangle), near the root minus 2 of the derivative (blue square).](optimization-newton_files/figure-html/gradient-linear-approximation-r-3.png)](optimization-newton_files/figure-html/gradient-linear-approximation-r-3.png "Figure 2: The derivative f'(x) = x^2 - 4 of the cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its linear approximation at x = -2.5 (dashed, Equation 6). The tangent line crosses 0 at -2.05 (triangle marker), the next Newton iterate, near the root -2 of f' (square marker). ")
 > >
 > > ## Python
 > >
-> > [![The derivative x squared minus 4 for x from minus 3 to minus 1.5 (blue), its tangent line at minus 2.5 (dashed vermilion, with a circle at the point of tangency, height 2.25) and a horizontal line at 0. The tangent line crosses 0 at minus 2.05 (vermilion triangle), near the root minus 2 of the derivative (blue square).](optimization-newton_files/figure-html/gradient-linear-approximation-python-1.png)](optimization-newton_files/figure-html/gradient-linear-approximation-python-1.png "Figure 2: The derivative f'(x) = x^2 - 4 of the cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its linear approximation at x = -2.5 (dashed, Equation 2). The tangent line crosses 0 at -2.05 (triangle marker), the next Newton iterate, near the root -2 of f' (square marker). ")
+> > [![The derivative x squared minus 4 for x from minus 3 to minus 1.5 (blue), its tangent line at minus 2.5 (dashed vermilion, with a circle at the point of tangency, height 2.25) and a horizontal line at 0. The tangent line crosses 0 at minus 2.05 (vermilion triangle), near the root minus 2 of the derivative (blue square).](optimization-newton_files/figure-html/gradient-linear-approximation-python-1.png)](optimization-newton_files/figure-html/gradient-linear-approximation-python-1.png "Figure 2: The derivative f'(x) = x^2 - 4 of the cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its linear approximation at x = -2.5 (dashed, Equation 6). The tangent line crosses 0 at -2.05 (triangle marker), the next Newton iterate, near the root -2 of f' (square marker). ")
 > >
-> > Figure 2: The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $f'(x) = x^2 - 4$ of the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) $f(x) = \tfrac{1}{3} x^3 - 4x$ (blue) and [its linear approximation](#def-gradient-linear-approximation) at $x = -2.5$ (dashed, [Equation 2](#eq-gradient-linear-approximation-cubic)). The [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) crosses $0$ at $-2.05$ (triangle marker), the next Newton [iterate](#def-iterate), near the root $-2$ of $f'$ (square marker).
+> > Figure 2: The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $f'(x) = x^2 - 4$ of the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) $f(x) = \tfrac{1}{3} x^3 - 4x$ (blue) and [its linear approximation](#def-gradient-linear-approximation) at $x = -2.5$ (dashed, [Equation 6](#eq-gradient-linear-approximation-cubic)). The [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) crosses $0$ at $-2.05$ (triangle marker), the next Newton [iterate](#def-iterate), near the root $-2$ of $f'$ (square marker).
 
 > **NOTE:**
 >
@@ -355,7 +361,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > &= \tfrac{115}{24} + 2.25\,\delta.
 > && \text{(arithmetic)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{7}$$
 >
 > It is not the [linear approximation of the gradient](#def-gradient-linear-approximation): it approximates $f$, not $f'$. Its root, $\delta= -\tfrac{115}{54}$, is a step toward a zero of $f$, not toward a [stationary point](optimization-optimality.llms.md#def-stationary-point) of $f$.
 
@@ -364,7 +370,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > **Lemma 1 (The linear approximation of the gradient uses the Hessian)** Let $f$, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}$ and the [Hessian](vector-calculus-hessian.llms.md#def-hessian) $\mathbf{H}$ be as in the [quadratic approximation](#def-quadratic-model), and let the [second partial derivatives](vector-calculus-hessian.llms.md#def-second-partial-derivative) of $f$ be [continuous at](vector-calculus-hessian.llms.md#def-continuous-several) every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of an [open ball](vector-calculus-hessian.llms.md#def-ball) around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. Then the [linear approximation of the gradient](#def-gradient-linear-approximation) of $f$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the gradient plus the Hessian times the step:
 >
 > $${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}_{q}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}\right)\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} + \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}.
-> \tag{4}$$
+> \tag{8}$$
 
 > **NOTE:**
 >
@@ -373,7 +379,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > $$\begin{aligned}
 > \mathopen{}\left[{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}_{q}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}\right)\mathclose{}}\right]\mathclose{}_j
 > &= \frac{\partial}{\partial x_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \sum_{i=1}^{p} \mathopen{}\left[\mathbf{H}\right]\mathclose{}_{ij}\,\delta_i
-> && \text{(}\href{#eq-gradient-linear-approximation}{\text{Equation~1}}\text{, as a sum)}
+> && \text{(}\href{#eq-gradient-linear-approximation}{\text{Equation~5}}\text{, as a sum)}
 > \\
 > &= \mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\right]\mathclose{}_j + \sum_{i=1}^{p} \mathopen{}\left[\mathbf{H}\right]\mathclose{}_{ij}\,\delta_i
 > && \text{(definition of } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \text{)}
@@ -387,7 +393,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > &= \mathopen{}\left[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} + \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}\right]\mathclose{}_j.
 > && \text{(vector addition)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{9}$$
 >
 > The third line uses the [symmetry of the Hessian](vector-calculus-hessian.llms.md#thm-hessian-symmetric), whose hypothesis the lemma assumes.
 
@@ -398,7 +404,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > $$\begin{aligned}
 > {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}_{q}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}\right)\mathclose{}}
 > &= \begin{bmatrix} x_1 \\ 3 x_2 \end{bmatrix} + \begin{bmatrix} 1 & 0 \\ 0 & 3 \end{bmatrix} \begin{bmatrix} \delta_1 \\ \delta_2 \end{bmatrix}
-> && \text{(}\href{#eq-gradient-linear-approximation-hessian}{\text{Equation~4}}\text{)}
+> && \text{(}\href{#eq-gradient-linear-approximation-hessian}{\text{Equation~8}}\text{)}
 > \\
 > &= \begin{bmatrix} x_1 \\ 3 x_2 \end{bmatrix} + \begin{bmatrix} \delta_1 \\ 3 \delta_2 \end{bmatrix}
 > && \text{(matrix-vector product)}
@@ -409,7 +415,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > &= \begin{bmatrix} x_1 + \delta_1 \\ 3 (x_2 + \delta_2) \end{bmatrix},
 > && \text{(factor out } 3 \text{)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{10}$$
 >
 > which is the gradient of $f$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}$: the gradient of this $f$ is linear, so [its linear approximation](#def-gradient-linear-approximation) is exact.
 
@@ -420,7 +426,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > $${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}_{q}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}\right)\mathclose{}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{p \times 1}
 > \iff
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}= -\mathbf{H}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}.
-> \tag{7}$$
+> \tag{11}$$
 
 > **NOTE:**
 >
@@ -428,7 +434,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 >
 > $$\begin{aligned}
 > \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{p \times 1} &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} + \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}
-> && \text{(}\href{#eq-gradient-linear-approximation-hessian}{\text{Equation~4}}\text{)}
+> && \text{(}\href{#eq-gradient-linear-approximation-hessian}{\text{Equation~8}}\text{)}
 > \\
 > -\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} &= \mathbf{H} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}
 > && \text{(subtract } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \text{ from both sides)}
@@ -436,7 +442,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > -\mathbf{H}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} &= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}.
 > && \text{(multiply both sides by } \mathbf{H}^{-1} \text{ on the left)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{12}$$
 >
 > Each line implies the next and, because $\mathbf{H}$ is [invertible](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse), the one before, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}= -\mathbf{H}^{-1} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}$ is the only solution.
 
@@ -446,7 +452,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 >
 > $$\begin{aligned}
 > 0 &= 2.25 - 5 \delta
-> && \text{(}\href{#eq-gradient-linear-approximation-cubic}{\text{Equation~2}}\text{)}
+> && \text{(}\href{#eq-gradient-linear-approximation-cubic}{\text{Equation~6}}\text{)}
 > \\
 > 5 \delta&= 2.25
 > && \text{(add } 5 \delta\text{ to both sides)}
@@ -454,7 +460,7 @@ Last modified: 2026-12-27 20:41:03 (PST)
 > \delta&= 0.45,
 > && \text{(divide both sides by } 5 \text{)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{13}$$
 >
 > so the next [iterate](#def-iterate) is $-2.5 + 0.45 = -2.05$, the point where the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) in [Figure 2](#fig-gradient-linear-approximation) crosses $0$. The [Newton’s method](#def-newton-method) iteration $x^{(t+1)} = \tfrac{1}{2} \mathopen{}\left(x^{(t)} + 4 / x^{(t)}\right)\mathclose{}$ of [Example 2](#exm-newton-method) gives the same iterate. Here $H = [-5]$ is not [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), so [Theorem 1](#thm-newton-model) does not describe this step, but [Theorem 2](#thm-newton-linearized-gradient) does.
 
