@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-27 18:16:48 (PST)
+Last modified: 2026-12-27 18:41:37 (PST)
 
 # 1 Describing change with a differential equation
 
