@@ -10,6 +10,8 @@
 
 {{< slidebreak >}}
 
+@fig-newton-convergence shows the errors of the first three steps.
+
 {{< include /vcods/_subfiles/vector-calc/_fig-newton-convergence.qmd >}}
 
 {{< slidebreak >}}
