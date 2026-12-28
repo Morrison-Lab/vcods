@@ -1,0 +1,23 @@
+:::{#exm-double-well-start}
+#### Two steps from a start that is too far out
+
+<!-- no-figure: the example is three numbers -->
+
+Take the [step length](#def-gradient-descent) $\steplen = 0.1$.
+The right-hand side in @prp-double-well-divergence is then $1 + 1 / 0.2 = 6$,
+and the start $\iterpoint{x}{0} = 2.5$ is past it, because $2.5^2 = 6.25$.
+[Gradient descent](#def-gradient-descent) moves to
+
+$$
+\begin{aligned}
+\iterpoint{x}{1} &= 2.5 - 0.1 \paren{4 \cd 2.5^3 - 4 \cd 2.5} \\
+&= -2.75.
+\end{aligned}
+$$ {#eq-exm-double-well-start}
+
+The next step reaches about $4.47$.
+Each step lands on the other side of $0$, farther out than before.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: x is one coordinate -->

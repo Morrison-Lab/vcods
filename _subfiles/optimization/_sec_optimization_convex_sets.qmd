@@ -44,6 +44,10 @@
 
 {{< include /vcods/_subfiles/vector-calc/_thm-open-ball-convex.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-open-ball-convex.qmd >}}
+
 # Functions that are convex on a set {#sec-functions-convex-on-set}
 
 {{< include /vcods/_subfiles/vector-calc/_def-convex-on.qmd >}}

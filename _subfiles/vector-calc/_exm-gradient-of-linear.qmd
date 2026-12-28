@@ -1,0 +1,13 @@
+:::{#exm-gradient-of-linear}
+#### A two-by-two fixed matrix
+
+<!-- no-figure: the function takes four inputs -->
+
+Let $A = \sbmat{1 & 0 \\ 2 & -1}$.
+Then $g(W) = W_{11} + 2 W_{21} - W_{22}$.
+Its [partial derivatives](#def-partial-derivative) with respect to $W_{11}$, $W_{12}$, $W_{21}$, and $W_{22}$ are $1$, $0$, $2$, and $-1$.
+Put in the positions of the entries of $W$, they are the entries of $A$.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: A, W and g are the letters of the theorem -->

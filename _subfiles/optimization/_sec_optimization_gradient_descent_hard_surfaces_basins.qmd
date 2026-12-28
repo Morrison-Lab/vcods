@@ -10,6 +10,10 @@
 
 {{< slidebreak >}}
 
+{{< include /vcods/_subfiles/vector-calc/_exm-double-well-start.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /vcods/_subfiles/vector-calc/_cor-double-well-basin-bound.qmd >}}
 
 {{< slidebreak >}}

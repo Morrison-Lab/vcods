@@ -1,6 +1,18 @@
-# Jacobians and derivative rules {#sec-vector-derivative-rules}
+# Row-vector derivatives and Jacobians {#sec-vector-derivative-rules}
 
 {{< include /vcods/_subfiles/vector-calc/_def-row-vector-derivative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-row-vector-derivative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_rem-row-vector-derivative-notation.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_rem-row-derivative-shape.qmd >}}
 
 {{< slidebreak >}}
 
@@ -34,7 +46,7 @@
 
 {{< include /vcods/_subfiles/calculus-review/_exr-miller-pderiv-independent-variable.qmd >}}
 
-{{< slidebreak >}}
+# Derivatives of products with constants {#sec-derivatives-linear-maps}
 
 {{< include /vcods/_subfiles/vector-calc/_thm-deriv-lincom.qmd >}}
 
@@ -88,11 +100,13 @@
 
 {{< include /vcods/_subfiles/vector-calc/_rem-deriv-lincom-tp-transpose.qmd >}}
 
-{{< slidebreak >}}
+# Derivatives of quadratic forms {#sec-derivatives-quadratic-forms}
 
 {{< include /vcods/_subfiles/vector-calc/_thm-quadratic-form.qmd >}}
 
 {{< include /vcods/_subfiles/vector-calc/_proof-thm-quadratic-form.qmd >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-quadratic-form.qmd >}}
 
 {{< include /vcods/_subfiles/vector-calc/_cor-quadratic-form-symmetric.qmd >}}
 
@@ -114,7 +128,7 @@
 
 {{< include /vcods/_subfiles/vector-calc/_exm-deriv-normsq.qmd >}}
 
-{{< slidebreak >}}
+# Residuals and the chain rule {#sec-vector-chain-rule}
 
 {{< include /vcods/_subfiles/vector-calc/_def-residual.qmd >}}
 
@@ -149,3 +163,7 @@
 {{< slidebreak >}}
 
 {{< include /vcods/_subfiles/vector-calc/_thm-gradient-of-linear.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-gradient-of-linear.qmd >}}

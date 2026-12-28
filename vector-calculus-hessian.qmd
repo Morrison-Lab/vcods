@@ -12,4 +12,10 @@ format:
 
 {{< include latex-macros/macros.qmd >}}
 
+```{r}
+#| include: false
+py_packages <- c("numpy", "matplotlib")
+reticulate::py_require(py_packages)
+```
+
 {{< include vcods/_subfiles/vector-calc/_sec_vector_calc_hessian.qmd >}}

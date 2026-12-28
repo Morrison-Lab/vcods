@@ -1,0 +1,7 @@
+:::{#exm-hessian-symmetric}
+#### Mixed partial derivatives agree
+
+In @exm-hessian, the $(1, 2)$ and $(2, 1)$ entries of $\matr{H}_f(\vx)$
+are both $2 e^{2x_1 + x_2}$.
+
+:::

@@ -24,4 +24,81 @@
   so it is in the closed unit ball but not the open one.
 - For $p = 1$, the open ball of radius $r$ around $c$ is the open interval $(c - r, c + r)$.
 
+@fig-unit-ball draws the two [vectors](@lads:def-column-vector) of the plane.
+
+::: {#fig-unit-ball}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: unit-ball-r
+#| fig-alt: >-
+#|   A blue circle of radius 1 around the origin with light blue inside. A
+#|   vermilion dot marks (0.5, 0.5) inside the circle, and another marks
+#|   (0.6, 0.8) on it.
+#| fig-height: 4
+#| fig-width: 4
+angle <- seq(0, 2 * pi, length.out = 201)
+circle <- tibble::tibble(angle = angle) |>
+  dplyr::mutate(x1 = cos(angle), x2 = sin(angle)) |>
+  labelled::set_variable_labels(
+    x1 = "First coordinate, x1",
+    x2 = "Second coordinate, x2"
+  )
+two_vectors <- tibble::tribble(
+  ~x1, ~x2,
+  0.5, 0.5,
+  0.6, 0.8
+)
+circle |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x1, y = x2) +
+  ggplot2::geom_polygon(
+    colour = "#0072B2",
+    fill = "#0072B2",
+    alpha = 0.15
+  ) +
+  ggplot2::geom_point(
+    data = two_vectors,
+    colour = "#D55E00",
+    size = 3
+  ) +
+  ggplot2::coord_fixed()
+```
+
+### Python
+
+```{python}
+#| label: unit-ball-python
+#| fig-alt: >-
+#|   A blue circle of radius 1 around the origin with light blue inside. A
+#|   vermilion dot marks (0.5, 0.5) inside the circle, and another marks
+#|   (0.6, 0.8) on it.
+#| fig-height: 4
+#| fig-width: 4
+import matplotlib.pyplot as plt
+import numpy as np
+
+angle = np.linspace(0, 2 * np.pi, 201)
+circle_x1 = np.cos(angle)
+circle_x2 = np.sin(angle)
+fig, ax = plt.subplots(figsize=(4, 4), layout="constrained")
+ax.fill(circle_x1, circle_x2, color="#0072B2", alpha=0.15)
+ax.plot(circle_x1, circle_x2, color="#0072B2")
+ax.plot([0.5, 0.6], [0.5, 0.8], "o", color="#D55E00")
+ax.set_aspect("equal")
+ax.set_xlabel("First coordinate, x1")
+ax.set_ylabel("Second coordinate, x2")
+plt.show()
+```
+
+:::
+
+The [unit circle](@mds:def-unit-circle) is the edge that the [closed ball](#def-closed-ball) holds and the [open ball](#def-ball) does not.
+One dot is inside the unit circle and the other is on it.
+
+:::
+
 :::

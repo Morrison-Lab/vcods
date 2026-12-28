@@ -1,0 +1,82 @@
+:::{#exm-level-set-square}
+#### Two numbers with the same square
+
+Let $\optfnf{\decvar} = \decvar^2$ for [real](@mcs:def-real-numbers) $\decvar$.
+Its [level set](#def-level-set) at $4$ holds the two numbers whose square is $4$:
+
+$$
+\levelsetof{4}{\optfn} = \cb{-2, 2}.
+$$ {#eq-exm-level-set-square}
+
+@fig-level-set-square marks them.
+
+::: {#fig-level-set-square}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: level-set-square-r
+#| fig-alt: >-
+#|   The blue parabola y = x squared for x from -3 to 3, with a dashed gray
+#|   horizontal line at height 4. Vermilion dots mark where they meet, at x =
+#|   -2 and x = 2.
+#| fig-height: 3.5
+#| fig-width: 4.5
+inputs <- seq(-3, 3, by = 0.05)
+parabola <- tibble::tibble(x = inputs) |>
+  dplyr::mutate(y = x^2) |>
+  labelled::set_variable_labels(x = "Input, x", y = "Value, f(x)")
+crossings <- tibble::tribble(
+  ~x, ~y,
+  -2, 4,
+  2, 4
+)
+parabola |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = y) +
+  ggplot2::geom_line(colour = "#0072B2") +
+  ggplot2::geom_hline(
+    yintercept = 4,
+    colour = "gray40",
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(
+    data = crossings,
+    colour = "#D55E00",
+    size = 3
+  )
+```
+
+### Python
+
+```{python}
+#| label: level-set-square-python
+#| fig-alt: >-
+#|   The blue parabola y = x squared for x from -3 to 3, with a dashed gray
+#|   horizontal line at height 4. Vermilion dots mark where they meet, at x =
+#|   -2 and x = 2.
+#| fig-height: 3.5
+#| fig-width: 4.5
+import matplotlib.pyplot as plt
+import numpy as np
+
+inputs = np.linspace(-3, 3, 121)
+fig, ax = plt.subplots(figsize=(4.5, 3.5), layout="constrained")
+ax.plot(inputs, inputs**2, color="#0072B2")
+ax.axhline(4, color="0.4", linestyle="--")
+ax.plot([-2, 2], [4, 4], "o", color="#D55E00")
+ax.set_xlabel("Input, x")
+ax.set_ylabel("Value, f(x)")
+plt.show()
+```
+
+:::
+
+The curve $\decvar^2$ reaches height $4$ at $-2$ and at $2$.
+Those two inputs are the [level set](#def-level-set).
+
+:::
+
+:::

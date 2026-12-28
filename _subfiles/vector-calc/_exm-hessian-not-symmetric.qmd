@@ -1,0 +1,54 @@
+:::{#exm-hessian-not-symmetric}
+#### Without continuity, the mixed partials can differ
+
+Let $f(x_1, x_2) = \dfrac{x_1 x_2 (x_1^2 - x_2^2)}{x_1^2 + x_2^2}$ for $\vx \ne \vzero$, and $f(\vzero) = 0$.
+For $x_2 \ne 0$, the partial derivative (@def-partial-derivative) in $x_1$ at $(0, x_2)$ is
+
+$$
+\ba
+\deriv{x_1} f(0, x_2)
+&= \lim_{h \to 0} \frac{f(h, x_2) - f(0, x_2)}{h}
+&& \text{(definition of the partial derivative, @def-partial-derivative)}
+\\
+&= \lim_{h \to 0} \frac{x_2 (h^2 - x_2^2)}{h^2 + x_2^2}
+&& \text{(} f(0, x_2) = 0 \text{; cancel } h \text{)}
+\\
+&= \frac{x_2 \cdot (-x_2^2)}{x_2^2} \\
+&= -x_2,
+&& \text{(the quotient is continuous at } h = 0 \text{)}
+\ea
+$$
+
+and
+
+$$
+\begin{aligned}
+\deriv{x_1} f(\vzero) &= \lim_{h \to 0} (0 - 0)/h \\
+&= 0,
+\end{aligned}
+$$
+
+so $\deriv{x_1} f(0, x_2) = -x_2$ holds at $x_2 = 0$ too.
+In the same way, with the roles of $x_1$ and $x_2$ swapped,
+$f(x_1, k) / k = x_1 (x_1^2 - k^2) / (x_1^2 + k^2) \to x_1$,
+so $\deriv{x_2} f(x_1, 0) = x_1$ for every $x_1$.
+So at $\vzero$ (@def-hessian)
+
+$$
+\begin{aligned}
+\sb{\matr{H}_f(\vzero)}_{21}
+&= \deriv{x_2} \paren{\deriv{x_1} f} \\
+&= \dif{}{x_2} (-x_2) \\
+&= -1, \\
+\sb{\matr{H}_f(\vzero)}_{12}
+&= \deriv{x_1} \paren{\deriv{x_2} f} \\
+&= \dif{}{x_1} x_1 \\
+&= 1:
+\end{aligned}
+$$
+
+the Hessian at $\vzero$ is not symmetric.
+By @thm-hessian-symmetric, then, the second partial derivatives of this $f$
+cannot all be continuous near $\vzero$.
+
+:::
