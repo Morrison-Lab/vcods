@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: H is the approximate inverse Hessian; the macros file has no macro for it -->
+
+::: {#def-dfp-update}
+#### DFP update, Davidon-Fletcher-Powell update
+
+Let $\matr{H}$, an approximation of the [inverse](@lads:def-matrix-inverse) [Hessian](#def-hessian), be a $p \times p$ [positive definite matrix](@lads:def-positive-definite),
+and let $\vecf{s}, \vy \in \reals^p$ satisfy $\dprod{\vy}{\vecf{s}} > 0$.
+The **DFP update** of $\matr{H}$, also called the **Davidon-Fletcher-Powell update**, is [@fletcher1963rapidly]
+
+$$
+\matr{H}^+
+\eqdef \matr{H}
+- \frac{\oprod{\paren{\matr{H} \vy}}{\paren{\matr{H} \vy}}}{\qform{\matr{H}}{\vy}}
++ \frac{\oprod{\vecf{s}}{\vecf{s}}}{\dprod{\vy}{\vecf{s}}}
+$$ {#eq-dfp-update}
+
+:::

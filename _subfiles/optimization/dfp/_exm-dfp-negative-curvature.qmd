@@ -1,0 +1,34 @@
+<!-- check-literal-math-letters: ignore-file: H is the approximate inverse Hessian; the macros file has no macro for it -->
+
+::: {#exm-dfp-negative-curvature}
+#### Without the curvature condition, the DFP formula can lose positive definiteness
+
+Take $\optfnf{\vx} = \frac{x_2^2 - x_1^2}{2}$, whose [gradient](#def-vector-derivative) at $\vx$ is $\tp{(-x_1, x_2)}$.
+The step from $\tp{(1, 0)}$ to $\tp{(2, 0)}$ is $\vecf{s} = \tp{(1, 0)}$,
+and the gradient changes by $\vy = \tp{(-1, 0)}$.
+Here $\dprod{\vy}{\vecf{s}} = -1$,
+so @thm-dfp-positive-definite does not apply.
+With $\matr{H} = \matr{I}_2$, the formula in @eq-dfp-update gives
+
+$$
+\ba
+\matr{H}^+
+&= \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}
+\\
+&\quad - \frac{1}{1} \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}
++ \frac{1}{-1} \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}
+&& \text{(use values)}
+\\
+&= \begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix}
+&& \text{(add)}
+\ea
+$$ {#eq-dfp-negative-curvature}
+
+Multiplying $\vy$ by this [matrix](@lads:def-matrix) still gives $\vecf{s}$.
+It is not [positive definite](@lads:def-positive-definite),
+because its first diagonal entry is negative.
+@rem-bfgs-curvature says how a [line search](#def-line-search) avoids such a step.
+
+<!-- no-figure: one update of a two-by-two matrix, computed by hand -->
+
+:::

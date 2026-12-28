@@ -30,8 +30,10 @@ The license text is:
 
 From the source, this section takes the order of ideas:
 the cost of Newton's method, the secant condition, and the BFGS and limited-memory BFGS updates.
-The source states the updates as solutions of nearest-matrix problems without proof;
-here the BFGS update is written out.
-The Davidon-Fletcher-Powell and rank-1 updates, the nearest-matrix derivation, the history, and the Julia code are not part of this section.
+The source states the updates as solutions of nearest-matrix problems without proof.
+Here the BFGS and Davidon-Fletcher-Powell updates are written out. <!-- check-forward-crossrefs: allow: this note lists what the section holds -->
+The two theorems about the Davidon-Fletcher-Powell update and its comparison with BFGS are not from the source. <!-- check-forward-crossrefs: allow: this note lists what the section holds -->
+<!-- check-forward-crossrefs: allow: this note lists what the section holds -->
+The rank-1 update, the nearest-matrix derivation, the history, and the Julia code are not part of this section.
 
 :::
