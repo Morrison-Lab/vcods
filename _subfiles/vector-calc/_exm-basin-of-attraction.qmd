@@ -102,6 +102,8 @@ only when $\steplen$ is below $`{r} 3 / (4 * 3^3 - 4 * 3)`$.
 So the basin of $1$ depends on $\steplen$,
 and with $\steplen = 0.05$ the basin is not a half-line.
 
-<!-- no-figure: the next figure on the page draws these runs -->
+@fig-basin-of-attraction shows the runs that stay on their own side of $0$.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-basin-of-attraction.qmd >}}
 
 :::
