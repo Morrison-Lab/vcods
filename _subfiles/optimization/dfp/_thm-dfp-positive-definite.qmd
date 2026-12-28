@@ -72,7 +72,8 @@ One of them is positive:
 - **If $\vw \neq \vzero$:** the first term is positive,
   because $\matr{H}$ is [positive definite](@lads:def-positive-definite).
 - **If $\vw = \vzero$:** then $\vv = c \vy$,
-  and $c \neq 0$ because $\vv \neq \vzero$.
+  and $c \neq 0$
+  because $\vv \neq \vzero$.
   The second term is then positive:
 
 $$

@@ -11,10 +11,11 @@
 #| code-fold: true
 #| fig-alt: >-
 #|   Two falling curves on a logarithmic vertical axis, one per method,
-#|   against the step number. Both barely move over the first few steps.
-#|   The blue BFGS curve then drops almost straight down and ends first.
-#|   The vermilion DFP curve comes down gradually and ends much later.
+#|   against the step number. They start together. The blue BFGS curve soon
+#|   turns down steeply and ends at step 11.
+#|   The vermilion DFP curve comes down gradually and ends at step 29.
 #| fig-height: 4
+# Q and b are the matrix and vector of the quasi-Newton step example.
 dfp_start_entries <- c(1 / 4, 1 / 100)
 dfp_max_steps <- 100
 dfp_solution <- solve(Q, b)
@@ -77,13 +78,14 @@ dfp_runs |>
 #| code-fold: true
 #| fig-alt: >-
 #|   Two falling curves on a logarithmic vertical axis, one per method,
-#|   against the step number. Both barely move over the first few steps.
-#|   The blue BFGS curve then drops almost straight down and ends first.
-#|   The vermilion DFP curve comes down gradually and ends much later.
+#|   against the step number. They start together. The blue BFGS curve soon
+#|   turns down steeply and ends at step 11.
+#|   The vermilion DFP curve comes down gradually and ends at step 29.
 #| fig-height: 4
 import matplotlib.pyplot as plt
 import numpy as np
 
+# The matrix and vector of the quasi-Newton step example.
 dfp_q = np.array([[4.0, 1.0], [1.0, 3.0]])
 dfp_b = np.array([1.0, 2.0])
 dfp_solution = np.linalg.solve(dfp_q, dfp_b)

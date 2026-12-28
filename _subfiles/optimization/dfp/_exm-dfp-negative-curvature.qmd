@@ -3,7 +3,8 @@
 ::: {#exm-dfp-negative-curvature}
 #### Without the curvature condition, the DFP formula can lose positive definiteness
 
-Take $\optfnf{\vx} = \frac{x_2^2 - x_1^2}{2}$, whose [gradient](#def-vector-derivative) at $\vx$ is $\tp{(-x_1, x_2)}$.
+Take $\optfnf{\vx} = \frac{x_2^2 - x_1^2}{2}$,
+whose [gradient](#def-vector-derivative) at $\vx$ is $\tp{(-x_1, x_2)}$.
 The step from $\tp{(1, 0)}$ to $\tp{(2, 0)}$ is $\vecf{s} = \tp{(1, 0)}$,
 and the gradient changes by $\vy = \tp{(-1, 0)}$.
 Here $\dprod{\vy}{\vecf{s}} = -1$,

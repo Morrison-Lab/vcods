@@ -13,7 +13,8 @@ $$
 \begin{bmatrix} 1/4 & 0 \\ 0 & 1/100 \end{bmatrix}
 $$ {#eq-dfp-bfgs-start}
 
-The [inverse](@lads:def-matrix-inverse) of the [Hessian](#def-hessian), which it approximates, has second diagonal entry $4/11$.
+This matrix approximates the [inverse](@lads:def-matrix-inverse) of the [Hessian](#def-hessian),
+whose second diagonal entry is $4/11$.
 The first steps therefore barely change the second coordinate.
 
 {{< include /vcods/_subfiles/optimization/dfp/_fig-dfp-bfgs-runs.qmd >}}
@@ -27,6 +28,6 @@ The runs differ only in how fast each update corrects the entry that is too smal
 @powell1986bad studies this setting,
 a quadratic function of two variables with unit step lengths,
 and finds that DFP performs far worse than BFGS there.
-That study gives it as a reason why BFGS is often the more suitable method in general.
+Powell gives this result as a reason why BFGS is often the more suitable method in general.
 
 :::

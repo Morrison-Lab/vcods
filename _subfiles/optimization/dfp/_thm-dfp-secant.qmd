@@ -4,7 +4,8 @@
 #### The DFP update turns the change in the gradient into the step
 
 Let $\matr{H}^+$ be the [DFP update](#def-dfp-update) of $\matr{H}$ for the pair $\vecf{s}$ and $\vy$.
-Then the update turns $\vy$ into $\vecf{s}$, as a [quasi-Newton method](#def-quasi-newton-method) requires:
+Then the update turns $\vy$ into $\vecf{s}$,
+as a [quasi-Newton method](#def-quasi-newton-method) requires:
 
 $$\matr{H}^+ \vy = \vecf{s}$$ {#eq-dfp-secant}
 
