@@ -1,0 +1,29 @@
+:::{#exm-convex-iff-hessian}
+#### Convex along each axis but not convex
+
+<!-- no-figure: one matrix and one number -->
+
+Let $\optfnf{\vx} = x_1^2 + 4 x_1 x_2 + x_2^2$.
+With either coordinate held fixed, it is a [convex function](@mds:def-convex-function) of the other one.
+Its [Hessian](#def-hessian) at every $\vx$ is
+
+$$
+\matr{H} = \sbmat{2 & 4 \\ 4 & 2}.
+$$ {#eq-exm-convex-iff-hessian}
+
+For $\vv = \tp{(1, -1)}$, the [quadratic form](@lads:def-quadratic-form) is
+
+$$
+\begin{aligned}
+\qform{\matr{H}}{\vv}
+&= 2 - 8 + 2 \\
+&= -4.
+\end{aligned}
+$$ {#eq-exm-convex-iff-hessian-form}
+
+So the Hessian is [not positive semidefinite](@lads:def-positive-semidefinite),
+and @cor-convex-iff-hessian says that $\optfn$ is not [convex](@mds:def-convex-function).
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: x1 and x2 are coordinates; H is the Hessian -->

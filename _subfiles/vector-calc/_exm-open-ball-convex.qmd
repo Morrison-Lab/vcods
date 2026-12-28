@@ -1,0 +1,86 @@
+:::{#exm-open-ball-convex}
+#### Halfway between two vectors of a ball
+
+Take the [open ball](#def-ball) of radius $2$ around $\vx_0 = \tp{(1, 0)}$.
+The [vectors](@lads:def-column-vector) $\vx = \tp{(0, 1)}$ and $\vy = \tp{(2, 1)}$ are both at distance $\sqrt{2}$ from $\vx_0$,
+so both are in this open ball.
+Halfway between them is $\tp{(1, 1)}$,
+which is at distance $1$ from $\vx_0$,
+so it is in this open ball too.
+@fig-ball-segment draws all three.
+
+::: {#fig-ball-segment}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: ball-segment-r
+#| fig-alt: >-
+#|   A dashed blue circle of radius 2 around (1, 0). A vermilion segment
+#|   joins the dots (0, 1) and (2, 1) inside it, with a third dot at the
+#|   midpoint (1, 1). A black cross marks the center.
+#| fig-height: 4
+#| fig-width: 4
+angle <- seq(0, 2 * pi, length.out = 201)
+circle <- tibble::tibble(angle = angle) |>
+  dplyr::mutate(x1 = 1 + 2 * cos(angle), x2 = 2 * sin(angle)) |>
+  labelled::set_variable_labels(
+    x1 = "First coordinate, x1",
+    x2 = "Second coordinate, x2"
+  )
+segment_ends <- tibble::tribble(
+  ~x1, ~x2,
+  0, 1,
+  1, 1,
+  2, 1
+)
+circle |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x1, y = x2) +
+  ggplot2::geom_path(colour = "#0072B2", linetype = "dashed") +
+  ggplot2::geom_line(data = segment_ends, colour = "#D55E00") +
+  ggplot2::geom_point(
+    data = segment_ends,
+    colour = "#D55E00",
+    size = 3
+  ) +
+  ggplot2::annotate("point", x = 1, y = 0, shape = 4, size = 3) +
+  ggplot2::coord_fixed()
+```
+
+### Python
+
+```{python}
+#| label: ball-segment-python
+#| fig-alt: >-
+#|   A dashed blue circle of radius 2 around (1, 0). A vermilion segment
+#|   joins the dots (0, 1) and (2, 1) inside it, with a third dot at the
+#|   midpoint (1, 1). A black cross marks the center.
+#| fig-height: 4
+#| fig-width: 4
+import matplotlib.pyplot as plt
+import numpy as np
+
+angle = np.linspace(0, 2 * np.pi, 201)
+circle_x1 = 1 + 2 * np.cos(angle)
+circle_x2 = 2 * np.sin(angle)
+fig, ax = plt.subplots(figsize=(4, 4), layout="constrained")
+ax.plot(circle_x1, circle_x2, "--", color="#0072B2")
+ax.plot([0, 1, 2], [1, 1, 1], "o-", color="#D55E00")
+ax.plot([1], [0], "x", color="black", markersize=8)
+ax.set_aspect("equal")
+ax.set_xlabel("First coordinate, x1")
+ax.set_ylabel("Second coordinate, x2")
+plt.show()
+```
+
+:::
+
+The segment between the two [vectors](@lads:def-column-vector) stays inside the [open ball](#def-ball).
+The cross marks the center $\vx_0$.
+
+:::
+
+:::

@@ -1,0 +1,23 @@
+:::{#exm-convex-hessian-converse}
+#### The square of a sum
+
+<!-- no-figure: one matrix and one quadratic form -->
+
+Let $\optfnf{\vx} = (x_1 + x_2)^2$.
+This function is [convex](@mds:def-convex-function),
+because it is the [square](@mds:def-square) of a [linear function](@mds:def-linear-function).
+Its [Hessian](#def-hessian) is
+
+$$
+\matr{H} = \sbmat{2 & 2 \\ 2 & 2}
+$$ {#eq-exm-convex-hessian-converse}
+
+at every $\vx$.
+For any $\vv = \tp{(v_1, v_2)}$, the [quadratic form](@lads:def-quadratic-form) $\qform{\matr{H}}{\vv}$ is $2 (v_1 + v_2)^2$,
+which is never negative.
+So the Hessian is [positive semidefinite](@lads:def-positive-semidefinite),
+as @thm-convex-hessian-converse says.
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: x1, x2, v1 and v2 are coordinates; H is the Hessian -->

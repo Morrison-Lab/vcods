@@ -2,9 +2,11 @@
 
 {{< include /vcods/_subfiles/vector-calc/_intro-vector-calc.qmd >}}
 
+# Notation {#sec-vector-calc-notation}
+
 {{< include /vcods/_subfiles/vector-calc/_prose-vector-calc-notation.qmd >}}
 
-{{< slidebreak >}}
+# Partial derivatives {#sec-partial-derivatives}
 
 {{< include /vcods/_subfiles/vector-calc/_def-partial-derivative.qmd >}}
 
@@ -46,7 +48,7 @@
 
 {{< include /vcods/_subfiles/vector-calc/_sec-gradient-shape.qmd >}}
 
-{{< slidebreak >}}
+# Linear approximation {#sec-linear-approximation-vector}
 
 {{< include /vcods/_subfiles/vector-calc/_def-linear-approximation-vector.qmd >}}
 
@@ -58,13 +60,17 @@
 
 {{< include /vcods/_subfiles/vector-calc/_rem-linear-approximation-vector.qmd >}}
 
-{{< slidebreak >}}
+# Level sets and the steepest direction {#sec-level-sets}
 
 {{< include /vcods/_subfiles/vector-calc/_def-direction.qmd >}}
 
 {{< slidebreak >}}
 
 {{< include /vcods/_subfiles/vector-calc/_def-level-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-level-set-square.qmd >}}
 
 {{< slidebreak >}}
 
@@ -126,7 +132,7 @@
 
 {{< include /vcods/_subfiles/vector-calc/_fig-gradient-explorer.qmd >}}
 
-{{< slidebreak >}}
+# Exercises on gradients {#sec-gradient-exercises}
 
 {{< include /vcods/_subfiles/vector-calc/_exr-partials-by-hand.qmd >}}
 

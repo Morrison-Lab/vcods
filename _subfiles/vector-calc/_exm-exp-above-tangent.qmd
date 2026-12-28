@@ -1,13 +1,73 @@
 :::{#exm-exp-above-tangent}
-#### Two values of the bounds
+#### The bound at three values
 
-<!-- no-figure: the example is two numbers -->
+@fig-exp-above-tangent draws the [exponential function](@mds:def-exponential-function) and its [tangent line](@mds:def-tangent-line) at $0$:
 
-At $x = 1$, $\expf{1} = \euler \approx 2.718$,
-which is at least $1 + 1 = 2$.
-At $t = 2$, $\logf{2} \approx 0.693$,
-which is at most $2 - 1 = 1$.
-Neither is an equality,
-because $x \ne 0$ and $t \ne 1$.
+- At $x = 1$, $\expf{x}$ is about $2.718$ and $1 + x$ is $2$.
+- At $x = -1$, $\expf{x}$ is about $0.368$ and $1 + x$ is $0$.
+- At $x = 0$, both are $1$.
+
+::: {#fig-exp-above-tangent}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: exp-above-tangent-r
+#| fig-alt: >-
+#|   The blue curve exp(x) and the dashed vermilion line 1 + x, for x from -2
+#|   to 1.5. They touch at x equal to 0, where both are 1, and the curve is
+#|   above the line everywhere else.
+#| fig-height: 4
+#| fig-width: 5
+exponents <- seq(-2, 1.5, by = 0.05)
+exp_grid <- tibble::tibble(x = exponents) |>
+  dplyr::mutate(curve = exp(x), tangent = 1 + x) |>
+  labelled::set_variable_labels(
+    x = "Exponent, x",
+    curve = "Value"
+  )
+exp_grid |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x, y = curve) +
+  ggplot2::geom_line(colour = "#0072B2", linewidth = 1) +
+  ggplot2::geom_line(
+    ggplot2::aes(y = tangent),
+    colour = "#D55E00",
+    linetype = "dashed"
+  )
+```
+
+### Python
+
+```{python}
+#| label: exp-above-tangent-python
+#| fig-alt: >-
+#|   The blue curve exp(x) and the dashed vermilion line 1 + x, for x from -2
+#|   to 1.5. They touch at x equal to 0, where both are 1, and the curve is
+#|   above the line everywhere else.
+#| fig-height: 4
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+exp_x = np.linspace(-2, 1.5, 71)
+exp_curve = np.exp(exp_x)
+fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
+ax.plot(exp_x, exp_curve, color="#0072B2")
+ax.plot(exp_x, 1 + exp_x, "--", color="#D55E00")
+ax.set_xlabel("Exponent, x")
+ax.set_ylabel("Value")
+plt.show()
+```
 
 :::
+
+The [exponential function](@mds:def-exponential-function) (solid blue) and its [tangent line](@mds:def-tangent-line) at $0$ (dashed) touch only at $0$.
+
+:::
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: x is a real number, not a predictor -->

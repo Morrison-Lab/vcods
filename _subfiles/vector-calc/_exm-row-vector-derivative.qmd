@@ -1,0 +1,14 @@
+:::{#exm-row-vector-derivative}
+#### A function of two coefficients
+
+<!-- no-figure: the result is one row of two entries -->
+
+Let $\optfnf{\vcoef} = \coef{1}^2 + 3 \coef{2}$ for $\vcoef = \tp{(\coef{1}, \coef{2})}$.
+Its [partial derivatives](#def-partial-derivative) are $2 \coef{1}$ and $3$,
+so its [row-vector derivative](#def-row-vector-derivative) is the $1 \times 2$ [matrix](@lads:def-matrix)
+
+$$
+\derivf{\optfnf{\vcoef}}{\tp{\vcoef}} = \sbmat{2 \coef{1} & 3}.
+$$ {#eq-exm-row-vector-derivative}
+
+:::

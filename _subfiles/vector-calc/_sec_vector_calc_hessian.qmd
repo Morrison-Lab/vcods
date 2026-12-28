@@ -1,4 +1,4 @@
-# Second partial derivatives and the Hessian {#sec-second-derivatives}
+# Open and closed balls {#sec-balls}
 
 {{< include /vcods/_subfiles/vector-calc/_def-ball.qmd >}}
 
@@ -14,7 +14,7 @@
 
 {{< include /vcods/_subfiles/vector-calc/_exm-ball.qmd >}}
 
-{{< slidebreak >}}
+# Second partial derivatives and the Hessian {#sec-second-derivatives}
 
 {{< include /vcods/_subfiles/vector-calc/_def-second-partial-derivative.qmd >}}
 
@@ -38,7 +38,7 @@
 
 {{< include /vcods/_subfiles/videos/_note-video-higher-partials.qmd >}}
 
-{{< slidebreak >}}
+# Continuity and symmetry {#sec-continuity-symmetry}
 
 {{< include /vcods/_subfiles/vector-calc/_def-continuous-several.qmd >}}
 
@@ -65,6 +65,14 @@
 {{< slidebreak >}}
 
 {{< include /vcods/_subfiles/vector-calc/_thm-hessian-symmetric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-hessian-symmetric.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-hessian-not-symmetric.qmd >}}
 
 {{< slidebreak >}}
 

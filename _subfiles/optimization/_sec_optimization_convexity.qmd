@@ -1,6 +1,6 @@
 {{< include /vcods/_subfiles/vector-calc/_prose-convexity-attribution.qmd >}}
 
-{{< slidebreak >}}
+# Tangent planes and the gradient test {#sec-tangent-planes}
 
 {{< include /vcods/_subfiles/vector-calc/_def-tangent-plane.qmd >}}
 
@@ -28,7 +28,7 @@
 
 {{< include /vcods/_subfiles/vector-calc/_fig-tangent-line.qmd >}}
 
-{{< slidebreak >}}
+# Hessian tests {#sec-hessian-tests}
 
 {{< include /vcods/_subfiles/vector-calc/_thm-convex-hessian.qmd >}}
 
@@ -52,7 +52,15 @@
 
 {{< slidebreak >}}
 
+{{< include /vcods/_subfiles/vector-calc/_exm-convex-hessian-converse.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /vcods/_subfiles/vector-calc/_cor-convex-iff-hessian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-convex-iff-hessian.qmd >}}
 
 {{< slidebreak >}}
 
@@ -74,7 +82,7 @@
 
 {{< include /vcods/_subfiles/vector-calc/_cor-convex-stationary.qmd >}}
 
-{{< slidebreak >}}
+# One-sided derivatives {#sec-one-sided-derivatives}
 
 {{< include /vcods/_subfiles/vector-calc/_thm-one-sided-derivative-convex.qmd >}}
 
@@ -94,7 +102,7 @@
 
 {{< include /vcods/_subfiles/vector-calc/_rem-one-sided-derivative-convex-needed.qmd >}}
 
-{{< slidebreak >}}
+# Convex optimization problems {#sec-convex-optimization-problems}
 
 {{< include /vcods/_subfiles/vector-calc/_def-convex-optimization-problem.qmd >}}
 
@@ -102,9 +110,13 @@
 
 {{< include /vcods/_subfiles/vector-calc/_exm-convex-optimization-problem.qmd >}}
 
-{{< slidebreak >}}
+# Bounds from tangent lines {#sec-tangent-line-bounds}
 
 {{< include /vcods/_subfiles/vector-calc/_thm-exp-above-tangent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-exp-above-tangent.qmd >}}
 
 {{< slidebreak >}}
 
@@ -112,4 +124,4 @@
 
 {{< slidebreak >}}
 
-{{< include /vcods/_subfiles/vector-calc/_exm-exp-above-tangent.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_exm-log-below-tangent.qmd >}}

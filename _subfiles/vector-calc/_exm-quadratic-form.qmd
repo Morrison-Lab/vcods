@@ -1,0 +1,101 @@
+:::{#exm-quadratic-form}
+#### A matrix that is not symmetric
+
+Let $\matr{S} = \sbmat{1 & 2 \\ 0 & 3}$, which is not [symmetric](@lads:def-symmetric-matrix).
+@thm-quadratic-form gives
+
+$$
+\begin{aligned}
+\deriv{\vcoef} \paren{\qform{\matr{S}}{\vcoef}}
+&= \sbmat{2 & 2 \\ 2 & 6} \sbmat{\coef{1} \\ \coef{2}} \\
+&= \sbmat{2\coef{1} + 2\coef{2} \\ 2\coef{1} + 6\coef{2}}.
+\end{aligned}
+$$ {#eq-exm-quadratic-form}
+
+Differentiating the [quadratic form](@lads:def-quadratic-form) $\qform{\matr{S}}{\vcoef} = \coef{1}^2 + 2\coef{1}\coef{2} + 3\coef{2}^2$ directly gives the same [vector](@lads:def-column-vector).
+At $\tp{(1, 0)}$, the [gradient](#def-vector-derivative) $\derivf{\qform{\matr{S}}{\vcoef}}{\vcoef}$ is $\tp{(2, 2)}$.
+@fig-quadratic-form-gradient draws its [direction](#def-direction).
+The curves there are at levels $0.25$, $1$, $2.25$, and $4$,
+because level $1$ is the one through $\tp{(1, 0)}$.
+
+::: {#fig-quadratic-form-gradient}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: quadratic-form-gradient-r
+#| fig-alt: >-
+#|   Blue level curves of a quadratic form are tilted ellipses around the
+#|   origin. A vermilion arrow starts at (1, 0) and points up and to the
+#|   right, in the direction (2, 2), at a right angle to the ellipse through
+#|   (1, 0).
+#| fig-height: 4
+#| fig-width: 4
+grid_values <- seq(-2, 2, by = 0.04)
+arrow_head <- grid::arrow()
+form_levels <- c(0.25, 1, 2.25, 4)
+form_grid <- tidyr::expand_grid(b1 = grid_values, b2 = grid_values) |>
+  dplyr::mutate(value = b1^2 + 2 * b1 * b2 + 3 * b2^2) |>
+  labelled::set_variable_labels(
+    b1 = "First coefficient",
+    b2 = "Second coefficient"
+  )
+form_grid |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = b1, y = b2, z = value) +
+  ggplot2::geom_contour(colour = "#0072B2", breaks = form_levels) +
+  ggplot2::annotate(
+    "segment",
+    x = 1,
+    y = 0,
+    xend = 1.6,
+    yend = 0.6,
+    colour = "#D55E00",
+    linewidth = 1,
+    arrow = arrow_head
+  ) +
+  ggplot2::coord_fixed()
+```
+
+### Python
+
+```{python}
+#| label: quadratic-form-gradient-python
+#| fig-alt: >-
+#|   Blue level curves of a quadratic form are tilted ellipses around the
+#|   origin. A vermilion arrow starts at (1, 0) and points up and to the
+#|   right, in the direction (2, 2), at a right angle to the ellipse through
+#|   (1, 0).
+#| fig-height: 4
+#| fig-width: 4
+import matplotlib.pyplot as plt
+import numpy as np
+
+grid_values = np.linspace(-2, 2, 101)
+b1, b2 = np.meshgrid(grid_values, grid_values)
+value = b1**2 + 2 * b1 * b2 + 3 * b2**2
+fig, ax = plt.subplots(figsize=(4, 4), layout="constrained")
+ax.contour(b1, b2, value, levels=[0.25, 1, 2.25, 4], colors="#0072B2")
+arrow_style = dict(color="#D55E00", arrowstyle="->", linewidth=2)
+arrow = ax.annotate(
+    "", xy=(1.6, 0.6), xytext=(1, 0), arrowprops=arrow_style
+)
+ax.set_aspect("equal")
+ax.set_xlabel("First coefficient")
+ax.set_ylabel("Second coefficient")
+plt.show()
+```
+
+:::
+
+[Level curves](#def-level-curve) of the [quadratic form](@lads:def-quadratic-form) in @exm-quadratic-form.
+The arrow starts at $\tp{(1, 0)}$ and shows the [direction](#def-direction) of the [gradient](#def-vector-derivative) there.
+
+:::
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: S is the matrix of the theorem -->
+<!-- no-3d: the arrow and the curves lie in the plane of the coefficients -->
