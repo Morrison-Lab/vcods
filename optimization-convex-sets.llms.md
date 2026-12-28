@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 07:21:20 (PST)
+Last modified: 2026-12-28 08:29:38 (PST)
 
 > **NOTE:**
 >
@@ -387,6 +387,71 @@ Last modified: 2026-12-28 07:21:20 (PST)
 >
 > so $t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in B$.
 
+> **NOTE:**
+>
+> **Example 6 (Halfway between two vectors of a ball)** Take the [open ball](vector-calculus-hessian.llms.md#def-ball) of radius $2$ around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 = {(1, 0)}^{\top}$. The [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 1)}^{\top}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= {(2, 1)}^{\top}$ are both at distance $\sqrt{2}$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$, so both are in this open ball. Halfway between them is ${(1, 1)}^{\top}$, which is at distance $1$ from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$, so it is in this open ball too. [Figure 5](#fig-ball-segment) draws all three.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > angle <- seq(0, 2 * pi, length.out = 201)
+> > circle <- tibble::tibble(angle = angle) |>
+> >   dplyr::mutate(x1 = 1 + 2 * cos(angle), x2 = 2 * sin(angle)) |>
+> >   labelled::set_variable_labels(
+> >     x1 = "First coordinate, x1",
+> >     x2 = "Second coordinate, x2"
+> >   )
+> > segment_ends <- tibble::tribble(
+> >   ~x1, ~x2,
+> >   0, 1,
+> >   1, 1,
+> >   2, 1
+> > )
+> > circle |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x1, y = x2) +
+> >   ggplot2::geom_path(colour = "#0072B2", linetype = "dashed") +
+> >   ggplot2::geom_line(data = segment_ends, colour = "#D55E00") +
+> >   ggplot2::geom_point(
+> >     data = segment_ends,
+> >     colour = "#D55E00",
+> >     size = 3
+> >   ) +
+> >   ggplot2::annotate("point", x = 1, y = 0, shape = 4, size = 3) +
+> >   ggplot2::coord_fixed()
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > angle = np.linspace(0, 2 * np.pi, 201)
+> > circle_x1 = 1 + 2 * np.cos(angle)
+> > circle_x2 = 2 * np.sin(angle)
+> > fig, ax = plt.subplots(figsize=(4, 4), layout="constrained")
+> > ax.plot(circle_x1, circle_x2, "--", color="#0072B2")
+> > ax.plot([0, 1, 2], [1, 1, 1], "o-", color="#D55E00")
+> > ax.plot([1], [0], "x", color="black", markersize=8)
+> > ax.set_aspect("equal")
+> > ax.set_xlabel("First coordinate, x1")
+> > ax.set_ylabel("Second coordinate, x2")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![A dashed blue circle of radius 2 around (1, 0). A vermilion segment joins the dots (0, 1) and (2, 1) inside it, with a third dot at the midpoint (1, 1). A black cross marks the center.](optimization-convex-sets_files/figure-html/ball-segment-r-3.png)](optimization-convex-sets_files/figure-html/ball-segment-r-3.png "Figure 5: The segment between the two vectors stays inside the open ball. The cross marks the center \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0.")
+> >
+> > ## Python
+> >
+> > [![A dashed blue circle of radius 2 around (1, 0). A vermilion segment joins the dots (0, 1) and (2, 1) inside it, with a third dot at the midpoint (1, 1). A black cross marks the center.](optimization-convex-sets_files/figure-html/ball-segment-python-1.png)](optimization-convex-sets_files/figure-html/ball-segment-python-1.png "Figure 5: The segment between the two vectors stays inside the open ball. The cross marks the center \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0.")
+> >
+> > Figure 5: The segment between the two [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) stays inside the [open ball](vector-calculus-hessian.llms.md#def-ball). The cross marks the center $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0$.
+
 # 2 Functions that are convex on a set
 
 > **NOTE:**
@@ -399,7 +464,7 @@ Last modified: 2026-12-28 07:21:20 (PST)
 
 > **NOTE:**
 >
-> **Example 6 (A function convex on an interval but not on the whole line)** Let $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$.
+> **Example 7 (A function convex on an interval but not on the whole line)** Let $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$.
 >
 > - $f$ is [convex on](#def-convex-on) $[-1, 1]$, which is the [closed ball](vector-calculus-hessian.llms.md#def-closed-ball) of radius $1$ around $0$ and so [convex](#def-convex-set) by [Example 1](#exm-convex-set). For $x, y \in [-1, 1]$ and $t \in [0, 1]$, the point $t x + (1 - t) y$ is also in $[-1, 1]$, where $f$ agrees with $x^2$, so the defining [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) of $f$ is the defining inequality of $x^2$, which holds by [the example of a strictly convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#exm-strictly-convex).
 >
@@ -416,7 +481,7 @@ Last modified: 2026-12-28 07:21:20 (PST)
 >
 >   which is greater than $\tfrac{1}{2} f(0) + \tfrac{1}{2} f(2) = \tfrac{1}{2}$, since $f(0) = 0$ and $f(2) = 1$.
 >
-> In [Figure 5](#fig-convex-on), the [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $0$ to $2$ passes below the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) at $1$, while every chord with both ends in $[-1, 1]$ lies on or above it.
+> In [Figure 6](#fig-convex-on), the [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $0$ to $2$ passes below the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) at $1$, while every chord with both ends in $[-1, 1]$ lies on or above it.
 >
 > > **NOTE:**
 > >
@@ -473,13 +538,13 @@ Last modified: 2026-12-28 07:21:20 (PST)
 > >
 > > ## R
 > >
-> > [![The graph of f(x) = min(x^2, 1) for x from -2 to 2.5: a parabola between -1 and 1, flat at height 1 outside. The interval from -1 to 1 is shaded. A dashed vermilion chord joins (0, 0) and (2, 1) and passes through (1, 0.5), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-on-r-3.png)](optimization-convex-sets_files/figure-html/convex-on-r-3.png "Figure 5: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} from Example 6. On the shaded interval [-1, 1], f is x^2 and is convex on it. The dashed chord from 0 to 2 is at \tfrac{1}{2} above x = 1, below f(1) = 1.")
+> > [![The graph of f(x) = min(x^2, 1) for x from -2 to 2.5: a parabola between -1 and 1, flat at height 1 outside. The interval from -1 to 1 is shaded. A dashed vermilion chord joins (0, 0) and (2, 1) and passes through (1, 0.5), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-on-r-3.png)](optimization-convex-sets_files/figure-html/convex-on-r-3.png "Figure 6: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} from Example 7. On the shaded interval [-1, 1], f is x^2 and is convex on it. The dashed chord from 0 to 2 is at \tfrac{1}{2} above x = 1, below f(1) = 1.")
 > >
 > > ## Python
 > >
-> > [![The graph of f(x) = min(x^2, 1) for x from -2 to 2.5: a parabola between -1 and 1, flat at height 1 outside. The interval from -1 to 1 is shaded. A dashed vermilion chord joins (0, 0) and (2, 1) and passes through (1, 0.5), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-on-python-1.png)](optimization-convex-sets_files/figure-html/convex-on-python-1.png "Figure 5: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} from Example 6. On the shaded interval [-1, 1], f is x^2 and is convex on it. The dashed chord from 0 to 2 is at \tfrac{1}{2} above x = 1, below f(1) = 1.")
+> > [![The graph of f(x) = min(x^2, 1) for x from -2 to 2.5: a parabola between -1 and 1, flat at height 1 outside. The interval from -1 to 1 is shaded. A dashed vermilion chord joins (0, 0) and (2, 1) and passes through (1, 0.5), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-on-python-1.png)](optimization-convex-sets_files/figure-html/convex-on-python-1.png "Figure 6: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} from Example 7. On the shaded interval [-1, 1], f is x^2 and is convex on it. The dashed chord from 0 to 2 is at \tfrac{1}{2} above x = 1, below f(1) = 1.")
 > >
-> > Figure 5: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$ from [Example 6](#exm-convex-on). On the shaded [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) $[-1, 1]$, $f$ is $x^2$ and is [convex on](#def-convex-on) it. The dashed [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $0$ to $2$ is at $\tfrac{1}{2}$ above $x = 1$, below $f(1) = 1$.
+> > Figure 6: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$ from [Example 7](#exm-convex-on). On the shaded [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval) $[-1, 1]$, $f$ is $x^2$ and is [convex on](#def-convex-on) it. The dashed [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $0$ to $2$ is at $\tfrac{1}{2}$ above $x = 1$, below $f(1) = 1$.
 
 > **NOTE:**
 >
@@ -487,9 +552,9 @@ Last modified: 2026-12-28 07:21:20 (PST)
 
 > **NOTE:**
 >
-> **Example 7 (A function convex at one point and not at another)** Let $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$, as in [Example 6](#exm-convex-on).
+> **Example 8 (A function convex at one point and not at another)** Let $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$, as in [Example 7](#exm-convex-on).
 >
-> - $f$ is [convex at](#def-convex-at) $0$: the [open ball](vector-calculus-hessian.llms.md#def-ball) of radius $1$ around $0$ is $(-1, 1)$, a [subset](https://morrison-lab.github.io/mcs/sets.html#def-subset) of $[-1, 1]$, and $f$ is [convex on](#def-convex-on) $[-1, 1]$ by [Example 6](#exm-convex-on), so the defining [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) holds [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $x, y \in (-1, 1)$ as well.
+> - $f$ is [convex at](#def-convex-at) $0$: the [open ball](vector-calculus-hessian.llms.md#def-ball) of radius $1$ around $0$ is $(-1, 1)$, a [subset](https://morrison-lab.github.io/mcs/sets.html#def-subset) of $[-1, 1]$, and $f$ is [convex on](#def-convex-on) $[-1, 1]$ by [Example 7](#exm-convex-on), so the defining [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality) holds [for all](https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier) $x, y \in (-1, 1)$ as well.
 >
 > - $f$ is not convex at $1$. Take any $r > 0$, let $\varepsilon= \tfrac{1}{2} {\min\mathopen{}\left(r, 1\right)\mathclose{}}$, and take $x = 1 - \varepsilon$, $y = 1 + \varepsilon$ and $t = \tfrac{1}{2}$, so that $x$ and $y$ are in the open ball of radius $r$ around $1$ and $t x + (1 - t) y = 1$. Then $f(1) = 1$, while
 >
@@ -507,7 +572,7 @@ Last modified: 2026-12-28 07:21:20 (PST)
 >
 >   so the defining inequality fails on every open ball around $1$.
 >
-> In [Figure 6](#fig-convex-at), the [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $1 - \varepsilon$ to $1 + \varepsilon$ passes below the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) at $1$.
+> In [Figure 7](#fig-convex-at), the [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $1 - \varepsilon$ to $1 + \varepsilon$ passes below the [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) at $1$.
 >
 > > **NOTE:**
 > >
@@ -568,13 +633,13 @@ Last modified: 2026-12-28 07:21:20 (PST)
 > >
 > > ## R
 > >
-> > [![The graph of f(x) = min(x^2, 1) for x from 0.4 to 1.6: rising as x^2 up to x = 1, then flat at height 1. The open ball of radius 0.5 around 1, the interval from 0.5 to 1.5, is shaded. A dashed vermilion chord joins (0.75, 0.5625) and (1.25, 1) and passes through (1, 0.78125), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-at-r-3.png)](optimization-convex-sets_files/figure-html/convex-at-r-3.png "Figure 6: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} near 1, from Example 7, with r = \tfrac{1}{2} and \varepsilon= \tfrac{1}{4}. The dashed chord from \tfrac{3}{4} to \tfrac{5}{4} stays inside the shaded open ball of radius r around 1, and is at \tfrac{25}{32} above x = 1, below f(1) = 1.")
+> > [![The graph of f(x) = min(x^2, 1) for x from 0.4 to 1.6: rising as x^2 up to x = 1, then flat at height 1. The open ball of radius 0.5 around 1, the interval from 0.5 to 1.5, is shaded. A dashed vermilion chord joins (0.75, 0.5625) and (1.25, 1) and passes through (1, 0.78125), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-at-r-3.png)](optimization-convex-sets_files/figure-html/convex-at-r-3.png "Figure 7: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} near 1, from Example 8, with r = \tfrac{1}{2} and \varepsilon= \tfrac{1}{4}. The dashed chord from \tfrac{3}{4} to \tfrac{5}{4} stays inside the shaded open ball of radius r around 1, and is at \tfrac{25}{32} above x = 1, below f(1) = 1.")
 > >
 > > ## Python
 > >
-> > [![The graph of f(x) = min(x^2, 1) for x from 0.4 to 1.6: rising as x^2 up to x = 1, then flat at height 1. The open ball of radius 0.5 around 1, the interval from 0.5 to 1.5, is shaded. A dashed vermilion chord joins (0.75, 0.5625) and (1.25, 1) and passes through (1, 0.78125), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-at-python-1.png)](optimization-convex-sets_files/figure-html/convex-at-python-1.png "Figure 6: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} near 1, from Example 7, with r = \tfrac{1}{2} and \varepsilon= \tfrac{1}{4}. The dashed chord from \tfrac{3}{4} to \tfrac{5}{4} stays inside the shaded open ball of radius r around 1, and is at \tfrac{25}{32} above x = 1, below f(1) = 1.")
+> > [![The graph of f(x) = min(x^2, 1) for x from 0.4 to 1.6: rising as x^2 up to x = 1, then flat at height 1. The open ball of radius 0.5 around 1, the interval from 0.5 to 1.5, is shaded. A dashed vermilion chord joins (0.75, 0.5625) and (1.25, 1) and passes through (1, 0.78125), below the graph's value 1 at x = 1.](optimization-convex-sets_files/figure-html/convex-at-python-1.png)](optimization-convex-sets_files/figure-html/convex-at-python-1.png "Figure 7: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} near 1, from Example 8, with r = \tfrac{1}{2} and \varepsilon= \tfrac{1}{4}. The dashed chord from \tfrac{3}{4} to \tfrac{5}{4} stays inside the shaded open ball of radius r around 1, and is at \tfrac{25}{32} above x = 1, below f(1) = 1.")
 > >
-> > Figure 6: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$ near $1$, from [Example 7](#exm-convex-at), with $r = \tfrac{1}{2}$ and $\varepsilon= \tfrac{1}{4}$. The dashed [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $\tfrac{3}{4}$ to $\tfrac{5}{4}$ stays inside the shaded [open ball](vector-calculus-hessian.llms.md#def-ball) of radius $r$ around $1$, and is at $\tfrac{25}{32}$ above $x = 1$, below $f(1) = 1$.
+> > Figure 7: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}$ near $1$, from [Example 8](#exm-convex-at), with $r = \tfrac{1}{2}$ and $\varepsilon= \tfrac{1}{4}$. The dashed [chord](https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord) from $\tfrac{3}{4}$ to $\tfrac{5}{4}$ stays inside the shaded [open ball](vector-calculus-hessian.llms.md#def-ball) of radius $r$ around $1$, and is at $\tfrac{25}{32}$ above $x = 1$, below $f(1) = 1$.
 
 > **NOTE:**
 >
@@ -597,7 +662,7 @@ Last modified: 2026-12-28 07:21:20 (PST)
 
 > **NOTE:**
 >
-> **Example 8 (A maximum is convex; a minimum need not be)**  
+> **Example 9 (A maximum is convex; a minimum need not be)**  
 >
 > - $f_1(x) = x$ is [convex](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function), by the computation for $2x + 1$ in [the example of a strictly convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#exm-strictly-convex) with $2$ and $1$ replaced by $1$ and $0$, and $f_2(x) = x^2$ is convex by the same example, so $\max\mathopen{}\left\{x, x^2\right\}\mathclose{}$ is convex by [Theorem 3](#thm-convex-max).
 >
@@ -690,13 +755,13 @@ Last modified: 2026-12-28 07:21:20 (PST)
 >
 > ## R
 >
-> [![Two panels over x. Left: the lines x and x squared in thin grey and their pointwise maximum in blue, a curve that is convex. Right: the curve g of x, the smaller of x squared and x minus 2 squared, in blue, a double dip with a peak of 1 at x of 1. A vermilion segment along the x-axis joins the points (0, 0) and (2, 0) on the curve, and a vermilion circle at (1, 1) lies above that segment.](optimization-convex-sets_files/figure-html/convex-max-r-3.png)](optimization-convex-sets_files/figure-html/convex-max-r-3.png "Figure 7: The functions of Example 8. The maximum of the two convex functions on the left is again one. The minimum on the right is not: g(1) = 1 is above \tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0, the height of the segment.")
+> [![Two panels over x. Left: the lines x and x squared in thin grey and their pointwise maximum in blue, a curve that is convex. Right: the curve g of x, the smaller of x squared and x minus 2 squared, in blue, a double dip with a peak of 1 at x of 1. A vermilion segment along the x-axis joins the points (0, 0) and (2, 0) on the curve, and a vermilion circle at (1, 1) lies above that segment.](optimization-convex-sets_files/figure-html/convex-max-r-3.png)](optimization-convex-sets_files/figure-html/convex-max-r-3.png "Figure 8: The functions of Example 9. The maximum of the two convex functions on the left is again one. The minimum on the right is not: g(1) = 1 is above \tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0, the height of the segment.")
 >
 > ## Python
 >
-> [![Two panels over x. Left: the lines x and x squared in thin grey and their pointwise maximum in blue, a curve that is convex. Right: the curve g of x, the smaller of x squared and x minus 2 squared, in blue, a double dip with a peak of 1 at x of 1. A vermilion segment along the x-axis joins the points (0, 0) and (2, 0) on the curve, and a vermilion circle at (1, 1) lies above that segment.](optimization-convex-sets_files/figure-html/convex-max-python-1.png)](optimization-convex-sets_files/figure-html/convex-max-python-1.png "Figure 7: The functions of Example 8. The maximum of the two convex functions on the left is again one. The minimum on the right is not: g(1) = 1 is above \tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0, the height of the segment.")
+> [![Two panels over x. Left: the lines x and x squared in thin grey and their pointwise maximum in blue, a curve that is convex. Right: the curve g of x, the smaller of x squared and x minus 2 squared, in blue, a double dip with a peak of 1 at x of 1. A vermilion segment along the x-axis joins the points (0, 0) and (2, 0) on the curve, and a vermilion circle at (1, 1) lies above that segment.](optimization-convex-sets_files/figure-html/convex-max-python-1.png)](optimization-convex-sets_files/figure-html/convex-max-python-1.png "Figure 8: The functions of Example 9. The maximum of the two convex functions on the left is again one. The minimum on the right is not: g(1) = 1 is above \tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0, the height of the segment.")
 >
-> Figure 7: The [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Example 8](#exm-convex-max). The [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the two [convex functions](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) on the left is again one. The [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) on the right is not: $g(1) = 1$ is above $\tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0$, the height of the segment.
+> Figure 8: The [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of [Example 9](#exm-convex-max). The [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the two [convex functions](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) on the left is again one. The [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) on the right is not: $g(1) = 1$ is above $\tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0$, the height of the segment.
 
 # 3 Epigraphs
 
@@ -710,7 +775,7 @@ Last modified: 2026-12-28 07:21:20 (PST)
 
 > **NOTE:**
 >
-> **Example 9 (The epigraph of** $x^2$) For $f(x) = x^2$, $\operatorname{epi} f = \mathopen{}\left\{(x, s) : x^2 \le s\right\}\mathclose{}$, the points $(x, s)$ on the parabola $s = x^2$ or on the side of it where $s$ is larger. $(1, 2)$ is in it, since $1^2 \le 2$; $(2, 1)$ is not, since $2^2 > 1$.
+> **Example 10 (The epigraph of** $x^2$) For $f(x) = x^2$, $\operatorname{epi} f = \mathopen{}\left\{(x, s) : x^2 \le s\right\}\mathclose{}$, the points $(x, s)$ on the parabola $s = x^2$ or on the side of it where $s$ is larger. $(1, 2)$ is in it, since $1^2 \le 2$; $(2, 1)$ is not, since $2^2 > 1$.
 
 > **NOTE:**
 >
@@ -764,13 +829,13 @@ Last modified: 2026-12-28 07:21:20 (PST)
 >
 > ## R
 >
-> [![Plot of the parabola s equals x squared for x from -2 to 2. The region on and above the parabola is shaded light blue. A vermilion filled circle at (1, 2) lies in the shaded region, and a vermilion cross at (2, 1) lies below the parabola, outside it.](optimization-convex-sets_files/figure-html/epigraph-r-3.png)](optimization-convex-sets_files/figure-html/epigraph-r-3.png "Figure 8: The epigraph of f(x) = x^2 (Example 9): the shaded points on or above the parabola. (1, 2) is in it, and (2, 1) is not.")
+> [![Plot of the parabola s equals x squared for x from -2 to 2. The region on and above the parabola is shaded light blue. A vermilion filled circle at (1, 2) lies in the shaded region, and a vermilion cross at (2, 1) lies below the parabola, outside it.](optimization-convex-sets_files/figure-html/epigraph-r-3.png)](optimization-convex-sets_files/figure-html/epigraph-r-3.png "Figure 9: The epigraph of f(x) = x^2 (Example 10): the shaded points on or above the parabola. (1, 2) is in it, and (2, 1) is not.")
 >
 > ## Python
 >
-> [![Plot of the parabola s equals x squared for x from -2 to 2. The region on and above the parabola is shaded light blue. A vermilion filled circle at (1, 2) lies in the shaded region, and a vermilion cross at (2, 1) lies below the parabola, outside it.](optimization-convex-sets_files/figure-html/epigraph-python-1.png)](optimization-convex-sets_files/figure-html/epigraph-python-1.png "Figure 8: The epigraph of f(x) = x^2 (Example 9): the shaded points on or above the parabola. (1, 2) is in it, and (2, 1) is not.")
+> [![Plot of the parabola s equals x squared for x from -2 to 2. The region on and above the parabola is shaded light blue. A vermilion filled circle at (1, 2) lies in the shaded region, and a vermilion cross at (2, 1) lies below the parabola, outside it.](optimization-convex-sets_files/figure-html/epigraph-python-1.png)](optimization-convex-sets_files/figure-html/epigraph-python-1.png "Figure 9: The epigraph of f(x) = x^2 (Example 10): the shaded points on or above the parabola. (1, 2) is in it, and (2, 1) is not.")
 >
-> Figure 8: The [epigraph](#def-epigraph) of $f(x) = x^2$ ([Example 9](#exm-def-epigraph)): the shaded [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) on or above the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola). $(1, 2)$ is in it, and $(2, 1)$ is not.
+> Figure 9: The [epigraph](#def-epigraph) of $f(x) = x^2$ ([Example 10](#exm-def-epigraph)): the shaded [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) on or above the [parabola](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola). $(1, 2)$ is in it, and $(2, 1)$ is not.
 
 > **NOTE:**
 >
@@ -799,7 +864,7 @@ Last modified: 2026-12-28 07:21:20 (PST)
 
 > **NOTE:**
 >
-> **Example 10 (Two epigraphs)**  
+> **Example 11 (Two epigraphs)**  
 >
 > - The epigraph of $f(x) = \mathopen{}\left|x\right|\mathclose{}$ is $\mathopen{}\left\{(x, s) : \mathopen{}\left|x\right|\mathclose{} \le s\right\}\mathclose{}$, a wedge. It is the intersection of the half-planes $\mathopen{}\left\{(x, s) : s - x \ge 0\right\}\mathclose{}$ and $\mathopen{}\left\{(x, s) : s + x \ge 0\right\}\mathclose{}$. Each half-plane is convex: if $s_1 - x_1 \ge 0$ and $s_2 - x_2 \ge 0$, then $(t s_1 + (1 - t) s_2) - (t x_1 + (1 - t) x_2) = t (s_1 - x_1) + (1 - t)(s_2 - x_2) \ge 0$, and the same with $+$ for the other. So the wedge is convex ([Theorem 1](#thm-convex-intersection)), and $\mathopen{}\left|x\right|\mathclose{}$ is convex by [Theorem 4](#thm-epigraph).
 > - The epigraph of $g(x) = -x^2$ is not convex: $(-1, -1)$ and $(1, -1)$ are in it, since $g(\pm 1) = -1$, but their midpoint $(0, -1)$ is not, since $g(0) = 0 > -1$. So $-x^2$ is not convex.

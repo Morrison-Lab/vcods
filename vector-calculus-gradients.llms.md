@@ -14,13 +14,17 @@ Code
 
 Published
 
-Last modified: 2026-12-28 07:21:20 (PST)
+Last modified: 2026-12-28 08:29:38 (PST)
 
 (adapted from Fieller [\[1\]](#ref-fieller2018basics), [Section 7.2](https://www.taylorfrancis.com/chapters/mono/10.1201/9781315370200-7/vector-matrix-calculus-nick-fieller?context=ubx&refId=c310b723-786a-4f33-ae56-720a6cccd3a1))
 
 This section covers [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) of [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) and [matrices](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix). Its linear algebra prerequisites, such as vectors, matrices, transposes, dot products, and quadratic forms, are covered in [Linear Algebra](https://morrison-lab.github.io/lads/linear-algebra.html).
 
+# 1 Notation
+
 Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ be column vectors of length $p$ (see [column vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) and [dot product](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product)).
+
+# 2 Partial derivatives
 
 > **NOTE:**
 >
@@ -231,7 +235,7 @@ Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphan
 > - [Advanced Partial-Derivative Exercises](https://www.youtube.com/watch?v=WFmUDiABfUI&list=PLRDl2inPrWQVu2OvnTvtkRpJ-wz-URMJx)
 > - [Partial Derivative Notation](https://www.youtube.com/watch?v=kIKVHguEpvA&list=PLRDl2inPrWQVu2OvnTvtkRpJ-wz-URMJx)
 
-# 1 Checking a gradient by its shape
+# 3 Checking a gradient by its shape
 
 The gradient always has the same shape as the input it is taken with respect to, because it holds exactly one partial derivative per component of that input:
 
@@ -246,6 +250,8 @@ The gradient always has the same shape as the input it is taken with respect to,
 > Table 1: The shape of a gradient follows the shape of what it differentiates with respect to.
 
 The table is the cheapest check there is on a gradient just worked out by hand: if the shapes disagree, something went wrong. It is the [shape rule](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-shape-rule) of [matrix multiplication](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult) again, applied to calculus.
+
+# 4 Linear approximation
 
 > **NOTE:**
 >
@@ -364,6 +370,8 @@ The table is the cheapest check there is on a gradient just worked out by hand: 
 >
 > *Remark 1* (The one-variable linear approximation is the case $p = 1$). For $p = 1$, the [gradient](#def-vector-derivative) of $f$ is its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), so [Equation 1](#eq-linear-approximation-vector) is the one-variable [linear approximation](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-linear-approximation), with the step $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}$ in place of $\varepsilon$.
 
+# 5 Level sets and the steepest direction
+
 > **NOTE:**
 >
 > **Definition 4 (Direction)** A **direction** in $\mathbb{R}^p$ is given by a nonzero [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} \in \mathbb{R}^p$: moving from a point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ in the direction $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$ means moving to the points $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$ with $t > 0$. For any $c > 0$, $c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$ reaches the same points (with $t / c$ in place of $t$), so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$ and $c \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$ give the same direction.
@@ -377,6 +385,71 @@ The table is the cheapest check there is on a gradient just worked out by hand: 
 > **Definition 5 (Level set)** Let $f : \mathbb{R}^p \to \mathbb{R}$, and let $c$ be a [real number](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers). The **level set** [\[7\]](#ref-wikipedia_level_set) of $f$ at $c$ is the [preimage](https://morrison-lab.github.io/mcs/functions.html#def-preimage) of the single value $c$ under $f$:
 >
 > $${{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{c\right\}\mathclose{}\right)\mathclose{}}} \stackrel{\text{def}}{=}{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{c\right\}\mathclose{}\right)\mathclose{}}.$$
+
+> **NOTE:**
+>
+> **Example 5 (Two numbers with the same square)** Let ${f\mathopen{}\left(x\right)\mathclose{}} = x^2$ for [real](https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers) $x$. Its [level set](#def-level-set) at $4$ holds the two numbers whose square is $4$:
+>
+> $${{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{4\right\}\mathclose{}\right)\mathclose{}}} = \mathopen{}\left\{-2, 2\right\}\mathclose{}.
+> \tag{2}$$
+>
+> [Figure 2](#fig-level-set-square) marks them.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > inputs <- seq(-3, 3, by = 0.05)
+> > parabola <- tibble::tibble(x = inputs) |>
+> >   dplyr::mutate(y = x^2) |>
+> >   labelled::set_variable_labels(x = "Input, x", y = "Value, f(x)")
+> > crossings <- tibble::tribble(
+> >   ~x, ~y,
+> >   -2, 4,
+> >   2, 4
+> > )
+> > parabola |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x, y = y) +
+> >   ggplot2::geom_line(colour = "#0072B2") +
+> >   ggplot2::geom_hline(
+> >     yintercept = 4,
+> >     colour = "gray40",
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = crossings,
+> >     colour = "#D55E00",
+> >     size = 3
+> >   )
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > inputs = np.linspace(-3, 3, 121)
+> > fig, ax = plt.subplots(figsize=(4.5, 3.5), layout="constrained")
+> > ax.plot(inputs, inputs**2, color="#0072B2")
+> > ax.axhline(4, color="0.4", linestyle="--")
+> > ax.plot([-2, 2], [4, 4], "o", color="#D55E00")
+> > ax.set_xlabel("Input, x")
+> > ax.set_ylabel("Value, f(x)")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![The blue parabola y = x squared for x from -3 to 3, with a dashed gray horizontal line at height 4. Vermilion dots mark where they meet, at x = -2 and x = 2.](vector-calculus-gradients_files/figure-html/level-set-square-r-1.png)](vector-calculus-gradients_files/figure-html/level-set-square-r-1.png "Figure 2: The curve x^2 reaches height 4 at -2 and at 2. Those two inputs are the level set.")
+> >
+> > ## Python
+> >
+> > [![The blue parabola y = x squared for x from -3 to 3, with a dashed gray horizontal line at height 4. Vermilion dots mark where they meet, at x = -2 and x = 2.](vector-calculus-gradients_files/figure-html/level-set-square-python-1.png)](vector-calculus-gradients_files/figure-html/level-set-square-python-1.png "Figure 2: The curve x^2 reaches height 4 at -2 and at 2. Those two inputs are the level set.")
+> >
+> > Figure 2: The curve $x^2$ reaches height $4$ at $-2$ and at $2$. Those two inputs are the [level set](#def-level-set).
 
 > **NOTE:**
 >
@@ -402,13 +475,13 @@ The table is the cheapest check there is on a gradient just worked out by hand: 
 
 > **NOTE:**
 >
-> **Example 5 (Level sets of** $x_1^2 + x_2^2$) Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(x_1, x_2)}^{\top}$. By [Theorem 2](#thm-level-set-points), each [level set](#def-level-set) of $f$ holds the points where $f$ takes that value:
+> **Example 6 (Level sets of** $x_1^2 + x_2^2$) Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(x_1, x_2)}^{\top}$. By [Theorem 2](#thm-level-set-points), each [level set](#def-level-set) of $f$ holds the points where $f$ takes that value:
 >
 > - The level set ${{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{1\right\}\mathclose{}\right)\mathclose{}}}$ is the circle of radius $1$ around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. For example, ${(0.6, 0.8)}^{\top}$ is on it, since $0.36 + 0.64 = 1$, and ${(1, 1)}^{\top}$ is not, since $1 + 1 = 2$.
 > - The level set ${{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{0\right\}\mathclose{}\right)\mathclose{}}}$ is the single point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
 > - The level set ${{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{-1\right\}\mathclose{}\right)\mathclose{}}}$ is empty, since $x_1^2 + x_2^2 \ge 0$.
 >
-> [Figure 2](#fig-level-set) draws the first two.
+> [Figure 3](#fig-level-set) draws the first two.
 >
 > > **NOTE:**
 > >
@@ -447,13 +520,13 @@ The table is the cheapest check there is on a gradient just worked out by hand: 
 > >   ggplot2::theme(legend.position = "bottom")
 > > ```
 > >
-> > [![The plane with axes x1 and x2 from -1.5 to 1.5. A blue circle of radius 1 around the origin is the level set at 1, and a blue point at the origin is the level set at 0. A vermilion circle marks the point (0.6, 0.8), which lies on the circle, and a vermilion triangle marks the point (1, 1), which lies outside it.](vector-calculus-gradients_files/figure-html/level-set-r-1.png)](vector-calculus-gradients_files/figure-html/level-set-r-1.png "Figure 2: The level sets {{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{1\right\}\mathclose{}\right)\mathclose{}}} (blue circle) and {{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{0\right\}\mathclose{}\right)\mathclose{}}} (blue point at \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) of f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2, with the points {(0.6, 0.8)}^{\top} (circle) and {(1, 1)}^{\top} (triangle).")
+> > [![The plane with axes x1 and x2 from -1.5 to 1.5. A blue circle of radius 1 around the origin is the level set at 1, and a blue point at the origin is the level set at 0. A vermilion circle marks the point (0.6, 0.8), which lies on the circle, and a vermilion triangle marks the point (1, 1), which lies outside it.](vector-calculus-gradients_files/figure-html/level-set-r-3.png)](vector-calculus-gradients_files/figure-html/level-set-r-3.png "Figure 3: The level sets {{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{1\right\}\mathclose{}\right)\mathclose{}}} (blue circle) and {{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{0\right\}\mathclose{}\right)\mathclose{}}} (blue point at \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}) of f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2, with the points {(0.6, 0.8)}^{\top} (circle) and {(1, 1)}^{\top} (triangle).")
 > >
-> > Figure 2: The [level sets](#def-level-set) ${{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{1\right\}\mathclose{}\right)\mathclose{}}}$ (blue circle) and ${{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{0\right\}\mathclose{}\right)\mathclose{}}}$ (blue point at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$) of $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2$, with the points ${(0.6, 0.8)}^{\top}$ (circle) and ${(1, 1)}^{\top}$ (triangle).
+> > Figure 3: The [level sets](#def-level-set) ${{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{1\right\}\mathclose{}\right)\mathclose{}}}$ (blue circle) and ${{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{0\right\}\mathclose{}\right)\mathclose{}}}$ (blue point at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$) of $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2$, with the points ${(0.6, 0.8)}^{\top}$ (circle) and ${(1, 1)}^{\top}$ (triangle).
 
 > **NOTE:**
 >
-> *Remark 2* (Level sets in the plane). For $p = 2$, a [level set](#def-level-set) is often a curve in the plane, such as the circle ${{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{1\right\}\mathclose{}\right)\mathclose{}}}$ in [Example 5](#exm-level-set).
+> *Remark 2* (Level sets in the plane). For $p = 2$, a [level set](#def-level-set) is often a curve in the plane, such as the circle ${{{f}^{-1}\mathopen{}\left(\mathopen{}\left\{1\right\}\mathclose{}\right)\mathclose{}}}$ in [Example 6](#exm-level-set).
 
 > **NOTE:**
 >
@@ -461,7 +534,7 @@ The table is the cheapest check there is on a gradient just worked out by hand: 
 
 > **NOTE:**
 >
-> **Example 6 (A level curve of** $x_1^2 + x_2^2$) Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(x_1, x_2)}^{\top}$. The level curve at $4$ is the circle of radius $2$ around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+> **Example 7 (A level curve of** $x_1^2 + x_2^2$) Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(x_1, x_2)}^{\top}$. The level curve at $4$ is the circle of radius $2$ around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
 
 > **NOTE:**
 >
@@ -469,7 +542,7 @@ The table is the cheapest check there is on a gradient just worked out by hand: 
 
 > **NOTE:**
 >
-> **Example 7 (A contour plot of** $x_1^2 + x_2^2$) Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(x_1, x_2)}^{\top}$, as in [Example 6](#exm-level-curve). Its [contour plot](#def-contour-plot) at the heights $1$, $4$ and $9$ draws three [level curves](#def-level-curve): the [circles](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) of radius $1$, $2$ and $3$ around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. [The plot of the contour lines of](https://morrison-lab.github.io/mds/algebra-exponentials.html#fig-contour-line) $b^2 + c^2$ at heights $1$, $4$ and $9$ is this contour plot, with $b$ in place of $x_1$ and $c$ in place of $x_2$; [the contour-line example](https://morrison-lab.github.io/mds/algebra-exponentials.html#exm-contour-line) checks two of its [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space).
+> **Example 8 (A contour plot of** $x_1^2 + x_2^2$) Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2$ for $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(x_1, x_2)}^{\top}$, as in [Example 7](#exm-level-curve). Its [contour plot](#def-contour-plot) at the heights $1$, $4$ and $9$ draws three [level curves](#def-level-curve): the [circles](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle) of radius $1$, $2$ and $3$ around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$. [The plot of the contour lines of](https://morrison-lab.github.io/mds/algebra-exponentials.html#fig-contour-line) $b^2 + c^2$ at heights $1$, $4$ and $9$ is this contour plot, with $b$ in place of $x_1$ and $c$ in place of $x_2$; [the contour-line example](https://morrison-lab.github.io/mds/algebra-exponentials.html#exm-contour-line) checks two of its [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space).
 
 > **NOTE:**
 >
@@ -489,7 +562,7 @@ The table is the cheapest check there is on a gradient just worked out by hand: 
 
 > **NOTE:**
 >
-> **Example 8 (Parallel level lines)** Let ${m\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 2x_1 + x_2 + 1$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(2, 1)}^{\top}$ and $\beta_{0}= 1$. The [level set](#def-level-set) at $c$ is the line $x_2 = c - 1 - 2x_1$. For $c = -1, 0, 1$ the lines are $x_2 = -2 - 2x_1$, $x_2 = -1 - 2x_1$ and $x_2 = -2x_1$. They all have [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $-2$ and differ only in the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), so they are parallel.
+> **Example 9 (Parallel level lines)** Let ${m\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 2x_1 + x_2 + 1$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(2, 1)}^{\top}$ and $\beta_{0}= 1$. The [level set](#def-level-set) at $c$ is the line $x_2 = c - 1 - 2x_1$. For $c = -1, 0, 1$ the lines are $x_2 = -2 - 2x_1$, $x_2 = -1 - 2x_1$ and $x_2 = -2x_1$. They all have [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $-2$ and differ only in the [intercept](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-intercept), so they are parallel.
 
 > **NOTE:**
 >
@@ -512,7 +585,7 @@ The table is the cheapest check there is on a gradient just worked out by hand: 
 
 > **NOTE:**
 >
-> **Example 9 (A step along the normal vector)** Let ${m\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 2x_1 + x_2 + 1$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(2, 1)}^{\top}$ and ${\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\rVert\mathclose{}}^2 = 5$. At $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, ${m\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}} = 1$. A step of $t = 1$ along $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ lands at ${(2, 1)}^{\top}$, where ${m\mathopen{}\left({(2, 1)}^{\top}\right)\mathclose{}} = 4 + 1 + 1 = 6 = 1 + 5$.
+> **Example 10 (A step along the normal vector)** Let ${m\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 2x_1 + x_2 + 1$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(2, 1)}^{\top}$ and ${\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\rVert\mathclose{}}^2 = 5$. At $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, ${m\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\right)\mathclose{}} = 1$. A step of $t = 1$ along $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ lands at ${(2, 1)}^{\top}$, where ${m\mathopen{}\left({(2, 1)}^{\top}\right)\mathclose{}} = 4 + 1 + 1 = 6 = 1 + 5$.
 
 > **NOTE:**
 >
@@ -530,7 +603,7 @@ The table is the cheapest check there is on a gradient just worked out by hand: 
 
 > **NOTE:**
 >
-> **Example 10 (Two unit steps compared)** Let ${m\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 2x_1 + x_2 + 1$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(2, 1)}^{\top}$ and $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\rVert\mathclose{} = \sqrt{5}$. A step of size $1$ along the [unit vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-unit-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}/ \sqrt{5}$ raises $m$ by $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} / \sqrt{5} = \sqrt{5} \approx 2.24$. A step of size $1$ along ${(1, 0)}^{\top}$ raises it by only $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot {(1, 0)}^{\top} = 2$.
+> **Example 11 (Two unit steps compared)** Let ${m\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 2x_1 + x_2 + 1$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(2, 1)}^{\top}$ and $\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\rVert\mathclose{} = \sqrt{5}$. A step of size $1$ along the [unit vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-unit-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}/ \sqrt{5}$ raises $m$ by $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} / \sqrt{5} = \sqrt{5} \approx 2.24$. A step of size $1$ along ${(1, 0)}^{\top}$ raises it by only $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}} \cdot {(1, 0)}^{\top} = 2$.
 
 > **NOTE:**
 >
@@ -538,7 +611,7 @@ The table is the cheapest check there is on a gradient just worked out by hand: 
 >
 > [A step of](#thm-normal-vector-uphill) $t$ along the normal vector changes $m$ by $t{\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}\right\rVert\mathclose{}}^2$, so a step with $t > 0$ lands in a level set with a larger value, and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ is directed toward increasing values of $m$. Among [unit vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-unit-vector), [the direction of](#thm-normal-vector-steepest) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ gives the largest change.
 >
-> [Figure 3](#fig-normal-vector-level-lines) draws the normal vector over the [level lines](#def-level-curve) of the [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of [Example 8](#exm-level-sets-linear).
+> [Figure 4](#fig-normal-vector-level-lines) draws the normal vector over the [level lines](#def-level-curve) of the [affine function](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-map) of [Example 9](#exm-level-sets-linear).
 >
 > > **NOTE:**
 > >
@@ -579,9 +652,9 @@ The table is the cheapest check there is on a gradient just worked out by hand: 
 > >   ggplot2::theme_minimal()
 > > ```
 > >
-> > [![The plane with axes x1 and x2 from -2 to 2. Six parallel blue lines with slope -2 are the level lines of 2 x1 + x2 + 1 at the values -2 to 3, each labeled with its value. A vermilion arrow starts at the point (0, -1) on the level line at 0 and points along (2, 1), crossing the level lines at a right angle toward the larger values.](vector-calculus-gradients_files/figure-html/normal-vector-level-lines-r-1.png)](vector-calculus-gradients_files/figure-html/normal-vector-level-lines-r-1.png "Figure 3: The level lines {{{m}^{-1}\mathopen{}\left(\mathopen{}\left\{c\right\}\mathclose{}\right)\mathclose{}}} of {m\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 2 x_1 + x_2 + 1 for c = -2, \ldots, 3 (blue, labeled with c), and the normal vector \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(2, 1)}^{\top} (vermilion arrow, scaled by 1/2), drawn from the point {(0, -1)}^{\top} on {{{m}^{-1}\mathopen{}\left(\mathopen{}\left\{0\right\}\mathclose{}\right)\mathclose{}}}.")
+> > [![The plane with axes x1 and x2 from -2 to 2. Six parallel blue lines with slope -2 are the level lines of 2 x1 + x2 + 1 at the values -2 to 3, each labeled with its value. A vermilion arrow starts at the point (0, -1) on the level line at 0 and points along (2, 1), crossing the level lines at a right angle toward the larger values.](vector-calculus-gradients_files/figure-html/normal-vector-level-lines-r-1.png)](vector-calculus-gradients_files/figure-html/normal-vector-level-lines-r-1.png "Figure 4: The level lines {{{m}^{-1}\mathopen{}\left(\mathopen{}\left\{c\right\}\mathclose{}\right)\mathclose{}}} of {m\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 2 x_1 + x_2 + 1 for c = -2, \ldots, 3 (blue, labeled with c), and the normal vector \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(2, 1)}^{\top} (vermilion arrow, scaled by 1/2), drawn from the point {(0, -1)}^{\top} on {{{m}^{-1}\mathopen{}\left(\mathopen{}\left\{0\right\}\mathclose{}\right)\mathclose{}}}.")
 > >
-> > Figure 3: The [level lines](#def-level-curve) ${{{m}^{-1}\mathopen{}\left(\mathopen{}\left\{c\right\}\mathclose{}\right)\mathclose{}}}$ of ${m\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 2 x_1 + x_2 + 1$ for $c = -2, \ldots, 3$ (blue, labeled with $c$), and the [normal vector](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-normal-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(2, 1)}^{\top}$ (vermilion arrow, scaled by $1/2$), drawn from the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) ${(0, -1)}^{\top}$ on ${{{m}^{-1}\mathopen{}\left(\mathopen{}\left\{0\right\}\mathclose{}\right)\mathclose{}}}$.
+> > Figure 4: The [level lines](#def-level-curve) ${{{m}^{-1}\mathopen{}\left(\mathopen{}\left\{c\right\}\mathclose{}\right)\mathclose{}}}$ of ${m\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} = 2 x_1 + x_2 + 1$ for $c = -2, \ldots, 3$ (blue, labeled with $c$), and the [normal vector](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-normal-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}= {(2, 1)}^{\top}$ (vermilion arrow, scaled by $1/2$), drawn from the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) ${(0, -1)}^{\top}$ on ${{{m}^{-1}\mathopen{}\left(\mathopen{}\left\{0\right\}\mathclose{}\right)\mathclose{}}}$.
 
 Show code
 
@@ -606,7 +679,7 @@ gradPhi = gradDeg(Math.atan2(gradG[1], gradG[0]))
 gradRate = (deg) => gradG[0] * Math.cos(deg * Math.PI / 180) + gradG[1] * Math.sin(deg * Math.PI / 180)
 ```
 
-Turn the blue arrow in [Figure 4](#fig-gradient-explorer) and watch the rate: it is largest along the red arrow, zero along the black level curve ([Definition 5](#def-level-set)), and most negative pointing straight back. Then look for a point where the red arrow shrinks to nothing.
+Turn the blue arrow in [Figure 5](#fig-gradient-explorer) and watch the rate: it is largest along the red arrow, zero along the black level curve ([Definition 5](#def-level-set)), and most negative pointing straight back. Then look for a point where the red arrow shrinks to nothing.
 
 > **NOTE:**
 >
@@ -763,7 +836,9 @@ Turn the blue arrow in [Figure 4](#fig-gradient-explorer) and watch the rate: i
 >
 > \(b\) The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the same [function](https://morrison-lab.github.io/mcs/functions.html#def-function), with the same [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space), [level curve](#def-level-set) and arrows. Drag it to turn the view.
 >
-> Figure 4: A gradient explorer: the red arrow points along the gradient at the chosen point, and the blue arrow along the chosen step direction ([Definition 4](#def-direction)). In the 3D view, each arrow takes one unit step in the plane, and its height gain is the amount $f$ changes along that step.
+> Figure 5: A gradient explorer: the red arrow points along the gradient at the chosen point, and the blue arrow along the chosen step direction ([Definition 4](#def-direction)). In the 3D view, each arrow takes one unit step in the plane, and its height gain is the amount $f$ changes along that step.
+
+# 6 Exercises on gradients
 
 > **NOTE:**
 >
@@ -828,7 +903,7 @@ Turn the blue arrow in [Figure 4](#fig-gradient-explorer) and watch the rate: i
 >   2 \\
 >   3 - \beta_{2} \\
 >   -\beta_{1}
->   \end{bmatrix} \tag{2}$$
+>   \end{bmatrix} \tag{3}$$
 
 > **NOTE:**
 >
@@ -840,7 +915,7 @@ Turn the blue arrow in [Figure 4](#fig-gradient-explorer) and watch the rate: i
 >
 > *Solution 7*. $$\nabla_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}} J
 >   = \begin{bmatrix} \partial J/\partial z_1 \\ \partial J/\partial z_2 \end{bmatrix}
->   = \begin{bmatrix} 6z_1 + 4z_2 \\ 4z_1 + 2z_2 \end{bmatrix} \tag{3}$$
+>   = \begin{bmatrix} 6z_1 + 4z_2 \\ 4z_1 + 2z_2 \end{bmatrix} \tag{4}$$
 
 > **NOTE:**
 >
@@ -848,13 +923,13 @@ Turn the blue arrow in [Figure 4](#fig-gradient-explorer) and watch the rate: i
 
 > **NOTE:**
 >
-> *Solution 8*. Setting both components of [Equation 3](#eq-gradient-warmup-saddle-gradient) to zero gives $6z_1 + 4z_2 = 0$ and $4z_1 + 2z_2 = 0$. The second gives $z_2 = -2z_1$; substituting into the first gives
+> *Solution 8*. Setting both components of [Equation 4](#eq-gradient-warmup-saddle-gradient) to zero gives $6z_1 + 4z_2 = 0$ and $4z_1 + 2z_2 = 0$. The second gives $z_2 = -2z_1$; substituting into the first gives
 >
 > $$\begin{aligned}
 > 6z_1 - 8z_1 &= -2z_1 \\
 > &= 0,
 > \end{aligned}
-> \tag{4}$$
+> \tag{5}$$
 >
 > so $z_1 = 0$ and then $z_2 = 0$. The only [critical point](optimization-critical-points.llms.md#def-critical-point) is $(0,0)$.
 
@@ -874,7 +949,7 @@ Turn the blue arrow in [Figure 4](#fig-gradient-explorer) and watch the rate: i
 > &= -4 \\
 > &< 0
 > \end{aligned}
-> \tag{5}$$
+> \tag{6}$$
 >
 > and a negative [determinant](https://morrison-lab.github.io/lads/linear-algebra-determinants.html#def-determinant) means the surface curves up along one [direction](vector-calculus-gradients.llms.md#def-direction) and down along another. So $(0,0)$ is a **[saddle point](optimization-optimality.llms.md#def-saddle-point)**.
 >
@@ -884,7 +959,7 @@ Turn the blue arrow in [Figure 4](#fig-gradient-explorer) and watch the rate: i
 > J(t, -2t) &= 3t^2 - 8t^2 + 4t^2 \\
 > &= -t^2 < 0.
 > \end{aligned}
-> \tag{6}$$
+> \tag{7}$$
 >
 > So every neighborhood of the origin contains points where $J$ is larger and points where it is smaller.
 >

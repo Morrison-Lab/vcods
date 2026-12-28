@@ -4,9 +4,9 @@ Code
 
 Published
 
-Last modified: 2026-12-28 07:21:20 (PST)
+Last modified: 2026-12-28 08:29:38 (PST)
 
-# 1 Second partial derivatives and the Hessian
+# 1 Open and closed balls
 
 > **NOTE:**
 >
@@ -46,6 +46,72 @@ Last modified: 2026-12-28 07:21:20 (PST)
 >   so it is in the closed unit ball but not the open one.
 >
 > - For $p = 1$, the open ball of radius $r$ around $c$ is the open interval $(c - r, c + r)$.
+>
+> [Figure 1](#fig-unit-ball) draws ${(0.5, 0.5)}^{\top}$ and ${(0.6, 0.8)}^{\top}$ as [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of the plane.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > angle <- seq(0, 2 * pi, length.out = 201)
+> > circle <- tibble::tibble(angle = angle) |>
+> >   dplyr::mutate(x1 = cos(angle), x2 = sin(angle)) |>
+> >   labelled::set_variable_labels(
+> >     x1 = "First coordinate, x1",
+> >     x2 = "Second coordinate, x2"
+> >   )
+> > two_vectors <- tibble::tribble(
+> >   ~x1, ~x2,
+> >   0.5, 0.5,
+> >   0.6, 0.8
+> > )
+> > circle |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x1, y = x2) +
+> >   ggplot2::geom_polygon(
+> >     colour = "#0072B2",
+> >     fill = "#0072B2",
+> >     alpha = 0.15
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = two_vectors,
+> >     colour = "#D55E00",
+> >     size = 3
+> >   ) +
+> >   ggplot2::coord_fixed()
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > angle = np.linspace(0, 2 * np.pi, 201)
+> > circle_x1 = np.cos(angle)
+> > circle_x2 = np.sin(angle)
+> > fig, ax = plt.subplots(figsize=(4, 4), layout="constrained")
+> > ax.fill(circle_x1, circle_x2, color="#0072B2", alpha=0.15)
+> > ax.plot(circle_x1, circle_x2, color="#0072B2")
+> > ax.plot([0.5, 0.6], [0.5, 0.8], "o", color="#D55E00")
+> > ax.set_aspect("equal")
+> > ax.set_xlabel("First coordinate, x1")
+> > ax.set_ylabel("Second coordinate, x2")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![A blue circle of radius 1 around the origin with light blue inside. A vermilion dot marks (0.5, 0.5) inside the circle, and another marks (0.6, 0.8) on it.](vector-calculus-hessian_files/figure-html/unit-ball-r-1.png)](vector-calculus-hessian_files/figure-html/unit-ball-r-1.png "Figure 1: The unit circle is the edge that the closed ball holds and the open ball does not. The dot at {(0.5, 0.5)}^{\top} is inside the unit circle. The dot at {(0.6, 0.8)}^{\top} is on it.")
+> >
+> > ## Python
+> >
+> > [![A blue circle of radius 1 around the origin with light blue inside. A vermilion dot marks (0.5, 0.5) inside the circle, and another marks (0.6, 0.8) on it.](vector-calculus-hessian_files/figure-html/unit-ball-python-1.png)](vector-calculus-hessian_files/figure-html/unit-ball-python-1.png "Figure 1: The unit circle is the edge that the closed ball holds and the open ball does not. The dot at {(0.5, 0.5)}^{\top} is inside the unit circle. The dot at {(0.6, 0.8)}^{\top} is on it.")
+> >
+> > Figure 1: The [unit circle](https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-unit-circle) is the edge that the [closed ball](#def-closed-ball) holds and the [open ball](#def-ball) does not. The dot at ${(0.5, 0.5)}^{\top}$ is inside the unit circle. The dot at ${(0.6, 0.8)}^{\top}$ is on it.
+
+# 2 Second partial derivatives and the Hessian
 
 > **NOTE:**
 >
@@ -200,6 +266,8 @@ Last modified: 2026-12-28 07:21:20 (PST)
 >
 > - [Higher-Order Partial Derivatives](https://www.youtube.com/watch?v=3HAOTYo39A8&list=PLRDl2inPrWQVu2OvnTvtkRpJ-wz-URMJx)
 > - [Exercise on Higher-Order Partial Derivatives](https://www.youtube.com/watch?v=E7ZN4y2tW0I&list=PLRDl2inPrWQVu2OvnTvtkRpJ-wz-URMJx)
+
+# 3 Continuity and symmetry
 
 > **NOTE:**
 >
@@ -385,7 +453,9 @@ Last modified: 2026-12-28 07:21:20 (PST)
 >
 > **Theorem 3 (Symmetry of the Hessian)** If the second partial derivatives of $f$ exist and are continuous ([Definition 7](#def-continuous-several)) on an open ball around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ ([Definition 1](#def-ball)), then $\frac{\partial}{\partial x_i} \mathopen{}\left(\frac{\partial}{\partial x_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{} = \frac{\partial}{\partial x_j} \mathopen{}\left(\frac{\partial}{\partial x_i} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}$ for all $i, j$ [\[3\]](#ref-wikipedia_symmetry_of_second_derivatives), so $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ ([Definition 6](#def-hessian)) is symmetric ([symmetric matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix)).
 
-The proof applies the one-variable mean value theorem twice, which these notes do not develop; see [\[4\]](#ref-rudin1976principles), Theorem 9.41, which is stated for two variables: apply it to $f$ as a function of $x_i$ and $x_j$, with the other coordinates held fixed.
+> **NOTE:**
+>
+> *Proof*. The proof applies the one-variable mean value theorem twice, which these notes do not develop; see [\[4\]](#ref-rudin1976principles), Theorem 9.41, which is stated for two variables: apply it to $f$ as a function of $x_i$ and $x_j$, with the other coordinates held fixed.
 
 > **NOTE:**
 >
@@ -456,7 +526,7 @@ The proof applies the one-variable mean value theorem twice, which these notes d
 
 > **NOTE:**
 >
-> **Example 11 (The Hessian of a** $2 \times 2$ quadratic form) For $\mathbf{S} = \begin{bmatrix} 3 & 1 \\ 1 & 2 \end{bmatrix}$ as in [Example 13 in Jacobians and Derivative Rules](vector-calculus-derivative-rules.llms.md#exm-deriv-quadratic-form), [Theorem 4](#thm-hessian-quadratic) gives $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \begin{bmatrix} 6 & 2 \\ 2 & 4 \end{bmatrix}$. Directly, the gradient found there, with $\beta_{i}$ renamed $x_i$, is ${(6 x_1 + 2 x_2,\ 2 x_1 + 4 x_2)}^{\top}$, and differentiating its entries by $x_1$ and by $x_2$ ([Definition 6](#def-hessian)) gives
+> **Example 11 (The Hessian of a** $2 \times 2$ quadratic form) For $\mathbf{S} = \begin{bmatrix} 3 & 1 \\ 1 & 2 \end{bmatrix}$ as in [Example 15 in Jacobians and Derivative Rules](vector-calculus-derivative-rules.llms.md#exm-deriv-quadratic-form), [Theorem 4](#thm-hessian-quadratic) gives $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \begin{bmatrix} 6 & 2 \\ 2 & 4 \end{bmatrix}$. Directly, the gradient found there, with $\beta_{i}$ renamed $x_i$, is ${(6 x_1 + 2 x_2,\ 2 x_1 + 4 x_2)}^{\top}$, and differentiating its entries by $x_1$ and by $x_2$ ([Definition 6](#def-hessian)) gives
 >
 > $$\begin{aligned}
 > \mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})

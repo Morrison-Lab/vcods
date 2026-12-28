@@ -11,7 +11,10 @@
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/quarto-contrib/qwx-a11y-0.11.4/a11y.js"></script>
 <link href="site_libs/quarto-contrib/qwx-a11y-0.11.4/a11y.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet"><meta charset="UTF-8">
+<link href="site_libs/quarto-contrib/code-language-labels-1.0.2/code-language-labels.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <title>Vector Calculus and Optimization for Data Science – Second Partial Derivatives and the Hessian</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -350,9 +353,9 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 07:21:14 (PST)</p>
-</section><section class="slide level2"></section><section id="sec-second-derivatives" class="slide level2" data-number="1"><h2>
-<span class="header-section-number">1</span> Second partial derivatives and the Hessian</h2>
+  <p class="date">Last modified: 2026-12-28 08:30:13 (PST)</p>
+</section><section class="slide level2"></section><section id="sec-balls" class="slide level2" data-number="1"><h2>
+<span class="header-section-number">1</span> Open and closed balls</h2>
 </section><section class="slide level2"><div id="def-ball" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1 (Open ball)</strong></span> Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^p\)</span> and <span class="math inline">\(r &gt; 0\)</span>. The <strong>open ball</strong> <span class="citation" data-cites="wikipedia_ball_mathematics"><a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> of radius <span class="math inline">\(r\)</span> around <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, written <span class="math inline">\({B_{r}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\)</span>, is the <a href="https://morrison-lab.github.io/mcs/sets.html#def-set">set</a> of <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">points</a> whose distance from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> (the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-norm">Euclidean norm</a> of the difference) is less than <span class="math inline">\(r\)</span>:</p>
 <!-- check-ball-neighborhoods: allow: defines the ball -->
@@ -390,7 +393,85 @@
 </li>
 <li><p>For <span class="math inline">\(p = 1\)</span>, the open ball of radius <span class="math inline">\(r\)</span> around <span class="math inline">\(c\)</span> is the open interval <span class="math inline">\((c - r, c + r)\)</span>.</p></li>
 </ul>
+<p><a href="#/fig-unit-ball" class="quarto-xref">Figure&nbsp;1</a> draws <span class="math inline">\({(0.5, 0.5)}^{\top}\)</span> and <span class="math inline">\({(0.6, 0.8)}^{\top}\)</span> as <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">points</a> of the plane.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>angle <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> pi, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
+<span id="cb1-2"><a aria-label="2"></a>circle <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">angle =</span> angle) <span class="sc">|&gt;</span></span>
+<span id="cb1-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">x1 =</span> <span class="fu">cos</span>(angle), <span class="at">x2 =</span> <span class="fu">sin</span>(angle)) <span class="sc">|&gt;</span></span>
+<span id="cb1-4"><a aria-label="4"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb1-5"><a aria-label="5"></a>    <span class="at">x1 =</span> <span class="st">"First coordinate, x1"</span>,</span>
+<span id="cb1-6"><a aria-label="6"></a>    <span class="at">x2 =</span> <span class="st">"Second coordinate, x2"</span></span>
+<span id="cb1-7"><a aria-label="7"></a>  )</span>
+<span id="cb1-8"><a aria-label="8"></a>two_vectors <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb1-9"><a aria-label="9"></a>  <span class="sc">~</span>x1, <span class="sc">~</span>x2,</span>
+<span id="cb1-10"><a aria-label="10"></a>  <span class="fl">0.5</span>, <span class="fl">0.5</span>,</span>
+<span id="cb1-11"><a aria-label="11"></a>  <span class="fl">0.6</span>, <span class="fl">0.8</span></span>
+<span id="cb1-12"><a aria-label="12"></a>)</span>
+<span id="cb1-13"><a aria-label="13"></a>circle <span class="sc">|&gt;</span></span>
+<span id="cb1-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb1-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
+<span id="cb1-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_polygon</span>(</span>
+<span id="cb1-17"><a aria-label="17"></a>    <span class="at">colour =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb1-18"><a aria-label="18"></a>    <span class="at">fill =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb1-19"><a aria-label="19"></a>    <span class="at">alpha =</span> <span class="fl">0.15</span></span>
+<span id="cb1-20"><a aria-label="20"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb1-22"><a aria-label="22"></a>    <span class="at">data =</span> two_vectors,</span>
+<span id="cb1-23"><a aria-label="23"></a>    <span class="at">colour =</span> <span class="st">"#D55E00"</span>,</span>
+<span id="cb1-24"><a aria-label="24"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb1-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb1-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-3"><a aria-label="3"></a></span>
+<span id="cb2-4"><a aria-label="4"></a>angle <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, <span class="dv">201</span>)</span>
+<span id="cb2-5"><a aria-label="5"></a>circle_x1 <span class="op">=</span> np.cos(angle)</span>
+<span id="cb2-6"><a aria-label="6"></a>circle_x2 <span class="op">=</span> np.sin(angle)</span>
+<span id="cb2-7"><a aria-label="7"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">4</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb2-8"><a aria-label="8"></a>ax.fill(circle_x1, circle_x2, color<span class="op">=</span><span class="st">"#0072B2"</span>, alpha<span class="op">=</span><span class="fl">0.15</span>)</span>
+<span id="cb2-9"><a aria-label="9"></a>ax.plot(circle_x1, circle_x2, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb2-10"><a aria-label="10"></a>ax.plot([<span class="fl">0.5</span>, <span class="fl">0.6</span>], [<span class="fl">0.5</span>, <span class="fl">0.8</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
+<span id="cb2-11"><a aria-label="11"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb2-12"><a aria-label="12"></a>ax.set_xlabel(<span class="st">"First coordinate, x1"</span>)</span>
+<span id="cb2-13"><a aria-label="13"></a>ax.set_ylabel(<span class="st">"Second coordinate, x2"</span>)</span>
+<span id="cb2-14"><a aria-label="14"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-unit-ball" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-unit-ball-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The <a href="https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-unit-circle" class="cross-site-xref">unit circle</a> is the edge that the <a href="#/def-closed-ball">closed ball</a> holds and the <a href="#/def-ball">open ball</a> does not. The dot at <span class="math inline">\({(0.5, 0.5)}^{\top}\)</span> is inside the unit circle. The dot at <span class="math inline">\({(0.6, 0.8)}^{\top}\)</span> is on it.
+</figcaption><div aria-describedby="fig-unit-ball-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-1" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-1-1">R</a></li>
+<li><a href="#tabset-1-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="vector-calculus-hessian_files/figure-revealjs/unit-ball-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The unit circle is the edge that the closed ball holds and the open ball does not. The dot at {(0.5, 0.5)}^{\top} is inside the unit circle. The dot at {(0.6, 0.8)}^{\top} is on it."><img data-src="vector-calculus-hessian_files/figure-revealjs/unit-ball-r-1.png" alt="A blue circle of radius 1 around the origin with light blue inside. A vermilion dot marks (0.5, 0.5) inside the circle, and another marks (0.6, 0.8) on it." width="384"></a></p>
+</figure>
 </div>
+</div>
+</div>
+</div>
+<div id="tabset-1-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="vector-calculus-hessian_files/figure-revealjs/unit-ball-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;1: The unit circle is the edge that the closed ball holds and the open ball does not. The dot at {(0.5, 0.5)}^{\top} is inside the unit circle. The dot at {(0.6, 0.8)}^{\top} is on it."><img data-src="vector-calculus-hessian_files/figure-revealjs/unit-ball-python-1.png" alt="A blue circle of radius 1 around the origin with light blue inside. A vermilion dot marks (0.5, 0.5) inside the circle, and another marks (0.6, 0.8) on it." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section id="sec-second-derivatives" class="slide level2" data-number="2"><h2>
+<span class="header-section-number">2</span> Second partial derivatives and the Hessian</h2>
 </section><section class="slide level2"><div id="def-second-partial-derivative" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 4 (Second partial derivative)</strong></span> Let <span class="math inline">\(f\)</span> be a scalar-valued function of a <span class="math inline">\(p \times 1\)</span> vector <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, and let <span class="math inline">\(i, j \in \mathopen{}\left\{1, \ldots, p\right\}\mathclose{}\)</span>. Suppose the partial derivative <span class="math inline">\(\frac{\partial}{\partial x_j} f\)</span> (<a href="./vector-calculus-gradients.html#def-partial-derivative">Definition&nbsp;1 in Partial Derivatives and Gradients</a>) exists at every point of an open ball around <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> (<a href="#/def-ball" class="quarto-xref">Definition&nbsp;1</a>). The <strong>second partial derivative</strong> of <span class="math inline">\(f\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, first with respect to <span class="math inline">\(x_j\)</span> and then with respect to <span class="math inline">\(x_i\)</span>, is</p>
 <p><span id="eqn-0c152ac3" class="equation-anchor-auto"><span class="math display">\[
@@ -502,37 +583,37 @@
 </section><section class="slide level2"><div id="exm-hessian-forms" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (Computing the Hessian entry by entry, and checking it by finite differences)</strong></span> Take <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = e^{2x_1 + x_2} - x_1\)</span> from <a href="#/exm-hessian" class="quarto-xref">Example&nbsp;3</a>. By <a href="#/eq-hessian-entry" class="quarto-xref">Equation&nbsp;4</a>, entry <span class="math inline">\((i, j)\)</span> of the Hessian is the derivative with respect to <span class="math inline">\(x_i\)</span> of the derivative with respect to <span class="math inline">\(x_j\)</span>. The code differentiates <code>f</code> symbolically in that order with <code><a href="https://rdrr.io/r/stats/deriv.html">D()</a></code>, evaluates the four entries at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (0.5, -1)\)</span>, and compares them with central differences of the gradient.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>f_expr <span class="ot">&lt;-</span> <span class="fu">quote</span>(<span class="fu">exp</span>(<span class="dv">2</span> <span class="sc">*</span> x1 <span class="sc">+</span> x2) <span class="sc">-</span> x1)</span>
-<span id="cb1-2"><a aria-label="2"></a>vars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"x1"</span>, <span class="st">"x2"</span>)</span>
-<span id="cb1-3"><a aria-label="3"></a>point <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">x1 =</span> <span class="fl">0.5</span>, <span class="at">x2 =</span> <span class="sc">-</span><span class="dv">1</span>)</span>
-<span id="cb1-4"><a aria-label="4"></a></span>
-<span id="cb1-5"><a aria-label="5"></a>grad_expr <span class="ot">&lt;-</span> <span class="fu">lapply</span>(vars, <span class="cf">function</span>(v) <span class="fu">D</span>(f_expr, v))</span>
-<span id="cb1-6"><a aria-label="6"></a>hess_expr <span class="ot">&lt;-</span> <span class="fu">lapply</span>(vars, <span class="cf">function</span>(i) {</span>
-<span id="cb1-7"><a aria-label="7"></a>  <span class="fu">lapply</span>(grad_expr, <span class="cf">function</span>(g_j) <span class="fu">D</span>(g_j, i))</span>
-<span id="cb1-8"><a aria-label="8"></a>})</span>
-<span id="cb1-9"><a aria-label="9"></a>H <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="cf">function</span>(j) {</span>
-<span id="cb1-10"><a aria-label="10"></a>  <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="cf">function</span>(i) <span class="fu">eval</span>(hess_expr[[i]][[j]], <span class="fu">as.list</span>(point)))</span>
-<span id="cb1-11"><a aria-label="11"></a>})</span>
-<span id="cb1-12"><a aria-label="12"></a></span>
-<span id="cb1-13"><a aria-label="13"></a>grad_at <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
-<span id="cb1-14"><a aria-label="14"></a>  <span class="fu">sapply</span>(grad_expr, <span class="cf">function</span>(g) <span class="fu">eval</span>(g, <span class="fu">as.list</span>(<span class="fu">setNames</span>(x, vars))))</span>
-<span id="cb1-15"><a aria-label="15"></a>}</span>
-<span id="cb1-16"><a aria-label="16"></a>h <span class="ot">&lt;-</span> <span class="fl">1e-5</span></span>
-<span id="cb1-17"><a aria-label="17"></a>H_fd <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="cf">function</span>(j) {</span>
-<span id="cb1-18"><a aria-label="18"></a>  <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="cf">function</span>(i) {</span>
-<span id="cb1-19"><a aria-label="19"></a>    step <span class="ot">&lt;-</span> <span class="fu">replace</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), i, h)</span>
-<span id="cb1-20"><a aria-label="20"></a>    (<span class="fu">grad_at</span>(point <span class="sc">+</span> step)[j] <span class="sc">-</span> <span class="fu">grad_at</span>(point <span class="sc">-</span> step)[j]) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> h)</span>
-<span id="cb1-21"><a aria-label="21"></a>  })</span>
-<span id="cb1-22"><a aria-label="22"></a>})</span>
-<span id="cb1-23"><a aria-label="23"></a></span>
-<span id="cb1-24"><a aria-label="24"></a>H</span>
-<span id="cb1-25"><a aria-label="25"></a><span class="co">#&gt;      [,1] [,2]</span></span>
-<span id="cb1-26"><a aria-label="26"></a><span class="co">#&gt; [1,]    4    2</span></span>
-<span id="cb1-27"><a aria-label="27"></a><span class="co">#&gt; [2,]    2    1</span></span>
-<span id="cb1-28"><a aria-label="28"></a>H_fd</span>
-<span id="cb1-29"><a aria-label="29"></a><span class="co">#&gt;      [,1] [,2]</span></span>
-<span id="cb1-30"><a aria-label="30"></a><span class="co">#&gt; [1,]    4    2</span></span>
-<span id="cb1-31"><a aria-label="31"></a><span class="co">#&gt; [2,]    2    1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>f_expr <span class="ot">&lt;-</span> <span class="fu">quote</span>(<span class="fu">exp</span>(<span class="dv">2</span> <span class="sc">*</span> x1 <span class="sc">+</span> x2) <span class="sc">-</span> x1)</span>
+<span id="cb3-2"><a aria-label="2"></a>vars <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"x1"</span>, <span class="st">"x2"</span>)</span>
+<span id="cb3-3"><a aria-label="3"></a>point <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">x1 =</span> <span class="fl">0.5</span>, <span class="at">x2 =</span> <span class="sc">-</span><span class="dv">1</span>)</span>
+<span id="cb3-4"><a aria-label="4"></a></span>
+<span id="cb3-5"><a aria-label="5"></a>grad_expr <span class="ot">&lt;-</span> <span class="fu">lapply</span>(vars, <span class="cf">function</span>(v) <span class="fu">D</span>(f_expr, v))</span>
+<span id="cb3-6"><a aria-label="6"></a>hess_expr <span class="ot">&lt;-</span> <span class="fu">lapply</span>(vars, <span class="cf">function</span>(i) {</span>
+<span id="cb3-7"><a aria-label="7"></a>  <span class="fu">lapply</span>(grad_expr, <span class="cf">function</span>(g_j) <span class="fu">D</span>(g_j, i))</span>
+<span id="cb3-8"><a aria-label="8"></a>})</span>
+<span id="cb3-9"><a aria-label="9"></a>H <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="cf">function</span>(j) {</span>
+<span id="cb3-10"><a aria-label="10"></a>  <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="cf">function</span>(i) <span class="fu">eval</span>(hess_expr[[i]][[j]], <span class="fu">as.list</span>(point)))</span>
+<span id="cb3-11"><a aria-label="11"></a>})</span>
+<span id="cb3-12"><a aria-label="12"></a></span>
+<span id="cb3-13"><a aria-label="13"></a>grad_at <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb3-14"><a aria-label="14"></a>  <span class="fu">sapply</span>(grad_expr, <span class="cf">function</span>(g) <span class="fu">eval</span>(g, <span class="fu">as.list</span>(<span class="fu">setNames</span>(x, vars))))</span>
+<span id="cb3-15"><a aria-label="15"></a>}</span>
+<span id="cb3-16"><a aria-label="16"></a>h <span class="ot">&lt;-</span> <span class="fl">1e-5</span></span>
+<span id="cb3-17"><a aria-label="17"></a>H_fd <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="cf">function</span>(j) {</span>
+<span id="cb3-18"><a aria-label="18"></a>  <span class="fu">sapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="cf">function</span>(i) {</span>
+<span id="cb3-19"><a aria-label="19"></a>    step <span class="ot">&lt;-</span> <span class="fu">replace</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), i, h)</span>
+<span id="cb3-20"><a aria-label="20"></a>    (<span class="fu">grad_at</span>(point <span class="sc">+</span> step)[j] <span class="sc">-</span> <span class="fu">grad_at</span>(point <span class="sc">-</span> step)[j]) <span class="sc">/</span> (<span class="dv">2</span> <span class="sc">*</span> h)</span>
+<span id="cb3-21"><a aria-label="21"></a>  })</span>
+<span id="cb3-22"><a aria-label="22"></a>})</span>
+<span id="cb3-23"><a aria-label="23"></a></span>
+<span id="cb3-24"><a aria-label="24"></a>H</span>
+<span id="cb3-25"><a aria-label="25"></a><span class="co">#&gt;      [,1] [,2]</span></span>
+<span id="cb3-26"><a aria-label="26"></a><span class="co">#&gt; [1,]    4    2</span></span>
+<span id="cb3-27"><a aria-label="27"></a><span class="co">#&gt; [2,]    2    1</span></span>
+<span id="cb3-28"><a aria-label="28"></a>H_fd</span>
+<span id="cb3-29"><a aria-label="29"></a><span class="co">#&gt;      [,1] [,2]</span></span>
+<span id="cb3-30"><a aria-label="30"></a><span class="co">#&gt; [1,]    4    2</span></span>
+<span id="cb3-31"><a aria-label="31"></a><span class="co">#&gt; [2,]    2    1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>At this point <span class="math inline">\(u = 2x_1 + x_2 = 0\)</span>, so the closed form in <a href="#/exm-hessian" class="quarto-xref">Example&nbsp;3</a> gives <span class="math inline">\(4 e^u = 4\)</span> for entry <span class="math inline">\((1, 1)\)</span>, and the code gives 4. The off-diagonal entries are 2 and 2, which are equal. The finite differences agree with the symbolic entries to within 0.00000000026.</p>
 </div>
@@ -553,6 +634,8 @@
 </div>
 </div>
 </div>
+</section><section id="sec-continuity-symmetry" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> Continuity and symmetry</h2>
 </section><section class="slide level2"><div id="def-continuous-several" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 7 (Continuity at a point in several variables)</strong></span> A <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(f\)</span> from <span class="math inline">\(\mathbb{R}^p\)</span> to <span class="math inline">\(\mathbb{R}^q\)</span> is <strong>continuous at</strong> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> if for every <span class="math inline">\(\varepsilon&gt; 0\)</span> there is a <span class="math inline">\(\delta&gt; 0\)</span> such that <span class="math inline">\(\mathopen{}\left\lVert f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) - f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\rVert\mathclose{} &lt; \varepsilon\)</span> whenever <span class="math inline">\(\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right\rVert\mathclose{} &lt; \delta\)</span>. For <span class="math inline">\(q = 1\)</span>, <span class="math inline">\(\mathopen{}\left\lVert f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) - f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\rVert\mathclose{} = \mathopen{}\left|f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}) - f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right|\mathclose{}\)</span>.</p>
 </div>
@@ -637,34 +720,34 @@
 </ul>
 <p>The code draws many points <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> at distance less than <span class="math inline">\(\delta\)</span> from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> and finds the largest change in each function.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">571</span>)</span>
-<span id="cb2-2"><a aria-label="2"></a>eps <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
-<span id="cb2-3"><a aria-label="3"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span>
-<span id="cb2-4"><a aria-label="4"></a>f <span class="ot">&lt;-</span> <span class="cf">function</span>(x) x[<span class="dv">1</span>]</span>
-<span id="cb2-5"><a aria-label="5"></a>g <span class="ot">&lt;-</span> <span class="cf">function</span>(x) x[<span class="dv">2</span>]</span>
-<span id="cb2-6"><a aria-label="6"></a>h <span class="ot">&lt;-</span> <span class="cf">function</span>(t) <span class="dv">3</span> <span class="sc">*</span> t</span>
-<span id="cb2-7"><a aria-label="7"></a></span>
-<span id="cb2-8"><a aria-label="8"></a>fun_sum <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">f</span>(x) <span class="sc">+</span> <span class="fu">g</span>(x)</span>
-<span id="cb2-9"><a aria-label="9"></a>fun_multiple <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="dv">3</span> <span class="sc">*</span> <span class="fu">f</span>(x)</span>
-<span id="cb2-10"><a aria-label="10"></a>fun_composition <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">h</span>(<span class="fu">fun_sum</span>(x))</span>
-<span id="cb2-11"><a aria-label="11"></a></span>
-<span id="cb2-12"><a aria-label="12"></a>deltas <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb2-13"><a aria-label="13"></a>  <span class="at">sum =</span> eps <span class="sc">/</span> <span class="dv">2</span>,</span>
-<span id="cb2-14"><a aria-label="14"></a>  <span class="at">multiple =</span> eps <span class="sc">/</span> (<span class="dv">3</span> <span class="sc">+</span> <span class="dv">1</span>),</span>
-<span id="cb2-15"><a aria-label="15"></a>  <span class="at">composition =</span> (eps <span class="sc">/</span> <span class="dv">3</span>) <span class="sc">/</span> <span class="dv">2</span></span>
-<span id="cb2-16"><a aria-label="16"></a>)</span>
-<span id="cb2-17"><a aria-label="17"></a>funs <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb2-18"><a aria-label="18"></a>  <span class="at">sum =</span> fun_sum, <span class="at">multiple =</span> fun_multiple, <span class="at">composition =</span> fun_composition</span>
-<span id="cb2-19"><a aria-label="19"></a>)</span>
-<span id="cb2-20"><a aria-label="20"></a></span>
-<span id="cb2-21"><a aria-label="21"></a>n <span class="ot">&lt;-</span> <span class="dv">10000</span>L</span>
-<span id="cb2-22"><a aria-label="22"></a>largest_change <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">names</span>(funs), <span class="cf">function</span>(nm) {</span>
-<span id="cb2-23"><a aria-label="23"></a>  radius <span class="ot">&lt;-</span> deltas[[nm]] <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="fu">runif</span>(n))</span>
-<span id="cb2-24"><a aria-label="24"></a>  angle <span class="ot">&lt;-</span> <span class="fu">runif</span>(n, <span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> pi)</span>
-<span id="cb2-25"><a aria-label="25"></a>  y <span class="ot">&lt;-</span> <span class="fu">cbind</span>(x[<span class="dv">1</span>] <span class="sc">+</span> radius <span class="sc">*</span> <span class="fu">cos</span>(angle), x[<span class="dv">2</span>] <span class="sc">+</span> radius <span class="sc">*</span> <span class="fu">sin</span>(angle))</span>
-<span id="cb2-26"><a aria-label="26"></a>  <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">apply</span>(y, <span class="dv">1</span>, funs[[nm]]) <span class="sc">-</span> funs[[nm]](x)))</span>
-<span id="cb2-27"><a aria-label="27"></a>})</span>
-<span id="cb2-28"><a aria-label="28"></a><span class="fu">data.frame</span>(<span class="at">delta =</span> deltas, <span class="at">largest_change =</span> largest_change, <span class="at">eps =</span> eps)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">571</span>)</span>
+<span id="cb4-2"><a aria-label="2"></a>eps <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
+<span id="cb4-3"><a aria-label="3"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb4-4"><a aria-label="4"></a>f <span class="ot">&lt;-</span> <span class="cf">function</span>(x) x[<span class="dv">1</span>]</span>
+<span id="cb4-5"><a aria-label="5"></a>g <span class="ot">&lt;-</span> <span class="cf">function</span>(x) x[<span class="dv">2</span>]</span>
+<span id="cb4-6"><a aria-label="6"></a>h <span class="ot">&lt;-</span> <span class="cf">function</span>(t) <span class="dv">3</span> <span class="sc">*</span> t</span>
+<span id="cb4-7"><a aria-label="7"></a></span>
+<span id="cb4-8"><a aria-label="8"></a>fun_sum <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">f</span>(x) <span class="sc">+</span> <span class="fu">g</span>(x)</span>
+<span id="cb4-9"><a aria-label="9"></a>fun_multiple <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="dv">3</span> <span class="sc">*</span> <span class="fu">f</span>(x)</span>
+<span id="cb4-10"><a aria-label="10"></a>fun_composition <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">h</span>(<span class="fu">fun_sum</span>(x))</span>
+<span id="cb4-11"><a aria-label="11"></a></span>
+<span id="cb4-12"><a aria-label="12"></a>deltas <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb4-13"><a aria-label="13"></a>  <span class="at">sum =</span> eps <span class="sc">/</span> <span class="dv">2</span>,</span>
+<span id="cb4-14"><a aria-label="14"></a>  <span class="at">multiple =</span> eps <span class="sc">/</span> (<span class="dv">3</span> <span class="sc">+</span> <span class="dv">1</span>),</span>
+<span id="cb4-15"><a aria-label="15"></a>  <span class="at">composition =</span> (eps <span class="sc">/</span> <span class="dv">3</span>) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb4-16"><a aria-label="16"></a>)</span>
+<span id="cb4-17"><a aria-label="17"></a>funs <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb4-18"><a aria-label="18"></a>  <span class="at">sum =</span> fun_sum, <span class="at">multiple =</span> fun_multiple, <span class="at">composition =</span> fun_composition</span>
+<span id="cb4-19"><a aria-label="19"></a>)</span>
+<span id="cb4-20"><a aria-label="20"></a></span>
+<span id="cb4-21"><a aria-label="21"></a>n <span class="ot">&lt;-</span> <span class="dv">10000</span>L</span>
+<span id="cb4-22"><a aria-label="22"></a>largest_change <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="fu">names</span>(funs), <span class="cf">function</span>(nm) {</span>
+<span id="cb4-23"><a aria-label="23"></a>  radius <span class="ot">&lt;-</span> deltas[[nm]] <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="fu">runif</span>(n))</span>
+<span id="cb4-24"><a aria-label="24"></a>  angle <span class="ot">&lt;-</span> <span class="fu">runif</span>(n, <span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> pi)</span>
+<span id="cb4-25"><a aria-label="25"></a>  y <span class="ot">&lt;-</span> <span class="fu">cbind</span>(x[<span class="dv">1</span>] <span class="sc">+</span> radius <span class="sc">*</span> <span class="fu">cos</span>(angle), x[<span class="dv">2</span>] <span class="sc">+</span> radius <span class="sc">*</span> <span class="fu">sin</span>(angle))</span>
+<span id="cb4-26"><a aria-label="26"></a>  <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">apply</span>(y, <span class="dv">1</span>, funs[[nm]]) <span class="sc">-</span> funs[[nm]](x)))</span>
+<span id="cb4-27"><a aria-label="27"></a>})</span>
+<span id="cb4-28"><a aria-label="28"></a><span class="fu">data.frame</span>(<span class="at">delta =</span> deltas, <span class="at">largest_change =</span> largest_change, <span class="at">eps =</span> eps)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div data-pagedtable="false">
   <script data-pagedtable-source="" type="application/json">
@@ -732,7 +815,9 @@ f(h, 0) &amp;= \frac{h \cdot 0}{h^2 + 0} \\
 </section><section class="slide level2"><div id="thm-hessian-symmetric" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Symmetry of the Hessian)</strong></span> If the second partial derivatives of <span class="math inline">\(f\)</span> exist and are continuous (<a href="#/def-continuous-several" class="quarto-xref">Definition&nbsp;7</a>) on an open ball around <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> (<a href="#/def-ball" class="quarto-xref">Definition&nbsp;1</a>), then <span class="math inline">\(\frac{\partial}{\partial x_i} \mathopen{}\left(\frac{\partial}{\partial x_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{} = \frac{\partial}{\partial x_j} \mathopen{}\left(\frac{\partial}{\partial x_i} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}\)</span> for all <span class="math inline">\(i, j\)</span> <span class="citation" data-cites="wikipedia_symmetry_of_second_derivatives"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, so <span class="math inline">\(\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> (<a href="#/def-hessian" class="quarto-xref">Definition&nbsp;6</a>) is symmetric (<a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric matrix</a>).</p>
 </div>
-<p>The proof applies the one-variable mean value theorem twice, which these notes do not develop; see <span class="citation" data-cites="rudin1976principles"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, Theorem 9.41</span>, which is stated for two variables: apply it to <span class="math inline">\(f\)</span> as a function of <span class="math inline">\(x_i\)</span> and <span class="math inline">\(x_j\)</span>, with the other coordinates held fixed.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>The proof applies the one-variable mean value theorem twice, which these notes do not develop; see <span class="citation" data-cites="rudin1976principles"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, Theorem 9.41</span>, which is stated for two variables: apply it to <span class="math inline">\(f\)</span> as a function of <span class="math inline">\(x_i\)</span> and <span class="math inline">\(x_j\)</span>, with the other coordinates held fixed.</p>
+</div>
 </section><section class="slide level2"><div id="exm-hessian-symmetric" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Mixed partial derivatives agree)</strong></span> In <a href="#/exm-hessian" class="quarto-xref">Example&nbsp;3</a>, the <span class="math inline">\((1, 2)\)</span> and <span class="math inline">\((2, 1)\)</span> entries of <span class="math inline">\(\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> are both <span class="math inline">\(2 e^{2x_1 + x_2}\)</span>.</p>
 </div>
@@ -799,7 +884,7 @@ f(h, 0) &amp;= \frac{h \cdot 0}{h^2 + 0} \\
 \]</span></span></p>
 </div>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="exm-hessian-quadratic" class="theorem example">
-<p><span class="theorem-title"><strong>Example 11 (The Hessian of a <span class="math inline">\(2 \times 2\)</span> quadratic form)</strong></span> For <span class="math inline">\(\mathbf{S} = \begin{bmatrix} 3 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> as in <a href="./vector-calculus-derivative-rules.html#exm-deriv-quadratic-form">Example&nbsp;13 in Jacobians and Derivative Rules</a>, <a href="#/thm-hessian-quadratic" class="quarto-xref">Theorem&nbsp;4</a> gives <span class="math inline">\(\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \begin{bmatrix} 6 &amp; 2 \\ 2 &amp; 4 \end{bmatrix}\)</span>. Directly, the gradient found there, with <span class="math inline">\(\beta_{i}\)</span> renamed <span class="math inline">\(x_i\)</span>, is <span class="math inline">\({(6 x_1 + 2 x_2,\ 2 x_1 + 4 x_2)}^{\top}\)</span>, and differentiating its entries by <span class="math inline">\(x_1\)</span> and by <span class="math inline">\(x_2\)</span> (<a href="#/def-hessian" class="quarto-xref">Definition&nbsp;6</a>) gives</p>
+<p><span class="theorem-title"><strong>Example 11 (The Hessian of a <span class="math inline">\(2 \times 2\)</span> quadratic form)</strong></span> For <span class="math inline">\(\mathbf{S} = \begin{bmatrix} 3 &amp; 1 \\ 1 &amp; 2 \end{bmatrix}\)</span> as in <a href="./vector-calculus-derivative-rules.html#exm-deriv-quadratic-form">Example&nbsp;15 in Jacobians and Derivative Rules</a>, <a href="#/thm-hessian-quadratic" class="quarto-xref">Theorem&nbsp;4</a> gives <span class="math inline">\(\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \begin{bmatrix} 6 &amp; 2 \\ 2 &amp; 4 \end{bmatrix}\)</span>. Directly, the gradient found there, with <span class="math inline">\(\beta_{i}\)</span> renamed <span class="math inline">\(x_i\)</span>, is <span class="math inline">\({(6 x_1 + 2 x_2,\ 2 x_1 + 4 x_2)}^{\top}\)</span>, and differentiating its entries by <span class="math inline">\(x_1\)</span> and by <span class="math inline">\(x_2\)</span> (<a href="#/def-hessian" class="quarto-xref">Definition&nbsp;6</a>) gives</p>
 <p><span id="eqn-fc5b537d" class="equation-anchor-auto"><span class="math display">\[
 \begin{aligned}
 \mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})
@@ -1729,7 +1814,38 @@ window.addEventListener("hashchange", revealEquationHashTarget);
           }
         }
       });
-      </script>
+      </script><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
 
 
 </body></html>

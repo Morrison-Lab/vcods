@@ -353,7 +353,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-28 07:21:14 (PST)</p>
+  <p class="date">Last modified: 2026-12-28 08:30:13 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -798,6 +798,83 @@ Figure&nbsp;4: The three blue corners are the <a href="https://morrison-lab.gith
 \]</span></span></p>
 <p>so <span class="math inline">\(t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in B\)</span>.</p>
 </div>
+</section><section class="slide level2"><div id="exm-open-ball-convex" class="theorem example">
+<p><span class="theorem-title"><strong>Example 6 (Halfway between two vectors of a ball)</strong></span> Take the <a href="./vector-calculus-hessian.html#def-ball">open ball</a> of radius <span class="math inline">\(2\)</span> around <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 = {(1, 0)}^{\top}\)</span>. The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vectors</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(0, 1)}^{\top}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= {(2, 1)}^{\top}\)</span> are both at distance <span class="math inline">\(\sqrt{2}\)</span> from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0\)</span>, so both are in this open ball. Halfway between them is <span class="math inline">\({(1, 1)}^{\top}\)</span>, which is at distance <span class="math inline">\(1\)</span> from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0\)</span>, so it is in this open ball too. <a href="#/fig-ball-segment" class="quarto-xref">Figure&nbsp;5</a> draws all three.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>angle <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> pi, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
+<span id="cb9-2"><a aria-label="2"></a>circle <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">angle =</span> angle) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">x1 =</span> <span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">cos</span>(angle), <span class="at">x2 =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">sin</span>(angle)) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a aria-label="4"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb9-5"><a aria-label="5"></a>    <span class="at">x1 =</span> <span class="st">"First coordinate, x1"</span>,</span>
+<span id="cb9-6"><a aria-label="6"></a>    <span class="at">x2 =</span> <span class="st">"Second coordinate, x2"</span></span>
+<span id="cb9-7"><a aria-label="7"></a>  )</span>
+<span id="cb9-8"><a aria-label="8"></a>segment_ends <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb9-9"><a aria-label="9"></a>  <span class="sc">~</span>x1, <span class="sc">~</span>x2,</span>
+<span id="cb9-10"><a aria-label="10"></a>  <span class="dv">0</span>, <span class="dv">1</span>,</span>
+<span id="cb9-11"><a aria-label="11"></a>  <span class="dv">1</span>, <span class="dv">1</span>,</span>
+<span id="cb9-12"><a aria-label="12"></a>  <span class="dv">2</span>, <span class="dv">1</span></span>
+<span id="cb9-13"><a aria-label="13"></a>)</span>
+<span id="cb9-14"><a aria-label="14"></a>circle <span class="sc">|&gt;</span></span>
+<span id="cb9-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb9-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
+<span id="cb9-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb9-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">data =</span> segment_ends, <span class="at">colour =</span> <span class="st">"#D55E00"</span>) <span class="sc">+</span></span>
+<span id="cb9-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb9-20"><a aria-label="20"></a>    <span class="at">data =</span> segment_ends,</span>
+<span id="cb9-21"><a aria-label="21"></a>    <span class="at">colour =</span> <span class="st">"#D55E00"</span>,</span>
+<span id="cb9-22"><a aria-label="22"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb9-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(<span class="st">"point"</span>, <span class="at">x =</span> <span class="dv">1</span>, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">shape =</span> <span class="dv">4</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb9-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_fixed</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb10-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb10-3"><a aria-label="3"></a></span>
+<span id="cb10-4"><a aria-label="4"></a>angle <span class="op">=</span> np.linspace(<span class="dv">0</span>, <span class="dv">2</span> <span class="op">*</span> np.pi, <span class="dv">201</span>)</span>
+<span id="cb10-5"><a aria-label="5"></a>circle_x1 <span class="op">=</span> <span class="dv">1</span> <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> np.cos(angle)</span>
+<span id="cb10-6"><a aria-label="6"></a>circle_x2 <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> np.sin(angle)</span>
+<span id="cb10-7"><a aria-label="7"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">4</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb10-8"><a aria-label="8"></a>ax.plot(circle_x1, circle_x2, <span class="st">"--"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb10-9"><a aria-label="9"></a>ax.plot([<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>], [<span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>], <span class="st">"o-"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
+<span id="cb10-10"><a aria-label="10"></a>ax.plot([<span class="dv">1</span>], [<span class="dv">0</span>], <span class="st">"x"</span>, color<span class="op">=</span><span class="st">"black"</span>, markersize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb10-11"><a aria-label="11"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb10-12"><a aria-label="12"></a>ax.set_xlabel(<span class="st">"First coordinate, x1"</span>)</span>
+<span id="cb10-13"><a aria-label="13"></a>ax.set_ylabel(<span class="st">"Second coordinate, x2"</span>)</span>
+<span id="cb10-14"><a aria-label="14"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-ball-segment" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-ball-segment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: The segment between the two <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vectors</a> stays inside the <a href="./vector-calculus-hessian.html#def-ball">open ball</a>. The cross marks the center <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0\)</span>.
+</figcaption><div aria-describedby="fig-ball-segment-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-5" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-5-1">R</a></li>
+<li><a href="#tabset-5-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-5-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-convex-sets_files/figure-revealjs/ball-segment-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;5: The segment between the two vectors stays inside the open ball. The cross marks the center \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0."><img data-src="optimization-convex-sets_files/figure-revealjs/ball-segment-r-3.png" alt="A dashed blue circle of radius 2 around (1, 0). A vermilion segment joins the dots (0, 1) and (2, 1) inside it, with a third dot at the midpoint (1, 1). A black cross marks the center." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-5-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-convex-sets_files/figure-revealjs/ball-segment-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;5: The segment between the two vectors stays inside the open ball. The cross marks the center \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0."><img data-src="optimization-convex-sets_files/figure-revealjs/ball-segment-python-1.png" alt="A dashed blue circle of radius 2 around (1, 0). A vermilion segment joins the dots (0, 1) and (2, 1) inside it, with a third dot at the midpoint (1, 1). A black cross marks the center." width="384"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
 </section><section id="sec-functions-convex-on-set" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> Functions that are convex on a set</h2>
 </section><section class="slide level2"><div id="def-convex-on" class="theorem definition">
@@ -808,7 +885,7 @@ f(t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphant
 <p><a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier">for all</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\in K\)</span> and all <span class="math inline">\(t \in [0, 1]\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-convex-on" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (A function convex on an interval but not on the whole line)</strong></span> Let <span class="math inline">\(f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 7 (A function convex on an interval but not on the whole line)</strong></span> Let <span class="math inline">\(f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}\)</span>.</p>
 <ul>
 <li><p><span class="math inline">\(f\)</span> is <a href="#/def-convex-on">convex on</a> <span class="math inline">\([-1, 1]\)</span>, which is the <a href="./vector-calculus-hessian.html#def-closed-ball">closed ball</a> of radius <span class="math inline">\(1\)</span> around <span class="math inline">\(0\)</span> and so <a href="#/def-convex-set">convex</a> by <a href="#/exm-convex-set" class="quarto-xref">Example&nbsp;1</a>. For <span class="math inline">\(x, y \in [-1, 1]\)</span> and <span class="math inline">\(t \in [0, 1]\)</span>, the point <span class="math inline">\(t x + (1 - t) y\)</span> is also in <span class="math inline">\([-1, 1]\)</span>, where <span class="math inline">\(f\)</span> agrees with <span class="math inline">\(x^2\)</span>, so the defining <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequality</a> of <span class="math inline">\(f\)</span> is the defining inequality of <span class="math inline">\(x^2\)</span>, which holds by <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#exm-strictly-convex">the example of a strictly convex function</a>.</p></li>
 <li>
@@ -826,73 +903,73 @@ f\mathopen{}\left(\tfrac{1}{2} \cdot 0 + \tfrac{1}{2} \cdot 2\right)\mathclose{}
 <p>which is greater than <span class="math inline">\(\tfrac{1}{2} f(0) + \tfrac{1}{2} f(2) = \tfrac{1}{2}\)</span>, since <span class="math inline">\(f(0) = 0\)</span> and <span class="math inline">\(f(2) = 1\)</span>.</p>
 </li>
 </ul>
-<p>In <a href="#/fig-convex-on" class="quarto-xref">Figure&nbsp;5</a>, the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord">chord</a> from <span class="math inline">\(0\)</span> to <span class="math inline">\(2\)</span> passes below the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> at <span class="math inline">\(1\)</span>, while every chord with both ends in <span class="math inline">\([-1, 1]\)</span> lies on or above it.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-label="1"></a>co_x_co <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="fl">2.5</span>, <span class="at">length.out =</span> <span class="dv">451</span>)</span>
-<span id="cb9-2"><a aria-label="2"></a>co_square_co <span class="ot">&lt;-</span> co_x_co<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb9-3"><a aria-label="3"></a>co_f_co <span class="ot">&lt;-</span> <span class="fu">pmin</span>(co_square_co, <span class="dv">1</span>)</span>
-<span id="cb9-4"><a aria-label="4"></a>co_graph_co <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> co_x_co, <span class="at">f =</span> co_f_co)</span>
-<span id="cb9-5"><a aria-label="5"></a>co_chord_x_co <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>)</span>
-<span id="cb9-6"><a aria-label="6"></a>co_chord_f_co <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)</span>
-<span id="cb9-7"><a aria-label="7"></a>co_chord_co <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> co_chord_x_co, <span class="at">f =</span> co_chord_f_co)</span>
-<span id="cb9-8"><a aria-label="8"></a>co_mid_x_co <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb9-9"><a aria-label="9"></a>co_mid_f_co <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>)</span>
-<span id="cb9-10"><a aria-label="10"></a>co_mid_co <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> co_mid_x_co, <span class="at">f =</span> co_mid_f_co)</span>
-<span id="cb9-11"><a aria-label="11"></a>co_mid_cols_co <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#D55E00"</span>, <span class="st">"#0072B2"</span>)</span>
-<span id="cb9-12"><a aria-label="12"></a>co_graph_co <span class="sc">|&gt;</span></span>
-<span id="cb9-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb9-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> f) <span class="sc">+</span></span>
-<span id="cb9-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(</span>
-<span id="cb9-16"><a aria-label="16"></a>    <span class="st">"rect"</span>,</span>
-<span id="cb9-17"><a aria-label="17"></a>    <span class="at">xmin =</span> <span class="sc">-</span><span class="dv">1</span>, <span class="at">xmax =</span> <span class="dv">1</span>, <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>, <span class="at">ymax =</span> <span class="cn">Inf</span>,</span>
-<span id="cb9-18"><a aria-label="18"></a>    <span class="at">fill =</span> <span class="st">"#0072B2"</span>, <span class="at">alpha =</span> <span class="fl">0.1</span></span>
-<span id="cb9-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
-<span id="cb9-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
-<span id="cb9-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
-<span id="cb9-22"><a aria-label="22"></a>    <span class="at">data =</span> co_chord_co, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb9-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
-<span id="cb9-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> co_chord_co, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb9-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> co_mid_co, <span class="at">colour =</span> co_mid_cols_co, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb9-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="st">"f(x)"</span>) <span class="sc">+</span></span>
-<span id="cb9-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb10-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb10-3"><a aria-label="3"></a></span>
-<span id="cb10-4"><a aria-label="4"></a>co_x_py <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">2</span>, <span class="fl">2.5</span>, <span class="dv">451</span>)</span>
-<span id="cb10-5"><a aria-label="5"></a>co_f_py <span class="op">=</span> np.minimum(co_x_py<span class="op">**</span><span class="dv">2</span>, <span class="dv">1</span>)</span>
-<span id="cb10-6"><a aria-label="6"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
-<span id="cb10-7"><a aria-label="7"></a>ax.axvspan(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, alpha<span class="op">=</span><span class="fl">0.1</span>)</span>
-<span id="cb10-8"><a aria-label="8"></a>ax.plot(co_x_py, co_f_py, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb10-9"><a aria-label="9"></a>ax.plot([<span class="dv">0</span>, <span class="dv">2</span>], [<span class="dv">0</span>, <span class="dv">1</span>], <span class="st">"--o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">4</span>)</span>
-<span id="cb10-10"><a aria-label="10"></a>ax.plot([<span class="dv">1</span>], [<span class="fl">0.5</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">4</span>)</span>
-<span id="cb10-11"><a aria-label="11"></a>ax.plot([<span class="dv">1</span>], [<span class="dv">1</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, markersize<span class="op">=</span><span class="dv">4</span>)</span>
-<span id="cb10-12"><a aria-label="12"></a>ax.set_xlabel(<span class="st">"x"</span>)</span>
-<span id="cb10-13"><a aria-label="13"></a>ax.set_ylabel(<span class="st">"f(x)"</span>)</span>
-<span id="cb10-14"><a aria-label="14"></a>plt.show()<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In <a href="#/fig-convex-on" class="quarto-xref">Figure&nbsp;6</a>, the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord">chord</a> from <span class="math inline">\(0\)</span> to <span class="math inline">\(2\)</span> passes below the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> at <span class="math inline">\(1\)</span>, while every chord with both ends in <span class="math inline">\([-1, 1]\)</span> lies on or above it.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>co_x_co <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="fl">2.5</span>, <span class="at">length.out =</span> <span class="dv">451</span>)</span>
+<span id="cb11-2"><a aria-label="2"></a>co_square_co <span class="ot">&lt;-</span> co_x_co<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb11-3"><a aria-label="3"></a>co_f_co <span class="ot">&lt;-</span> <span class="fu">pmin</span>(co_square_co, <span class="dv">1</span>)</span>
+<span id="cb11-4"><a aria-label="4"></a>co_graph_co <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> co_x_co, <span class="at">f =</span> co_f_co)</span>
+<span id="cb11-5"><a aria-label="5"></a>co_chord_x_co <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>)</span>
+<span id="cb11-6"><a aria-label="6"></a>co_chord_f_co <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb11-7"><a aria-label="7"></a>co_chord_co <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> co_chord_x_co, <span class="at">f =</span> co_chord_f_co)</span>
+<span id="cb11-8"><a aria-label="8"></a>co_mid_x_co <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb11-9"><a aria-label="9"></a>co_mid_f_co <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="dv">1</span>)</span>
+<span id="cb11-10"><a aria-label="10"></a>co_mid_co <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> co_mid_x_co, <span class="at">f =</span> co_mid_f_co)</span>
+<span id="cb11-11"><a aria-label="11"></a>co_mid_cols_co <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#D55E00"</span>, <span class="st">"#0072B2"</span>)</span>
+<span id="cb11-12"><a aria-label="12"></a>co_graph_co <span class="sc">|&gt;</span></span>
+<span id="cb11-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb11-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> f) <span class="sc">+</span></span>
+<span id="cb11-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(</span>
+<span id="cb11-16"><a aria-label="16"></a>    <span class="st">"rect"</span>,</span>
+<span id="cb11-17"><a aria-label="17"></a>    <span class="at">xmin =</span> <span class="sc">-</span><span class="dv">1</span>, <span class="at">xmax =</span> <span class="dv">1</span>, <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>, <span class="at">ymax =</span> <span class="cn">Inf</span>,</span>
+<span id="cb11-18"><a aria-label="18"></a>    <span class="at">fill =</span> <span class="st">"#0072B2"</span>, <span class="at">alpha =</span> <span class="fl">0.1</span></span>
+<span id="cb11-19"><a aria-label="19"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-20"><a aria-label="20"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb11-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb11-22"><a aria-label="22"></a>    <span class="at">data =</span> co_chord_co, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb11-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> co_chord_co, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb11-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> co_mid_co, <span class="at">colour =</span> co_mid_cols_co, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb11-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="st">"f(x)"</span>) <span class="sc">+</span></span>
+<span id="cb11-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb12-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb12-3"><a aria-label="3"></a></span>
+<span id="cb12-4"><a aria-label="4"></a>co_x_py <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">2</span>, <span class="fl">2.5</span>, <span class="dv">451</span>)</span>
+<span id="cb12-5"><a aria-label="5"></a>co_f_py <span class="op">=</span> np.minimum(co_x_py<span class="op">**</span><span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb12-6"><a aria-label="6"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
+<span id="cb12-7"><a aria-label="7"></a>ax.axvspan(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, alpha<span class="op">=</span><span class="fl">0.1</span>)</span>
+<span id="cb12-8"><a aria-label="8"></a>ax.plot(co_x_py, co_f_py, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb12-9"><a aria-label="9"></a>ax.plot([<span class="dv">0</span>, <span class="dv">2</span>], [<span class="dv">0</span>, <span class="dv">1</span>], <span class="st">"--o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb12-10"><a aria-label="10"></a>ax.plot([<span class="dv">1</span>], [<span class="fl">0.5</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb12-11"><a aria-label="11"></a>ax.plot([<span class="dv">1</span>], [<span class="dv">1</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, markersize<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb12-12"><a aria-label="12"></a>ax.set_xlabel(<span class="st">"x"</span>)</span>
+<span id="cb12-13"><a aria-label="13"></a>ax.set_ylabel(<span class="st">"f(x)"</span>)</span>
+<span id="cb12-14"><a aria-label="14"></a>plt.show()<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-convex-on" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-convex-on-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of <span class="math inline">\(f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}\)</span> from <a href="#/exm-convex-on" class="quarto-xref">Example&nbsp;6</a>. On the shaded <a href="https://morrison-lab.github.io/mcs/sets.html#def-interval">interval</a> <span class="math inline">\([-1, 1]\)</span>, <span class="math inline">\(f\)</span> is <span class="math inline">\(x^2\)</span> and is <a href="#/def-convex-on">convex on</a> it. The dashed <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord">chord</a> from <span class="math inline">\(0\)</span> to <span class="math inline">\(2\)</span> is at <span class="math inline">\(\tfrac{1}{2}\)</span> above <span class="math inline">\(x = 1\)</span>, below <span class="math inline">\(f(1) = 1\)</span>.
+Figure&nbsp;6: The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of <span class="math inline">\(f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}\)</span> from <a href="#/exm-convex-on" class="quarto-xref">Example&nbsp;7</a>. On the shaded <a href="https://morrison-lab.github.io/mcs/sets.html#def-interval">interval</a> <span class="math inline">\([-1, 1]\)</span>, <span class="math inline">\(f\)</span> is <span class="math inline">\(x^2\)</span> and is <a href="#/def-convex-on">convex on</a> it. The dashed <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord">chord</a> from <span class="math inline">\(0\)</span> to <span class="math inline">\(2\)</span> is at <span class="math inline">\(\tfrac{1}{2}\)</span> above <span class="math inline">\(x = 1\)</span>, below <span class="math inline">\(f(1) = 1\)</span>.
 </figcaption><div aria-describedby="fig-convex-on-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-5" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-5-1">R</a></li>
-<li><a href="#tabset-5-2">Python</a></li>
+<ul id="tabset-6" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-6-1">R</a></li>
+<li><a href="#tabset-6-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-5-1">
+<div id="tabset-6-1">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-convex-sets_files/figure-revealjs/convex-on-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;5: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} from Example&nbsp;6. On the shaded interval [-1, 1], f is x^2 and is convex on it. The dashed chord from 0 to 2 is at \tfrac{1}{2} above x = 1, below f(1) = 1."><img data-src="optimization-convex-sets_files/figure-revealjs/convex-on-r-3.png" alt="The graph of f(x) = min(x^2, 1) for x from -2 to 2.5: a parabola between -1 and 1, flat at height 1 outside. The interval from -1 to 1 is shaded. A dashed vermilion chord joins (0, 0) and (2, 1) and passes through (1, 0.5), below the graph's value 1 at x = 1." width="576"></a></p>
+<figure><p><a href="optimization-convex-sets_files/figure-revealjs/convex-on-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;6: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} from Example&nbsp;7. On the shaded interval [-1, 1], f is x^2 and is convex on it. The dashed chord from 0 to 2 is at \tfrac{1}{2} above x = 1, below f(1) = 1."><img data-src="optimization-convex-sets_files/figure-revealjs/convex-on-r-3.png" alt="The graph of f(x) = min(x^2, 1) for x from -2 to 2.5: a parabola between -1 and 1, flat at height 1 outside. The interval from -1 to 1 is shaded. A dashed vermilion chord joins (0, 0) and (2, 1) and passes through (1, 0.5), below the graph's value 1 at x = 1." width="576"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
-<div id="tabset-5-2">
+<div id="tabset-6-2">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-convex-sets_files/figure-revealjs/convex-on-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;5: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} from Example&nbsp;6. On the shaded interval [-1, 1], f is x^2 and is convex on it. The dashed chord from 0 to 2 is at \tfrac{1}{2} above x = 1, below f(1) = 1."><img data-src="optimization-convex-sets_files/figure-revealjs/convex-on-python-1.png" alt="The graph of f(x) = min(x^2, 1) for x from -2 to 2.5: a parabola between -1 and 1, flat at height 1 outside. The interval from -1 to 1 is shaded. A dashed vermilion chord joins (0, 0) and (2, 1) and passes through (1, 0.5), below the graph's value 1 at x = 1." width="576"></a></p>
+<figure><p><a href="optimization-convex-sets_files/figure-revealjs/convex-on-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;6: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} from Example&nbsp;7. On the shaded interval [-1, 1], f is x^2 and is convex on it. The dashed chord from 0 to 2 is at \tfrac{1}{2} above x = 1, below f(1) = 1."><img data-src="optimization-convex-sets_files/figure-revealjs/convex-on-python-1.png" alt="The graph of f(x) = min(x^2, 1) for x from -2 to 2.5: a parabola between -1 and 1, flat at height 1 outside. The interval from -1 to 1 is shaded. A dashed vermilion chord joins (0, 0) and (2, 1) and passes through (1, 0.5), below the graph's value 1 at x = 1." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -908,9 +985,9 @@ Figure&nbsp;5: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 <p><span class="theorem-title"><strong>Definition 5 (Function convex at a point)</strong></span> Let <span class="math inline">\(f : \mathbb{R}^p \to \mathbb{R}\)</span> and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0 \in \mathbb{R}^p\)</span>. <span class="math inline">\(f\)</span> is <strong>convex at</strong> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0\)</span> if there is an <span class="math inline">\(r &gt; 0\)</span> such that <span class="math inline">\(f\)</span> is <a href="#/def-convex-on">convex on</a> the <a href="./vector-calculus-hessian.html#def-ball">open ball</a> of radius <span class="math inline">\(r\)</span> around <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}_0\)</span>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-convex-at" class="theorem example">
-<p><span class="theorem-title"><strong>Example 7 (A function convex at one point and not at another)</strong></span> Let <span class="math inline">\(f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}\)</span>, as in <a href="#/exm-convex-on" class="quarto-xref">Example&nbsp;6</a>.</p>
+<p><span class="theorem-title"><strong>Example 8 (A function convex at one point and not at another)</strong></span> Let <span class="math inline">\(f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}\)</span>, as in <a href="#/exm-convex-on" class="quarto-xref">Example&nbsp;7</a>.</p>
 <ul>
-<li><p><span class="math inline">\(f\)</span> is <a href="#/def-convex-at">convex at</a> <span class="math inline">\(0\)</span>: the <a href="./vector-calculus-hessian.html#def-ball">open ball</a> of radius <span class="math inline">\(1\)</span> around <span class="math inline">\(0\)</span> is <span class="math inline">\((-1, 1)\)</span>, a <a href="https://morrison-lab.github.io/mcs/sets.html#def-subset">subset</a> of <span class="math inline">\([-1, 1]\)</span>, and <span class="math inline">\(f\)</span> is <a href="#/def-convex-on">convex on</a> <span class="math inline">\([-1, 1]\)</span> by <a href="#/exm-convex-on" class="quarto-xref">Example&nbsp;6</a>, so the defining <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequality</a> holds <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier">for all</a> <span class="math inline">\(x, y \in (-1, 1)\)</span> as well.</p></li>
+<li><p><span class="math inline">\(f\)</span> is <a href="#/def-convex-at">convex at</a> <span class="math inline">\(0\)</span>: the <a href="./vector-calculus-hessian.html#def-ball">open ball</a> of radius <span class="math inline">\(1\)</span> around <span class="math inline">\(0\)</span> is <span class="math inline">\((-1, 1)\)</span>, a <a href="https://morrison-lab.github.io/mcs/sets.html#def-subset">subset</a> of <span class="math inline">\([-1, 1]\)</span>, and <span class="math inline">\(f\)</span> is <a href="#/def-convex-on">convex on</a> <span class="math inline">\([-1, 1]\)</span> by <a href="#/exm-convex-on" class="quarto-xref">Example&nbsp;7</a>, so the defining <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality">inequality</a> holds <a href="https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier">for all</a> <span class="math inline">\(x, y \in (-1, 1)\)</span> as well.</p></li>
 <li>
 <p><span class="math inline">\(f\)</span> is not convex at <span class="math inline">\(1\)</span>. Take any <span class="math inline">\(r &gt; 0\)</span>, let <span class="math inline">\(\varepsilon= \tfrac{1}{2} {\min\mathopen{}\left(r, 1\right)\mathclose{}}\)</span>, and take <span class="math inline">\(x = 1 - \varepsilon\)</span>, <span class="math inline">\(y = 1 + \varepsilon\)</span> and <span class="math inline">\(t = \tfrac{1}{2}\)</span>, so that <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are in the open ball of radius <span class="math inline">\(r\)</span> around <span class="math inline">\(1\)</span> and <span class="math inline">\(t x + (1 - t) y = 1\)</span>. Then <span class="math inline">\(f(1) = 1\)</span>, while</p>
 <p><span id="eqn-cbb7c777" class="equation-anchor-auto"><span class="math display">\[
@@ -929,77 +1006,77 @@ Figure&nbsp;5: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 <p>so the defining inequality fails on every open ball around <span class="math inline">\(1\)</span>.</p>
 </li>
 </ul>
-<p>In <a href="#/fig-convex-at" class="quarto-xref">Figure&nbsp;6</a>, the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord">chord</a> from <span class="math inline">\(1 - \varepsilon\)</span> to <span class="math inline">\(1 + \varepsilon\)</span> passes below the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> at <span class="math inline">\(1\)</span>.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-label="1"></a>ca_x_ca <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.4</span>, <span class="fl">1.6</span>, <span class="at">length.out =</span> <span class="dv">241</span>)</span>
-<span id="cb11-2"><a aria-label="2"></a>ca_square_ca <span class="ot">&lt;-</span> ca_x_ca<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb11-3"><a aria-label="3"></a>ca_f_ca <span class="ot">&lt;-</span> <span class="fu">pmin</span>(ca_square_ca, <span class="dv">1</span>)</span>
-<span id="cb11-4"><a aria-label="4"></a>ca_graph_ca <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> ca_x_ca, <span class="at">f =</span> ca_f_ca)</span>
-<span id="cb11-5"><a aria-label="5"></a>ca_ends_ca <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.75</span>, <span class="fl">1.25</span>)</span>
-<span id="cb11-6"><a aria-label="6"></a>ca_end_squares_ca <span class="ot">&lt;-</span> ca_ends_ca<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb11-7"><a aria-label="7"></a>ca_end_f_ca <span class="ot">&lt;-</span> <span class="fu">pmin</span>(ca_end_squares_ca, <span class="dv">1</span>)</span>
-<span id="cb11-8"><a aria-label="8"></a>ca_chord_ca <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> ca_ends_ca, <span class="at">f =</span> ca_end_f_ca)</span>
-<span id="cb11-9"><a aria-label="9"></a>ca_chord_mid_ca <span class="ot">&lt;-</span> <span class="fu">mean</span>(ca_end_f_ca)</span>
-<span id="cb11-10"><a aria-label="10"></a>ca_mid_x_ca <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb11-11"><a aria-label="11"></a>ca_mid_f_ca <span class="ot">&lt;-</span> <span class="fu">c</span>(ca_chord_mid_ca, <span class="dv">1</span>)</span>
-<span id="cb11-12"><a aria-label="12"></a>ca_mid_ca <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> ca_mid_x_ca, <span class="at">f =</span> ca_mid_f_ca)</span>
-<span id="cb11-13"><a aria-label="13"></a>ca_mid_cols_ca <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#D55E00"</span>, <span class="st">"#0072B2"</span>)</span>
-<span id="cb11-14"><a aria-label="14"></a>ca_graph_ca <span class="sc">|&gt;</span></span>
-<span id="cb11-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb11-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> f) <span class="sc">+</span></span>
-<span id="cb11-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(</span>
-<span id="cb11-18"><a aria-label="18"></a>    <span class="st">"rect"</span>,</span>
-<span id="cb11-19"><a aria-label="19"></a>    <span class="at">xmin =</span> <span class="fl">0.5</span>, <span class="at">xmax =</span> <span class="fl">1.5</span>, <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>, <span class="at">ymax =</span> <span class="cn">Inf</span>,</span>
-<span id="cb11-20"><a aria-label="20"></a>    <span class="at">fill =</span> <span class="st">"#0072B2"</span>, <span class="at">alpha =</span> <span class="fl">0.1</span></span>
-<span id="cb11-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
-<span id="cb11-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
-<span id="cb11-24"><a aria-label="24"></a>    <span class="at">data =</span> ca_chord_ca, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
-<span id="cb11-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> ca_chord_ca, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb11-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> ca_mid_ca, <span class="at">colour =</span> ca_mid_cols_ca, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb11-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="st">"f(x)"</span>) <span class="sc">+</span></span>
-<span id="cb11-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb12-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb12-3"><a aria-label="3"></a></span>
-<span id="cb12-4"><a aria-label="4"></a>ca_x_py <span class="op">=</span> np.linspace(<span class="fl">0.4</span>, <span class="fl">1.6</span>, <span class="dv">241</span>)</span>
-<span id="cb12-5"><a aria-label="5"></a>ca_f_py <span class="op">=</span> np.minimum(ca_x_py<span class="op">**</span><span class="dv">2</span>, <span class="dv">1</span>)</span>
-<span id="cb12-6"><a aria-label="6"></a>ca_ends_py <span class="op">=</span> np.array([<span class="fl">0.75</span>, <span class="fl">1.25</span>])</span>
-<span id="cb12-7"><a aria-label="7"></a>ca_end_f_py <span class="op">=</span> np.minimum(ca_ends_py<span class="op">**</span><span class="dv">2</span>, <span class="dv">1</span>)</span>
-<span id="cb12-8"><a aria-label="8"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
-<span id="cb12-9"><a aria-label="9"></a>ax.axvspan(<span class="fl">0.5</span>, <span class="fl">1.5</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, alpha<span class="op">=</span><span class="fl">0.1</span>)</span>
-<span id="cb12-10"><a aria-label="10"></a>ax.plot(ca_x_py, ca_f_py, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb12-11"><a aria-label="11"></a>ax.plot(ca_ends_py, ca_end_f_py, <span class="st">"--o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">4</span>)</span>
-<span id="cb12-12"><a aria-label="12"></a>ax.plot([<span class="dv">1</span>], [ca_end_f_py.mean()], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">4</span>)</span>
-<span id="cb12-13"><a aria-label="13"></a>ax.plot([<span class="dv">1</span>], [<span class="dv">1</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, markersize<span class="op">=</span><span class="dv">4</span>)</span>
-<span id="cb12-14"><a aria-label="14"></a>ax.set_xlabel(<span class="st">"x"</span>)</span>
-<span id="cb12-15"><a aria-label="15"></a>ax.set_ylabel(<span class="st">"f(x)"</span>)</span>
-<span id="cb12-16"><a aria-label="16"></a>plt.show()<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In <a href="#/fig-convex-at" class="quarto-xref">Figure&nbsp;7</a>, the <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord">chord</a> from <span class="math inline">\(1 - \varepsilon\)</span> to <span class="math inline">\(1 + \varepsilon\)</span> passes below the <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> at <span class="math inline">\(1\)</span>.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>ca_x_ca <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.4</span>, <span class="fl">1.6</span>, <span class="at">length.out =</span> <span class="dv">241</span>)</span>
+<span id="cb13-2"><a aria-label="2"></a>ca_square_ca <span class="ot">&lt;-</span> ca_x_ca<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb13-3"><a aria-label="3"></a>ca_f_ca <span class="ot">&lt;-</span> <span class="fu">pmin</span>(ca_square_ca, <span class="dv">1</span>)</span>
+<span id="cb13-4"><a aria-label="4"></a>ca_graph_ca <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> ca_x_ca, <span class="at">f =</span> ca_f_ca)</span>
+<span id="cb13-5"><a aria-label="5"></a>ca_ends_ca <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.75</span>, <span class="fl">1.25</span>)</span>
+<span id="cb13-6"><a aria-label="6"></a>ca_end_squares_ca <span class="ot">&lt;-</span> ca_ends_ca<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb13-7"><a aria-label="7"></a>ca_end_f_ca <span class="ot">&lt;-</span> <span class="fu">pmin</span>(ca_end_squares_ca, <span class="dv">1</span>)</span>
+<span id="cb13-8"><a aria-label="8"></a>ca_chord_ca <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> ca_ends_ca, <span class="at">f =</span> ca_end_f_ca)</span>
+<span id="cb13-9"><a aria-label="9"></a>ca_chord_mid_ca <span class="ot">&lt;-</span> <span class="fu">mean</span>(ca_end_f_ca)</span>
+<span id="cb13-10"><a aria-label="10"></a>ca_mid_x_ca <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb13-11"><a aria-label="11"></a>ca_mid_f_ca <span class="ot">&lt;-</span> <span class="fu">c</span>(ca_chord_mid_ca, <span class="dv">1</span>)</span>
+<span id="cb13-12"><a aria-label="12"></a>ca_mid_ca <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> ca_mid_x_ca, <span class="at">f =</span> ca_mid_f_ca)</span>
+<span id="cb13-13"><a aria-label="13"></a>ca_mid_cols_ca <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"#D55E00"</span>, <span class="st">"#0072B2"</span>)</span>
+<span id="cb13-14"><a aria-label="14"></a>ca_graph_ca <span class="sc">|&gt;</span></span>
+<span id="cb13-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb13-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> f) <span class="sc">+</span></span>
+<span id="cb13-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">annotate</span>(</span>
+<span id="cb13-18"><a aria-label="18"></a>    <span class="st">"rect"</span>,</span>
+<span id="cb13-19"><a aria-label="19"></a>    <span class="at">xmin =</span> <span class="fl">0.5</span>, <span class="at">xmax =</span> <span class="fl">1.5</span>, <span class="at">ymin =</span> <span class="sc">-</span><span class="cn">Inf</span>, <span class="at">ymax =</span> <span class="cn">Inf</span>,</span>
+<span id="cb13-20"><a aria-label="20"></a>    <span class="at">fill =</span> <span class="st">"#0072B2"</span>, <span class="at">alpha =</span> <span class="fl">0.1</span></span>
+<span id="cb13-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
+<span id="cb13-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb13-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb13-24"><a aria-label="24"></a>    <span class="at">data =</span> ca_chord_ca, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb13-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb13-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> ca_chord_ca, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb13-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> ca_mid_ca, <span class="at">colour =</span> ca_mid_cols_ca, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb13-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="st">"f(x)"</span>) <span class="sc">+</span></span>
+<span id="cb13-29"><a aria-label="29"></a>  ggplot2<span class="sc">::</span><span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb14-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb14-3"><a aria-label="3"></a></span>
+<span id="cb14-4"><a aria-label="4"></a>ca_x_py <span class="op">=</span> np.linspace(<span class="fl">0.4</span>, <span class="fl">1.6</span>, <span class="dv">241</span>)</span>
+<span id="cb14-5"><a aria-label="5"></a>ca_f_py <span class="op">=</span> np.minimum(ca_x_py<span class="op">**</span><span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb14-6"><a aria-label="6"></a>ca_ends_py <span class="op">=</span> np.array([<span class="fl">0.75</span>, <span class="fl">1.25</span>])</span>
+<span id="cb14-7"><a aria-label="7"></a>ca_end_f_py <span class="op">=</span> np.minimum(ca_ends_py<span class="op">**</span><span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb14-8"><a aria-label="8"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
+<span id="cb14-9"><a aria-label="9"></a>ax.axvspan(<span class="fl">0.5</span>, <span class="fl">1.5</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, alpha<span class="op">=</span><span class="fl">0.1</span>)</span>
+<span id="cb14-10"><a aria-label="10"></a>ax.plot(ca_x_py, ca_f_py, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb14-11"><a aria-label="11"></a>ax.plot(ca_ends_py, ca_end_f_py, <span class="st">"--o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb14-12"><a aria-label="12"></a>ax.plot([<span class="dv">1</span>], [ca_end_f_py.mean()], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb14-13"><a aria-label="13"></a>ax.plot([<span class="dv">1</span>], [<span class="dv">1</span>], <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, markersize<span class="op">=</span><span class="dv">4</span>)</span>
+<span id="cb14-14"><a aria-label="14"></a>ax.set_xlabel(<span class="st">"x"</span>)</span>
+<span id="cb14-15"><a aria-label="15"></a>ax.set_ylabel(<span class="st">"f(x)"</span>)</span>
+<span id="cb14-16"><a aria-label="16"></a>plt.show()<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-convex-at" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-convex-at-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of <span class="math inline">\(f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}\)</span> near <span class="math inline">\(1\)</span>, from <a href="#/exm-convex-at" class="quarto-xref">Example&nbsp;7</a>, with <span class="math inline">\(r = \tfrac{1}{2}\)</span> and <span class="math inline">\(\varepsilon= \tfrac{1}{4}\)</span>. The dashed <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord">chord</a> from <span class="math inline">\(\tfrac{3}{4}\)</span> to <span class="math inline">\(\tfrac{5}{4}\)</span> stays inside the shaded <a href="./vector-calculus-hessian.html#def-ball">open ball</a> of radius <span class="math inline">\(r\)</span> around <span class="math inline">\(1\)</span>, and is at <span class="math inline">\(\tfrac{25}{32}\)</span> above <span class="math inline">\(x = 1\)</span>, below <span class="math inline">\(f(1) = 1\)</span>.
+Figure&nbsp;7: The <a href="https://morrison-lab.github.io/mcs/functions.html#def-graph">graph</a> of <span class="math inline">\(f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}}\)</span> near <span class="math inline">\(1\)</span>, from <a href="#/exm-convex-at" class="quarto-xref">Example&nbsp;8</a>, with <span class="math inline">\(r = \tfrac{1}{2}\)</span> and <span class="math inline">\(\varepsilon= \tfrac{1}{4}\)</span>. The dashed <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-chord">chord</a> from <span class="math inline">\(\tfrac{3}{4}\)</span> to <span class="math inline">\(\tfrac{5}{4}\)</span> stays inside the shaded <a href="./vector-calculus-hessian.html#def-ball">open ball</a> of radius <span class="math inline">\(r\)</span> around <span class="math inline">\(1\)</span>, and is at <span class="math inline">\(\tfrac{25}{32}\)</span> above <span class="math inline">\(x = 1\)</span>, below <span class="math inline">\(f(1) = 1\)</span>.
 </figcaption><div aria-describedby="fig-convex-at-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-6" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-6-1">R</a></li>
-<li><a href="#tabset-6-2">Python</a></li>
+<ul id="tabset-7" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-7-1">R</a></li>
+<li><a href="#tabset-7-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-6-1">
+<div id="tabset-7-1">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-convex-sets_files/figure-revealjs/convex-at-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;6: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} near 1, from Example&nbsp;7, with r = \tfrac{1}{2} and \varepsilon= \tfrac{1}{4}. The dashed chord from \tfrac{3}{4} to \tfrac{5}{4} stays inside the shaded open ball of radius r around 1, and is at \tfrac{25}{32} above x = 1, below f(1) = 1."><img data-src="optimization-convex-sets_files/figure-revealjs/convex-at-r-3.png" alt="The graph of f(x) = min(x^2, 1) for x from 0.4 to 1.6: rising as x^2 up to x = 1, then flat at height 1. The open ball of radius 0.5 around 1, the interval from 0.5 to 1.5, is shaded. A dashed vermilion chord joins (0.75, 0.5625) and (1.25, 1) and passes through (1, 0.78125), below the graph's value 1 at x = 1." width="576"></a></p>
+<figure><p><a href="optimization-convex-sets_files/figure-revealjs/convex-at-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;7: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} near 1, from Example&nbsp;8, with r = \tfrac{1}{2} and \varepsilon= \tfrac{1}{4}. The dashed chord from \tfrac{3}{4} to \tfrac{5}{4} stays inside the shaded open ball of radius r around 1, and is at \tfrac{25}{32} above x = 1, below f(1) = 1."><img data-src="optimization-convex-sets_files/figure-revealjs/convex-at-r-3.png" alt="The graph of f(x) = min(x^2, 1) for x from 0.4 to 1.6: rising as x^2 up to x = 1, then flat at height 1. The open ball of radius 0.5 around 1, the interval from 0.5 to 1.5, is shaded. A dashed vermilion chord joins (0.75, 0.5625) and (1.25, 1) and passes through (1, 0.78125), below the graph's value 1 at x = 1." width="576"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
-<div id="tabset-6-2">
+<div id="tabset-7-2">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-convex-sets_files/figure-revealjs/convex-at-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;6: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} near 1, from Example&nbsp;7, with r = \tfrac{1}{2} and \varepsilon= \tfrac{1}{4}. The dashed chord from \tfrac{3}{4} to \tfrac{5}{4} stays inside the shaded open ball of radius r around 1, and is at \tfrac{25}{32} above x = 1, below f(1) = 1."><img data-src="optimization-convex-sets_files/figure-revealjs/convex-at-python-1.png" alt="The graph of f(x) = min(x^2, 1) for x from 0.4 to 1.6: rising as x^2 up to x = 1, then flat at height 1. The open ball of radius 0.5 around 1, the interval from 0.5 to 1.5, is shaded. A dashed vermilion chord joins (0.75, 0.5625) and (1.25, 1) and passes through (1, 0.78125), below the graph's value 1 at x = 1." width="576"></a></p>
+<figure><p><a href="optimization-convex-sets_files/figure-revealjs/convex-at-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Figure&nbsp;7: The graph of f(x) = {\min\mathopen{}\left(x^2, 1\right)\mathclose{}} near 1, from Example&nbsp;8, with r = \tfrac{1}{2} and \varepsilon= \tfrac{1}{4}. The dashed chord from \tfrac{3}{4} to \tfrac{5}{4} stays inside the shaded open ball of radius r around 1, and is at \tfrac{25}{32} above x = 1, below f(1) = 1."><img data-src="optimization-convex-sets_files/figure-revealjs/convex-at-python-1.png" alt="The graph of f(x) = min(x^2, 1) for x from 0.4 to 1.6: rising as x^2 up to x = 1, then flat at height 1. The open ball of radius 0.5 around 1, the interval from 0.5 to 1.5, is shaded. A dashed vermilion chord joins (0.75, 0.5625) and (1.25, 1) and passes through (1, 0.78125), below the graph's value 1 at x = 1." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -1029,7 +1106,7 @@ f_i(t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vpha
 <p>Both <span class="math inline">\(f_1\)</span> and <span class="math inline">\(f_2\)</span> at <span class="math inline">\(t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> are at most <span class="math inline">\(t f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + (1 - t) f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span>, so their maximum <span class="math inline">\(f(t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})\)</span> is too.</p>
 </div>
 </section><section class="slide level2"><div id="exm-convex-max" class="theorem example">
-<p><span class="theorem-title"><strong>Example 8 (A maximum is convex; a minimum need not be)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 9 (A maximum is convex; a minimum need not be)</strong></span> &nbsp;</p>
 <ul>
 <li><p><span class="math inline">\(f_1(x) = x\)</span> is <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function">convex</a>, by the computation for <span class="math inline">\(2x + 1\)</span> in <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#exm-strictly-convex">the example of a strictly convex function</a> with <span class="math inline">\(2\)</span> and <span class="math inline">\(1\)</span> replaced by <span class="math inline">\(1\)</span> and <span class="math inline">\(0\)</span>, and <span class="math inline">\(f_2(x) = x^2\)</span> is convex by the same example, so <span class="math inline">\(\max\mathopen{}\left\{x, x^2\right\}\mathclose{}\)</span> is convex by <a href="#/thm-convex-max" class="quarto-xref">Theorem&nbsp;3</a>.</p></li>
 <li>
@@ -1052,90 +1129,90 @@ g(1) &amp;= \min\mathopen{}\left\{1, 1\right\}\mathclose{} \\
 </li>
 </ul>
 </div>
-</section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>cm_x_fm <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">3</span>, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
-<span id="cb13-2"><a aria-label="2"></a>cm_levels_fm <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"max{x, x^2}"</span>, <span class="st">"min{x^2, (x - 2)^2}"</span>)</span>
-<span id="cb13-3"><a aria-label="3"></a>cm_max_value_fm <span class="ot">&lt;-</span> <span class="fu">pmax</span>(cm_x_fm, cm_x_fm<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb13-4"><a aria-label="4"></a>cm_min_value_fm <span class="ot">&lt;-</span> <span class="fu">pmin</span>(cm_x_fm<span class="sc">^</span><span class="dv">2</span>, (cm_x_fm <span class="sc">-</span> <span class="dv">2</span>)<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb13-5"><a aria-label="5"></a>cm_max_fm <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb13-6"><a aria-label="6"></a>  <span class="at">x =</span> cm_x_fm, <span class="at">value =</span> cm_max_value_fm, <span class="at">panel =</span> cm_levels_fm[<span class="dv">1</span>]</span>
-<span id="cb13-7"><a aria-label="7"></a>)</span>
-<span id="cb13-8"><a aria-label="8"></a>cm_min_fm <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb13-9"><a aria-label="9"></a>  <span class="at">x =</span> cm_x_fm, <span class="at">value =</span> cm_min_value_fm, <span class="at">panel =</span> cm_levels_fm[<span class="dv">2</span>]</span>
-<span id="cb13-10"><a aria-label="10"></a>)</span>
-<span id="cb13-11"><a aria-label="11"></a>cm_main_fm <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(cm_max_fm, cm_min_fm)</span>
-<span id="cb13-12"><a aria-label="12"></a>cm_main_fm<span class="sc">$</span>panel <span class="ot">&lt;-</span> <span class="fu">factor</span>(cm_main_fm<span class="sc">$</span>panel, <span class="at">levels =</span> cm_levels_fm)</span>
-<span id="cb13-13"><a aria-label="13"></a>cm_square_value_fm <span class="ot">&lt;-</span> cm_x_fm<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb13-14"><a aria-label="14"></a>cm_line_fm <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb13-15"><a aria-label="15"></a>  <span class="at">x =</span> cm_x_fm, <span class="at">value =</span> cm_x_fm, <span class="at">panel =</span> cm_levels_fm[<span class="dv">1</span>], <span class="at">part =</span> <span class="st">"x"</span></span>
-<span id="cb13-16"><a aria-label="16"></a>)</span>
-<span id="cb13-17"><a aria-label="17"></a>cm_square_fm <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb13-18"><a aria-label="18"></a>  <span class="at">x =</span> cm_x_fm, <span class="at">value =</span> cm_square_value_fm, <span class="at">panel =</span> cm_levels_fm[<span class="dv">1</span>],</span>
-<span id="cb13-19"><a aria-label="19"></a>  <span class="at">part =</span> <span class="st">"x^2"</span></span>
-<span id="cb13-20"><a aria-label="20"></a>)</span>
-<span id="cb13-21"><a aria-label="21"></a>cm_parts_fm <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(cm_line_fm, cm_square_fm)</span>
-<span id="cb13-22"><a aria-label="22"></a>cm_parts_fm<span class="sc">$</span>panel <span class="ot">&lt;-</span> <span class="fu">factor</span>(cm_parts_fm<span class="sc">$</span>panel, <span class="at">levels =</span> cm_levels_fm)</span>
-<span id="cb13-23"><a aria-label="23"></a>cm_chord_fm <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb13-24"><a aria-label="24"></a>  <span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> <span class="dv">2</span>, <span class="at">value =</span> <span class="dv">0</span>, <span class="at">panel =</span> cm_levels_fm[<span class="dv">2</span>]</span>
-<span id="cb13-25"><a aria-label="25"></a>)</span>
-<span id="cb13-26"><a aria-label="26"></a>cm_chord_fm<span class="sc">$</span>panel <span class="ot">&lt;-</span> <span class="fu">factor</span>(cm_chord_fm<span class="sc">$</span>panel, <span class="at">levels =</span> cm_levels_fm)</span>
-<span id="cb13-27"><a aria-label="27"></a>cm_mid_fm <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> <span class="dv">1</span>, <span class="at">value =</span> <span class="dv">1</span>, <span class="at">panel =</span> cm_levels_fm[<span class="dv">2</span>])</span>
-<span id="cb13-28"><a aria-label="28"></a>cm_mid_fm<span class="sc">$</span>panel <span class="ot">&lt;-</span> <span class="fu">factor</span>(cm_mid_fm<span class="sc">$</span>panel, <span class="at">levels =</span> cm_levels_fm)</span>
-<span id="cb13-29"><a aria-label="29"></a>cm_aes_fm <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(x, value)</span>
-<span id="cb13-30"><a aria-label="30"></a>cm_parts_aes_fm <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">group =</span> part)</span>
-<span id="cb13-31"><a aria-label="31"></a>cm_chord_aes_fm <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> xend, <span class="at">yend =</span> value)</span>
-<span id="cb13-32"><a aria-label="32"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(cm_main_fm, cm_aes_fm) <span class="sc">+</span></span>
-<span id="cb13-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
-<span id="cb13-34"><a aria-label="34"></a>    <span class="at">data =</span> cm_parts_fm, <span class="at">mapping =</span> cm_parts_aes_fm,</span>
-<span id="cb13-35"><a aria-label="35"></a>    <span class="at">colour =</span> <span class="st">"grey60"</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span></span>
-<span id="cb13-36"><a aria-label="36"></a>  ) <span class="sc">+</span></span>
-<span id="cb13-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
-<span id="cb13-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
-<span id="cb13-39"><a aria-label="39"></a>    <span class="at">data =</span> cm_chord_fm, <span class="at">mapping =</span> cm_chord_aes_fm, <span class="at">colour =</span> <span class="st">"#D55E00"</span></span>
-<span id="cb13-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
-<span id="cb13-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> cm_mid_fm, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb13-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>panel, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb13-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb14-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb14-3"><a aria-label="3"></a></span>
-<span id="cb14-4"><a aria-label="4"></a>cm_x_fm <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">201</span>)</span>
-<span id="cb14-5"><a aria-label="5"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb14-6"><a aria-label="6"></a>axes[<span class="dv">0</span>].plot(cm_x_fm, cm_x_fm, color<span class="op">=</span><span class="st">"grey"</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
-<span id="cb14-7"><a aria-label="7"></a>axes[<span class="dv">0</span>].plot(cm_x_fm, cm_x_fm<span class="op">**</span><span class="dv">2</span>, color<span class="op">=</span><span class="st">"grey"</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
-<span id="cb14-8"><a aria-label="8"></a>axes[<span class="dv">0</span>].plot(cm_x_fm, np.maximum(cm_x_fm, cm_x_fm<span class="op">**</span><span class="dv">2</span>), color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb14-9"><a aria-label="9"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"max{x, x^2}"</span>)</span>
-<span id="cb14-10"><a aria-label="10"></a>axes[<span class="dv">1</span>].plot(cm_x_fm, np.minimum(cm_x_fm<span class="op">**</span><span class="dv">2</span>, (cm_x_fm <span class="op">-</span> <span class="dv">2</span>)<span class="op">**</span><span class="dv">2</span>), color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb14-11"><a aria-label="11"></a>axes[<span class="dv">1</span>].plot([<span class="dv">0</span>, <span class="dv">2</span>], [<span class="dv">0</span>, <span class="dv">0</span>], <span class="st">"o-"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">6</span>)</span>
-<span id="cb14-12"><a aria-label="12"></a>axes[<span class="dv">1</span>].plot(<span class="dv">1</span>, <span class="dv">1</span>, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb14-13"><a aria-label="13"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"min{x^2, (x - 2)^2}"</span>)</span>
-<span id="cb14-14"><a aria-label="14"></a><span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
-<span id="cb14-15"><a aria-label="15"></a>    ax.set_xlabel(<span class="st">"x"</span>)</span>
-<span id="cb14-16"><a aria-label="16"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>cm_x_fm <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">3</span>, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
+<span id="cb15-2"><a aria-label="2"></a>cm_levels_fm <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"max{x, x^2}"</span>, <span class="st">"min{x^2, (x - 2)^2}"</span>)</span>
+<span id="cb15-3"><a aria-label="3"></a>cm_max_value_fm <span class="ot">&lt;-</span> <span class="fu">pmax</span>(cm_x_fm, cm_x_fm<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb15-4"><a aria-label="4"></a>cm_min_value_fm <span class="ot">&lt;-</span> <span class="fu">pmin</span>(cm_x_fm<span class="sc">^</span><span class="dv">2</span>, (cm_x_fm <span class="sc">-</span> <span class="dv">2</span>)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb15-5"><a aria-label="5"></a>cm_max_fm <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb15-6"><a aria-label="6"></a>  <span class="at">x =</span> cm_x_fm, <span class="at">value =</span> cm_max_value_fm, <span class="at">panel =</span> cm_levels_fm[<span class="dv">1</span>]</span>
+<span id="cb15-7"><a aria-label="7"></a>)</span>
+<span id="cb15-8"><a aria-label="8"></a>cm_min_fm <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb15-9"><a aria-label="9"></a>  <span class="at">x =</span> cm_x_fm, <span class="at">value =</span> cm_min_value_fm, <span class="at">panel =</span> cm_levels_fm[<span class="dv">2</span>]</span>
+<span id="cb15-10"><a aria-label="10"></a>)</span>
+<span id="cb15-11"><a aria-label="11"></a>cm_main_fm <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(cm_max_fm, cm_min_fm)</span>
+<span id="cb15-12"><a aria-label="12"></a>cm_main_fm<span class="sc">$</span>panel <span class="ot">&lt;-</span> <span class="fu">factor</span>(cm_main_fm<span class="sc">$</span>panel, <span class="at">levels =</span> cm_levels_fm)</span>
+<span id="cb15-13"><a aria-label="13"></a>cm_square_value_fm <span class="ot">&lt;-</span> cm_x_fm<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb15-14"><a aria-label="14"></a>cm_line_fm <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb15-15"><a aria-label="15"></a>  <span class="at">x =</span> cm_x_fm, <span class="at">value =</span> cm_x_fm, <span class="at">panel =</span> cm_levels_fm[<span class="dv">1</span>], <span class="at">part =</span> <span class="st">"x"</span></span>
+<span id="cb15-16"><a aria-label="16"></a>)</span>
+<span id="cb15-17"><a aria-label="17"></a>cm_square_fm <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb15-18"><a aria-label="18"></a>  <span class="at">x =</span> cm_x_fm, <span class="at">value =</span> cm_square_value_fm, <span class="at">panel =</span> cm_levels_fm[<span class="dv">1</span>],</span>
+<span id="cb15-19"><a aria-label="19"></a>  <span class="at">part =</span> <span class="st">"x^2"</span></span>
+<span id="cb15-20"><a aria-label="20"></a>)</span>
+<span id="cb15-21"><a aria-label="21"></a>cm_parts_fm <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(cm_line_fm, cm_square_fm)</span>
+<span id="cb15-22"><a aria-label="22"></a>cm_parts_fm<span class="sc">$</span>panel <span class="ot">&lt;-</span> <span class="fu">factor</span>(cm_parts_fm<span class="sc">$</span>panel, <span class="at">levels =</span> cm_levels_fm)</span>
+<span id="cb15-23"><a aria-label="23"></a>cm_chord_fm <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb15-24"><a aria-label="24"></a>  <span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> <span class="dv">2</span>, <span class="at">value =</span> <span class="dv">0</span>, <span class="at">panel =</span> cm_levels_fm[<span class="dv">2</span>]</span>
+<span id="cb15-25"><a aria-label="25"></a>)</span>
+<span id="cb15-26"><a aria-label="26"></a>cm_chord_fm<span class="sc">$</span>panel <span class="ot">&lt;-</span> <span class="fu">factor</span>(cm_chord_fm<span class="sc">$</span>panel, <span class="at">levels =</span> cm_levels_fm)</span>
+<span id="cb15-27"><a aria-label="27"></a>cm_mid_fm <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> <span class="dv">1</span>, <span class="at">value =</span> <span class="dv">1</span>, <span class="at">panel =</span> cm_levels_fm[<span class="dv">2</span>])</span>
+<span id="cb15-28"><a aria-label="28"></a>cm_mid_fm<span class="sc">$</span>panel <span class="ot">&lt;-</span> <span class="fu">factor</span>(cm_mid_fm<span class="sc">$</span>panel, <span class="at">levels =</span> cm_levels_fm)</span>
+<span id="cb15-29"><a aria-label="29"></a>cm_aes_fm <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(x, value)</span>
+<span id="cb15-30"><a aria-label="30"></a>cm_parts_aes_fm <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">group =</span> part)</span>
+<span id="cb15-31"><a aria-label="31"></a>cm_chord_aes_fm <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">xend =</span> xend, <span class="at">yend =</span> value)</span>
+<span id="cb15-32"><a aria-label="32"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(cm_main_fm, cm_aes_fm) <span class="sc">+</span></span>
+<span id="cb15-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb15-34"><a aria-label="34"></a>    <span class="at">data =</span> cm_parts_fm, <span class="at">mapping =</span> cm_parts_aes_fm,</span>
+<span id="cb15-35"><a aria-label="35"></a>    <span class="at">colour =</span> <span class="st">"grey60"</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span></span>
+<span id="cb15-36"><a aria-label="36"></a>  ) <span class="sc">+</span></span>
+<span id="cb15-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb15-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb15-39"><a aria-label="39"></a>    <span class="at">data =</span> cm_chord_fm, <span class="at">mapping =</span> cm_chord_aes_fm, <span class="at">colour =</span> <span class="st">"#D55E00"</span></span>
+<span id="cb15-40"><a aria-label="40"></a>  ) <span class="sc">+</span></span>
+<span id="cb15-41"><a aria-label="41"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> cm_mid_fm, <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb15-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="sc">~</span>panel, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb15-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb16-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb16-3"><a aria-label="3"></a></span>
+<span id="cb16-4"><a aria-label="4"></a>cm_x_fm <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">201</span>)</span>
+<span id="cb16-5"><a aria-label="5"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb16-6"><a aria-label="6"></a>axes[<span class="dv">0</span>].plot(cm_x_fm, cm_x_fm, color<span class="op">=</span><span class="st">"grey"</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb16-7"><a aria-label="7"></a>axes[<span class="dv">0</span>].plot(cm_x_fm, cm_x_fm<span class="op">**</span><span class="dv">2</span>, color<span class="op">=</span><span class="st">"grey"</span>, linewidth<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb16-8"><a aria-label="8"></a>axes[<span class="dv">0</span>].plot(cm_x_fm, np.maximum(cm_x_fm, cm_x_fm<span class="op">**</span><span class="dv">2</span>), color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb16-9"><a aria-label="9"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"max{x, x^2}"</span>)</span>
+<span id="cb16-10"><a aria-label="10"></a>axes[<span class="dv">1</span>].plot(cm_x_fm, np.minimum(cm_x_fm<span class="op">**</span><span class="dv">2</span>, (cm_x_fm <span class="op">-</span> <span class="dv">2</span>)<span class="op">**</span><span class="dv">2</span>), color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb16-11"><a aria-label="11"></a>axes[<span class="dv">1</span>].plot([<span class="dv">0</span>, <span class="dv">2</span>], [<span class="dv">0</span>, <span class="dv">0</span>], <span class="st">"o-"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">6</span>)</span>
+<span id="cb16-12"><a aria-label="12"></a>axes[<span class="dv">1</span>].plot(<span class="dv">1</span>, <span class="dv">1</span>, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb16-13"><a aria-label="13"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"min{x^2, (x - 2)^2}"</span>)</span>
+<span id="cb16-14"><a aria-label="14"></a><span class="cf">for</span> ax <span class="kw">in</span> axes:</span>
+<span id="cb16-15"><a aria-label="15"></a>    ax.set_xlabel(<span class="st">"x"</span>)</span>
+<span id="cb16-16"><a aria-label="16"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-convex-max" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-convex-max-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: The <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">functions</a> of <a href="#/exm-convex-max" class="quarto-xref">Example&nbsp;8</a>. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum">maximum</a> of the two <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function">convex functions</a> on the left is again one. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum">minimum</a> on the right is not: <span class="math inline">\(g(1) = 1\)</span> is above <span class="math inline">\(\tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0\)</span>, the height of the segment.
+Figure&nbsp;8: The <a href="https://morrison-lab.github.io/mcs/functions.html#def-function">functions</a> of <a href="#/exm-convex-max" class="quarto-xref">Example&nbsp;9</a>. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum">maximum</a> of the two <a href="https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function">convex functions</a> on the left is again one. The <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum">minimum</a> on the right is not: <span class="math inline">\(g(1) = 1\)</span> is above <span class="math inline">\(\tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0\)</span>, the height of the segment.
 </figcaption><div aria-describedby="fig-convex-max-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-7" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-7-1">R</a></li>
-<li><a href="#tabset-7-2">Python</a></li>
+<ul id="tabset-8" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-8-1">R</a></li>
+<li><a href="#tabset-8-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-7-1">
+<div id="tabset-8-1">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-convex-sets_files/figure-revealjs/convex-max-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;7: The functions of Example&nbsp;8. The maximum of the two convex functions on the left is again one. The minimum on the right is not: g(1) = 1 is above \tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0, the height of the segment."><img data-src="optimization-convex-sets_files/figure-revealjs/convex-max-r-3.png" alt="Two panels over x. Left: the lines x and x squared in thin grey and their pointwise maximum in blue, a curve that is convex. Right: the curve g of x, the smaller of x squared and x minus 2 squared, in blue, a double dip with a peak of 1 at x of 1. A vermilion segment along the x-axis joins the points (0, 0) and (2, 0) on the curve, and a vermilion circle at (1, 1) lies above that segment." width="672"></a></p>
+<figure><p><a href="optimization-convex-sets_files/figure-revealjs/convex-max-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Figure&nbsp;8: The functions of Example&nbsp;9. The maximum of the two convex functions on the left is again one. The minimum on the right is not: g(1) = 1 is above \tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0, the height of the segment."><img data-src="optimization-convex-sets_files/figure-revealjs/convex-max-r-3.png" alt="Two panels over x. Left: the lines x and x squared in thin grey and their pointwise maximum in blue, a curve that is convex. Right: the curve g of x, the smaller of x squared and x minus 2 squared, in blue, a double dip with a peak of 1 at x of 1. A vermilion segment along the x-axis joins the points (0, 0) and (2, 0) on the curve, and a vermilion circle at (1, 1) lies above that segment." width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
-<div id="tabset-7-2">
+<div id="tabset-8-2">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-convex-sets_files/figure-revealjs/convex-max-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Figure&nbsp;7: The functions of Example&nbsp;8. The maximum of the two convex functions on the left is again one. The minimum on the right is not: g(1) = 1 is above \tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0, the height of the segment."><img data-src="optimization-convex-sets_files/figure-revealjs/convex-max-python-1.png" alt="Two panels over x. Left: the lines x and x squared in thin grey and their pointwise maximum in blue, a curve that is convex. Right: the curve g of x, the smaller of x squared and x minus 2 squared, in blue, a double dip with a peak of 1 at x of 1. A vermilion segment along the x-axis joins the points (0, 0) and (2, 0) on the curve, and a vermilion circle at (1, 1) lies above that segment." width="672"></a></p>
+<figure><p><a href="optimization-convex-sets_files/figure-revealjs/convex-max-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Figure&nbsp;8: The functions of Example&nbsp;9. The maximum of the two convex functions on the left is again one. The minimum on the right is not: g(1) = 1 is above \tfrac{1}{2} g(0) + \tfrac{1}{2} g(2) = 0, the height of the segment."><img data-src="optimization-convex-sets_files/figure-revealjs/convex-max-python-1.png" alt="Two panels over x. Left: the lines x and x squared in thin grey and their pointwise maximum in blue, a curve that is convex. Right: the curve g of x, the smaller of x squared and x minus 2 squared, in blue, a double dip with a peak of 1 at x of 1. A vermilion segment along the x-axis joins the points (0, 0) and (2, 0) on the curve, and a vermilion circle at (1, 1) lies above that segment." width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1156,71 +1233,71 @@ Figure&nbsp;7: The <a href="https://morrison-lab.github.io/mcs/functions.html#de
 <p>A pair <span class="math inline">\((\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, s)\)</span> is treated as the <span class="math inline">\((p + 1)\)</span>-vector with entries <span class="math inline">\(x_1, \ldots, x_p, s\)</span>, so <span class="math inline">\(\operatorname{epi} f \subseteq \mathbb{R}^{p+1}\)</span>, and sums and multiples of pairs are taken entry by entry.</p>
 </div>
 </section><section class="slide level2"><div id="exm-def-epigraph" class="theorem example">
-<p><span class="theorem-title"><strong>Example 9 (The epigraph of <span class="math inline">\(x^2\)</span>)</strong></span> For <span class="math inline">\(f(x) = x^2\)</span>, <span class="math inline">\(\operatorname{epi} f = \mathopen{}\left\{(x, s) : x^2 \le s\right\}\mathclose{}\)</span>, the points <span class="math inline">\((x, s)\)</span> on the parabola <span class="math inline">\(s = x^2\)</span> or on the side of it where <span class="math inline">\(s\)</span> is larger. <span class="math inline">\((1, 2)\)</span> is in it, since <span class="math inline">\(1^2 \le 2\)</span>; <span class="math inline">\((2, 1)\)</span> is not, since <span class="math inline">\(2^2 &gt; 1\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 10 (The epigraph of <span class="math inline">\(x^2\)</span>)</strong></span> For <span class="math inline">\(f(x) = x^2\)</span>, <span class="math inline">\(\operatorname{epi} f = \mathopen{}\left\{(x, s) : x^2 \le s\right\}\mathclose{}\)</span>, the points <span class="math inline">\((x, s)\)</span> on the parabola <span class="math inline">\(s = x^2\)</span> or on the side of it where <span class="math inline">\(s\)</span> is larger. <span class="math inline">\((1, 2)\)</span> is in it, since <span class="math inline">\(1^2 \le 2\)</span>; <span class="math inline">\((2, 1)\)</span> is not, since <span class="math inline">\(2^2 &gt; 1\)</span>.</p>
 </div>
-</section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>ep_x_fe <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
-<span id="cb15-2"><a aria-label="2"></a>ep_curve_fe <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> ep_x_fe, <span class="at">s =</span> ep_x_fe<span class="sc">^</span><span class="dv">2</span>, <span class="at">top =</span> <span class="dv">5</span>)</span>
-<span id="cb15-3"><a aria-label="3"></a>ep_marks_x_fe <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span>
-<span id="cb15-4"><a aria-label="4"></a>ep_marks_s_fe <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>)</span>
-<span id="cb15-5"><a aria-label="5"></a>ep_marks_kind_fe <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"in the epigraph"</span>, <span class="st">"not in the epigraph"</span>)</span>
-<span id="cb15-6"><a aria-label="6"></a>ep_marks_fe <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
-<span id="cb15-7"><a aria-label="7"></a>  <span class="at">x =</span> ep_marks_x_fe, <span class="at">s =</span> ep_marks_s_fe, <span class="at">kind =</span> ep_marks_kind_fe</span>
-<span id="cb15-8"><a aria-label="8"></a>)</span>
-<span id="cb15-9"><a aria-label="9"></a>ep_aes_fe <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(x, s)</span>
-<span id="cb15-10"><a aria-label="10"></a>ep_ribbon_aes_fe <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">ymin =</span> s, <span class="at">ymax =</span> top)</span>
-<span id="cb15-11"><a aria-label="11"></a>ep_marks_aes_fe <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">shape =</span> kind)</span>
-<span id="cb15-12"><a aria-label="12"></a>ep_shapes_fe <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"in the epigraph"</span> <span class="ot">=</span> <span class="dv">16</span>, <span class="st">"not in the epigraph"</span> <span class="ot">=</span> <span class="dv">4</span>)</span>
-<span id="cb15-13"><a aria-label="13"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(ep_curve_fe, ep_aes_fe) <span class="sc">+</span></span>
-<span id="cb15-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_ribbon</span>(</span>
-<span id="cb15-15"><a aria-label="15"></a>    <span class="at">mapping =</span> ep_ribbon_aes_fe, <span class="at">fill =</span> <span class="st">"#0072B2"</span>, <span class="at">alpha =</span> <span class="fl">0.15</span></span>
-<span id="cb15-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
-<span id="cb15-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
-<span id="cb15-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
-<span id="cb15-19"><a aria-label="19"></a>    <span class="at">data =</span> ep_marks_fe, <span class="at">mapping =</span> ep_marks_aes_fe,</span>
-<span id="cb15-20"><a aria-label="20"></a>    <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">3</span></span>
-<span id="cb15-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
-<span id="cb15-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(<span class="at">values =</span> ep_shapes_fe) <span class="sc">+</span></span>
-<span id="cb15-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="st">"s"</span>, <span class="at">shape =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb16-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb16-3"><a aria-label="3"></a></span>
-<span id="cb16-4"><a aria-label="4"></a>ep_x_fe <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">201</span>)</span>
-<span id="cb16-5"><a aria-label="5"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
-<span id="cb16-6"><a aria-label="6"></a>ax.fill_between(ep_x_fe, ep_x_fe<span class="op">**</span><span class="dv">2</span>, <span class="dv">5</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, alpha<span class="op">=</span><span class="fl">0.15</span>)</span>
-<span id="cb16-7"><a aria-label="7"></a>ax.plot(ep_x_fe, ep_x_fe<span class="op">**</span><span class="dv">2</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
-<span id="cb16-8"><a aria-label="8"></a>ax.plot(<span class="dv">1</span>, <span class="dv">2</span>, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">8</span>, label<span class="op">=</span><span class="st">"in the epigraph"</span>)</span>
-<span id="cb16-9"><a aria-label="9"></a>ax.plot(<span class="dv">2</span>, <span class="dv">1</span>, <span class="st">"x"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">8</span>, label<span class="op">=</span><span class="st">"not in the epigraph"</span>)</span>
-<span id="cb16-10"><a aria-label="10"></a>ax.set_ylim(<span class="dv">0</span>, <span class="dv">5</span>)</span>
-<span id="cb16-11"><a aria-label="11"></a><span class="co">#&gt; (0.0, 5.0)</span></span>
-<span id="cb16-12"><a aria-label="12"></a>ax.set_xlabel(<span class="st">"x"</span>)</span>
-<span id="cb16-13"><a aria-label="13"></a>ax.set_ylabel(<span class="st">"s"</span>)</span>
-<span id="cb16-14"><a aria-label="14"></a>ax.legend(loc<span class="op">=</span><span class="st">"upper center"</span>)</span>
-<span id="cb16-15"><a aria-label="15"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section><section class="slide level2"><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a aria-label="1"></a>ep_x_fe <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">201</span>)</span>
+<span id="cb17-2"><a aria-label="2"></a>ep_curve_fe <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x =</span> ep_x_fe, <span class="at">s =</span> ep_x_fe<span class="sc">^</span><span class="dv">2</span>, <span class="at">top =</span> <span class="dv">5</span>)</span>
+<span id="cb17-3"><a aria-label="3"></a>ep_marks_x_fe <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb17-4"><a aria-label="4"></a>ep_marks_s_fe <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span id="cb17-5"><a aria-label="5"></a>ep_marks_kind_fe <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"in the epigraph"</span>, <span class="st">"not in the epigraph"</span>)</span>
+<span id="cb17-6"><a aria-label="6"></a>ep_marks_fe <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb17-7"><a aria-label="7"></a>  <span class="at">x =</span> ep_marks_x_fe, <span class="at">s =</span> ep_marks_s_fe, <span class="at">kind =</span> ep_marks_kind_fe</span>
+<span id="cb17-8"><a aria-label="8"></a>)</span>
+<span id="cb17-9"><a aria-label="9"></a>ep_aes_fe <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(x, s)</span>
+<span id="cb17-10"><a aria-label="10"></a>ep_ribbon_aes_fe <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">ymin =</span> s, <span class="at">ymax =</span> top)</span>
+<span id="cb17-11"><a aria-label="11"></a>ep_marks_aes_fe <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">shape =</span> kind)</span>
+<span id="cb17-12"><a aria-label="12"></a>ep_shapes_fe <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"in the epigraph"</span> <span class="ot">=</span> <span class="dv">16</span>, <span class="st">"not in the epigraph"</span> <span class="ot">=</span> <span class="dv">4</span>)</span>
+<span id="cb17-13"><a aria-label="13"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(ep_curve_fe, ep_aes_fe) <span class="sc">+</span></span>
+<span id="cb17-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_ribbon</span>(</span>
+<span id="cb17-15"><a aria-label="15"></a>    <span class="at">mapping =</span> ep_ribbon_aes_fe, <span class="at">fill =</span> <span class="st">"#0072B2"</span>, <span class="at">alpha =</span> <span class="fl">0.15</span></span>
+<span id="cb17-16"><a aria-label="16"></a>  ) <span class="sc">+</span></span>
+<span id="cb17-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb17-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb17-19"><a aria-label="19"></a>    <span class="at">data =</span> ep_marks_fe, <span class="at">mapping =</span> ep_marks_aes_fe,</span>
+<span id="cb17-20"><a aria-label="20"></a>    <span class="at">colour =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb17-21"><a aria-label="21"></a>  ) <span class="sc">+</span></span>
+<span id="cb17-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_shape_manual</span>(<span class="at">values =</span> ep_shapes_fe) <span class="sc">+</span></span>
+<span id="cb17-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"x"</span>, <span class="at">y =</span> <span class="st">"s"</span>, <span class="at">shape =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb18-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb18-3"><a aria-label="3"></a></span>
+<span id="cb18-4"><a aria-label="4"></a>ep_x_fe <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">201</span>)</span>
+<span id="cb18-5"><a aria-label="5"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">4</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb18-6"><a aria-label="6"></a>ax.fill_between(ep_x_fe, ep_x_fe<span class="op">**</span><span class="dv">2</span>, <span class="dv">5</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, alpha<span class="op">=</span><span class="fl">0.15</span>)</span>
+<span id="cb18-7"><a aria-label="7"></a>ax.plot(ep_x_fe, ep_x_fe<span class="op">**</span><span class="dv">2</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb18-8"><a aria-label="8"></a>ax.plot(<span class="dv">1</span>, <span class="dv">2</span>, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">8</span>, label<span class="op">=</span><span class="st">"in the epigraph"</span>)</span>
+<span id="cb18-9"><a aria-label="9"></a>ax.plot(<span class="dv">2</span>, <span class="dv">1</span>, <span class="st">"x"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">8</span>, label<span class="op">=</span><span class="st">"not in the epigraph"</span>)</span>
+<span id="cb18-10"><a aria-label="10"></a>ax.set_ylim(<span class="dv">0</span>, <span class="dv">5</span>)</span>
+<span id="cb18-11"><a aria-label="11"></a><span class="co">#&gt; (0.0, 5.0)</span></span>
+<span id="cb18-12"><a aria-label="12"></a>ax.set_xlabel(<span class="st">"x"</span>)</span>
+<span id="cb18-13"><a aria-label="13"></a>ax.set_ylabel(<span class="st">"s"</span>)</span>
+<span id="cb18-14"><a aria-label="14"></a>ax.legend(loc<span class="op">=</span><span class="st">"upper center"</span>)</span>
+<span id="cb18-15"><a aria-label="15"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="fig-epigraph" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-epigraph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: The <a href="#/def-epigraph">epigraph</a> of <span class="math inline">\(f(x) = x^2\)</span> (<a href="#/exm-def-epigraph" class="quarto-xref">Example&nbsp;9</a>): the shaded <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">points</a> on or above the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola">parabola</a>. <span class="math inline">\((1, 2)\)</span> is in it, and <span class="math inline">\((2, 1)\)</span> is not.
+Figure&nbsp;9: The <a href="#/def-epigraph">epigraph</a> of <span class="math inline">\(f(x) = x^2\)</span> (<a href="#/exm-def-epigraph" class="quarto-xref">Example&nbsp;10</a>): the shaded <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space">points</a> on or above the <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola">parabola</a>. <span class="math inline">\((1, 2)\)</span> is in it, and <span class="math inline">\((2, 1)\)</span> is not.
 </figcaption><div aria-describedby="fig-epigraph-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="panel-tabset" data-group="language">
-<ul id="tabset-8" class="panel-tabset-tabby">
-<li><a data-tabby-default="" href="#tabset-8-1">R</a></li>
-<li><a href="#tabset-8-2">Python</a></li>
+<ul id="tabset-9" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-9-1">R</a></li>
+<li><a href="#tabset-9-2">Python</a></li>
 </ul>
 <div class="tab-content" data-group="language">
-<div id="tabset-8-1">
+<div id="tabset-9-1">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-convex-sets_files/figure-revealjs/epigraph-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Figure&nbsp;8: The epigraph of f(x) = x^2 (Example&nbsp;9): the shaded points on or above the parabola. (1, 2) is in it, and (2, 1) is not."><img data-src="optimization-convex-sets_files/figure-revealjs/epigraph-r-3.png" alt="Plot of the parabola s equals x squared for x from -2 to 2. The region on and above the parabola is shaded light blue. A vermilion filled circle at (1, 2) lies in the shaded region, and a vermilion cross at (2, 1) lies below the parabola, outside it." width="480"></a></p>
+<figure><p><a href="optimization-convex-sets_files/figure-revealjs/epigraph-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="Figure&nbsp;9: The epigraph of f(x) = x^2 (Example&nbsp;10): the shaded points on or above the parabola. (1, 2) is in it, and (2, 1) is not."><img data-src="optimization-convex-sets_files/figure-revealjs/epigraph-r-3.png" alt="Plot of the parabola s equals x squared for x from -2 to 2. The region on and above the parabola is shaded light blue. A vermilion filled circle at (1, 2) lies in the shaded region, and a vermilion cross at (2, 1) lies below the parabola, outside it." width="480"></a></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
-<div id="tabset-8-2">
+<div id="tabset-9-2">
 <div class="cell">
 <div class="cell-output-display">
 <div>
-<figure><p><a href="optimization-convex-sets_files/figure-revealjs/epigraph-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Figure&nbsp;8: The epigraph of f(x) = x^2 (Example&nbsp;9): the shaded points on or above the parabola. (1, 2) is in it, and (2, 1) is not."><img data-src="optimization-convex-sets_files/figure-revealjs/epigraph-python-1.png" alt="Plot of the parabola s equals x squared for x from -2 to 2. The region on and above the parabola is shaded light blue. A vermilion filled circle at (1, 2) lies in the shaded region, and a vermilion cross at (2, 1) lies below the parabola, outside it." width="480"></a></p>
+<figure><p><a href="optimization-convex-sets_files/figure-revealjs/epigraph-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="Figure&nbsp;9: The epigraph of f(x) = x^2 (Example&nbsp;10): the shaded points on or above the parabola. (1, 2) is in it, and (2, 1) is not."><img data-src="optimization-convex-sets_files/figure-revealjs/epigraph-python-1.png" alt="Plot of the parabola s equals x squared for x from -2 to 2. The region on and above the parabola is shaded light blue. A vermilion filled circle at (1, 2) lies in the shaded region, and a vermilion cross at (2, 1) lies below the parabola, outside it." width="480"></a></p>
 </figure>
 </div>
 </div>
@@ -1254,7 +1331,7 @@ f(t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphant
 <p>so <span class="math inline">\(t\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}, s) + (1 - t)\,(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}, u) = (t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ (1 - t) \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}},\ t s + (1 - t) u)\)</span> is in <span class="math inline">\(\operatorname{epi} f\)</span>.</p>
 </div>
 </section><section class="slide level2 smaller scrollable" id="references"><div id="exm-epigraph" class="theorem example">
-<p><span class="theorem-title"><strong>Example 10 (Two epigraphs)</strong></span> &nbsp;</p>
+<p><span class="theorem-title"><strong>Example 11 (Two epigraphs)</strong></span> &nbsp;</p>
 <ul>
 <li>The epigraph of <span class="math inline">\(f(x) = \mathopen{}\left|x\right|\mathclose{}\)</span> is <span class="math inline">\(\mathopen{}\left\{(x, s) : \mathopen{}\left|x\right|\mathclose{} \le s\right\}\mathclose{}\)</span>, a wedge. It is the intersection of the half-planes <span class="math inline">\(\mathopen{}\left\{(x, s) : s - x \ge 0\right\}\mathclose{}\)</span> and <span class="math inline">\(\mathopen{}\left\{(x, s) : s + x \ge 0\right\}\mathclose{}\)</span>. Each half-plane is convex: if <span class="math inline">\(s_1 - x_1 \ge 0\)</span> and <span class="math inline">\(s_2 - x_2 \ge 0\)</span>, then <span class="math inline">\((t s_1 + (1 - t) s_2) - (t x_1 + (1 - t) x_2) = t (s_1 - x_1) + (1 - t)(s_2 - x_2) \ge 0\)</span>, and the same with <span class="math inline">\(+\)</span> for the other. So the wedge is convex (<a href="#/thm-convex-intersection" class="quarto-xref">Theorem&nbsp;1</a>), and <span class="math inline">\(\mathopen{}\left|x\right|\mathclose{}\)</span> is convex by <a href="#/thm-epigraph" class="quarto-xref">Theorem&nbsp;4</a>.</li>
 <li>The epigraph of <span class="math inline">\(g(x) = -x^2\)</span> is not convex: <span class="math inline">\((-1, -1)\)</span> and <span class="math inline">\((1, -1)\)</span> are in it, since <span class="math inline">\(g(\pm 1) = -1\)</span>, but their midpoint <span class="math inline">\((0, -1)\)</span> is not, since <span class="math inline">\(g(0) = 0 &gt; -1\)</span>. So <span class="math inline">\(-x^2\)</span> is not convex.</li>
