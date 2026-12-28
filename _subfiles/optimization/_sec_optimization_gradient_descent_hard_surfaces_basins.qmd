@@ -6,6 +6,8 @@
 
 {{< slidebreak >}}
 
+@fig-basin-of-attraction shows the runs that stay on their own side of $0$.
+
 {{< include /vcods/_subfiles/vector-calc/_fig-basin-of-attraction.qmd >}}
 
 {{< slidebreak >}}
