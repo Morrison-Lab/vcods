@@ -2,6 +2,14 @@
 
 {{< slidebreak >}}
 
+{{< include /vcods/_subfiles/vector-calc/_def-newton-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-newton-method.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /vcods/_subfiles/vector-calc/_def-quadratic-model.qmd >}}
 
 {{< slidebreak >}}

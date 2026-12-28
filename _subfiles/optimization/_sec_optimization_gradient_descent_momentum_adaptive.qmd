@@ -1,3 +1,11 @@
+{{< include /vcods/_subfiles/vector-calc/_def-velocity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-velocity.qmd >}}
+
+{{< slidebreak >}}
+
 {{< include /vcods/_subfiles/vector-calc/_def-momentum-coefficient.qmd >}}
 
 {{< slidebreak >}}

@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: beta is the momentum coefficient, g and v are one entry of the vectors; the macros file has no macro for these -->
+
+:::{#exm-velocity}
+#### The same push three times
+
+<!-- no-figure: three numbers -->
+
+With $p = 1$ and $\beta = 0.5$,
+let $\iterpoint{g}{1}$, $\iterpoint{g}{2}$, and $\iterpoint{g}{3}$ all be $1$.
+The [velocities](#def-velocity) are
+
+$$
+\begin{aligned}
+\iterpoint{v}{1} &= 0.5 \cd 0 + 1, \\
+\iterpoint{v}{2} &= 0.5 \cd 1 + 1, \\
+\iterpoint{v}{3} &= 0.5 \cd 1.5 + 1.
+\end{aligned}
+$$ {#eq-exm-velocity}
+
+They grow from $1$ to $1.5$ to $1.75$,
+because each one keeps half of the one before.
+
+:::

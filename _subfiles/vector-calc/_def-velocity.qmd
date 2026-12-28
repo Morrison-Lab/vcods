@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: beta is the momentum coefficient; the macros file has no macro for it -->
+
+:::{#def-velocity}
+#### Velocity
+
+<!-- wiktionary-link: wrong-sense: velocity -->
+
+Let $\iterpoint{\vg}{1}, \iterpoint{\vg}{2}, \ldots$ be [vectors](@lads:def-column-vector) in $\reals^p$,
+and let $\beta \in [0, 1)$.
+Starting from $\iterpoint{\vv}{0} \eqdef \vzero$,
+the **velocity** after step $\iter = 1, 2, \ldots$ is
+
+$$
+\iterpoint{\vv}{\iter} \eqdef \beta\,\iterpoint{\vv}{\iter-1} + \iterpoint{\vg}{\iter}.
+$$ {#eq-velocity}
+
+:::

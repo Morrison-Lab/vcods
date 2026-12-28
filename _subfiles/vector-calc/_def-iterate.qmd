@@ -1,0 +1,9 @@
+:::{#def-iterate}
+#### Iterate
+
+The **iterates** of an [iterative method](#def-iterative-method)
+are the [vectors](@lads:def-column-vector) $\iterpoint{\vx}{0}, \iterpoint{\vx}{1}, \iterpoint{\vx}{2}, \ldots$ that it reaches in turn.
+
+<!-- def-prose-ok: a name for the vectors of the method -->
+
+:::

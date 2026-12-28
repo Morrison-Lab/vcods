@@ -2,9 +2,90 @@
 #### The right half-plane
 
 With $\vecf{a} = \tp{(1, 0)}$ and $c = 0$,
-the half-plane $\cb{\vx \in \reals^2 : x_1 \ge 0}$ is the set of points on or to the right of the $x_2$-axis.
-$\tp{(1, 5)}$ is in it, since $1 \ge 0$;
-$\tp{(0, -3)}$ is in it, on the boundary;
-and $\tp{(-1, 0)}$ is not, since $-1 < 0$.
+the [half-plane](#def-half-plane) $\cb{\vx \in \reals^2 : x_1 \ge 0}$
+holds every [vector](@lads:def-column-vector) on or to the right of the $x_2$-axis.
+@fig-half-plane shows three vectors as dots:
+
+- $\tp{(1, 5)}$ is in the half-plane, since $1 \ge 0$.
+- $\tp{(0, -3)}$ is in the half-plane, on its edge.
+- $\tp{(-1, 0)}$ is not, since $-1 < 0$.
+
+::: {#fig-half-plane}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: half-plane-r
+#| fig-alt: >-
+#|   The right half of the plane is shaded light blue, and a vertical blue
+#|   line at x1 equal to 0 marks its edge. Filled vermilion dots mark (1, 5)
+#|   inside the shading and (0, -3) on the line. An open circle marks (-1, 0)
+#|   to the left of the line.
+#| fig-height: 4
+#| fig-width: 4
+half_points <- tibble::tribble(
+  ~x1, ~x2, ~shape,
+  1, 5, 19,
+  0, -3, 19,
+  -1, 0, 1
+) |>
+  labelled::set_variable_labels(
+    x1 = "First coordinate, x1",
+    x2 = "Second coordinate, x2"
+  )
+axis_limits <- c(-6, 6)
+half_points |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x1, y = x2, shape = shape) +
+  ggplot2::annotate(
+    "rect",
+    xmin = 0,
+    xmax = Inf,
+    ymin = -Inf,
+    ymax = Inf,
+    fill = "#0072B2",
+    alpha = 0.15
+  ) +
+  ggplot2::geom_vline(xintercept = 0, colour = "#0072B2") +
+  ggplot2::geom_point(colour = "#D55E00", size = 3) +
+  ggplot2::scale_shape_identity() +
+  ggplot2::coord_fixed(xlim = axis_limits, ylim = axis_limits)
+```
+
+### Python
+
+```{python}
+#| label: half-plane-python
+#| fig-alt: >-
+#|   The right half of the plane is shaded light blue, and a vertical blue
+#|   line at x1 equal to 0 marks its edge. Filled vermilion dots mark (1, 5)
+#|   inside the shading and (0, -3) on the line. An open circle marks (-1, 0)
+#|   to the left of the line.
+#| fig-height: 4
+#| fig-width: 4
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots(figsize=(4, 4), layout="constrained")
+ax.axvspan(0, 6, color="#0072B2", alpha=0.15)
+ax.axvline(0, color="#0072B2")
+ax.plot([1, 0], [5, -3], "o", color="#D55E00", markersize=8)
+ax.plot([-1], [0], "o", color="#D55E00", markersize=8, fillstyle="none")
+limits = ax.axis([-6, 6, -6, 6])
+ax.set_aspect("equal")
+ax.set_xlabel("First coordinate, x1")
+ax.set_ylabel("Second coordinate, x2")
+plt.show()
+```
 
 :::
+
+The right [half-plane](#def-half-plane) (shaded) holds its edge (blue line).
+The filled dots are in the half-plane, and the open one is not.
+
+:::
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: x1 and x2 are coordinates, not predictors -->

@@ -1,14 +1,11 @@
+<!-- check-literal-math-letters: ignore-file: beta is the momentum coefficient; the macros file has no macro for it -->
+
 :::{#def-momentum-coefficient}
 #### Momentum coefficient
 
-Let $\vg^{(1)}, \vg^{(2)}, \ldots$ be vectors in $\reals^p$,
-and let $\vv^{(t)}$ be a running **velocity** built from them.
-The **momentum coefficient** $\beta \in [0, 1)$ is the factor that multiplies the previous velocity in
+The **momentum coefficient** $\beta \in [0, 1)$
+is the factor that multiplies the previous [velocity](#def-velocity) in @eq-velocity.
 
-$$
-\vv^{(t)} \eqdef \beta\,\vv^{(t-1)} + \vg^{(t)},
-$$
-
-for $t = 1, 2, \ldots$, with $\vv^{(0)} \eqdef \vzero$.
+<!-- def-prose-ok: @eq-velocity displays the factor -->
 
 :::

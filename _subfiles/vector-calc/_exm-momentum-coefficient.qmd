@@ -1,9 +1,9 @@
 :::{#exm-momentum-coefficient}
 #### How far back the velocity remembers
 
-Unrolling the recursion, the vector $\vg^{(t-k)}$ enters $\vv^{(t)}$ with factor $\beta^k$, for $k < t$.
+Unrolling the recursion, the [vector](@lads:def-column-vector) $\iterpoint{\vg}{\iter - k}$ enters $\iterpoint{\vv}{\iter}$ with factor $\beta^k$, for $k < \iter$.
 These factors add up to at most $\sum_{k=0}^{\infty} \beta^k = 1 / (1 - \beta)$.
-As a rule of thumb, the [velocity](#def-momentum-coefficient) is therefore dominated by the last $1 / (1 - \beta)$ vectors.
+So the factors in the [velocity](#def-velocity) add up to no more than those of $1 / (1 - \beta)$ vectors that each have factor $1$.
 
 ::: {.panel-tabset group="language"}
 
@@ -35,9 +35,11 @@ for b_mc in beta_mc:
 
 :::
 
-At $\beta = 0$ the [velocity](#def-momentum-coefficient) is the current vector alone,
+At $\beta = 0$ the [velocity](#def-velocity) is the current vector alone,
 and at $\beta = 0.99$ it combines about `r round(memory_mc[4])` vectors.
 
 <!-- no-figure: the example tabulates weights -->
 
 :::
+
+<!-- check-literal-math-letters: ignore-file: beta is the momentum coefficient and k counts steps back; the macros file has no macro for these -->

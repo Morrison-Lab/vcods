@@ -1,0 +1,49 @@
+:::{#exm-newton-method}
+#### Newton's method for a cubic
+
+Let $f(x) = \tfrac{1}{3} x^3 - 4x$, so $f'(x) = x^2 - 4$ and $f''(x) = 2x$.
+For $\iterpoint{x}{\iter} \ne 0$, one [Newton step](#def-newton-step) gives
+
+$$
+\ba
+\iterpoint{x}{\iter+1}
+&= \iterpoint{x}{\iter} - \frac{(\iterpoint{x}{\iter})^2 - 4}{2 \iterpoint{x}{\iter}}
+&& \text{(Newton's method with } p = 1 \text{)}
+\\
+&= \frac{2 (\iterpoint{x}{\iter})^2 - (\iterpoint{x}{\iter})^2 + 4}{2 \iterpoint{x}{\iter}}
+&& \text{(common denominator)}
+\\
+&= \frac{1}{2} \paren{\iterpoint{x}{\iter} + \frac{4}{\iterpoint{x}{\iter}}}.
+&& \text{(simplify)}
+\ea
+$$ {#eq-exm-newton-method-step}
+
+Let the start be $2.5$.
+The first step gives
+
+$$
+\begin{aligned}
+\iterpoint{x}{1} &= \tfrac{1}{2} (2.5 + 1.6) \\
+&= 2.05.
+\end{aligned}
+$$ {#eq-exm-newton-method-first}
+
+The second step gives, to six decimals,
+
+$$
+\begin{aligned}
+\iterpoint{x}{2} &= \tfrac{1}{2} (2.05 + 1.951219\ldots) \\
+&= 2.000610.
+\end{aligned}
+$$ {#eq-exm-newton-method-second}
+
+To seven decimals, $\iterpoint{x}{3} = 2.0000001$.
+
+The iterates (@def-iterate) approach $2$, the local minimizer of $f$
+(a stationary point, since $f'(2) = 0$, with $f''(2) = 4 > 0$; @thm-second-order-condition).
+
+<!-- no-figure: after one step the iterates are too close to 2 to tell apart on a plot -->
+
+:::
+
+<!-- check-literal-math-letters: ignore-file: f is the function to minimize and H is its Hessian; the macros file has no macro for these -->
