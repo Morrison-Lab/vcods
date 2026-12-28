@@ -1,11 +1,25 @@
 {
  "site": "vcods",
+ "pages": "",
  "base": "https://morrison-lab.github.io/vcods/",
  "meaning": "edge [A, B] means A uses B: B is a prerequisite of A, A a postrequisite of B",
  "modules": [
   {
+   "title": "Home",
+   "pages": [
+    {
+     "page": "index",
+     "title": "Vector Calculus and Optimization for Data Science"
+    }
+   ]
+  },
+  {
    "title": "1. Vector calculus",
    "pages": [
+    {
+     "page": "vector-calculus",
+     "title": "Vector Calculus"
+    },
     {
      "page": "vector-calculus-gradients",
      "title": "Partial Derivatives and Gradients"
@@ -17,6 +31,15 @@
     {
      "page": "vector-calculus-hessian",
      "title": "Second Partial Derivatives and the Hessian"
+    }
+   ]
+  },
+  {
+   "title": "2. Optimization",
+   "pages": [
+    {
+     "page": "optimization",
+     "title": "Optimization"
     }
    ]
   },
@@ -98,6 +121,15 @@
     {
      "page": "chaos",
      "title": "Chaos"
+    }
+   ]
+  },
+  {
+   "title": "Dependency Tree",
+   "pages": [
+    {
+     "page": "dependency-tree",
+     "title": "Dependency Tree"
     }
    ]
   }
@@ -3191,6 +3223,10 @@
   ],
   [
    "vcods/differential-equations#thm-linearized-stability",
+   "vcods/optimization-optimality#lem-qf-eigen-bound"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
    "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
   ],
   [
@@ -3602,6 +3638,10 @@
    "vcods/optimization-convexity#thm-convex-first-order"
   ],
   [
+   "vcods/optimization-convexity#cor-convex-stationary",
+   "vcods/optimization-optimality#def-stationary-point"
+  ],
+  [
    "vcods/optimization-convexity#cor-log-below-tangent",
    "mds/algebra-exponentials#thm-exp-log-inverse"
   ],
@@ -3624,6 +3664,10 @@
   [
    "vcods/optimization-convexity#def-convex-optimization-problem",
    "vcods/optimization-constrained#def-objective-function"
+  ],
+  [
+   "vcods/optimization-convexity#def-convex-optimization-problem",
+   "vcods/optimization-convex-sets#def-convex-set"
   ],
   [
    "vcods/optimization-convexity#def-tangent-plane",
@@ -3700,6 +3744,14 @@
   [
    "vcods/optimization-convexity#thm-convex-at-hessian",
    "mcs/proof-writing#def-inequality"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-at-hessian",
+   "vcods/optimization-convex-sets#def-convex-at"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-at-hessian",
+   "vcods/optimization-convex-sets#def-convex-on"
   ],
   [
    "vcods/optimization-convexity#thm-convex-at-hessian",
@@ -3783,6 +3835,10 @@
   ],
   [
    "vcods/optimization-convexity#thm-convex-hessian",
+   "vcods/optimization-optimality#thm-taylor-mv"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-hessian",
    "vcods/vector-calculus-hessian#def-continuous-on"
   ],
   [
@@ -3792,6 +3848,10 @@
   [
    "vcods/optimization-convexity#thm-convex-hessian-converse",
    "mds/algebra-convexity#def-convex-function"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-hessian-converse",
+   "vcods/optimization-optimality#thm-taylor-mv"
   ],
   [
    "vcods/optimization-convexity#thm-convex-hessian-converse",
@@ -4026,6 +4086,10 @@
    "vcods/vector-calculus-gradients#def-partial-derivative"
   ],
   [
+   "vcods/optimization-gradient-descent#def-gradient-descent",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
    "vcods/optimization-gradient-descent#def-gradient-flow",
    "mds/calculus-derivatives#def-differentiable"
   ],
@@ -4123,11 +4187,23 @@
   ],
   [
    "vcods/optimization-hard-surfaces#cor-double-well-basin-bound",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#cor-double-well-basin-bound",
    "vcods/optimization-hard-surfaces#def-basin-of-attraction"
   ],
   [
    "vcods/optimization-hard-surfaces#cor-double-well-basin-bound",
    "vcods/optimization-hard-surfaces#prp-double-well-divergence"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#cor-double-well-basin-bound",
+   "vcods/optimization-newton#def-iterate"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#cor-double-well-basin-bound",
+   "vcods/optimization-newton#def-vector-sequence-limit"
   ],
   [
    "vcods/optimization-hard-surfaces#def-basin-of-attraction",
@@ -4136,6 +4212,18 @@
   [
    "vcods/optimization-hard-surfaces#def-basin-of-attraction",
    "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#def-basin-of-attraction",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#def-basin-of-attraction",
+   "vcods/optimization-newton#def-iterate"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#def-basin-of-attraction",
+   "vcods/optimization-newton#def-vector-sequence-limit"
   ],
   [
    "vcods/optimization-hard-surfaces#def-cliff",
@@ -4163,6 +4251,10 @@
   ],
   [
    "vcods/optimization-hard-surfaces#def-plateau",
+   "vcods/optimization-optimality#def-stationary-point"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#def-plateau",
    "vcods/vector-calculus-gradients#def-vector-derivative"
   ],
   [
@@ -4174,12 +4266,24 @@
    "mds/calculus-derivatives#def-derivative"
   ],
   [
+   "vcods/optimization-hard-surfaces#prp-double-well-divergence",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-hard-surfaces#prp-double-well-divergence",
+   "vcods/optimization-newton#def-iterate"
+  ],
+  [
    "vcods/optimization-newton#def-gradient-linear-approximation",
    "lads/linear-algebra-vectors#def-vector-valued"
   ],
   [
    "vcods/optimization-newton#def-gradient-linear-approximation",
    "mcs/functions#def-graph"
+  ],
+  [
+   "vcods/optimization-newton#def-gradient-linear-approximation",
+   "vcods/optimization-convexity#def-tangent-plane"
   ],
   [
    "vcods/optimization-newton#def-gradient-linear-approximation",
@@ -4200,6 +4304,14 @@
   [
    "vcods/optimization-newton#def-iterate-error",
    "vcods/optimization-newton#def-iterative-method"
+  ],
+  [
+   "vcods/optimization-newton#def-newton-method",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-newton#def-newton-method",
+   "vcods/vector-calculus-hessian#def-second-partial-derivative"
   ],
   [
    "vcods/optimization-newton#def-newton-step",
@@ -4324,6 +4436,14 @@
   [
    "vcods/optimization-newton#thm-newton-quadratic",
    "mds/algebra-sums#def-term"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-quadratic",
+   "vcods/optimization-convexity#cor-convex-stationary"
+  ],
+  [
+   "vcods/optimization-newton#thm-newton-quadratic",
+   "vcods/optimization-convexity#thm-convex-hessian"
   ],
   [
    "vcods/optimization-newton#thm-newton-quadratic",
@@ -4714,6 +4834,10 @@
    "vcods/vector-calculus-hessian#def-hessian"
   ],
   [
+   "vcods/optimization-quasi-newton#def-dfp-update",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
    "vcods/optimization-quasi-newton#def-lbfgs",
    "lads/linear-algebra-matrices#def-matrix"
   ],
@@ -4736,6 +4860,14 @@
   [
    "vcods/optimization-quasi-newton#def-quasi-newton-method",
    "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-quasi-newton-method",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-quasi-newton-method",
+   "vcods/optimization-gradient-descent#def-line-search"
   ],
   [
    "vcods/optimization-quasi-newton#def-quasi-newton-method",
@@ -4775,7 +4907,15 @@
   ],
   [
    "vcods/optimization-step-length#def-adaptive-method",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-step-length#def-adaptive-method",
    "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-step-length#def-armijo-condition",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
   ],
   [
    "vcods/optimization-step-length#def-armijo-condition",
@@ -4783,7 +4923,31 @@
   ],
   [
    "vcods/optimization-step-length#def-backtracking-line-search",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-step-length#def-backtracking-line-search",
+   "vcods/optimization-gradient-descent#def-line-search"
+  ],
+  [
+   "vcods/optimization-step-length#def-backtracking-line-search",
    "vcods/optimization-step-length#def-armijo-condition"
+  ],
+  [
+   "vcods/optimization-step-length#def-cosine-decay",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-step-length#def-exponential-decay",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-step-length#def-linear-decay",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-step-length#def-momentum",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
   ],
   [
    "vcods/optimization-step-length#def-momentum",
@@ -4798,8 +4962,20 @@
    "vcods/optimization-step-length#def-velocity"
   ],
   [
+   "vcods/optimization-step-length#def-piecewise-constant-schedule",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
    "vcods/optimization-step-length#thm-armijo-quadratic",
    "mcs/proof-writing#def-iff"
+  ],
+  [
+   "vcods/optimization-step-length#thm-armijo-quadratic",
+   "vcods/optimization-gradient-descent#def-exact-line-search"
+  ],
+  [
+   "vcods/optimization-step-length#thm-armijo-quadratic",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
   ],
   [
    "vcods/optimization-step-length#thm-armijo-quadratic",
@@ -4875,6 +5051,18 @@
   ],
   [
    "vcods/optimization-step-length#thm-gd-quadratic-error",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-step-length#thm-gd-quadratic-error",
+   "vcods/optimization-newton#def-iterate-error"
+  ],
+  [
+   "vcods/optimization-step-length#thm-gd-quadratic-error",
+   "vcods/optimization-newton#thm-newton-quadratic"
+  ],
+  [
+   "vcods/optimization-step-length#thm-gd-quadratic-error",
    "vcods/vector-calculus-gradients#def-vector-derivative"
   ],
   [
@@ -4895,6 +5083,14 @@
   ],
   [
    "vcods/optimization-step-length#thm-line-search-quadratic",
+   "vcods/optimization-gradient-descent#def-exact-line-search"
+  ],
+  [
+   "vcods/optimization-step-length#thm-line-search-quadratic",
+   "vcods/optimization-newton#thm-newton-quadratic"
+  ],
+  [
+   "vcods/optimization-step-length#thm-line-search-quadratic",
    "vcods/vector-calculus-gradients#def-vector-derivative"
   ],
   [
@@ -4903,7 +5099,27 @@
   ],
   [
    "vcods/optimization-step-length#thm-scaled-function-step",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-step-length#thm-scaled-function-step",
+   "vcods/optimization-newton#def-iterate"
+  ],
+  [
+   "vcods/optimization-step-length#thm-scaled-function-step",
    "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-step-length#thm-step-length-convergence",
+   "vcods/optimization-gradient-descent#def-gradient-descent"
+  ],
+  [
+   "vcods/optimization-step-length#thm-step-length-convergence",
+   "vcods/optimization-newton#def-iterate-error"
+  ],
+  [
+   "vcods/optimization-step-length#thm-step-length-convergence",
+   "vcods/optimization-newton#def-vector-sequence-limit"
   ],
   [
    "vcods/optimization-step-length#thm-step-length-convergence",
@@ -4942,8 +5158,16 @@
    "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
   ],
   [
+   "vcods/vector-calculus-derivative-rules#def-denominator-layout",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
    "vcods/vector-calculus-derivative-rules#def-jacobian-matrix",
    "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#def-matrix-derivative",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
   ],
   [
    "vcods/vector-calculus-derivative-rules#def-numerator-layout",
@@ -4960,6 +5184,10 @@
   [
    "vcods/vector-calculus-derivative-rules#def-row-vector-derivative",
    "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#def-row-vector-derivative",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
   ],
   [
    "vcods/vector-calculus-derivative-rules#def-row-vector-derivative-vector",
@@ -4990,6 +5218,10 @@
    "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
   ],
   [
+   "vcods/vector-calculus-derivative-rules#thm-chain-vec",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
    "vcods/vector-calculus-derivative-rules#thm-deriv-linear-map",
    "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
   ],
@@ -5012,6 +5244,10 @@
   [
    "vcods/vector-calculus-derivative-rules#thm-row-deriv-tp-col-deriv",
    "vcods/vector-calculus-derivative-rules#def-row-vector-derivative"
+  ],
+  [
+   "vcods/vector-calculus-derivative-rules#thm-row-deriv-tp-col-deriv",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
   ],
   [
    "vcods/vector-calculus-gradients#def-contour-plot",
@@ -5135,6 +5371,14 @@
   ],
   [
    "vcods/vector-calculus-hessian#def-hessian",
+   "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
+  ],
+  [
+   "vcods/vector-calculus-hessian#def-hessian",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/vector-calculus-hessian#def-hessian",
    "vcods/vector-calculus-hessian#def-ball"
   ],
   [
@@ -5144,6 +5388,10 @@
   [
    "vcods/vector-calculus-hessian#def-mixed-partial-derivative",
    "vcods/vector-calculus-hessian#def-second-partial-derivative"
+  ],
+  [
+   "vcods/vector-calculus-hessian#def-second-partial-derivative",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
   ],
   [
    "vcods/vector-calculus-hessian#def-second-partial-derivative",
@@ -5175,7 +5423,23 @@
   ],
   [
    "vcods/vector-calculus-hessian#thm-hessian-forms",
+   "vcods/vector-calculus-derivative-rules#def-row-vector-derivative"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-hessian-forms",
    "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-hessian-quadratic",
+   "vcods/vector-calculus-derivative-rules#cor-quadratic-form-symmetric"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-hessian-quadratic",
+   "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-hessian-quadratic",
+   "vcods/vector-calculus-derivative-rules#thm-deriv-matrix-vector"
   ],
   [
    "vcods/vector-calculus-hessian#thm-hessian-quadratic",
