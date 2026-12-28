@@ -79,7 +79,7 @@ def mtn_slope_mf(x):
 
 
 mtn_x_mf = [-1.0]
-for _ in range(30):
+for step in range(30):
     mtn_x_mf.append(mtn_x_mf[-1] - 0.5 * mtn_slope_mf(mtn_x_mf[-1]))
 mtn_x_mf = np.array(mtn_x_mf)
 mtn_grid_mf = np.linspace(-8, 8, 801)
