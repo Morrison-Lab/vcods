@@ -48,8 +48,14 @@ run_paths <- tibble::tibble(x1 = 100, x2 = 200) |>
     x2 = "Half-rate concentration",
     method = "Method"
   )
-run_colors <- c("Gauss-Newton" = "#D55E00", "Levenberg-Marquardt" = "#0072B2")
-run_lines <- c("Gauss-Newton" = "dashed", "Levenberg-Marquardt" = "solid")
+run_colors <- c(
+  "Gauss-Newton" = "#D55E00",
+  "Levenberg-Marquardt" = "#0072B2"
+)
+run_lines <- c(
+  "Gauss-Newton" = "dashed",
+  "Levenberg-Marquardt" = "solid"
+)
 
 run_paths |>
   ggplot2::ggplot() +
@@ -60,7 +66,11 @@ run_paths |>
     color = "grey70", bins = 15
   ) +
   ggplot2::geom_path(ggplot2::aes(color = method, linetype = method)) +
-  ggplot2::geom_point(data = marquardt_path, color = "#0072B2", size = 2) +
+  ggplot2::geom_point(
+    data = marquardt_path,
+    color = "#0072B2",
+    size = 2
+  ) +
   ggplot2::scale_color_manual(values = run_colors) +
   ggplot2::scale_linetype_manual(values = run_lines) +
   ggplot2::theme(legend.position = "bottom")

@@ -39,8 +39,8 @@ guess_parts |>
   ) |>
   dplyr::rename(
     "Shift" = shift,
-    "Largest rate" = x1,
-    "Half-rate concentration" = x2,
+    "$x_1$" = x1,
+    "$x_2$" = x2,
     "Length of the step" = step_length,
     "Objective" = value
   ) |>
@@ -54,5 +54,6 @@ guess_parts |>
 
 The [point](@lads:def-real-coordinate-space) that one [Levenberg-Marquardt step](#def-levenberg-marquardt-step) reaches from $(100, 200)$, for several [shifts](#def-shifted-newton-step).
 The [objective](#def-nonlinear-least-squares) at the start is `r format(round(long_step$value_0), big.mark = ",")`.
+Here $x_1$ is the largest [rate](@mds:def-rate), and $x_2$ is the half-rate concentration.
 
 :::

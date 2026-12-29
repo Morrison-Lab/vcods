@@ -20,11 +20,12 @@ For every $\vecf{v} \neq \vzero$ in $\reals^{\coorddim}$,
 
 $$
 \ba
-\qform{\paren{\stprod{\matr{J}} + \tau \matr{I}_{\coorddim}}}{\vecf{v}}
-&= \normsq{\matr{J} \vecf{v}} + \tau \normsq{\vecf{v}}
+&\qform{\paren{\stprod{\matr{J}} + \tau \matr{I}_{\coorddim}}}{\vecf{v}}
+\\
+&\quad = \normsq{\matr{J} \vecf{v}} + \tau \normsq{\vecf{v}}
 && \text{(distribute)}
 \\
-&> 0
+&\quad > 0
 && \text{(} \tau > 0 \text{ and } \vecf{v} \neq \vzero \text{)}
 \ea
 $$ {#eq-levenberg-marquardt-pd}

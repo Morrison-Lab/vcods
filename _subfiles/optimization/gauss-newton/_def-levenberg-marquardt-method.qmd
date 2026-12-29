@@ -14,10 +14,7 @@ $$
 \ba
 \iterpoint{\vx}{\iter + 1} &\eqdef \iterpoint{\vx}{\iter} + \stepvec_\tau,
 \\
-\iterpoint{\tau}{\iter + 1} &\eqdef \frac{\tau}{\nu},
-\\
-\text{where } \tau &\eqdef \min \cb{\tau' \in \cb{\iterpoint{\tau}{\iter}, \nu \iterpoint{\tau}{\iter}, \nu^2 \iterpoint{\tau}{\iter}, \ldots} :
-\optfnf{\iterpoint{\vx}{\iter} + \stepvec_{\tau'}} < \optfnf{\iterpoint{\vx}{\iter}}}
+\iterpoint{\tau}{\iter + 1} &\eqdef \frac{\tau}{\nu}
 \ea
 $$ {#eq-levenberg-marquardt-method}
 

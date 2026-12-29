@@ -55,8 +55,8 @@ marquardt_tries |>
   dplyr::select(
     "Try" = attempt,
     "Shift" = shift,
-    "Largest rate" = new_x1,
-    "Half-rate concentration" = new_x2,
+    "$x_1$" = new_x1,
+    "$x_2$" = new_x2,
     "Objective" = new_value,
     "Accepted" = accepted
   ) |>
@@ -68,6 +68,7 @@ marquardt_tries |>
   )
 ```
 
-The first six tries of the [Levenberg-Marquardt method](#def-levenberg-marquardt-method) from $(100, 200)$
+The first six tries of the [Levenberg-Marquardt method](#def-levenberg-marquardt-method) from $(100, 200)$.
+Here $x_1$ is the largest [rate](@mds:def-rate), and $x_2$ is the half-rate concentration.
 
 :::
