@@ -1,8 +1,9 @@
 :::{#def-lagrange-multipliers}
 #### Lagrange multipliers
 
-In the Lagrangian $L(\vx, \vlagmult)$ (@def-lagrangian),
+In the [Lagrangian](#def-lagrangian) $\lagrf{\vx, \vlagmult}$,
 the entries of $\vlagmult$ are the **Lagrange multipliers**
 [@wikipedia_lagrange_multiplier], one per constraint.
+<!-- def-prose-ok: the definition names the entries of a vector that the Lagrangian's display introduces -->
 
 :::
