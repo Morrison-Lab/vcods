@@ -354,7 +354,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 06:19:50 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 06:34:13 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -364,7 +364,7 @@
 <p><strong>Source</strong></p>
 </div>
 <div class="callout-content">
-<p>Chapter 10 of <span class="citation" data-cites="nocedal2006numerical">Nocedal and Wright <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> covers the method on this page, and the definitions follow it. The proofs, examples, and figures were written for this page.</p>
+<p>Chapter 10 of <span class="citation" data-cites="nocedal2006numerical">Nocedal and Wright <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span> covers the methods on this page, and the definitions follow it. The method of <a href="#/def-levenberg-marquardt-method" class="quarto-xref">Definition&nbsp;4</a> is due to <span class="citation" data-cites="levenberg1944method">Levenberg <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span> and <span class="citation" data-cites="marquardt1963algorithm">Marquardt <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. The proofs, examples, and figures were written for this page.</p>
 </div>
 </div>
 </div>
@@ -372,11 +372,11 @@
 </section><section id="sec-nonlinear-least-squares" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> A sum of squared residuals</h2>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: r is the vector of residual functions; the macros file has no macro for it --><div id="def-nonlinear-least-squares" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Nonlinear least squares objective)</strong></span> Let <span class="math inline">\(r_1, \ldots, r_n\)</span> be <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a> from <span class="math inline">\(\mathbb{R}^{p}\)</span> to <span class="math inline">\(\mathbb{R}\)</span>, called residual functions, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left(r_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}), \ldots, r_n(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}^{\top}\)</span> be the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> of their <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">values</a>. The <strong>nonlinear least squares objective</strong> of these residual functions is half the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of their <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> <span class="citation" data-cites="wikipedia_non_linear_least_squares nocedal2006numerical"><a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 10]</a>, <a href="#/references" role="doc-biblioref" onclick="">[2]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 1 (Nonlinear least squares objective)</strong></span> Let <span class="math inline">\(r_1, \ldots, r_n\)</span> be <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a> from <span class="math inline">\(\mathbb{R}^{p}\)</span> to <span class="math inline">\(\mathbb{R}\)</span>, called residual functions, and let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left(r_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}), \ldots, r_n(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}^{\top}\)</span> be the <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> of their <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-value" class="cross-site-xref">values</a>. The <strong>nonlinear least squares objective</strong> of these residual functions is half the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of their <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a> <span class="citation" data-cites="wikipedia_non_linear_least_squares nocedal2006numerical"><a href="#/references" role="doc-biblioref" onclick="">[1, Ch. 10]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
 <p><span id="eq-nls-objective"><span class="math display">\[{f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{2} \sum_{i=1}^{n} \mathopen{}\left[r_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right]\mathclose{}^2 \tag{1}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: r is a residual function, and s and y are the concentration and the rate of one reading; the macros file has no macros for these --><div id="exm-enzyme-rates" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1 (Fitting a curve to an enzyme reaction)</strong></span> R’s <code>Puromycin</code> data hold the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> of an enzyme reaction at several concentrations of its substrate, the substance that the enzyme acts on <span class="citation" data-cites="bates1988nonlinear"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>. We use the 12 readings from cells treated with the drug puromycin. Reading <span class="math inline">\(i\)</span> has concentration <span class="math inline">\(s_i\)</span>, in parts per billion, and rate <span class="math inline">\(y_i\)</span>. The Michaelis-Menten curve for such data rises toward a largest rate <span class="math inline">\(x_1\)</span>, and it reaches half of that rate at the concentration <span class="math inline">\(x_2\)</span>. The residual <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a> are the observed rates minus the rates on the curve:</p>
+<p><span class="theorem-title"><strong>Example 1 (Fitting a curve to an enzyme reaction)</strong></span> R’s <code>Puromycin</code> data hold the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a> of an enzyme reaction at several concentrations of its substrate, the substance that the enzyme acts on <span class="citation" data-cites="bates1988nonlinear"><a href="#/references" role="doc-biblioref" onclick="">[5]</a></span>. We use the 12 readings from cells treated with the drug puromycin. Reading <span class="math inline">\(i\)</span> has concentration <span class="math inline">\(s_i\)</span>, in parts per billion, and rate <span class="math inline">\(y_i\)</span>. The Michaelis-Menten curve for such data rises toward a largest rate <span class="math inline">\(x_1\)</span>, and it reaches half of that rate at the concentration <span class="math inline">\(x_2\)</span>. The residual <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a> are the observed rates minus the rates on the curve:</p>
 <p><span id="eq-enzyme-residual"><span class="math display">\[r_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = y_i- \frac{x_1 s_i}{x_2 + s_i} \tag{2}\]</span></span></p>
 <p>These functions are not linear in <span class="math inline">\(x_2\)</span>. <a href="#/fig-enzyme-rates" class="quarto-xref">Figure&nbsp;1</a> shows the readings with the curve that minimizes the <a href="#/def-nonlinear-least-squares">objective</a> and with the curve for the guess <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= (100, 200)\)</span>.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-label="1"></a>enzyme <span class="ot">&lt;-</span> datasets<span class="sc">::</span>Puromycin <span class="sc">|&gt;</span></span>
@@ -638,7 +638,7 @@ Table&nbsp;1: The two parts of the <a href="./vector-calculus-hessian.html#def-h
 </section><section id="sec-gauss-newton" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> The Gauss-Newton method</h2>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: r is the vector of residual functions and J is its Jacobian matrix; the macros file has no macros for these --><div id="def-gauss-newton-step" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Gauss-Newton step)</strong></span> Let a <a href="#/def-nonlinear-least-squares">nonlinear least squares objective</a> have the residuals <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}\)</span>, and let the <a href="./vector-calculus-derivative-rules.html#def-jacobian-matrix">Jacobian matrix</a> <span class="math inline">\(\mathbf{J}\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> have <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank" class="cross-site-xref">full column rank</a>. The <strong>Gauss-Newton step</strong> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="./optimization-newton.html#def-newton-step">Newton step</a> with <span class="math inline">\({\mathbf{J}}^{\top} \mathbf{J}\)</span> in place of the <a href="./vector-calculus-hessian.html#def-hessian">Hessian</a> <span class="citation" data-cites="wikipedia_gauss_newton_algorithm nocedal2006numerical"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 10.3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 2 (Gauss-Newton step)</strong></span> Let a <a href="#/def-nonlinear-least-squares">nonlinear least squares objective</a> have the residuals <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}\)</span>, and let the <a href="./vector-calculus-derivative-rules.html#def-jacobian-matrix">Jacobian matrix</a> <span class="math inline">\(\mathbf{J}\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> have <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank" class="cross-site-xref">full column rank</a>. The <strong>Gauss-Newton step</strong> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="./optimization-newton.html#def-newton-step">Newton step</a> with <span class="math inline">\({\mathbf{J}}^{\top} \mathbf{J}\)</span> in place of the <a href="./vector-calculus-hessian.html#def-hessian">Hessian</a> <span class="citation" data-cites="wikipedia_gauss_newton_algorithm nocedal2006numerical"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 10.3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[6]</a></span>:</p>
 <p><span id="eq-gauss-newton-step"><span class="math display">\[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}\stackrel{\text{def}}{=}-{\mathopen{}\left({\mathbf{J}}^{\top} \mathbf{J}\right)\mathclose{}}^{-1} {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \tag{8}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: x is the vector of unknowns; it is not a predictor variable --><div id="exm-gauss-newton-run" class="theorem example">
@@ -1148,13 +1148,498 @@ Figure&nbsp;4: The <a href="#/def-nonlinear-least-squares">objective</a> of <a h
 </figure>
 </div>
 </div>
-</section><section id="sec-gauss-newton-reading" class="slide level2" data-number="3"><h2>
-<span class="header-section-number">3</span> Further reading</h2>
+</section><section id="sec-levenberg-marquardt" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> The Levenberg-Marquardt method</h2>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: r is the vector of residual functions, J is its Jacobian matrix, and tau is the shift; the macros file has no macros for these --><div id="def-levenberg-marquardt-step" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (Levenberg-Marquardt step)</strong></span> Let <span class="math inline">\(f\)</span> be the <a href="#/def-nonlinear-least-squares">nonlinear least squares objective</a> of <span class="math inline">\(r_1, \ldots, r_n\)</span>, let <span class="math inline">\(\mathbf{J}\)</span> be the <a href="./vector-calculus-derivative-rules.html#def-jacobian-matrix">Jacobian matrix</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^{p}\)</span>, and let <span class="math inline">\(\tau &gt; 0\)</span>. The <strong>Levenberg-Marquardt step</strong> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> with <a href="optimization-newton-safeguards.html#def-shifted-newton-step">shift</a> <span class="math inline">\(\tau\)</span> is <span class="citation" data-cites="wikipedia_levenberg_marquardt_algorithm nocedal2006numerical"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 10.3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span></p>
+<p><span id="eq-levenberg-marquardt-step"><span class="math display">\[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}_\tau \stackrel{\text{def}}{=}-{\mathopen{}\left({\mathbf{J}}^{\top} \mathbf{J} + \tau \mathbf{I}_{p}\right)\mathclose{}}^{-1} {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \tag{13}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: tau is the shift; the macros file has no macro for it --><div id="exm-levenberg-marquardt-step" class="theorem example">
+<p><span class="theorem-title"><strong>Example 7 (Larger shifts give shorter steps)</strong></span> <a href="#/tbl-levenberg-marquardt-step" class="quarto-xref">Table&nbsp;4</a> shows the <a href="#/def-levenberg-marquardt-step">Levenberg-Marquardt step</a> from <span class="math inline">\((100, 200)\)</span> for the enzyme data of <a href="#/exm-enzyme-rates" class="quarto-xref">Example&nbsp;1</a> with several <a href="optimization-newton-safeguards.html#def-shifted-newton-step">shifts</a>. The length of the step falls as the shift grows. The three smallest shifts give long steps, and those steps increase the <a href="#/def-nonlinear-least-squares">objective</a>. The four larger shifts decrease it, but the largest one gives a very short step. <a href="#/fig-levenberg-marquardt-step" class="quarto-xref">Figure&nbsp;5</a> shows the objective reached with more shifts.</p>
+<!-- check-literal-math-letters: ignore-file: tau is the shift; the macros file has no macro for it -->
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a aria-label="1"></a>shifts <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span>(<span class="sc">-</span><span class="dv">4</span><span class="sc">:</span><span class="dv">2</span>)</span>
+<span id="cb12-2"><a aria-label="2"></a>guess_parts <span class="ot">&lt;-</span> enzyme <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb12-4"><a aria-label="4"></a>    <span class="at">residual =</span> rate <span class="sc">-</span> <span class="dv">100</span> <span class="sc">*</span> ppb <span class="sc">/</span> (<span class="dv">200</span> <span class="sc">+</span> ppb),</span>
+<span id="cb12-5"><a aria-label="5"></a>    <span class="at">d1 =</span> <span class="sc">-</span>ppb <span class="sc">/</span> (<span class="dv">200</span> <span class="sc">+</span> ppb),</span>
+<span id="cb12-6"><a aria-label="6"></a>    <span class="at">d2 =</span> <span class="dv">100</span> <span class="sc">*</span> ppb <span class="sc">/</span> (<span class="dv">200</span> <span class="sc">+</span> ppb)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb12-7"><a aria-label="7"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb12-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb12-9"><a aria-label="9"></a>    <span class="at">a11 =</span> <span class="fu">sum</span>(d1<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb12-10"><a aria-label="10"></a>    <span class="at">a12 =</span> <span class="fu">sum</span>(d1 <span class="sc">*</span> d2),</span>
+<span id="cb12-11"><a aria-label="11"></a>    <span class="at">a22 =</span> <span class="fu">sum</span>(d2<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb12-12"><a aria-label="12"></a>    <span class="at">g1 =</span> <span class="fu">sum</span>(d1 <span class="sc">*</span> residual),</span>
+<span id="cb12-13"><a aria-label="13"></a>    <span class="at">g2 =</span> <span class="fu">sum</span>(d2 <span class="sc">*</span> residual)</span>
+<span id="cb12-14"><a aria-label="14"></a>  )</span>
+<span id="cb12-15"><a aria-label="15"></a>guess_parts <span class="sc">|&gt;</span></span>
+<span id="cb12-16"><a aria-label="16"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">shift =</span> shifts) <span class="sc">|&gt;</span></span>
+<span id="cb12-17"><a aria-label="17"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb12-18"><a aria-label="18"></a>    <span class="at">determinant =</span> (a11 <span class="sc">+</span> shift) <span class="sc">*</span> (a22 <span class="sc">+</span> shift) <span class="sc">-</span> a12<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb12-19"><a aria-label="19"></a>    <span class="at">step1 =</span> <span class="sc">-</span>((a22 <span class="sc">+</span> shift) <span class="sc">*</span> g1 <span class="sc">-</span> a12 <span class="sc">*</span> g2) <span class="sc">/</span> determinant,</span>
+<span id="cb12-20"><a aria-label="20"></a>    <span class="at">step2 =</span> <span class="sc">-</span>((a11 <span class="sc">+</span> shift) <span class="sc">*</span> g2 <span class="sc">-</span> a12 <span class="sc">*</span> g1) <span class="sc">/</span> determinant,</span>
+<span id="cb12-21"><a aria-label="21"></a>    <span class="at">step_length =</span> <span class="fu">sqrt</span>(step1<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> step2<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb12-22"><a aria-label="22"></a>    <span class="at">x1 =</span> <span class="dv">100</span> <span class="sc">+</span> step1,</span>
+<span id="cb12-23"><a aria-label="23"></a>    <span class="at">x2 =</span> <span class="dv">200</span> <span class="sc">+</span> step2</span>
+<span id="cb12-24"><a aria-label="24"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb12-25"><a aria-label="25"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
+<span id="cb12-26"><a aria-label="26"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb12-27"><a aria-label="27"></a>    <span class="at">.by =</span> <span class="fu">c</span>(shift, x1, x2, step_length),</span>
+<span id="cb12-28"><a aria-label="28"></a>    <span class="at">value =</span> <span class="fu">sum</span>((rate <span class="sc">-</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb))<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb12-29"><a aria-label="29"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb12-30"><a aria-label="30"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb12-31"><a aria-label="31"></a>    <span class="at">shift =</span> <span class="fu">format</span>(shift, <span class="at">drop0trailing =</span> <span class="cn">TRUE</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb12-32"><a aria-label="32"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb12-33"><a aria-label="33"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(</span>
+<span id="cb12-34"><a aria-label="34"></a>    <span class="st">"Shift"</span> <span class="ot">=</span> shift,</span>
+<span id="cb12-35"><a aria-label="35"></a>    <span class="st">"$x_1$"</span> <span class="ot">=</span> x1,</span>
+<span id="cb12-36"><a aria-label="36"></a>    <span class="st">"$x_2$"</span> <span class="ot">=</span> x2,</span>
+<span id="cb12-37"><a aria-label="37"></a>    <span class="st">"Length of the step"</span> <span class="ot">=</span> step_length,</span>
+<span id="cb12-38"><a aria-label="38"></a>    <span class="st">"Objective"</span> <span class="ot">=</span> value</span>
+<span id="cb12-39"><a aria-label="39"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb12-40"><a aria-label="40"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb12-41"><a aria-label="41"></a>    <span class="at">format =</span> <span class="st">"pipe"</span>,</span>
+<span id="cb12-42"><a aria-label="42"></a>    <span class="at">digits =</span> <span class="dv">1</span>,</span>
+<span id="cb12-43"><a aria-label="43"></a>    <span class="at">align =</span> <span class="st">"r"</span>,</span>
+<span id="cb12-44"><a aria-label="44"></a>    <span class="at">format.args =</span> thousands</span>
+<span id="cb12-45"><a aria-label="45"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-levenberg-marquardt-step" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-levenberg-marquardt-step-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: The <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">point</a> that one <a href="#/def-levenberg-marquardt-step">Levenberg-Marquardt step</a> reaches from <span class="math inline">\((100, 200)\)</span>, for several <a href="optimization-newton-safeguards.html#def-shifted-newton-step">shifts</a>. The <a href="#/def-nonlinear-least-squares">objective</a> at the start is 58,176. Here <span class="math inline">\(x_1\)</span> is the largest <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a>, and <span class="math inline">\(x_2\)</span> is the half-rate concentration.
+</figcaption><div aria-describedby="tbl-levenberg-marquardt-step-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: right;">Shift</th>
+<th style="text-align: right;"><span class="math inline">\(x_1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(x_2\)</span></th>
+<th style="text-align: right;">Length of the step</th>
+<th style="text-align: right;">Objective</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.0001</td>
+<td style="text-align: right;">192.5</td>
+<td style="text-align: right;">-355.1</td>
+<td style="text-align: right;">562.8</td>
+<td style="text-align: right;">408,152.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">195.0</td>
+<td style="text-align: right;">-337.8</td>
+<td style="text-align: right;">546.2</td>
+<td style="text-align: right;">440,709.7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">213.5</td>
+<td style="text-align: right;">-211.8</td>
+<td style="text-align: right;">427.1</td>
+<td style="text-align: right;">31,012,294.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">250.5</td>
+<td style="text-align: right;">63.3</td>
+<td style="text-align: right;">203.3</td>
+<td style="text-align: right;">5,011.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">231.9</td>
+<td style="text-align: right;">166.1</td>
+<td style="text-align: right;">136.2</td>
+<td style="text-align: right;">5,659.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">144.6</td>
+<td style="text-align: right;">191.9</td>
+<td style="text-align: right;">45.3</td>
+<td style="text-align: right;">33,730.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">105.8</td>
+<td style="text-align: right;">199.0</td>
+<td style="text-align: right;">5.9</td>
+<td style="text-align: right;">54,609.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-label="1"></a>shift_labels <span class="ot">&lt;-</span> scales<span class="sc">::</span><span class="fu">label_comma</span>(<span class="at">drop0trailing =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb13-2"><a aria-label="2"></a>start_value <span class="ot">&lt;-</span> long_step<span class="sc">$</span>value_0 <span class="sc">/</span> <span class="dv">1000</span></span>
+<span id="cb13-3"><a aria-label="3"></a>shift_curve <span class="ot">&lt;-</span> guess_parts <span class="sc">|&gt;</span></span>
+<span id="cb13-4"><a aria-label="4"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">shift =</span> <span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="sc">-</span><span class="fl">1.3</span>, <span class="dv">2</span>, <span class="at">by =</span> <span class="fl">0.02</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb13-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb13-6"><a aria-label="6"></a>    <span class="at">determinant =</span> (a11 <span class="sc">+</span> shift) <span class="sc">*</span> (a22 <span class="sc">+</span> shift) <span class="sc">-</span> a12<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb13-7"><a aria-label="7"></a>    <span class="at">x1 =</span> <span class="dv">100</span> <span class="sc">-</span> ((a22 <span class="sc">+</span> shift) <span class="sc">*</span> g1 <span class="sc">-</span> a12 <span class="sc">*</span> g2) <span class="sc">/</span> determinant,</span>
+<span id="cb13-8"><a aria-label="8"></a>    <span class="at">x2 =</span> <span class="dv">200</span> <span class="sc">-</span> ((a11 <span class="sc">+</span> shift) <span class="sc">*</span> g2 <span class="sc">-</span> a12 <span class="sc">*</span> g1) <span class="sc">/</span> determinant</span>
+<span id="cb13-9"><a aria-label="9"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb13-10"><a aria-label="10"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
+<span id="cb13-11"><a aria-label="11"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb13-12"><a aria-label="12"></a>    <span class="at">.by =</span> shift,</span>
+<span id="cb13-13"><a aria-label="13"></a>    <span class="at">value =</span> <span class="fu">sum</span>((rate <span class="sc">-</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb))<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">2000</span></span>
+<span id="cb13-14"><a aria-label="14"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb13-15"><a aria-label="15"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb13-16"><a aria-label="16"></a>    <span class="at">shift =</span> <span class="st">"Shift"</span>,</span>
+<span id="cb13-17"><a aria-label="17"></a>    <span class="at">value =</span> <span class="st">"Objective after the step (thousands)"</span></span>
+<span id="cb13-18"><a aria-label="18"></a>  )</span>
+<span id="cb13-19"><a aria-label="19"></a></span>
+<span id="cb13-20"><a aria-label="20"></a>shift_curve <span class="sc">|&gt;</span></span>
+<span id="cb13-21"><a aria-label="21"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb13-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> shift, <span class="at">y =</span> value) <span class="sc">+</span></span>
+<span id="cb13-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_hline</span>(</span>
+<span id="cb13-24"><a aria-label="24"></a>    <span class="at">yintercept =</span> start_value, <span class="at">color =</span> <span class="st">"grey50"</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb13-25"><a aria-label="25"></a>  ) <span class="sc">+</span></span>
+<span id="cb13-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb13-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_x_log10</span>(<span class="at">labels =</span> shift_labels)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb14-2"><a aria-label="2"></a></span>
+<span id="cb14-3"><a aria-label="3"></a>shift_curve <span class="op">=</span> r.shift_curve</span>
+<span id="cb14-4"><a aria-label="4"></a>fig, ax <span class="op">=</span> plt.subplots(layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb14-5"><a aria-label="5"></a>ax.axhline(r.start_value, linestyle<span class="op">=</span><span class="st">"--"</span>, color<span class="op">=</span><span class="st">"0.5"</span>)</span>
+<span id="cb14-6"><a aria-label="6"></a>ax.semilogx(shift_curve[<span class="st">"shift"</span>], shift_curve[<span class="st">"value"</span>], color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb14-7"><a aria-label="7"></a>ax.set_xlabel(<span class="st">"Shift"</span>)</span>
+<span id="cb14-8"><a aria-label="8"></a>ax.set_ylabel(<span class="st">"Objective after the step (thousands)"</span>)</span>
+<span id="cb14-9"><a aria-label="9"></a>plt.show()<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-levenberg-marquardt-step" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-levenberg-marquardt-step-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: The <a href="#/def-nonlinear-least-squares">objective</a> after one <a href="#/def-levenberg-marquardt-step">Levenberg-Marquardt step</a> from <span class="math inline">\((100, 200)\)</span>, against the <a href="optimization-newton-safeguards.html#def-shifted-newton-step">shift</a>. The dashed line is the objective at the start.
+</figcaption><div aria-describedby="fig-levenberg-marquardt-step-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-5" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-5-1">R</a></li>
+<li><a href="#tabset-5-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-5-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-gauss-newton_files/figure-revealjs/levenberg-marquardt-step-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;5: The objective after one Levenberg-Marquardt step from (100, 200), against the shift. The dashed line is the objective at the start."><img data-src="optimization-gauss-newton_files/figure-revealjs/levenberg-marquardt-step-r-1.png" alt="Objective after one step, in thousands, against the shift from 0.05 to 100 on a logarithmic scale. The solid blue curve starts high at the smallest shift, stays below 10 between shifts 0.1 and 1, then climbs toward the dashed grey line at 58, the objective at the start." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-5-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-gauss-newton_files/figure-revealjs/levenberg-marquardt-step-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;5: The objective after one Levenberg-Marquardt step from (100, 200), against the shift. The dashed line is the objective at the start."><img data-src="optimization-gauss-newton_files/figure-revealjs/levenberg-marquardt-step-python-1.png" alt="Objective after one step, in thousands, against the shift from 0.05 to 100 on a logarithmic scale. The solid blue curve starts high at the smallest shift, stays below 10 between shifts 0.1 and 1, then climbs toward the dashed grey line at 58, the objective at the start." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: r is the vector of residual functions, J is its Jacobian matrix, and tau is the shift; the macros file has no macros for these --><div id="thm-levenberg-marquardt-descent" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (The Levenberg-Marquardt step is a descent direction for every Jacobian matrix)</strong></span> Let <span class="math inline">\(\mathbf{J}\)</span> be the <a href="./vector-calculus-derivative-rules.html#def-jacobian-matrix">Jacobian matrix</a> of the residual <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^{p}\)</span>, let the <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}\)</span> of their <a href="#/def-nonlinear-least-squares">nonlinear least squares objective</a> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> be nonzero, and let the <a href="optimization-newton-safeguards.html#def-shifted-newton-step">shift</a> <span class="math inline">\(\tau\)</span> be positive. Then the <a href="#/def-levenberg-marquardt-step">Levenberg-Marquardt step</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}_\tau\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is a <a href="./optimization-gradient-descent.html#def-descent-direction">descent direction</a>:</p>
+<p><span id="eq-levenberg-marquardt-descent"><span class="math display">\[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}_\tau &lt; 0 \tag{14}\]</span></span></p>
+<!-- check-example-placement: allow: the example of the method, two divs later, uses this theorem -->
+</div>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span>For every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span> in <span class="math inline">\(\mathbb{R}^{p}\)</span>,</p>
+<p><span id="eq-levenberg-marquardt-pd"><span class="math display">\[
+\begin{aligned}
+&amp;{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathopen{}\left({\mathbf{J}}^{\top} \mathbf{J} + \tau \mathbf{I}_{p}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+\\
+&amp;\quad = {\mathopen{}\left\lVert\mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}}^2 + \tau {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}}^2
+&amp;&amp; \text{(distribute)}
+\\
+&amp;\quad &gt; 0
+&amp;&amp; \text{(} \tau &gt; 0 \text{ and } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
+\end{aligned}
+\tag{15}\]</span></span></p>
+<p>The <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix" class="cross-site-xref">matrix</a> is therefore <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite" class="cross-site-xref">positive definite</a>, and so is its <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-pd-inverse" class="cross-site-xref">inverse</a>. The rest is the proof of <a href="#/thm-gauss-newton-descent" class="quarto-xref">Theorem&nbsp;4</a>, with <span class="math inline">\({\mathbf{J}}^{\top} \mathbf{J} + \tau \mathbf{I}_{p}\)</span> in place of <span class="math inline">\({\mathbf{J}}^{\top} \mathbf{J}\)</span>.</p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: tau is the shift and nu is the factor that changes it; the macros file has no macros for these --><div id="def-levenberg-marquardt-method" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (Levenberg-Marquardt method, Levenberg-Marquardt algorithm)</strong></span> Let <span class="math inline">\(\nu &gt; 1\)</span>, and let <span class="math inline">\({{\tau}^{(0)}} &gt; 0\)</span> be the first <a href="optimization-newton-safeguards.html#def-shifted-newton-step">shift</a> to try. The <strong>Levenberg-Marquardt method</strong> moves from each <a href="./optimization-newton.html#def-iterate">iterate</a> <span class="math inline">\({{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}\)</span> by the <a href="#/def-levenberg-marquardt-step">Levenberg-Marquardt step</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}_\tau\)</span> with the first shift <span class="math inline">\(\tau\)</span> in <span class="math inline">\({{\tau}^{(t)}}, \nu {{\tau}^{(t)}}, \nu^2 {{\tau}^{(t)}}, \ldots\)</span> that decreases the <a href="#/def-nonlinear-least-squares">objective</a>, and it tries a smaller shift first at the next iterate <span class="citation" data-cites="wikipedia_levenberg_marquardt_algorithm marquardt1963algorithm"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[7]</a></span>:</p>
+<p><span id="eq-levenberg-marquardt-method"><span class="math display">\[
+\begin{aligned}
+{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+ 1)}} &amp;\stackrel{\text{def}}{=}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}_\tau,
+\\
+{{\tau}^{(t+ 1)}} &amp;\stackrel{\text{def}}{=}\frac{\tau}{\nu}
+\end{aligned}
+\tag{16}\]</span></span></p>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: tau is the shift and nu is the factor that changes it; the macros file has no macros for these --><div id="exm-levenberg-marquardt-run" class="theorem example">
+<p><span class="theorem-title"><strong>Example 8 (The Levenberg-Marquardt method succeeds from the start where Gauss-Newton steps fail)</strong></span> Start the <a href="#/def-levenberg-marquardt-method">Levenberg-Marquardt method</a> at <span class="math inline">\((100, 200)\)</span>, the second start of <a href="#/exm-gauss-newton-run" class="quarto-xref">Example&nbsp;4</a>, with <span class="math inline">\(\nu = 10\)</span> and <span class="math inline">\({{\tau}^{(0)}} = 1/100\)</span>. <a href="#/tbl-levenberg-marquardt-run" class="quarto-xref">Table&nbsp;5</a> shows every step that it tries. The first try would increase the <a href="#/def-nonlinear-least-squares">objective</a>, and the method rejects it. A <a href="optimization-newton-safeguards.html#def-shifted-newton-step">shift</a> ten times as large is accepted, and every later try is accepted at once. The shift shrinks each time, so the last steps are nearly <a href="#/def-gauss-newton-step">Gauss-Newton steps</a>. <a href="#/fig-levenberg-marquardt-run" class="quarto-xref">Figure&nbsp;6</a> shows the first <a href="./optimization-newton.html#def-iterate">iterates</a>.</p>
+<!-- check-literal-math-letters: ignore-file: tau is the shift; the macros file has no macro for it -->
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-label="1"></a>marquardt_tries <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>()</span>
+<span id="cb15-2"><a aria-label="2"></a>marquardt_point <span class="ot">&lt;-</span> long_step <span class="sc">|&gt;</span></span>
+<span id="cb15-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="at">x1 =</span> x1_0, <span class="at">x2 =</span> x2_0, <span class="at">value =</span> value_0) <span class="sc">|&gt;</span></span>
+<span id="cb15-4"><a aria-label="4"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">shift =</span> <span class="fl">0.01</span>)</span>
+<span id="cb15-5"><a aria-label="5"></a></span>
+<span id="cb15-6"><a aria-label="6"></a><span class="cf">for</span> (attempt <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>) {</span>
+<span id="cb15-7"><a aria-label="7"></a>  marquardt_try <span class="ot">&lt;-</span> marquardt_point <span class="sc">|&gt;</span></span>
+<span id="cb15-8"><a aria-label="8"></a>    tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
+<span id="cb15-9"><a aria-label="9"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb15-10"><a aria-label="10"></a>      <span class="at">residual =</span> rate <span class="sc">-</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb),</span>
+<span id="cb15-11"><a aria-label="11"></a>      <span class="at">d1 =</span> <span class="sc">-</span>ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb),</span>
+<span id="cb15-12"><a aria-label="12"></a>      <span class="at">d2 =</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb15-13"><a aria-label="13"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb15-14"><a aria-label="14"></a>    dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb15-15"><a aria-label="15"></a>      <span class="at">.by =</span> <span class="fu">c</span>(x1, x2, value, shift),</span>
+<span id="cb15-16"><a aria-label="16"></a>      <span class="at">a11 =</span> <span class="fu">sum</span>(d1<span class="sc">^</span><span class="dv">2</span>) <span class="sc">+</span> <span class="fu">mean</span>(shift),</span>
+<span id="cb15-17"><a aria-label="17"></a>      <span class="at">a12 =</span> <span class="fu">sum</span>(d1 <span class="sc">*</span> d2),</span>
+<span id="cb15-18"><a aria-label="18"></a>      <span class="at">a22 =</span> <span class="fu">sum</span>(d2<span class="sc">^</span><span class="dv">2</span>) <span class="sc">+</span> <span class="fu">mean</span>(shift),</span>
+<span id="cb15-19"><a aria-label="19"></a>      <span class="at">g1 =</span> <span class="fu">sum</span>(d1 <span class="sc">*</span> residual),</span>
+<span id="cb15-20"><a aria-label="20"></a>      <span class="at">g2 =</span> <span class="fu">sum</span>(d2 <span class="sc">*</span> residual)</span>
+<span id="cb15-21"><a aria-label="21"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb15-22"><a aria-label="22"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb15-23"><a aria-label="23"></a>      <span class="at">determinant =</span> a11 <span class="sc">*</span> a22 <span class="sc">-</span> a12<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb15-24"><a aria-label="24"></a>      <span class="at">new_x1 =</span> x1 <span class="sc">-</span> (a22 <span class="sc">*</span> g1 <span class="sc">-</span> a12 <span class="sc">*</span> g2) <span class="sc">/</span> determinant,</span>
+<span id="cb15-25"><a aria-label="25"></a>      <span class="at">new_x2 =</span> x2 <span class="sc">-</span> (a11 <span class="sc">*</span> g2 <span class="sc">-</span> a12 <span class="sc">*</span> g1) <span class="sc">/</span> determinant</span>
+<span id="cb15-26"><a aria-label="26"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb15-27"><a aria-label="27"></a>    tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
+<span id="cb15-28"><a aria-label="28"></a>    dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb15-29"><a aria-label="29"></a>      <span class="at">.by =</span> <span class="fu">c</span>(x1, x2, value, shift, new_x1, new_x2),</span>
+<span id="cb15-30"><a aria-label="30"></a>      <span class="at">new_value =</span> <span class="fu">sum</span>((rate <span class="sc">-</span> new_x1 <span class="sc">*</span> ppb <span class="sc">/</span> (new_x2 <span class="sc">+</span> ppb))<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb15-31"><a aria-label="31"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb15-32"><a aria-label="32"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">attempt =</span> attempt, <span class="at">accepted =</span> new_value <span class="sc">&lt;</span> value)</span>
+<span id="cb15-33"><a aria-label="33"></a>  marquardt_tries <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(marquardt_tries, marquardt_try)</span>
+<span id="cb15-34"><a aria-label="34"></a>  marquardt_point <span class="ot">&lt;-</span> marquardt_try <span class="sc">|&gt;</span></span>
+<span id="cb15-35"><a aria-label="35"></a>    dplyr<span class="sc">::</span><span class="fu">transmute</span>(</span>
+<span id="cb15-36"><a aria-label="36"></a>      <span class="at">x1 =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(accepted, new_x1, x1),</span>
+<span id="cb15-37"><a aria-label="37"></a>      <span class="at">x2 =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(accepted, new_x2, x2),</span>
+<span id="cb15-38"><a aria-label="38"></a>      <span class="at">value =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(accepted, new_value, value),</span>
+<span id="cb15-39"><a aria-label="39"></a>      <span class="at">shift =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(accepted, shift <span class="sc">/</span> <span class="dv">10</span>, shift <span class="sc">*</span> <span class="dv">10</span>)</span>
+<span id="cb15-40"><a aria-label="40"></a>    )</span>
+<span id="cb15-41"><a aria-label="41"></a>}</span>
+<span id="cb15-42"><a aria-label="42"></a></span>
+<span id="cb15-43"><a aria-label="43"></a>marquardt_tries <span class="sc">|&gt;</span></span>
+<span id="cb15-44"><a aria-label="44"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb15-45"><a aria-label="45"></a>    <span class="at">shift =</span> <span class="fu">format</span>(shift, <span class="at">drop0trailing =</span> <span class="cn">TRUE</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb15-46"><a aria-label="46"></a>    <span class="at">accepted =</span> dplyr<span class="sc">::</span><span class="fu">if_else</span>(accepted, <span class="st">"yes"</span>, <span class="st">"no"</span>)</span>
+<span id="cb15-47"><a aria-label="47"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb15-48"><a aria-label="48"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(</span>
+<span id="cb15-49"><a aria-label="49"></a>    <span class="st">"Try"</span> <span class="ot">=</span> attempt,</span>
+<span id="cb15-50"><a aria-label="50"></a>    <span class="st">"Shift"</span> <span class="ot">=</span> shift,</span>
+<span id="cb15-51"><a aria-label="51"></a>    <span class="st">"$x_1$"</span> <span class="ot">=</span> new_x1,</span>
+<span id="cb15-52"><a aria-label="52"></a>    <span class="st">"$x_2$"</span> <span class="ot">=</span> new_x2,</span>
+<span id="cb15-53"><a aria-label="53"></a>    <span class="st">"Objective"</span> <span class="ot">=</span> new_value,</span>
+<span id="cb15-54"><a aria-label="54"></a>    <span class="st">"Accepted"</span> <span class="ot">=</span> accepted</span>
+<span id="cb15-55"><a aria-label="55"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb15-56"><a aria-label="56"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb15-57"><a aria-label="57"></a>    <span class="at">format =</span> <span class="st">"pipe"</span>,</span>
+<span id="cb15-58"><a aria-label="58"></a>    <span class="at">digits =</span> <span class="dv">1</span>,</span>
+<span id="cb15-59"><a aria-label="59"></a>    <span class="at">align =</span> <span class="st">"rrrrrl"</span>,</span>
+<span id="cb15-60"><a aria-label="60"></a>    <span class="at">format.args =</span> thousands</span>
+<span id="cb15-61"><a aria-label="61"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="tbl-levenberg-marquardt-run" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-levenberg-marquardt-run-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: The first six tries of the <a href="#/def-levenberg-marquardt-method">Levenberg-Marquardt method</a> from <span class="math inline">\((100, 200)\)</span>. Here <span class="math inline">\(x_1\)</span> is the largest <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-rate" class="cross-site-xref">rate</a>, and <span class="math inline">\(x_2\)</span> is the half-rate concentration.
+</figcaption><div aria-describedby="tbl-levenberg-marquardt-run-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top">
+<thead><tr class="header">
+<th style="text-align: right;">Try</th>
+<th style="text-align: right;">Shift</th>
+<th style="text-align: right;"><span class="math inline">\(x_1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(x_2\)</span></th>
+<th style="text-align: right;">Objective</th>
+<th style="text-align: left;">Accepted</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">213.5</td>
+<td style="text-align: right;">-211.8</td>
+<td style="text-align: right;">31,012,294.3</td>
+<td style="text-align: left;">no</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">250.5</td>
+<td style="text-align: right;">63.3</td>
+<td style="text-align: right;">5,011.3</td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">212.8</td>
+<td style="text-align: right;">64.0</td>
+<td style="text-align: right;">597.8</td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">212.7</td>
+<td style="text-align: right;">64.1</td>
+<td style="text-align: right;">597.7</td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.0001</td>
+<td style="text-align: right;">212.7</td>
+<td style="text-align: right;">64.1</td>
+<td style="text-align: right;">597.7</td>
+<td style="text-align: left;">yes</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.00001</td>
+<td style="text-align: right;">212.7</td>
+<td style="text-align: right;">64.1</td>
+<td style="text-align: right;">597.7</td>
+<td style="text-align: left;">yes</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</figure>
+</div>
+<!-- no-3d: the paths are read off the coordinates, and a surface over this region would hide the narrow valley that holds them -->
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-label="1"></a>surface_x1 <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">80</span>, <span class="dv">280</span>, <span class="at">length.out =</span> <span class="dv">121</span>)</span>
+<span id="cb16-2"><a aria-label="2"></a>surface_x2 <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">2</span>, <span class="dv">250</span>, <span class="at">length.out =</span> <span class="dv">121</span>)</span>
+<span id="cb16-3"><a aria-label="3"></a>enzyme_surface <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">x1 =</span> surface_x1, <span class="at">x2 =</span> surface_x2) <span class="sc">|&gt;</span></span>
+<span id="cb16-4"><a aria-label="4"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
+<span id="cb16-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb16-6"><a aria-label="6"></a>    <span class="at">.by =</span> <span class="fu">c</span>(x1, x2),</span>
+<span id="cb16-7"><a aria-label="7"></a>    <span class="at">value =</span> <span class="fu">log10</span>(<span class="fu">sum</span>((rate <span class="sc">-</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb))<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb16-8"><a aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb16-9"><a aria-label="9"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb16-10"><a aria-label="10"></a>    <span class="at">x1 =</span> <span class="st">"Largest rate"</span>,</span>
+<span id="cb16-11"><a aria-label="11"></a>    <span class="at">x2 =</span> <span class="st">"Half-rate concentration"</span></span>
+<span id="cb16-12"><a aria-label="12"></a>  )</span>
+<span id="cb16-13"><a aria-label="13"></a>marquardt_path <span class="ot">&lt;-</span> marquardt_tries <span class="sc">|&gt;</span></span>
+<span id="cb16-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(accepted) <span class="sc">|&gt;</span></span>
+<span id="cb16-15"><a aria-label="15"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="at">x1 =</span> new_x1, <span class="at">x2 =</span> new_x2) <span class="sc">|&gt;</span></span>
+<span id="cb16-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">add_row</span>(<span class="at">x1 =</span> <span class="dv">100</span>, <span class="at">x2 =</span> <span class="dv">200</span>, <span class="at">.before =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-17"><a aria-label="17"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">method =</span> <span class="st">"Levenberg-Marquardt"</span>)</span>
+<span id="cb16-18"><a aria-label="18"></a>newton_path <span class="ot">&lt;-</span> long_step <span class="sc">|&gt;</span></span>
+<span id="cb16-19"><a aria-label="19"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb16-20"><a aria-label="20"></a>    <span class="at">fraction =</span> <span class="dv">200</span> <span class="sc">/</span> (x2_0 <span class="sc">-</span> x2_1),</span>
+<span id="cb16-21"><a aria-label="21"></a>    <span class="at">exit_x1 =</span> x1_0 <span class="sc">+</span> fraction <span class="sc">*</span> (x1_1 <span class="sc">-</span> x1_0)</span>
+<span id="cb16-22"><a aria-label="22"></a>  )</span>
+<span id="cb16-23"><a aria-label="23"></a>run_paths <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(<span class="at">x1 =</span> <span class="dv">100</span>, <span class="at">x2 =</span> <span class="dv">200</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-24"><a aria-label="24"></a>  dplyr<span class="sc">::</span><span class="fu">add_row</span>(<span class="at">x1 =</span> newton_path[[<span class="st">"exit_x1"</span>]], <span class="at">x2 =</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-25"><a aria-label="25"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">method =</span> <span class="st">"Gauss-Newton"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-26"><a aria-label="26"></a>  dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(marquardt_path) <span class="sc">|&gt;</span></span>
+<span id="cb16-27"><a aria-label="27"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb16-28"><a aria-label="28"></a>    <span class="at">x1 =</span> <span class="st">"Largest rate"</span>,</span>
+<span id="cb16-29"><a aria-label="29"></a>    <span class="at">x2 =</span> <span class="st">"Half-rate concentration"</span>,</span>
+<span id="cb16-30"><a aria-label="30"></a>    <span class="at">method =</span> <span class="st">"Method"</span></span>
+<span id="cb16-31"><a aria-label="31"></a>  )</span>
+<span id="cb16-32"><a aria-label="32"></a>run_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb16-33"><a aria-label="33"></a>  <span class="st">"Gauss-Newton"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>,</span>
+<span id="cb16-34"><a aria-label="34"></a>  <span class="st">"Levenberg-Marquardt"</span> <span class="ot">=</span> <span class="st">"#0072B2"</span></span>
+<span id="cb16-35"><a aria-label="35"></a>)</span>
+<span id="cb16-36"><a aria-label="36"></a>run_lines <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb16-37"><a aria-label="37"></a>  <span class="st">"Gauss-Newton"</span> <span class="ot">=</span> <span class="st">"dashed"</span>,</span>
+<span id="cb16-38"><a aria-label="38"></a>  <span class="st">"Levenberg-Marquardt"</span> <span class="ot">=</span> <span class="st">"solid"</span></span>
+<span id="cb16-39"><a aria-label="39"></a>)</span>
+<span id="cb16-40"><a aria-label="40"></a></span>
+<span id="cb16-41"><a aria-label="41"></a>run_paths <span class="sc">|&gt;</span></span>
+<span id="cb16-42"><a aria-label="42"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb16-43"><a aria-label="43"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x1, <span class="at">y =</span> x2) <span class="sc">+</span></span>
+<span id="cb16-44"><a aria-label="44"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_contour</span>(</span>
+<span id="cb16-45"><a aria-label="45"></a>    <span class="at">data =</span> enzyme_surface,</span>
+<span id="cb16-46"><a aria-label="46"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">z =</span> value),</span>
+<span id="cb16-47"><a aria-label="47"></a>    <span class="at">color =</span> <span class="st">"grey70"</span>, <span class="at">bins =</span> <span class="dv">15</span></span>
+<span id="cb16-48"><a aria-label="48"></a>  ) <span class="sc">+</span></span>
+<span id="cb16-49"><a aria-label="49"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_path</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">color =</span> method, <span class="at">linetype =</span> method)) <span class="sc">+</span></span>
+<span id="cb16-50"><a aria-label="50"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb16-51"><a aria-label="51"></a>    <span class="at">data =</span> marquardt_path,</span>
+<span id="cb16-52"><a aria-label="52"></a>    <span class="at">color =</span> <span class="st">"#0072B2"</span>,</span>
+<span id="cb16-53"><a aria-label="53"></a>    <span class="at">size =</span> <span class="dv">2</span></span>
+<span id="cb16-54"><a aria-label="54"></a>  ) <span class="sc">+</span></span>
+<span id="cb16-55"><a aria-label="55"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(<span class="at">values =</span> run_colors) <span class="sc">+</span></span>
+<span id="cb16-56"><a aria-label="56"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> run_lines) <span class="sc">+</span></span>
+<span id="cb16-57"><a aria-label="57"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb17-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb17-3"><a aria-label="3"></a></span>
+<span id="cb17-4"><a aria-label="4"></a>surface_first <span class="op">=</span> np.linspace(<span class="dv">80</span>, <span class="dv">280</span>, <span class="dv">121</span>)</span>
+<span id="cb17-5"><a aria-label="5"></a>surface_second <span class="op">=</span> np.linspace(<span class="dv">2</span>, <span class="dv">250</span>, <span class="dv">121</span>)</span>
+<span id="cb17-6"><a aria-label="6"></a>surface_x1, surface_x2 <span class="op">=</span> np.meshgrid(surface_first, surface_second)</span>
+<span id="cb17-7"><a aria-label="7"></a>surface_top <span class="op">=</span> surface_x1[..., np.newaxis]</span>
+<span id="cb17-8"><a aria-label="8"></a>surface_half <span class="op">=</span> surface_x2[..., np.newaxis]</span>
+<span id="cb17-9"><a aria-label="9"></a>surface_fit <span class="op">=</span> surface_top <span class="op">*</span> enzyme_ppb <span class="op">/</span> (surface_half <span class="op">+</span> enzyme_ppb)</span>
+<span id="cb17-10"><a aria-label="10"></a>surface_squares <span class="op">=</span> (enzyme_rate <span class="op">-</span> surface_fit) <span class="op">**</span> <span class="dv">2</span></span>
+<span id="cb17-11"><a aria-label="11"></a>surface_sum <span class="op">=</span> surface_squares.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">2</span>) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb17-12"><a aria-label="12"></a>surface_value <span class="op">=</span> np.log10(surface_sum)</span>
+<span id="cb17-13"><a aria-label="13"></a>marquardt_path <span class="op">=</span> r.marquardt_path</span>
+<span id="cb17-14"><a aria-label="14"></a></span>
+<span id="cb17-15"><a aria-label="15"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">4.5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb17-16"><a aria-label="16"></a>ax.contour(surface_x1, surface_x2, surface_value, levels<span class="op">=</span><span class="dv">15</span>, colors<span class="op">=</span><span class="st">"0.7"</span>,</span>
+<span id="cb17-17"><a aria-label="17"></a>           linestyles<span class="op">=</span><span class="st">"solid"</span>)</span>
+<span id="cb17-18"><a aria-label="18"></a>ax.plot([<span class="dv">100</span>, long_step[<span class="st">"x1_1"</span>]], [<span class="dv">200</span>, long_step[<span class="st">"x2_1"</span>]], <span class="st">"--"</span>,</span>
+<span id="cb17-19"><a aria-label="19"></a>        color<span class="op">=</span><span class="st">"#D55E00"</span>, label<span class="op">=</span><span class="st">"Gauss-Newton"</span>)</span>
+<span id="cb17-20"><a aria-label="20"></a>ax.plot(marquardt_path[<span class="st">"x1"</span>], marquardt_path[<span class="st">"x2"</span>], <span class="st">"o-"</span>,</span>
+<span id="cb17-21"><a aria-label="21"></a>        color<span class="op">=</span><span class="st">"#0072B2"</span>, label<span class="op">=</span><span class="st">"Levenberg-Marquardt"</span>)</span>
+<span id="cb17-22"><a aria-label="22"></a>limits <span class="op">=</span> ax.axis([<span class="dv">80</span>, <span class="dv">280</span>, <span class="dv">0</span>, <span class="dv">250</span>])</span>
+<span id="cb17-23"><a aria-label="23"></a>ax.set_xlabel(<span class="st">"Largest rate"</span>)</span>
+<span id="cb17-24"><a aria-label="24"></a>ax.set_ylabel(<span class="st">"Half-rate concentration"</span>)</span>
+<span id="cb17-25"><a aria-label="25"></a>fig.legend(loc<span class="op">=</span><span class="st">"outside lower center"</span>, ncols<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb17-26"><a aria-label="26"></a>plt.show()<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-levenberg-marquardt-run" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-levenberg-marquardt-run-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: <a href="./vector-calculus-gradients.html#def-level-set">Level curves</a> of the <a href="https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm" class="cross-site-xref">logarithm</a> of the <a href="#/def-nonlinear-least-squares">objective</a> in <a href="#/exm-enzyme-rates" class="quarto-xref">Example&nbsp;1</a>, with the first <a href="#/def-gauss-newton-step">Gauss-Newton step</a> and the accepted <a href="#/def-levenberg-marquardt-step">Levenberg-Marquardt steps</a> from <span class="math inline">\((100, 200)\)</span>. We chose 15 bins of values for the curves: enough to show the valley, and few enough to leave the paths readable.
+</figcaption><div aria-describedby="fig-levenberg-marquardt-run-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-6" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-6-1">R</a></li>
+<li><a href="#tabset-6-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-6-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-gauss-newton_files/figure-revealjs/levenberg-marquardt-run-r-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;6: Level curves of the logarithm of the objective in Example&nbsp;1, with the first Gauss-Newton step and the accepted Levenberg-Marquardt steps from (100, 200). We chose 15 bins of values for the curves: enough to show the valley, and few enough to leave the paths readable."><img data-src="optimization-gauss-newton_files/figure-revealjs/levenberg-marquardt-run-r-1.png" alt="Level curves of the objective over the largest rate and the half-rate concentration, with a low region around (213, 64). Both paths start at (100, 200). The dashed vermilion Gauss-Newton step runs steeply down and leaves the plot at the bottom. The solid blue Levenberg-Marquardt path goes to about (251, 63) and then left to the minimizer." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-6-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-gauss-newton_files/figure-revealjs/levenberg-marquardt-run-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;6: Level curves of the logarithm of the objective in Example&nbsp;1, with the first Gauss-Newton step and the accepted Levenberg-Marquardt steps from (100, 200). We chose 15 bins of values for the curves: enough to show the valley, and few enough to leave the paths readable."><img data-src="optimization-gauss-newton_files/figure-revealjs/levenberg-marquardt-run-python-1.png" alt="Level curves of the objective over the largest rate and the half-rate concentration, with a low region around (213, 64). Both paths start at (100, 200). The dashed vermilion Gauss-Newton step runs steeply down and leaves the plot at the bottom. The solid blue Levenberg-Marquardt path goes to about (251, 63) and then left to the minimizer." width="672"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: J is a Jacobian matrix and tau is the shift; the macros file has no macros for these --><div id="rem-levenberg-marquardt-scale" class="proof remark">
+<p><span class="proof-title"><em>Remark 1</em> (The Levenberg-Marquardt step depends on the units). </span>Let <span class="math inline">\(\mathbf{J}\)</span> be the <a href="./vector-calculus-derivative-rules.html#def-jacobian-matrix">Jacobian matrix</a> of the residual <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">functions</a>. The <a href="optimization-newton-safeguards.html#def-shifted-newton-step">shift</a> <span class="math inline">\(\tau \mathbf{I}_{p}\)</span> adds the same number to every <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry" class="cross-site-xref">diagonal entry</a> of <span class="math inline">\({\mathbf{J}}^{\top} \mathbf{J}\)</span>, so changing the unit of one variable changes the step. The enzyme data of <a href="#/exm-enzyme-rates" class="quarto-xref">Example&nbsp;1</a> come in parts per million, and we converted them to parts per billion to give <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> similar sizes. <span class="citation" data-cites="marquardt1963algorithm">Marquardt <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> instead scales the variables, which amounts to replacing <span class="math inline">\(\tau \mathbf{I}_{p}\)</span> with <span class="math inline">\(\tau\)</span> times the <a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix" class="cross-site-xref">diagonal matrix</a> of the diagonal entries of <span class="math inline">\({\mathbf{J}}^{\top} \mathbf{J}\)</span>.</p>
+</div>
+</section><section id="sec-gauss-newton-reading" class="slide level2" data-number="4"><h2>
+<span class="header-section-number">4</span> Further reading</h2>
 </section><section class="slide level2 smaller scrollable" id="references"><ul>
 <li>
-<span class="citation" data-cites="nocedal2006numerical">Nocedal and Wright <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Chapter 10, covers the method, including when it <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence" class="cross-site-xref">converges</a> and what to do when the residuals at the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer" class="cross-site-xref">minimizer</a> are large.</li>
+<span class="citation" data-cites="nocedal2006numerical">Nocedal and Wright <a href="#/references" role="doc-biblioref" onclick="">[1]</a></span>, Chapter 10, covers both methods, including when they <a href="https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence" class="cross-site-xref">converge</a> and what to do when the residuals at the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer" class="cross-site-xref">minimizer</a> are large.</li>
 <li>
-<span class="citation" data-cites="bates1988nonlinear">Bates and Watts <a href="#/references" role="doc-biblioref" onclick="">[3]</a></span> is a book on nonlinear regression. R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Puromycin.html">help page for the <code>Puromycin</code> data</a> gives it as a source.</li>
+<span class="citation" data-cites="bates1988nonlinear">Bates and Watts <a href="#/references" role="doc-biblioref" onclick="">[5]</a></span> is a book on nonlinear regression. R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Puromycin.html">help page for the <code>Puromycin</code> data</a> gives it as a source.</li>
 <li>R’s <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/nls.html"><code>nls()</code></a> function takes <a href="#/def-gauss-newton-step">Gauss-Newton steps</a> by default, and it halves a step that would increase the <a href="https://morrison-lab.github.io/mds/algebra-sums.html#def-summation" class="cross-site-xref">sum</a> of <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-square" class="cross-site-xref">squares</a>.</li>
 <li>
 <a href="./optimization-quasi-newton.html">Quasi-Newton methods</a> also avoid <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative" class="cross-site-xref">second derivatives</a>, for <a href="./optimization-constrained.html#def-objective-function">objectives</a> that are not sums of squares.</li>
@@ -1553,18 +2038,31 @@ window.addEventListener("hashchange", revealEquationHashTarget);
 <div class="csl-left-margin">[1] </div>
 <div class="csl-right-inline">J. Nocedal and S. J. Wright, <em>Numerical optimization</em>, 2nd ed. in Springer series in operations research and financial engineering. Springer, 2006. doi: <a href="https://doi.org/10.1007/978-0-387-40065-5">10.1007/978-0-387-40065-5</a>.</div>
 </div>
-<div id="ref-wikipedia_non_linear_least_squares" class="csl-entry" role="listitem">
+<div id="ref-levenberg1944method" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[2] </div>
+<div class="csl-right-inline">K. Levenberg, <span>“A method for the solution of certain non-linear problems in least squares,”</span> <em>Quarterly of Applied Mathematics</em>, vol. 2, no. 2, pp. 164–168, 1944, doi: <a href="https://doi.org/10.1090/qam/10666">10.1090/qam/10666</a>.</div>
+</div>
+<div id="ref-marquardt1963algorithm" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">D. W. Marquardt, <span>“An algorithm for least-squares estimation of nonlinear parameters,”</span> <em>Journal of the Society for Industrial and Applied Mathematics</em>, vol. 11, no. 2, pp. 431–441, 1963, doi: <a href="https://doi.org/10.1137/0111030">10.1137/0111030</a>.</div>
+</div>
+<div id="ref-wikipedia_non_linear_least_squares" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Non-linear least squares — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Non-linear_least_squares">https://en.wikipedia.org/wiki/Non-linear_least_squares</a>
 </div>
 </div>
 <div id="ref-bates1988nonlinear" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div>
+<div class="csl-left-margin">[5] </div>
 <div class="csl-right-inline">D. M. Bates and D. G. Watts, <em>Nonlinear regression analysis and its applications</em>. in Wiley series in probability and statistics. Wiley, 1988. doi: <a href="https://doi.org/10.1002/9780470316757">10.1002/9780470316757</a>.</div>
 </div>
 <div id="ref-wikipedia_gauss_newton_algorithm" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[4] </div>
+<div class="csl-left-margin">[6] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Gauss–newton algorithm — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Gauss%E2%80%93Newton_algorithm">https://en.wikipedia.org/wiki/Gauss%E2%80%93Newton_algorithm</a>
+</div>
+</div>
+<div id="ref-wikipedia_levenberg_marquardt_algorithm" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Levenberg–marquardt algorithm — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm">https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm</a>
 </div>
 </div>
 </div>

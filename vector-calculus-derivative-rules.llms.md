@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 06:19:51 (PST)
+Last modified: 2026-12-29 06:34:15 (PST)
 
 # 1 Row-vector derivatives and Jacobians
 

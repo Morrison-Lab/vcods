@@ -4,11 +4,11 @@ Code
 
 Published
 
-Last modified: 2026-12-29 06:19:51 (PST)
+Last modified: 2026-12-29 06:34:15 (PST)
 
 > **NOTE:**
 >
-> Chapter 10 of Nocedal and Wright [\[1\]](#ref-nocedal2006numerical) covers the method on this page, and the definitions follow it. The proofs, examples, and figures were written for this page.
+> Chapter 10 of Nocedal and Wright [\[1\]](#ref-nocedal2006numerical) covers the methods on this page, and the definitions follow it. The method of [Definition 4](#def-levenberg-marquardt-method) is due to Levenberg [\[2\]](#ref-levenberg1944method) and Marquardt [\[3\]](#ref-marquardt1963algorithm). The proofs, examples, and figures were written for this page.
 
 Fitting a curve to data by [least squares](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) means minimizing a [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square). When the curve is not linear in its unknown numbers, the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) has no formula, and an [iterative method](optimization-newton.llms.md#def-iterative-method) is needed. Such a sum has a structure that [Newton’s method](optimization-newton.llms.md#def-newton-method) does not use: the first [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of the residuals already give most of the [Hessian](vector-calculus-hessian.llms.md#def-hessian).
 
@@ -16,13 +16,13 @@ Fitting a curve to data by [least squares](https://morrison-lab.github.io/lads/l
 
 > **NOTE:**
 >
-> **Definition 1 (Nonlinear least squares objective)** Let $r_1, \ldots, r_n$ be [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from $\mathbb{R}^{p}$ to $\mathbb{R}$, called residual functions, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left(r_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}), \ldots, r_n(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}^{\top}$ be the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of their [values](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value). The **nonlinear least squares objective** of these residual functions is half the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of their [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [\[1, Ch. 10\]](#ref-nocedal2006numerical), [\[2\]](#ref-wikipedia_non_linear_least_squares):
+> **Definition 1 (Nonlinear least squares objective)** Let $r_1, \ldots, r_n$ be [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) from $\mathbb{R}^{p}$ to $\mathbb{R}$, called residual functions, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathopen{}\left(r_1(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}), \ldots, r_n(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}}^{\top}$ be the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of their [values](https://morrison-lab.github.io/mcs/chapters/functions.html#def-value). The **nonlinear least squares objective** of these residual functions is half the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of their [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square) [\[1, Ch. 10\]](#ref-nocedal2006numerical), [\[4\]](#ref-wikipedia_non_linear_least_squares):
 >
 > $${f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}} \stackrel{\text{def}}{=}\frac{1}{2} \sum_{i=1}^{n} \mathopen{}\left[r_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right]\mathclose{}^2 \tag{1}$$
 
 > **NOTE:**
 >
-> **Example 1 (Fitting a curve to an enzyme reaction)** R’s `Puromycin` data hold the [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of an enzyme reaction at several concentrations of its substrate, the substance that the enzyme acts on [\[3\]](#ref-bates1988nonlinear). We use the 12 readings from cells treated with the drug puromycin. Reading $i$ has concentration $s_i$, in parts per billion, and rate $y_i$. The Michaelis-Menten curve for such data rises toward a largest rate $x_1$, and it reaches half of that rate at the concentration $x_2$. The residual [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) are the observed rates minus the rates on the curve:
+> **Example 1 (Fitting a curve to an enzyme reaction)** R’s `Puromycin` data hold the [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate) of an enzyme reaction at several concentrations of its substrate, the substance that the enzyme acts on [\[5\]](#ref-bates1988nonlinear). We use the 12 readings from cells treated with the drug puromycin. Reading $i$ has concentration $s_i$, in parts per billion, and rate $y_i$. The Michaelis-Menten curve for such data rises toward a largest rate $x_1$, and it reaches half of that rate at the concentration $x_2$. The residual [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) are the observed rates minus the rates on the curve:
 >
 > $$r_i(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = y_i- \frac{x_1 s_i}{x_2 + s_i} \tag{2}$$
 >
@@ -236,7 +236,7 @@ Fitting a curve to data by [least squares](https://morrison-lab.github.io/lads/l
 
 > **NOTE:**
 >
-> **Definition 2 (Gauss-Newton step)** Let a [nonlinear least squares objective](#def-nonlinear-least-squares) have the residuals $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}$, and let the [Jacobian matrix](vector-calculus-derivative-rules.llms.md#def-jacobian-matrix) $\mathbf{J}$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ have [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). The **Gauss-Newton step** at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [Newton step](optimization-newton.llms.md#def-newton-step) with ${\mathbf{J}}^{\top} \mathbf{J}$ in place of the [Hessian](vector-calculus-hessian.llms.md#def-hessian) [\[1, Sec. 10.3\]](#ref-nocedal2006numerical), [\[4\]](#ref-wikipedia_gauss_newton_algorithm):
+> **Definition 2 (Gauss-Newton step)** Let a [nonlinear least squares objective](#def-nonlinear-least-squares) have the residuals $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}$, and let the [Jacobian matrix](vector-calculus-derivative-rules.llms.md#def-jacobian-matrix) $\mathbf{J}$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ have [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). The **Gauss-Newton step** at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [Newton step](optimization-newton.llms.md#def-newton-step) with ${\mathbf{J}}^{\top} \mathbf{J}$ in place of the [Hessian](vector-calculus-hessian.llms.md#def-hessian) [\[1, Sec. 10.3\]](#ref-nocedal2006numerical), [\[6\]](#ref-wikipedia_gauss_newton_algorithm):
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}\stackrel{\text{def}}{=}-{\mathopen{}\left({\mathbf{J}}^{\top} \mathbf{J}\right)\mathclose{}}^{-1} {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \tag{8}$$
 
@@ -609,10 +609,370 @@ Fitting a curve to data by [least squares](https://morrison-lab.github.io/lads/l
 > >
 > > Figure 4: The [objective](#def-nonlinear-least-squares) of [Example 1](#exm-enzyme-rates) along the first [Gauss-Newton step](#def-gauss-newton-step) from $(100, 200)$. We stop at 0.38 of the step because the steep rise beyond it would hide the dip.
 
-# 3 Further reading
+# 3 The Levenberg-Marquardt method
 
-- Nocedal and Wright [\[1\]](#ref-nocedal2006numerical), Chapter 10, covers the method, including when it [converges](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) and what to do when the residuals at the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) are large.
-- Bates and Watts [\[3\]](#ref-bates1988nonlinear) is a book on nonlinear regression. R’s [help page for the `Puromycin` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Puromycin.html) gives it as a source.
+> **NOTE:**
+>
+> **Definition 3 (Levenberg-Marquardt step)** Let $f$ be the [nonlinear least squares objective](#def-nonlinear-least-squares) of $r_1, \ldots, r_n$, let $\mathbf{J}$ be the [Jacobian matrix](vector-calculus-derivative-rules.llms.md#def-jacobian-matrix) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^{p}$, and let $\tau > 0$. The **Levenberg-Marquardt step** at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with [shift](optimization-newton-safeguards.llms.md#def-shifted-newton-step) $\tau$ is [\[1, Sec. 10.3\]](#ref-nocedal2006numerical), [\[7\]](#ref-wikipedia_levenberg_marquardt_algorithm)
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}_\tau \stackrel{\text{def}}{=}-{\mathopen{}\left({\mathbf{J}}^{\top} \mathbf{J} + \tau \mathbf{I}_{p}\right)\mathclose{}}^{-1} {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \tag{13}$$
+
+> **NOTE:**
+>
+> **Example 7 (Larger shifts give shorter steps)** [Table 4](#tbl-levenberg-marquardt-step) shows the [Levenberg-Marquardt step](#def-levenberg-marquardt-step) from $(100, 200)$ for the enzyme data of [Example 1](#exm-enzyme-rates) with several [shifts](optimization-newton-safeguards.llms.md#def-shifted-newton-step). The length of the step falls as the shift grows. The three smallest shifts give long steps, and those steps increase the [objective](#def-nonlinear-least-squares). The four larger shifts decrease it, but the largest one gives a very short step. [Figure 5](#fig-levenberg-marquardt-step) shows the objective reached with more shifts.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > shifts <- 10^(-4:2)
+> > guess_parts <- enzyme |>
+> >   dplyr::mutate(
+> >     residual = rate - 100 * ppb / (200 + ppb),
+> >     d1 = -ppb / (200 + ppb),
+> >     d2 = 100 * ppb / (200 + ppb)^2
+> >   ) |>
+> >   dplyr::summarize(
+> >     a11 = sum(d1^2),
+> >     a12 = sum(d1 * d2),
+> >     a22 = sum(d2^2),
+> >     g1 = sum(d1 * residual),
+> >     g2 = sum(d2 * residual)
+> >   )
+> > guess_parts |>
+> >   tidyr::expand_grid(shift = shifts) |>
+> >   dplyr::mutate(
+> >     determinant = (a11 + shift) * (a22 + shift) - a12^2,
+> >     step1 = -((a22 + shift) * g1 - a12 * g2) / determinant,
+> >     step2 = -((a11 + shift) * g2 - a12 * g1) / determinant,
+> >     step_length = sqrt(step1^2 + step2^2),
+> >     x1 = 100 + step1,
+> >     x2 = 200 + step2
+> >   ) |>
+> >   tidyr::expand_grid(enzyme) |>
+> >   dplyr::summarize(
+> >     .by = c(shift, x1, x2, step_length),
+> >     value = sum((rate - x1 * ppb / (x2 + ppb))^2) / 2
+> >   ) |>
+> >   dplyr::mutate(
+> >     shift = format(shift, drop0trailing = TRUE, scientific = FALSE)
+> >   ) |>
+> >   dplyr::rename(
+> >     "Shift" = shift,
+> >     "$x_1$" = x1,
+> >     "$x_2$" = x2,
+> >     "Length of the step" = step_length,
+> >     "Objective" = value
+> >   ) |>
+> >   knitr::kable(
+> >     format = "pipe",
+> >     digits = 1,
+> >     align = "r",
+> >     format.args = thousands
+> >   )
+> > ```
+> >
+> > |  Shift | $x_1$ |  $x_2$ | Length of the step |    Objective |
+> > |-------:|------:|-------:|-------------------:|-------------:|
+> > | 0.0001 | 192.5 | -355.1 |              562.8 |    408,152.9 |
+> > |  0.001 | 195.0 | -337.8 |              546.2 |    440,709.7 |
+> > |   0.01 | 213.5 | -211.8 |              427.1 | 31,012,294.3 |
+> > |    0.1 | 250.5 |   63.3 |              203.3 |      5,011.3 |
+> > |      1 | 231.9 |  166.1 |              136.2 |      5,659.5 |
+> > |     10 | 144.6 |  191.9 |               45.3 |     33,730.3 |
+> > |    100 | 105.8 |  199.0 |                5.9 |     54,609.3 |
+> >
+> > Table 4: The [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) that one [Levenberg-Marquardt step](#def-levenberg-marquardt-step) reaches from $(100, 200)$, for several [shifts](optimization-newton-safeguards.llms.md#def-shifted-newton-step). The [objective](#def-nonlinear-least-squares) at the start is 58,176. Here $x_1$ is the largest [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate), and $x_2$ is the half-rate concentration.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > shift_labels <- scales::label_comma(drop0trailing = TRUE)
+> > start_value <- long_step$value_0 / 1000
+> > shift_curve <- guess_parts |>
+> >   tidyr::expand_grid(shift = 10^seq(-1.3, 2, by = 0.02)) |>
+> >   dplyr::mutate(
+> >     determinant = (a11 + shift) * (a22 + shift) - a12^2,
+> >     x1 = 100 - ((a22 + shift) * g1 - a12 * g2) / determinant,
+> >     x2 = 200 - ((a11 + shift) * g2 - a12 * g1) / determinant
+> >   ) |>
+> >   tidyr::expand_grid(enzyme) |>
+> >   dplyr::summarize(
+> >     .by = shift,
+> >     value = sum((rate - x1 * ppb / (x2 + ppb))^2) / 2000
+> >   ) |>
+> >   labelled::set_variable_labels(
+> >     shift = "Shift",
+> >     value = "Objective after the step (thousands)"
+> >   )
+> >
+> > shift_curve |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = shift, y = value) +
+> >   ggplot2::geom_hline(
+> >     yintercept = start_value, color = "grey50", linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_line(color = "#0072B2") +
+> >   ggplot2::scale_x_log10(labels = shift_labels)
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> >
+> > shift_curve = r.shift_curve
+> > fig, ax = plt.subplots(layout="constrained")
+> > ax.axhline(r.start_value, linestyle="--", color="0.5")
+> > ax.semilogx(shift_curve["shift"], shift_curve["value"], color="#0072B2")
+> > ax.set_xlabel("Shift")
+> > ax.set_ylabel("Objective after the step (thousands)")
+> > plt.show();
+> > ```
+> >
+> > ## R
+> >
+> > [![Objective after one step, in thousands, against the shift from 0.05 to 100 on a logarithmic scale. The solid blue curve starts high at the smallest shift, stays below 10 between shifts 0.1 and 1, then climbs toward the dashed grey line at 58, the objective at the start.](optimization-gauss-newton_files/figure-html/levenberg-marquardt-step-r-1.png)](optimization-gauss-newton_files/figure-html/levenberg-marquardt-step-r-1.png "Figure 5: The objective after one Levenberg-Marquardt step from (100, 200), against the shift. The dashed line is the objective at the start.")
+> >
+> > ## Python
+> >
+> > [![Objective after one step, in thousands, against the shift from 0.05 to 100 on a logarithmic scale. The solid blue curve starts high at the smallest shift, stays below 10 between shifts 0.1 and 1, then climbs toward the dashed grey line at 58, the objective at the start.](optimization-gauss-newton_files/figure-html/levenberg-marquardt-step-python-1.png)](optimization-gauss-newton_files/figure-html/levenberg-marquardt-step-python-1.png "Figure 5: The objective after one Levenberg-Marquardt step from (100, 200), against the shift. The dashed line is the objective at the start.")
+> >
+> > Figure 5: The [objective](#def-nonlinear-least-squares) after one [Levenberg-Marquardt step](#def-levenberg-marquardt-step) from $(100, 200)$, against the [shift](optimization-newton-safeguards.llms.md#def-shifted-newton-step). The dashed line is the objective at the start.
+
+> **NOTE:**
+>
+> **Theorem 5 (The Levenberg-Marquardt step is a descent direction for every Jacobian matrix)** Let $\mathbf{J}$ be the [Jacobian matrix](vector-calculus-derivative-rules.llms.md#def-jacobian-matrix) of the residual [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in \mathbb{R}^{p}$, let the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}$ of their [nonlinear least squares objective](#def-nonlinear-least-squares) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ be nonzero, and let the [shift](optimization-newton-safeguards.llms.md#def-shifted-newton-step) $\tau$ be positive. Then the [Levenberg-Marquardt step](#def-levenberg-marquardt-step) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}_\tau$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is a [descent direction](optimization-gradient-descent.llms.md#def-descent-direction):
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}_\tau < 0 \tag{14}$$
+
+> **NOTE:**
+>
+> *Proof*. For every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ in $\mathbb{R}^{p}$,
+>
+> $$\begin{aligned}
+> &{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}}^{\top} \mathopen{}\left({\mathbf{J}}^{\top} \mathbf{J} + \tau \mathbf{I}_{p}\right)\mathclose{} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}
+> \\
+> &\quad = {\mathopen{}\left\lVert\mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}}^2 + \tau {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}}\right\rVert\mathclose{}}^2
+> && \text{(distribute)}
+> \\
+> &\quad > 0
+> && \text{(} \tau > 0 \text{ and } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{v}}\vphantom{v}} \neq \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
+> \end{aligned}
+> \tag{15}$$
+>
+> The [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) is therefore [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), and so is its [inverse](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-pd-inverse). The rest is the proof of [Theorem 4](#thm-gauss-newton-descent), with ${\mathbf{J}}^{\top} \mathbf{J} + \tau \mathbf{I}_{p}$ in place of ${\mathbf{J}}^{\top} \mathbf{J}$.
+
+> **NOTE:**
+>
+> **Definition 4 (Levenberg-Marquardt method, Levenberg-Marquardt algorithm)** Let $\nu > 1$, and let ${{\tau}^{(0)}} > 0$ be the first [shift](optimization-newton-safeguards.llms.md#def-shifted-newton-step) to try. The **Levenberg-Marquardt method** moves from each [iterate](optimization-newton.llms.md#def-iterate) ${{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}}$ by the [Levenberg-Marquardt step](#def-levenberg-marquardt-step) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}_\tau$ with the first shift $\tau$ in ${{\tau}^{(t)}}, \nu {{\tau}^{(t)}}, \nu^2 {{\tau}^{(t)}}, \ldots$ that decreases the [objective](#def-nonlinear-least-squares), and it tries a smaller shift first at the next iterate [\[3\]](#ref-marquardt1963algorithm), [\[7\]](#ref-wikipedia_levenberg_marquardt_algorithm):
+>
+> $$\begin{aligned}
+> {{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t+ 1)}} &\stackrel{\text{def}}{=}{{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{(t)}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}_\tau,
+> \\
+> {{\tau}^{(t+ 1)}} &\stackrel{\text{def}}{=}\frac{\tau}{\nu}
+> \end{aligned}
+> \tag{16}$$
+
+> **NOTE:**
+>
+> **Example 8 (The Levenberg-Marquardt method succeeds from the start where Gauss-Newton steps fail)** Start the [Levenberg-Marquardt method](#def-levenberg-marquardt-method) at $(100, 200)$, the second start of [Example 4](#exm-gauss-newton-run), with $\nu = 10$ and ${{\tau}^{(0)}} = 1/100$. [Table 5](#tbl-levenberg-marquardt-run) shows every step that it tries. The first try would increase the [objective](#def-nonlinear-least-squares), and the method rejects it. A [shift](optimization-newton-safeguards.llms.md#def-shifted-newton-step) ten times as large is accepted, and every later try is accepted at once. The shift shrinks each time, so the last steps are nearly [Gauss-Newton steps](#def-gauss-newton-step). [Figure 6](#fig-levenberg-marquardt-run) shows the first [iterates](optimization-newton.llms.md#def-iterate).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > marquardt_tries <- tibble::tibble()
+> > marquardt_point <- long_step |>
+> >   dplyr::select(x1 = x1_0, x2 = x2_0, value = value_0) |>
+> >   dplyr::mutate(shift = 0.01)
+> >
+> > for (attempt in 1:6) {
+> >   marquardt_try <- marquardt_point |>
+> >     tidyr::expand_grid(enzyme) |>
+> >     dplyr::mutate(
+> >       residual = rate - x1 * ppb / (x2 + ppb),
+> >       d1 = -ppb / (x2 + ppb),
+> >       d2 = x1 * ppb / (x2 + ppb)^2
+> >     ) |>
+> >     dplyr::summarize(
+> >       .by = c(x1, x2, value, shift),
+> >       a11 = sum(d1^2) + mean(shift),
+> >       a12 = sum(d1 * d2),
+> >       a22 = sum(d2^2) + mean(shift),
+> >       g1 = sum(d1 * residual),
+> >       g2 = sum(d2 * residual)
+> >     ) |>
+> >     dplyr::mutate(
+> >       determinant = a11 * a22 - a12^2,
+> >       new_x1 = x1 - (a22 * g1 - a12 * g2) / determinant,
+> >       new_x2 = x2 - (a11 * g2 - a12 * g1) / determinant
+> >     ) |>
+> >     tidyr::expand_grid(enzyme) |>
+> >     dplyr::summarize(
+> >       .by = c(x1, x2, value, shift, new_x1, new_x2),
+> >       new_value = sum((rate - new_x1 * ppb / (new_x2 + ppb))^2) / 2
+> >     ) |>
+> >     dplyr::mutate(attempt = attempt, accepted = new_value < value)
+> >   marquardt_tries <- dplyr::bind_rows(marquardt_tries, marquardt_try)
+> >   marquardt_point <- marquardt_try |>
+> >     dplyr::transmute(
+> >       x1 = dplyr::if_else(accepted, new_x1, x1),
+> >       x2 = dplyr::if_else(accepted, new_x2, x2),
+> >       value = dplyr::if_else(accepted, new_value, value),
+> >       shift = dplyr::if_else(accepted, shift / 10, shift * 10)
+> >     )
+> > }
+> >
+> > marquardt_tries |>
+> >   dplyr::mutate(
+> >     shift = format(shift, drop0trailing = TRUE, scientific = FALSE),
+> >     accepted = dplyr::if_else(accepted, "yes", "no")
+> >   ) |>
+> >   dplyr::select(
+> >     "Try" = attempt,
+> >     "Shift" = shift,
+> >     "$x_1$" = new_x1,
+> >     "$x_2$" = new_x2,
+> >     "Objective" = new_value,
+> >     "Accepted" = accepted
+> >   ) |>
+> >   knitr::kable(
+> >     format = "pipe",
+> >     digits = 1,
+> >     align = "rrrrrl",
+> >     format.args = thousands
+> >   )
+> > ```
+> >
+> > | Try |   Shift | $x_1$ |  $x_2$ |    Objective | Accepted |
+> > |----:|--------:|------:|-------:|-------------:|:---------|
+> > |   1 |    0.01 | 213.5 | -211.8 | 31,012,294.3 | no       |
+> > |   2 |     0.1 | 250.5 |   63.3 |      5,011.3 | yes      |
+> > |   3 |    0.01 | 212.8 |   64.0 |        597.8 | yes      |
+> > |   4 |   0.001 | 212.7 |   64.1 |        597.7 | yes      |
+> > |   5 |  0.0001 | 212.7 |   64.1 |        597.7 | yes      |
+> > |   6 | 0.00001 | 212.7 |   64.1 |        597.7 | yes      |
+> >
+> > Table 5: The first six tries of the [Levenberg-Marquardt method](#def-levenberg-marquardt-method) from $(100, 200)$. Here $x_1$ is the largest [rate](https://morrison-lab.github.io/mds/algebra-sums.html#def-rate), and $x_2$ is the half-rate concentration.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > surface_x1 <- seq(80, 280, length.out = 121)
+> > surface_x2 <- seq(2, 250, length.out = 121)
+> > enzyme_surface <- tidyr::expand_grid(x1 = surface_x1, x2 = surface_x2) |>
+> >   tidyr::expand_grid(enzyme) |>
+> >   dplyr::summarize(
+> >     .by = c(x1, x2),
+> >     value = log10(sum((rate - x1 * ppb / (x2 + ppb))^2) / 2)
+> >   ) |>
+> >   labelled::set_variable_labels(
+> >     x1 = "Largest rate",
+> >     x2 = "Half-rate concentration"
+> >   )
+> > marquardt_path <- marquardt_tries |>
+> >   dplyr::filter(accepted) |>
+> >   dplyr::select(x1 = new_x1, x2 = new_x2) |>
+> >   dplyr::add_row(x1 = 100, x2 = 200, .before = 1) |>
+> >   dplyr::mutate(method = "Levenberg-Marquardt")
+> > newton_path <- long_step |>
+> >   dplyr::mutate(
+> >     fraction = 200 / (x2_0 - x2_1),
+> >     exit_x1 = x1_0 + fraction * (x1_1 - x1_0)
+> >   )
+> > run_paths <- tibble::tibble(x1 = 100, x2 = 200) |>
+> >   dplyr::add_row(x1 = newton_path[["exit_x1"]], x2 = 0) |>
+> >   dplyr::mutate(method = "Gauss-Newton") |>
+> >   dplyr::bind_rows(marquardt_path) |>
+> >   labelled::set_variable_labels(
+> >     x1 = "Largest rate",
+> >     x2 = "Half-rate concentration",
+> >     method = "Method"
+> >   )
+> > run_colors <- c(
+> >   "Gauss-Newton" = "#D55E00",
+> >   "Levenberg-Marquardt" = "#0072B2"
+> > )
+> > run_lines <- c(
+> >   "Gauss-Newton" = "dashed",
+> >   "Levenberg-Marquardt" = "solid"
+> > )
+> >
+> > run_paths |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(x = x1, y = x2) +
+> >   ggplot2::geom_contour(
+> >     data = enzyme_surface,
+> >     ggplot2::aes(z = value),
+> >     color = "grey70", bins = 15
+> >   ) +
+> >   ggplot2::geom_path(ggplot2::aes(color = method, linetype = method)) +
+> >   ggplot2::geom_point(
+> >     data = marquardt_path,
+> >     color = "#0072B2",
+> >     size = 2
+> >   ) +
+> >   ggplot2::scale_color_manual(values = run_colors) +
+> >   ggplot2::scale_linetype_manual(values = run_lines) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > surface_first = np.linspace(80, 280, 121)
+> > surface_second = np.linspace(2, 250, 121)
+> > surface_x1, surface_x2 = np.meshgrid(surface_first, surface_second)
+> > surface_top = surface_x1[..., np.newaxis]
+> > surface_half = surface_x2[..., np.newaxis]
+> > surface_fit = surface_top * enzyme_ppb / (surface_half + enzyme_ppb)
+> > surface_squares = (enzyme_rate - surface_fit) ** 2
+> > surface_sum = surface_squares.sum(axis=2) / 2
+> > surface_value = np.log10(surface_sum)
+> > marquardt_path = r.marquardt_path
+> >
+> > fig, ax = plt.subplots(figsize=(7, 4.5), layout="constrained")
+> > ax.contour(surface_x1, surface_x2, surface_value, levels=15, colors="0.7",
+> >            linestyles="solid")
+> > ax.plot([100, long_step["x1_1"]], [200, long_step["x2_1"]], "--",
+> >         color="#D55E00", label="Gauss-Newton")
+> > ax.plot(marquardt_path["x1"], marquardt_path["x2"], "o-",
+> >         color="#0072B2", label="Levenberg-Marquardt")
+> > limits = ax.axis([80, 280, 0, 250])
+> > ax.set_xlabel("Largest rate")
+> > ax.set_ylabel("Half-rate concentration")
+> > fig.legend(loc="outside lower center", ncols=2)
+> > plt.show();
+> > ```
+> >
+> > ## R
+> >
+> > [![Level curves of the objective over the largest rate and the half-rate concentration, with a low region around (213, 64). Both paths start at (100, 200). The dashed vermilion Gauss-Newton step runs steeply down and leaves the plot at the bottom. The solid blue Levenberg-Marquardt path goes to about (251, 63) and then left to the minimizer.](optimization-gauss-newton_files/figure-html/levenberg-marquardt-run-r-1.png)](optimization-gauss-newton_files/figure-html/levenberg-marquardt-run-r-1.png "Figure 6: Level curves of the logarithm of the objective in Example 1, with the first Gauss-Newton step and the accepted Levenberg-Marquardt steps from (100, 200). We chose 15 bins of values for the curves: enough to show the valley, and few enough to leave the paths readable.")
+> >
+> > ## Python
+> >
+> > [![Level curves of the objective over the largest rate and the half-rate concentration, with a low region around (213, 64). Both paths start at (100, 200). The dashed vermilion Gauss-Newton step runs steeply down and leaves the plot at the bottom. The solid blue Levenberg-Marquardt path goes to about (251, 63) and then left to the minimizer.](optimization-gauss-newton_files/figure-html/levenberg-marquardt-run-python-1.png)](optimization-gauss-newton_files/figure-html/levenberg-marquardt-run-python-1.png "Figure 6: Level curves of the logarithm of the objective in Example 1, with the first Gauss-Newton step and the accepted Levenberg-Marquardt steps from (100, 200). We chose 15 bins of values for the curves: enough to show the valley, and few enough to leave the paths readable.")
+> >
+> > Figure 6: [Level curves](vector-calculus-gradients.llms.md#def-level-set) of the [logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm) of the [objective](#def-nonlinear-least-squares) in [Example 1](#exm-enzyme-rates), with the first [Gauss-Newton step](#def-gauss-newton-step) and the accepted [Levenberg-Marquardt steps](#def-levenberg-marquardt-step) from $(100, 200)$. We chose 15 bins of values for the curves: enough to show the valley, and few enough to leave the paths readable.
+
+> **NOTE:**
+>
+> *Remark 1* (The Levenberg-Marquardt step depends on the units). Let $\mathbf{J}$ be the [Jacobian matrix](vector-calculus-derivative-rules.llms.md#def-jacobian-matrix) of the residual [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function). The [shift](optimization-newton-safeguards.llms.md#def-shifted-newton-step) $\tau \mathbf{I}_{p}$ adds the same number to every [diagonal entry](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-diagonal-entry) of ${\mathbf{J}}^{\top} \mathbf{J}$, so changing the unit of one variable changes the step. The enzyme data of [Example 1](#exm-enzyme-rates) come in parts per million, and we converted them to parts per billion to give $x_1$ and $x_2$ similar sizes. Marquardt [\[3\]](#ref-marquardt1963algorithm) instead scales the variables, which amounts to replacing $\tau \mathbf{I}_{p}$ with $\tau$ times the [diagonal matrix](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-diagonal-matrix) of the diagonal entries of ${\mathbf{J}}^{\top} \mathbf{J}$.
+
+# 4 Further reading
+
+- Nocedal and Wright [\[1\]](#ref-nocedal2006numerical), Chapter 10, covers both methods, including when they [converge](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence) and what to do when the residuals at the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) are large.
+- Bates and Watts [\[5\]](#ref-bates1988nonlinear) is a book on nonlinear regression. R’s [help page for the `Puromycin` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Puromycin.html) gives it as a source.
 - R’s [`nls()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/nls.html) function takes [Gauss-Newton steps](#def-gauss-newton-step) by default, and it halves a step that would increase the [sum](https://morrison-lab.github.io/mds/algebra-sums.html#def-summation) of [squares](https://morrison-lab.github.io/mds/algebra-basics.html#def-square).
 - [Quasi-Newton methods](optimization-quasi-newton.llms.md) also avoid [second derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative), for [objectives](optimization-constrained.llms.md#def-objective-function) that are not sums of squares.
 
@@ -620,6 +980,8 @@ Fitting a curve to data by [least squares](https://morrison-lab.github.io/lads/l
 
 - [Definition 1 (Nonlinear least squares objective)](#def-nonlinear-least-squares)
 - [Definition 2 (Gauss-Newton step)](#def-gauss-newton-step)
+- [Definition 3 (Levenberg-Marquardt step)](#def-levenberg-marquardt-step)
+- [Definition 4 (Levenberg-Marquardt method, Levenberg-Marquardt algorithm)](#def-levenberg-marquardt-method)
 
 Back to top
 
@@ -631,12 +993,24 @@ J. Nocedal and S. J. Wright, *Numerical optimization*, 2nd ed. in Springer serie
 
 \[2\]
 
-Wikipedia contributors, “Non-linear least squares — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Non-linear_least_squares>
+K. Levenberg, “A method for the solution of certain non-linear problems in least squares,” *Quarterly of Applied Mathematics*, vol. 2, no. 2, pp. 164–168, 1944, doi: [10.1090/qam/10666](https://doi.org/10.1090/qam/10666).
 
 \[3\]
 
-D. M. Bates and D. G. Watts, *Nonlinear regression analysis and its applications*. in Wiley series in probability and statistics. Wiley, 1988. doi: [10.1002/9780470316757](https://doi.org/10.1002/9780470316757).
+D. W. Marquardt, “An algorithm for least-squares estimation of nonlinear parameters,” *Journal of the Society for Industrial and Applied Mathematics*, vol. 11, no. 2, pp. 431–441, 1963, doi: [10.1137/0111030](https://doi.org/10.1137/0111030).
 
 \[4\]
 
+Wikipedia contributors, “Non-linear least squares — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Non-linear_least_squares>
+
+\[5\]
+
+D. M. Bates and D. G. Watts, *Nonlinear regression analysis and its applications*. in Wiley series in probability and statistics. Wiley, 1988. doi: [10.1002/9780470316757](https://doi.org/10.1002/9780470316757).
+
+\[6\]
+
 Wikipedia contributors, “Gauss–newton algorithm — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Gauss%E2%80%93Newton_algorithm>
+
+\[7\]
+
+Wikipedia contributors, “Levenberg–marquardt algorithm — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm>

@@ -1790,6 +1790,26 @@
    "position": 3
   },
   {
+   "id": "vcods/optimization-gauss-newton#def-levenberg-marquardt-method",
+   "site": "vcods",
+   "page": "optimization-gauss-newton",
+   "div": "def-levenberg-marquardt-method",
+   "kind": "def",
+   "title": "Levenberg-Marquardt method, Levenberg-Marquardt algorithm",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "vcods/optimization-gauss-newton#def-levenberg-marquardt-step",
+   "site": "vcods",
+   "page": "optimization-gauss-newton",
+   "div": "def-levenberg-marquardt-step",
+   "kind": "def",
+   "title": "Levenberg-Marquardt step",
+   "external": false,
+   "position": 6
+  },
+  {
    "id": "vcods/optimization-gauss-newton#def-nonlinear-least-squares",
    "site": "vcods",
    "page": "optimization-gauss-newton",
@@ -1818,6 +1838,16 @@
    "title": "The Gauss-Newton step solves the least squares problem with linearized residuals",
    "external": false,
    "position": 4
+  },
+  {
+   "id": "vcods/optimization-gauss-newton#thm-levenberg-marquardt-descent",
+   "site": "vcods",
+   "page": "optimization-gauss-newton",
+   "div": "thm-levenberg-marquardt-descent",
+   "kind": "thm",
+   "title": "The Levenberg-Marquardt step is a descent direction for every Jacobian matrix",
+   "external": false,
+   "position": 7
   },
   {
    "id": "vcods/optimization-gauss-newton#thm-nls-gradient",
@@ -4150,6 +4180,34 @@
    "vcods/vector-calculus-hessian#def-hessian"
   ],
   [
+   "vcods/optimization-gauss-newton#def-levenberg-marquardt-method",
+   "vcods/optimization-gauss-newton#def-levenberg-marquardt-step"
+  ],
+  [
+   "vcods/optimization-gauss-newton#def-levenberg-marquardt-method",
+   "vcods/optimization-gauss-newton#def-nonlinear-least-squares"
+  ],
+  [
+   "vcods/optimization-gauss-newton#def-levenberg-marquardt-method",
+   "vcods/optimization-newton#def-iterate"
+  ],
+  [
+   "vcods/optimization-gauss-newton#def-levenberg-marquardt-method",
+   "vcods/optimization-newton-safeguards#def-shifted-newton-step"
+  ],
+  [
+   "vcods/optimization-gauss-newton#def-levenberg-marquardt-step",
+   "vcods/optimization-gauss-newton#def-nonlinear-least-squares"
+  ],
+  [
+   "vcods/optimization-gauss-newton#def-levenberg-marquardt-step",
+   "vcods/optimization-newton-safeguards#def-shifted-newton-step"
+  ],
+  [
+   "vcods/optimization-gauss-newton#def-levenberg-marquardt-step",
+   "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
+  ],
+  [
    "vcods/optimization-gauss-newton#thm-gauss-newton-descent",
    "vcods/optimization-gauss-newton#def-gauss-newton-step"
   ],
@@ -4188,6 +4246,34 @@
   [
    "vcods/optimization-gauss-newton#thm-gauss-newton-linearized",
    "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-levenberg-marquardt-descent",
+   "vcods/optimization-gauss-newton#def-levenberg-marquardt-step"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-levenberg-marquardt-descent",
+   "vcods/optimization-gauss-newton#def-nonlinear-least-squares"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-levenberg-marquardt-descent",
+   "vcods/optimization-gauss-newton#thm-gauss-newton-descent"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-levenberg-marquardt-descent",
+   "vcods/optimization-gradient-descent#def-descent-direction"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-levenberg-marquardt-descent",
+   "vcods/optimization-newton-safeguards#def-shifted-newton-step"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-levenberg-marquardt-descent",
+   "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-levenberg-marquardt-descent",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
   ],
   [
    "vcods/optimization-gauss-newton#thm-nls-gradient",
