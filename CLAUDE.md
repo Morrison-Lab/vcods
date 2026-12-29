@@ -52,6 +52,10 @@ Authoritative style guides:
   - `apostrophes.lua` fixes the apostrophe after a link, as in `[Name](url)'s`
   - `collapse-all.lua` adds a button that folds or opens every box on a page
   - `zoom-equations.lua` opens a display equation in a larger view when selected
+  - `handout-numbers.lua` numbers definitions and theorems through a whole PDF handout
+  - `handout-symbols.lua` prints a few characters that the PDF font lacks, such as ϙ
+  - `slide-room.lua` leaves room below the last line of a slide that scrolls
+  - `drop-blank-slides.lua`, listed last in `_quarto.yml` at `post-quarto`, drops slide breaks that would make a blank slide
   - `breakable-code-figures.lua`, listed under `format: pdf:`, lets a figure that shows its code break across pages
 - `tabset-code-in-tabs.html` --- HTML and revealjs include (`include-after-body`) that moves each folded code cell into the language tab it belongs to, since Quarto hoists a cross-referenced figure's code fold out of its tabset (the same file as in `Morrison-Lab/mds`)
 - `styles.css` --- website styling; `styles-reveal.scss`, `qwt-reveal-toggle.html` (the same four-theme dropdown for slides), and the `revealjs-*.lua` filters drive the reveal.js slide output
