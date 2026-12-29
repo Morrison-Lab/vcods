@@ -1,0 +1,37 @@
+<!-- check-literal-math-letters: ignore-file: r is the vector of residual functions, J is its Jacobian matrix, and d is a candidate step; the macros file has no macros for these -->
+
+::: {#thm-gauss-newton-linearized}
+#### The Gauss-Newton step solves the least squares problem with linearized residuals
+
+Let $\matr{J}$ be the [Jacobian matrix](#def-jacobian-matrix) of $\vecf{r}$ at $\vx$, with [full column rank](@lads:def-full-column-rank).
+Then the [Gauss-Newton step](#def-gauss-newton-step) $\stepvec$ at $\vx$ is the only [least squares solution](@lads:def-least-squares) for the residuals $\vecf{r}(\vx) + \matr{J} \vecf{d}$ that the first [derivatives](@mds:def-derivative) of $\vecf{r}$ predict:
+
+$$
+\argmin_{\vecf{d} \in \reals^{\coorddim}} \frac{1}{2} \normsq{\vecf{r}(\vx) + \matr{J} \vecf{d}} = \cb{\stepvec}
+$$ {#eq-gauss-newton-linearized}
+
+:::
+
+::: proof
+
+Write $\vg = \ccprod{\matr{J}}{\vecf{r}(\vx)}$.
+The [objective](#def-nonlinear-least-squares) is $\frac{1}{2} \normsq{\vecf{r}(\vx)}$, and for every $\vecf{d}$,
+
+$$
+\ba
+\frac{1}{2} \normsq{\vecf{r}(\vx) + \matr{J} \vecf{d}}
+&= \frac{1}{2} \normsq{\vecf{r}(\vx)} + \dprod{\vecf{r}(\vx)}{\matr{J} \vecf{d}} + \frac{1}{2} \normsq{\matr{J} \vecf{d}}
+&& \text{(expand the square)}
+\\
+&= \frac{1}{2} \normsq{\vecf{r}(\vx)} + \dprod{\vg}{\vecf{d}} + \frac{1}{2} \qform{\paren{\stprod{\matr{J}}}}{\vecf{d}}
+&& \text{(move } \matr{J} \text{ to the other factor)}
+\ea
+$$ {#eq-gauss-newton-linearized-steps}
+
+The first [term](@mds:def-term) does not depend on $\vecf{d}$.
+The [matrix](@lads:def-matrix) $\stprod{\matr{J}}$ is [positive definite](@lads:thm-pd-gram),
+because the [columns](@lads:def-matrix-column) of $\matr{J}$ are [linearly independent](@lads:def-linearly-independent).
+The other two terms are the quadratic of @thm-newton-quadratic with $\stprod{\matr{J}}$ and $-\vg$ in place of $\matr{S}$ and $\vecf{c}$.
+Its only [minimizer](@mds:def-global-minimizer) is $-\inv{\stprod{\matr{J}}} \vg = \stepvec$.
+
+:::

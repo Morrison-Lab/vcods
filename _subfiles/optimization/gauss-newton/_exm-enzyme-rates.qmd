@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: r is a residual function, and s and y are the concentration and the rate of one reading; the macros file has no macros for these -->
+
+::: {#exm-enzyme-rates}
+#### Fitting a curve to an enzyme reaction
+
+R's `Puromycin` data hold the [rate](@mds:def-rate) of an enzyme reaction at several concentrations of its substrate,
+the substance that the enzyme acts on [@bates1988nonlinear].
+We use the 12 readings from cells treated with the drug puromycin.
+Reading $\iobs$ has concentration $s_\iobs$, in parts per billion, and rate $y_\iobs$.
+The Michaelis-Menten curve for such data rises toward a largest rate $x_1$,
+and it reaches half of that rate at the concentration $x_2$.
+The residual [functions](@mcs:def-function) are the observed rates minus the rates on the curve:
+
+$$r_\iobs(\vx) = y_\iobs - \frac{x_1 s_\iobs}{x_2 + s_\iobs}$$ {#eq-enzyme-residual}
+
+These functions are not linear in $x_2$.
+@fig-enzyme-rates shows the readings with the curve that minimizes the [objective](#def-nonlinear-least-squares)
+and with the curve for the guess $\vx = (100, 200)$.
+
+{{< include /vcods/_subfiles/optimization/gauss-newton/_fig-enzyme-rates.qmd >}}
+
+:::

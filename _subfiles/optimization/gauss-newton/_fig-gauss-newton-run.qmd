@@ -1,0 +1,67 @@
+::: {#fig-gauss-newton-run}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: gauss-newton-run-r
+#| code-fold: true
+#| fig-alt: >-
+#|   Objective, on a logarithmic scale, against the step number from 0 to 5.
+#|   The solid blue line for the start (150, 100) falls quickly and is level
+#|   from step 3 on, near 600. The dashed vermilion line for the start
+#|   (100, 200) jumps up on the first step and stays above 100,000.
+#| fig-height: 4
+start_colors <- c("(150, 100)" = "#0072B2", "(100, 200)" = "#D55E00")
+start_lines <- c("(150, 100)" = "solid", "(100, 200)" = "dashed")
+start_aes <- ggplot2::aes(color = start, linetype = start)
+comma_labels <- scales::label_comma()
+gauss_newton |>
+  labelled::set_variable_labels(
+    iteration = "Step",
+    value = "Objective",
+    start = "Start"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = iteration, y = value) +
+  ggplot2::geom_line(start_aes) +
+  ggplot2::geom_point(ggplot2::aes(color = start)) +
+  ggplot2::scale_y_log10(labels = comma_labels) +
+  ggplot2::scale_color_manual(values = start_colors) +
+  ggplot2::scale_linetype_manual(values = start_lines) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: gauss-newton-run-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Objective, on a logarithmic scale, against the step number from 0 to 5.
+#|   The solid blue line for the start (150, 100) falls quickly and is level
+#|   from step 3 on, near 600. The dashed vermilion line for the start
+#|   (100, 200) jumps up on the first step and stays above 100,000.
+#| fig-height: 4
+import matplotlib.pyplot as plt
+
+run_indexed = r.gauss_newton.set_index("start")
+good_run = run_indexed.loc["(150, 100)"]
+bad_run = run_indexed.loc["(100, 200)"]
+fig, ax = plt.subplots(layout="constrained")
+ax.semilogy(good_run["iteration"], good_run["value"], "o-",
+            color="#0072B2", label="(150, 100)")
+ax.semilogy(bad_run["iteration"], bad_run["value"], "o--",
+            color="#D55E00", label="(100, 200)")
+ax.set_xlabel("Step")
+ax.set_ylabel("Objective")
+fig.legend(title="Start", loc="outside lower center", ncols=2)
+plt.show();
+```
+
+:::
+
+The [objective](#def-nonlinear-least-squares) after each [Gauss-Newton step](#def-gauss-newton-step) from two starts
+
+:::

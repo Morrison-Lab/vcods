@@ -88,6 +88,7 @@ website:
           - text: "Refinements of Newton's method"
           - href: optimization-newton-safeguards.qmd
           - href: optimization-quasi-newton.qmd
+          - href: optimization-gauss-newton.qmd
       - text: "Dynamical systems"
         menu:
           - href: differential-equations.qmd
@@ -144,6 +145,7 @@ website:
             contents:
               - optimization-newton-safeguards.qmd
               - optimization-quasi-newton.qmd
+              - optimization-gauss-newton.qmd
       - section: "3. Dynamical systems"
         contents:
           - differential-equations.qmd

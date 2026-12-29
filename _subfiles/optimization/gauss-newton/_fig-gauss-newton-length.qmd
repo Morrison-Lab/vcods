@@ -1,0 +1,80 @@
+::: {#fig-gauss-newton-length}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: gauss-newton-length-r
+#| code-fold: true
+#| fig-alt: >-
+#|   Curve of the objective, in thousands, against the fraction of the
+#|   Gauss-Newton step taken, from 0 to 0.38. The curve starts near 58 at
+#|   fraction 0, falls to its lowest value a little after one quarter,
+#|   and then rises steeply above its starting height.
+#| fig-height: 4
+length_fractions <- seq(0, 0.38, by = 0.002)
+long_step <- first_steps |>
+  dplyr::filter(start == "(100, 200)")
+length_curve <- long_step |>
+  dplyr::select("x1_0", "x2_0", "x1_1", "x2_1") |>
+  tidyr::expand_grid(fraction = length_fractions) |>
+  dplyr::mutate(
+    x1 = x1_0 + fraction * (x1_1 - x1_0),
+    x2 = x2_0 + fraction * (x2_1 - x2_0)
+  ) |>
+  tidyr::expand_grid(enzyme) |>
+  dplyr::summarize(
+    .by = fraction,
+    value = sum((rate - x1 * ppb / (x2 + ppb))^2) / 2000
+  ) |>
+  labelled::set_variable_labels(
+    fraction = "Fraction of the Gauss-Newton step",
+    value = "Objective (thousands)"
+  )
+
+length_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = fraction, y = value) +
+  ggplot2::geom_line(color = "#0072B2")
+```
+
+### Python
+
+```{python}
+#| label: gauss-newton-length-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Curve of the objective, in thousands, against the fraction of the
+#|   Gauss-Newton step taken, from 0 to 0.38. The curve starts near 58 at
+#|   fraction 0, falls to its lowest value a little after one quarter,
+#|   and then rises steeply above its starting height.
+#| fig-height: 4
+import matplotlib.pyplot as plt
+import numpy as np
+
+enzyme_ppb = r.enzyme["ppb"].to_numpy()
+enzyme_rate = r.enzyme["rate"].to_numpy()
+long_step = r.long_step.iloc[0]
+length_fractions = np.arange(0, 0.381, 0.002)[:, np.newaxis]
+top_change = long_step["x1_1"] - 100
+half_change = long_step["x2_1"] - 200
+length_top = 100 + length_fractions * top_change
+length_half = 200 + length_fractions * half_change
+length_fit = length_top * enzyme_ppb / (length_half + enzyme_ppb)
+length_squares = (enzyme_rate - length_fit) ** 2
+length_value = length_squares.sum(axis=1) / 2000
+
+fig, ax = plt.subplots(layout="constrained")
+ax.plot(length_fractions, length_value, color="#0072B2")
+ax.set_xlabel("Fraction of the Gauss-Newton step")
+ax.set_ylabel("Objective (thousands)")
+plt.show();
+```
+
+:::
+
+The [objective](#def-nonlinear-least-squares) of @exm-enzyme-rates along the first [Gauss-Newton step](#def-gauss-newton-step) from $(100, 200)$.
+We stop at 0.38 of the step because the steep rise beyond it would hide the dip. <!-- check-hardcoded-values: allow: the plotted range, set in the code -->
+
+:::

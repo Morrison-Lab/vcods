@@ -1,0 +1,36 @@
+::: {#tbl-gauss-newton-linearized}
+
+```{r}
+#| label: gauss-newton-linearized
+#| code-fold: true
+point_columns <- c("x1", "x2", "value")
+first_steps <- gauss_newton |>
+  dplyr::filter(iteration <= 1) |>
+  tidyr::pivot_wider(
+    names_from = iteration,
+    values_from = dplyr::all_of(point_columns)
+  )
+first_steps |>
+  tidyr::expand_grid(enzyme) |>
+  dplyr::mutate(
+    residual = rate - x1_0 * ppb / (x2_0 + ppb),
+    d1 = -ppb / (x2_0 + ppb),
+    d2 = x1_0 * ppb / (x2_0 + ppb)^2,
+    predicted = residual + d1 * (x1_1 - x1_0) + d2 * (x2_1 - x2_0)
+  ) |>
+  dplyr::summarize(
+    .by = c(start, value_0, value_1),
+    predicted = sum(predicted^2) / 2
+  ) |>
+  dplyr::select(
+    "Start" = start,
+    "Objective at the start" = value_0,
+    "Predicted after the step" = predicted,
+    "Reached by the step" = value_1
+  ) |>
+  knitr::kable(format = "pipe", digits = 0, format.args = thousands)
+```
+
+The [objective](#def-nonlinear-least-squares) before and after the first [Gauss-Newton step](#def-gauss-newton-step), with the value predicted from the linearized residuals
+
+:::

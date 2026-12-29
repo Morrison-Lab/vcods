@@ -1,0 +1,90 @@
+::: {#fig-enzyme-rates}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: enzyme-rates-r
+#| code-fold: true
+#| fig-alt: >-
+#|   Twelve points show the reaction rate rising quickly and then leveling
+#|   off as the concentration grows from 20 to 1100 parts per billion. The
+#|   solid blue least squares curve passes through the points and levels off
+#|   a little above 200. The dashed vermilion curve of the guess lies far
+#|   below every point and stays under 100.
+#| fig-height: 4
+enzyme <- datasets::Puromycin |>
+  dplyr::filter(state == "treated") |>
+  dplyr::mutate(ppb = 1000 * conc)
+enzyme_start <- list(x1 = 150, x2 = 100)
+enzyme_fit <- stats::nls(
+  rate ~ x1 * ppb / (x2 + ppb),
+  data = enzyme, start = enzyme_start
+)
+enzyme_best <- enzyme_fit |>
+  stats::coef() |>
+  as.list()
+enzyme_ppb <- seq(0, 1150, by = 5)
+enzyme_curves <- tibble::tribble(
+  ~curve, ~x1, ~x2,
+  "Least squares", enzyme_best[["x1"]], enzyme_best[["x2"]],
+  "Guess", 100, 200
+) |>
+  tidyr::expand_grid(ppb = enzyme_ppb) |>
+  dplyr::mutate(rate = x1 * ppb / (x2 + ppb)) |>
+  labelled::set_variable_labels(
+    ppb = "Concentration (parts per billion)",
+    rate = "Rate (counts per minute, per minute)",
+    curve = "Curve"
+  )
+curve_colors <- c("Least squares" = "#0072B2", "Guess" = "#D55E00")
+curve_lines <- c("Least squares" = "solid", "Guess" = "dashed")
+
+enzyme_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = ppb, y = rate) +
+  ggplot2::geom_line(ggplot2::aes(color = curve, linetype = curve)) +
+  ggplot2::geom_point(data = enzyme) +
+  ggplot2::scale_color_manual(values = curve_colors) +
+  ggplot2::scale_linetype_manual(values = curve_lines) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: enzyme-rates-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Twelve points show the reaction rate rising quickly and then leveling
+#|   off as the concentration grows from 20 to 1100 parts per billion. The
+#|   solid blue least squares curve passes through the points and levels off
+#|   a little above 200. The dashed vermilion curve of the guess lies far
+#|   below every point and stays under 100.
+#| fig-height: 4
+import matplotlib.pyplot as plt
+import numpy as np
+
+enzyme = r.enzyme
+enzyme_best = r.enzyme_best
+enzyme_ppb = np.arange(0, 1151, 5)
+best_top, best_half = enzyme_best["x1"], enzyme_best["x2"]
+best_rate = best_top * enzyme_ppb / (best_half + enzyme_ppb)
+guess_rate = 100 * enzyme_ppb / (200 + enzyme_ppb)
+
+fig, ax = plt.subplots(layout="constrained")
+ax.plot(enzyme_ppb, best_rate, color="#0072B2", label="Least squares")
+ax.plot(enzyme_ppb, guess_rate, "--", color="#D55E00", label="Guess")
+ax.plot(enzyme["ppb"], enzyme["rate"], "o", color="black")
+ax.set_xlabel("Concentration (parts per billion)")
+ax.set_ylabel("Rate (counts per minute, per minute)")
+fig.legend(loc="outside lower center", ncols=2)
+plt.show();
+```
+
+:::
+
+The 12 treated readings of `Puromycin`, with the curve that minimizes the [nonlinear least squares objective](#def-nonlinear-least-squares) and the curve for the guess $(100, 200)$
+
+:::

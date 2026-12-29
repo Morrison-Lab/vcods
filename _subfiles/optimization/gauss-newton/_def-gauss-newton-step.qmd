@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: r is the vector of residual functions and J is its Jacobian matrix; the macros file has no macros for these -->
+
+::: {#def-gauss-newton-step}
+#### Gauss-Newton step
+
+Let $\optfn$ be the [nonlinear least squares objective](#def-nonlinear-least-squares) of $r_1, \ldots, r_\nobs$,
+and let the [Jacobian matrix](#def-jacobian-matrix) $\matr{J}$ of $\vecf{r}$ at $\vx$ have [full column rank](@lads:def-full-column-rank).
+The **Gauss-Newton step** at $\vx$ is the [Newton step](#def-newton-step) with $\stprod{\matr{J}}$ in place of the [Hessian](#def-hessian)
+[@wikipedia_gauss_newton_algorithm;
+@nocedal2006numerical, Section 10.3]:
+
+$$\stepvec \eqdef -\inv{\stprod{\matr{J}}} \ccprod{\matr{J}}{\vecf{r}(\vx)}$$ {#eq-gauss-newton-step}
+
+:::

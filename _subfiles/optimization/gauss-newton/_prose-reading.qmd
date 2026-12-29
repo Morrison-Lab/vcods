@@ -1,0 +1,11 @@
+- @nocedal2006numerical, Chapter 10,
+  covers the method,
+  including when it [converges](@mds:def-convergent-sequence) and what to do when the residuals at the [minimizer](@mds:def-global-minimizer) are large.
+- @bates1988nonlinear
+  is a book on nonlinear regression.
+  R's [help page for the `Puromycin` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Puromycin.html) gives it as a source.
+- R's [`nls()`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/nls.html) function
+  takes [Gauss-Newton steps](#def-gauss-newton-step) by default,
+  and it halves a step that would increase the [sum](@mds:def-summation) of [squares](@mds:def-square).
+- [Quasi-Newton methods](optimization-quasi-newton.qmd) also avoid [second derivatives](@mds:def-second-derivative),
+  for [objectives](#def-objective-function) that are not sums of squares.

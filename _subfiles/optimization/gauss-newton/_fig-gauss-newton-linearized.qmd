@@ -1,0 +1,86 @@
+::: {#fig-gauss-newton-linearized}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: gauss-newton-linearized-r
+#| code-fold: true
+#| fig-alt: >-
+#|   Two curves of the objective, in thousands, against the fraction of the
+#|   Gauss-Newton step from (150, 100), from 0 to 1. Both start near 18 and
+#|   leave with the same slope. The dashed vermilion predicted curve falls
+#|   all the way to about 0.6. The solid blue true curve falls almost as far
+#|   and then turns up, ending near 2.4.
+#| fig-height: 4
+step_fractions <- seq(0, 1, by = 0.01)
+good_step <- first_steps |>
+  dplyr::filter(start == "(150, 100)")
+linearized_curves <- good_step |>
+  dplyr::select("x1_0", "x2_0", "x1_1", "x2_1") |>
+  tidyr::expand_grid(fraction = step_fractions) |>
+  tidyr::expand_grid(enzyme) |>
+  dplyr::mutate(
+    change1 = fraction * (x1_1 - x1_0),
+    change2 = fraction * (x2_1 - x2_0),
+    residual = rate - x1_0 * ppb / (x2_0 + ppb),
+    d1 = -ppb / (x2_0 + ppb),
+    d2 = x1_0 * ppb / (x2_0 + ppb)^2,
+    predicted = residual + d1 * change1 + d2 * change2,
+    reached = rate - (x1_0 + change1) * ppb / (x2_0 + change2 + ppb)
+  ) |>
+  dplyr::summarize(
+    .by = fraction,
+    Predicted = sum(predicted^2) / 2000,
+    True = sum(reached^2) / 2000
+  )
+linearized_colors <- c("True" = "#0072B2", "Predicted" = "#D55E00")
+linearized_lines <- c("True" = "solid", "Predicted" = "dashed")
+
+linearized_curves |>
+  tidyr::pivot_longer(cols = !fraction) |>
+  labelled::set_variable_labels(
+    fraction = "Fraction of the Gauss-Newton step",
+    value = "Objective (thousands)",
+    name = "Objective"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = fraction, y = value, color = name, linetype = name) +
+  ggplot2::geom_line() +
+  ggplot2::scale_color_manual(values = linearized_colors) +
+  ggplot2::scale_linetype_manual(values = linearized_lines) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: gauss-newton-linearized-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Two curves of the objective, in thousands, against the fraction of the
+#|   Gauss-Newton step from (150, 100), from 0 to 1. Both start near 18 and
+#|   leave with the same slope. The dashed vermilion predicted curve falls
+#|   all the way to about 0.6. The solid blue true curve falls almost as far
+#|   and then turns up, ending near 2.4.
+#| fig-height: 4
+import matplotlib.pyplot as plt
+
+linearized_curves = r.linearized_curves
+fig, ax = plt.subplots(layout="constrained")
+ax.plot(linearized_curves["fraction"], linearized_curves["Predicted"],
+        "--", color="#D55E00", label="Predicted")
+ax.plot(linearized_curves["fraction"], linearized_curves["True"],
+        color="#0072B2", label="True")
+ax.set_xlabel("Fraction of the Gauss-Newton step")
+ax.set_ylabel("Objective (thousands)")
+fig.legend(loc="outside lower center", ncols=2)
+plt.show();
+```
+
+:::
+
+The [objective](#def-nonlinear-least-squares) along the first [Gauss-Newton step](#def-gauss-newton-step) from $(150, 100)$, with the prediction from the linearized residuals
+
+:::

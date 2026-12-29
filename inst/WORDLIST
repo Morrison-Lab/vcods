@@ -76,6 +76,7 @@ Iverson
 Karhunen
 Krohn
 Lasso
+linearized
 lintr
 Loeve
 Maclaurin
@@ -83,7 +84,9 @@ Mahalanobis
 Mascheroni
 mds
 memoization
+Menten
 Mercer
+Michaelis
 minimizer
 minimizers
 Minkowski
@@ -107,6 +110,7 @@ positivity
 Powell
 precalculus
 preimage
+puromycin
 quadratically
 qwt
 Rayleigh
