@@ -21,10 +21,14 @@ cc_blue_cols_cc <- c("#CCE0F0", "#0072B2")
 cc_blue_cc <- list(cc_stops_cc, cc_blue_cols_cc)
 cc_eye_cc <- list(x = 1.6, y = -1.6, z = 0.9)
 cc_camera_cc <- list(eye = cc_eye_cc)
-cc_xaxis_cc <- list(title = "x1")
-cc_yaxis_cc <- list(title = "x2")
-cc_zaxis_cc <- list(title = "f(x)")
+cc_xtitle_cc <- list(text = "First coordinate, x1")
+cc_ytitle_cc <- list(text = "Second coordinate, x2")
+cc_ztitle_cc <- list(text = "Function value, f(x)")
+cc_xaxis_cc <- list(title = cc_xtitle_cc)
+cc_yaxis_cc <- list(title = cc_ytitle_cc)
+cc_zaxis_cc <- list(title = cc_ztitle_cc)
 cc_scene_cc <- list(
+  aspectmode = "cube",
   xaxis = cc_xaxis_cc,
   yaxis = cc_yaxis_cc,
   zaxis = cc_zaxis_cc,
@@ -55,6 +59,53 @@ cat(
 
 ```{python}
 #| label: concave-hessian-python
+#| echo: !expr knitr::is_html_output()
+#| eval: !expr knitr::is_html_output()
+#| results: asis
+#| fig-alt: >-
+#|   Surface plot of f(x) = 1 - x1^2 - x2^2 for x1 and x2 from -1.5 to 1.5,
+#|   a dome with its highest point, height 1, at the origin, falling off
+#|   equally in every direction.
+import html
+import numpy as np
+import plotly.graph_objects as go
+
+fig_alt = (
+    "Surface plot of f(x) = 1 - x1^2 - x2^2 for x1 and x2 from -1.5 to 1.5, a "
+    "dome with its highest point, height 1, at the origin, falling off "
+    "equally in every direction."
+)
+
+cc_axis_3d = np.linspace(-1.5, 1.5, 41)
+cc_x1_3d, cc_x2_3d = np.meshgrid(cc_axis_3d, cc_axis_3d)
+cc_dome_3d = 1 - cc_x1_3d**2 - cc_x2_3d**2
+cc_surface_3d = go.Surface(
+    x=cc_axis_3d, y=cc_axis_3d, z=cc_dome_3d,
+    colorscale=[[0, "#CCE0F0"], [1, "#0072B2"]], showscale=False)
+fig = go.Figure(cc_surface_3d)
+cc_scene_3d = {
+    "aspectmode": "cube",
+    "xaxis": {"title": "First coordinate, x1", "nticks": 5},
+    "yaxis": {"title": "Second coordinate, x2", "nticks": 5},
+    "zaxis": {"title": "Function value, f(x)", "nticks": 5},
+    "camera": {"eye": {"x": 1.8, "y": -1.8, "z": 1}},
+}
+cc_margin_3d = {"l": 0, "r": 0, "t": 0, "b": 0}
+fig.update_layout(
+    scene=cc_scene_3d, margin=cc_margin_3d,
+    legend={"orientation": "h"});
+print(
+    "```{=html}\n"
+    + f'<div role="img" aria-label="{html.escape(fig_alt)}">\n'
+    + fig.to_html(full_html=False, include_plotlyjs="cdn")
+    + "\n</div>\n```"
+)
+```
+
+```{python}
+#| label: concave-hessian-python-static
+#| echo: !expr isFALSE(knitr::is_html_output())
+#| eval: !expr isFALSE(knitr::is_html_output())
 #| fig-alt: >-
 #|   Surface plot of f(x) = 1 - x1^2 - x2^2 for x1 and x2 from -1.5 to 1.5,
 #|   a dome with its highest point, height 1, at the origin, falling off
@@ -70,9 +121,9 @@ cc_dome_py = 1 - cc_x1_py**2 - cc_x2_py**2
 fig = plt.figure(figsize=(6, 4.5))
 ax = fig.add_subplot(projection="3d")
 ax.plot_surface(cc_x1_py, cc_x2_py, cc_dome_py, color="#0072B2", alpha=0.7)
-ax.set_xlabel("x1")
-ax.set_ylabel("x2")
-ax.set_zlabel("f(x)")
+ax.set_xlabel("First coordinate, x1")
+ax.set_ylabel("Second coordinate, x2")
+ax.set_zlabel("Function value, f(x)")
 plt.show();
 ```
 
@@ -80,5 +131,6 @@ plt.show();
 
 The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [strictly concave function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-concave) $f(\vx) = 1 - x_1^2 - x_2^2$ of @exm-concave-hessian
 is a dome with its highest point at $\vzero$.
+<!-- static-version: the Python tab draws a static version in the PDF and Word formats -->
 
 :::

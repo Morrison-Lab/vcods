@@ -28,10 +28,14 @@ tp_blue_tp <- list(tp_stops_tp, tp_blue_cols_tp)
 tp_red_tp <- list(tp_stops_tp, tp_red_cols_tp)
 tp_eye_tp <- list(x = 1.6, y = -1.6, z = 0.9)
 tp_camera_tp <- list(eye = tp_eye_tp)
-tp_xaxis_tp <- list(title = "x1")
-tp_yaxis_tp <- list(title = "x2")
-tp_zaxis_tp <- list(title = "f(x)")
+tp_xtitle_tp <- list(text = "First coordinate, x1")
+tp_ytitle_tp <- list(text = "Second coordinate, x2")
+tp_ztitle_tp <- list(text = "Function value, f(x)")
+tp_xaxis_tp <- list(title = tp_xtitle_tp)
+tp_yaxis_tp <- list(title = tp_ytitle_tp)
+tp_zaxis_tp <- list(title = tp_ztitle_tp)
 tp_scene_tp <- list(
+  aspectmode = "cube",
   xaxis = tp_xaxis_tp,
   yaxis = tp_yaxis_tp,
   zaxis = tp_zaxis_tp,
@@ -82,6 +86,64 @@ cat(
 
 ```{python}
 #| label: tangent-plane-python
+#| echo: !expr knitr::is_html_output()
+#| eval: !expr knitr::is_html_output()
+#| results: asis
+#| fig-alt: >-
+#|   Surface plot of f(x) = x1^2 + x2^2 for x1 and x2 from -1 to 3, a bowl
+#|   with its lowest point at the origin. A flat vermilion plane, the
+#|   tangent plane 2 x1 + 2 x2 - 2, touches the bowl from below at the
+#|   point (1, 1, 2), which is marked with a black point.
+import html
+import numpy as np
+import plotly.graph_objects as go
+
+fig_alt = (
+    "Surface plot of f(x) = x1^2 + x2^2 for x1 and x2 from -1 to 3, a bowl "
+    "with its lowest point at the origin. A flat vermilion plane, the tangent "
+    "plane 2 x1 + 2 x2 - 2, touches the bowl from below at the point (1, 1, "
+    "2), which is marked with a black point."
+)
+
+tp_axis_3d = np.linspace(-1, 3, 41)
+tp_x1_3d, tp_x2_3d = np.meshgrid(tp_axis_3d, tp_axis_3d)
+tp_bowl_3d = tp_x1_3d**2 + tp_x2_3d**2
+tp_plane_3d = 2 * tp_x1_3d + 2 * tp_x2_3d - 2
+tp_bowl_surface_3d = go.Surface(
+    x=tp_axis_3d, y=tp_axis_3d, z=tp_bowl_3d,
+    colorscale=[[0, "#CCE0F0"], [1, "#0072B2"]],
+    showscale=False, opacity=0.8, showlegend=False)
+tp_plane_surface_3d = go.Surface(
+    x=tp_axis_3d, y=tp_axis_3d, z=tp_plane_3d,
+    colorscale=[[0, "#D55E00"], [1, "#D55E00"]],
+    showscale=False, opacity=0.5, showlegend=False)
+tp_point_3d = go.Scatter3d(
+    x=[1], y=[1], z=[2], mode="markers", name="point of tangency",
+    showlegend=True, marker={"color": "#000000", "size": 5})
+fig = go.Figure([tp_bowl_surface_3d, tp_plane_surface_3d, tp_point_3d])
+tp_scene_3d = {
+    "aspectmode": "cube",
+    "xaxis": {"title": "First coordinate, x1", "nticks": 5},
+    "yaxis": {"title": "Second coordinate, x2", "nticks": 5},
+    "zaxis": {"title": "Function value, f(x)", "nticks": 5},
+    "camera": {"eye": {"x": 1.8, "y": -1.8, "z": 1}},
+}
+tp_margin_3d = {"l": 0, "r": 0, "t": 0, "b": 0}
+fig.update_layout(
+    scene=tp_scene_3d, margin=tp_margin_3d,
+    legend={"orientation": "h"});
+print(
+    "```{=html}\n"
+    + f'<div role="img" aria-label="{html.escape(fig_alt)}">\n'
+    + fig.to_html(full_html=False, include_plotlyjs="cdn")
+    + "\n</div>\n```"
+)
+```
+
+```{python}
+#| label: tangent-plane-python-static
+#| echo: !expr isFALSE(knitr::is_html_output())
+#| eval: !expr isFALSE(knitr::is_html_output())
 #| fig-alt: >-
 #|   Surface plot of f(x) = x1^2 + x2^2 for x1 and x2 from -1 to 3, a bowl
 #|   with its lowest point at the origin. A flat vermilion plane, the
@@ -101,9 +163,9 @@ ax = fig.add_subplot(projection="3d")
 ax.plot_surface(tp_x1_py, tp_x2_py, tp_bowl_py, color="#0072B2", alpha=0.6)
 ax.plot_surface(tp_x1_py, tp_x2_py, tp_plane_py, color="#D55E00", alpha=0.4)
 ax.scatter([1], [1], [2], color="black", label="point of tangency")
-ax.set_xlabel("x1")
-ax.set_ylabel("x2")
-ax.set_zlabel("f(x)")
+ax.set_xlabel("First coordinate, x1")
+ax.set_ylabel("Second coordinate, x2")
+ax.set_zlabel("Function value, f(x)")
 ax.legend(loc="upper right")
 plt.show();
 ```
@@ -111,5 +173,6 @@ plt.show();
 :::
 
 The [tangent plane](#def-tangent-plane) (vermilion) of the bowl $f(\vx) = x_1^2 + x_2^2$ of @exm-tangent-plane touches it at $\tp{(1, 1)}$ and lies below it.
+<!-- static-version: the Python tab draws a static version in the PDF and Word formats -->
 
 :::
