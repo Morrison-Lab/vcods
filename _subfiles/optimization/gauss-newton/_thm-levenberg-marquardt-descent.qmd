@@ -3,7 +3,8 @@
 ::: {#thm-levenberg-marquardt-descent}
 #### The Levenberg-Marquardt step is a descent direction for every Jacobian matrix
 
-Let the [gradient](#def-vector-derivative) $\vg$ of the [nonlinear least squares objective](#def-nonlinear-least-squares) at $\vx \in \reals^{\coorddim}$ be nonzero,
+Let $\matr{J}$ be the [Jacobian matrix](#def-jacobian-matrix) of the residual functions at $\vx \in \reals^{\coorddim}$,
+let the [gradient](#def-vector-derivative) $\vg$ of their [nonlinear least squares objective](#def-nonlinear-least-squares) at $\vx$ be nonzero,
 and let the [shift](#def-shifted-newton-step) $\tau$ be positive.
 Then the [Levenberg-Marquardt step](#def-levenberg-marquardt-step) $\stepvec_\tau$ at $\vx$ is a [descent direction](#def-descent-direction):
 
