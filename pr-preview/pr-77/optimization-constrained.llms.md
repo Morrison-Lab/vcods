@@ -4,7 +4,9 @@ Code
 
 Published
 
-Last modified: 2026-12-29 11:27:43 (PST)
+Last modified: 2026-12-29 11:49:50 (PST)
+
+# 1 Constrained minimization problems
 
 > **NOTE:**
 >
@@ -81,6 +83,8 @@ Last modified: 2026-12-29 11:27:43 (PST)
 > \end{aligned}$$
 >
 > so it returns ${(1, 0.5)}^{\top}$, a [minimizer of](#def-minimizer-over-feasible-set) $f$ over this feasible set.
+
+# 2 Lagrangians and dual functions
 
 Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \tfrac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with $\mathbf{S}$ [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), and the constraints ([Definition 2](#def-constraints)) are $m$ linear equations ${\mathbf{A}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}}$, where $\mathbf{A}$ is a $p \times m$ matrix and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{b}}\vphantom{b}} \in \mathbb{R}^m$. The only stationary point of the objective alone ([Definition 1 in Optimality Conditions in Several Variables](optimization-optimality.llms.md#def-stationary-point)) is $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{p \times 1}$ (its [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) is $\nabla f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, and $\mathbf{S}$ is [invertible](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix)), which may not satisfy the constraints. A Lagrange multiplier adds one unknown per constraint, and the minimizer over the feasible set ([Definition 1](#def-feasible-set)) is then found among the stationary points of a new function of the extended set of unknowns.
 
@@ -361,6 +365,8 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > > [![Graph of the dual function of lambda, minus lambda squared over 4 minus lambda, for lambda from -6 to 2. The blue curve is a downward-opening parabola whose peak, marked with a point, is at lambda equal to -2 with height 1. A dashed grey horizontal line at height 1 marks the minimum value of the original problem, and it touches the curve only at the peak.](optimization-constrained_files/figure-html/dual-function-fig-python-1.png)](optimization-constrained_files/figure-html/dual-function-fig-python-1.png "Figure 2: The dual function of Example 5 (blue curve) reaches its maximum of 1 at \lambda= -2 (dot), the same value as the minimum of x^2 subject to x= 1 (dashed line).")
 > >
 > > Figure 2: The [dual function](#def-dual-function) of [Example 5](#exm-dual-function) (blue curve) reaches its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of $1$ at $\lambda= -2$ (dot), the same value as the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) of $x^2$ subject to $x= 1$ (dashed line).
+
+# 3 Quadratic programs
 
 > **NOTE:**
 >
@@ -919,6 +925,8 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > [![Graph of the value of f along the constraint line x1 equals 1, against x2 from -3 to 3. The blue curve is a downward-opening parabola with its peak of 0.5 at x2 equal to 0, and it falls without bound on both sides, so it has no lowest point.](optimization-constrained_files/figure-html/qp-equality-fails-fig-python-1.png)](optimization-constrained_files/figure-html/qp-equality-fails-fig-python-1.png "Figure 7: The first case of Example 9: with \mathbf{S} = \operatorname{diag}(1, -1), which is not positive definite, the value f(1, x_2) along the constraint x_1 = 1 falls without bound as \mathopen{}\left|x_2\right|\mathclose{} grows, so this problem has no minimizer.")
 >
 > Figure 7: The first case of [Example 9](#exm-qp-equality-fails): with $\mathbf{S} = \operatorname{diag}(1, -1)$, which is not [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), the [value](https://morrison-lab.github.io/mcs/functions.html#def-value) $f(1, x_2)$ along the constraint $x_1 = 1$ falls without [bound](https://morrison-lab.github.io/mcs/sets.html#def-bound) as $\mathopen{}\left|x_2\right|\mathclose{}$ grows, so this problem has no [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer).
+
+# 4 Sensitivity to the constraints
 
 > **NOTE:**
 >
