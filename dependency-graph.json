@@ -3505,7 +3505,15 @@
   ],
   [
    "vcods/optimization-constrained#def-lagrangian",
+   "vcods/optimization-constrained#def-constraints"
+  ],
+  [
+   "vcods/optimization-constrained#def-lagrangian",
    "vcods/optimization-constrained#def-minimization-problem"
+  ],
+  [
+   "vcods/optimization-constrained#def-lagrangian",
+   "vcods/optimization-constrained#def-objective-function"
   ],
   [
    "vcods/optimization-constrained#def-minimization-problem",
