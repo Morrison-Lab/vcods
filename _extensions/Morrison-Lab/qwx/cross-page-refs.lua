@@ -30,6 +30,10 @@
 --     fallbacks: [mcs, mds]
 --
 -- Without that key the only fallback is `mds`, as in mcs.
+--
+-- In a PDF or Word handout, a link to another page or file of this site,
+-- `[text](page.qmd#id)` or `[text](data/x.csv)`, gets its full address under the
+-- `site-url`, since a handout is read away from the site.
 
 local path = pandoc.path
 
@@ -723,6 +727,58 @@ function Pandoc(doc)
   })
   if next(math_targets) then
     doc.meta["qwx-math-targets"] = math_targets
+  end
+
+  -- Quarto turns `page.qmd` into `page.html` only on a web page, so a handout
+  -- would print the source path and link to nothing. Give each link to a page
+  -- or file of this site its full address.
+  if not html and site then
+    local skip = excluded_pages(root)
+
+    -- The full address of a link's `target`, or nil to leave it as written.
+    local function published(target)
+      local file, rest = target:match("^([^#?]*)(.*)$")
+      if file == "" or file:match("^%a[%w+.-]*:") or file:match("^//") then
+        return nil
+      end
+      local named = from_root(file, current)
+      if not named then
+        return nil
+      end
+      if named == current and on_this_page(rest:sub(2)) then
+        return rest
+      end
+      if named:match("%.qmd$") then
+        local text = not skip[named] and read_file(path.join({ root, named }))
+        if not text then
+          return nil
+        end
+        local front = text:match("^%-%-%-\n(.-)\n%-%-%-")
+        local out = front and html_output_file(front)
+        named = out and (named:match("^(.*/)") or "") .. out
+          or named:gsub("%.qmd$", ".html")
+      elseif file:match("/$") and named ~= "" then
+        named = named .. "/"
+      end
+      return site .. named .. rest
+    end
+
+    doc = doc:walk({
+      Link = function(link)
+        link.target = published(link.target) or link.target
+        return link
+      end,
+    })
+    -- The links that math-xrefs.lua will write inside formulas, where a site's
+    -- own filter named the targets.
+    local targets = doc.meta["page-xrefs-math"]
+    if targets then
+      for _, target in pairs(targets) do
+        local url = target.url and pandoc.utils.stringify(target.url)
+        target.url = url and published(url) or url
+      end
+      doc.meta["page-xrefs-math"] = targets
+    end
   end
   return doc
 end
