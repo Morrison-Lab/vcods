@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: r is the vector of residual functions and J is its Jacobian matrix; the macros file has no macros for these -->
+
+::: {#thm-nls-gradient}
+#### The gradient of a nonlinear least squares objective is the transposed Jacobian matrix times the residuals
+
+Let $\optfn$ be the [nonlinear least squares objective](#def-nonlinear-least-squares) of $r_1, \ldots, r_\nobs$,
+let every $r_\iobs$ be [differentiable at](@mds:def-differentiable) $\vx \in \reals^{\coorddim}$,
+and let $\matr{J}$ be the $\nobs \times \coorddim$ [Jacobian matrix](#def-jacobian-matrix) of $\vecf{r}$ at $\vx$.
+Then the [gradient](#def-vector-derivative) $\gradf{\optfn}(\vx)$ satisfies
+
+$$\gradf{\optfn}(\vx) = \ccprod{\matr{J}}{\vecf{r}(\vx)}$$ {#eq-nls-gradient}
+
+:::
+
+::: proof
+
+For each entry $j$ of the [gradient](#def-vector-derivative) $\gradf{\optfn}(\vx)$,
+
+$$
+\ba
+\deriv{x_j} \optfnf{\vx}
+&= \deriv{x_j} \frac{1}{2} \sumto{\iobs}{\nobs} \sb{r_\iobs(\vx)}^2
+&& \text{(@def-nonlinear-least-squares)}
+\\
+&= \sumto{\iobs}{\nobs} r_\iobs(\vx) \, \deriv{x_j} r_\iobs(\vx)
+&& \text{(chain rule, term by term)}
+\\
+&= \sumto{\iobs}{\nobs} \matr{J}_{\iobs j} \, r_\iobs(\vx)
+&& \text{(} \matr{J}_{\iobs j} = \deriv{x_j} r_\iobs(\vx) \text{)}
+\ea
+$$ {#eq-nls-gradient-steps}
+
+which is entry $j$ of $\ccprod{\matr{J}}{\vecf{r}(\vx)}$.
+
+:::

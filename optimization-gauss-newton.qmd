@@ -1,0 +1,73 @@
+---
+title: "Nonlinear Least Squares"
+format:
+  html: default
+  revealjs:
+    output-file: optimization-gauss-newton-slides.html
+  pdf:
+    output-file: optimization-gauss-newton-handout.pdf
+  docx:
+    output-file: optimization-gauss-newton.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- c("numpy", "pandas", "matplotlib")
+reticulate::py_require(py_packages)
+```
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_prose-source.qmd >}}
+
+# A sum of squared residuals {#sec-nonlinear-least-squares}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_def-nonlinear-least-squares.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_exm-enzyme-rates.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_thm-nls-gradient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_exm-nls-gradient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_thm-nls-hessian.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_exm-nls-hessian.qmd >}}
+
+# The Gauss-Newton method {#sec-gauss-newton}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_def-gauss-newton-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_exm-gauss-newton-run.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_thm-gauss-newton-linearized.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_exm-gauss-newton-linearized.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_thm-gauss-newton-descent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_exm-gauss-newton-descent.qmd >}}
+
+# Further reading {#sec-gauss-newton-reading}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_prose-reading.qmd >}}

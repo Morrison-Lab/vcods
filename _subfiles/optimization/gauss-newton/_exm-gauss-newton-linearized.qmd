@@ -1,0 +1,18 @@
+::: {#exm-gauss-newton-linearized}
+#### The linearized residuals predict one first step well and the other badly
+
+@tbl-gauss-newton-linearized compares, for the first step from each start of @exm-gauss-newton-run,
+the [objective](#def-nonlinear-least-squares) that the linearized residuals predict with the objective that the step reaches.
+From $(150, 100)$ the step reaches a much smaller value than the start,
+though not as small as predicted.
+From $(100, 200)$ the prediction is nearly as small,
+but the step reaches a value larger than the start's.
+The linearized residuals are accurate only near the start,
+and that step is long.
+@fig-gauss-newton-linearized shows both objectives along the step from $(150, 100)$.
+
+{{< include /vcods/_subfiles/optimization/gauss-newton/_tbl-gauss-newton-linearized.qmd >}}
+
+{{< include /vcods/_subfiles/optimization/gauss-newton/_fig-gauss-newton-linearized.qmd >}}
+
+:::

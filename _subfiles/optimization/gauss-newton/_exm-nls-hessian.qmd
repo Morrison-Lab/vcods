@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: r is a residual function, J is a Jacobian matrix, and s is a concentration; the macros file has no macros for these -->
+
+::: {#exm-nls-hessian}
+#### The two parts of the Hessian for the enzyme data
+
+@tbl-nls-hessian splits each entry of the [Hessian](#def-hessian) for @exm-enzyme-rates into the two parts of @thm-nls-hessian.
+At the guess $(100, 200)$ the residuals are large,
+and the second part makes entry $(2, 2)$ of the Hessian negative.
+The Hessian is therefore not [positive definite](@lads:def-positive-definite) there,
+and the [Newton step](#def-newton-step) need not be a [descent direction](#def-descent-direction).
+At the [minimizer](@mds:def-global-minimizer) the residuals are small and have both signs,
+and the first part is close to the whole Hessian.
+
+{{< include /vcods/_subfiles/optimization/gauss-newton/_tbl-nls-hessian.qmd >}}
+
+<!-- no-figure: the table compares the entries of small matrices, which a graph would not make clearer -->
+
+:::

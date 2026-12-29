@@ -1,0 +1,24 @@
+<!-- check-literal-math-letters: ignore-file: r is a residual function, J is a Jacobian matrix, and s is a concentration; the macros file has no macros for these -->
+
+::: {#exm-nls-gradient}
+#### The gradient for the enzyme data
+
+Differentiating the residual [functions](@mcs:def-function) of @exm-enzyme-rates gives [row](@lads:def-matrix-row) $\iobs$ of the [Jacobian matrix](#def-jacobian-matrix):
+
+$$
+\deriv{x_1} r_\iobs(\vx) = -\frac{s_\iobs}{x_2 + s_\iobs},
+\quad
+\deriv{x_2} r_\iobs(\vx) = \frac{x_1 s_\iobs}{(x_2 + s_\iobs)^2}
+$$ {#eq-enzyme-jacobian}
+
+At the guess $\vx = (100, 200)$ every residual is positive,
+because the dashed curve of @fig-enzyme-rates is below every reading.
+The first [column](@lads:def-matrix-column) of $\matr{J}$ is negative and the second is positive,
+so the first entry of the [gradient](#def-vector-derivative) $\ccprod{\matr{J}}{\vecf{r}(\vx)}$ is negative and the second is positive.
+The [objective](#def-nonlinear-least-squares) therefore decreases when $x_1$ grows,
+and it also decreases when $x_2$ shrinks.
+Both changes raise the curve toward the readings.
+
+<!-- no-figure: @fig-enzyme-rates, cited here, already shows the guess and the readings -->
+
+:::

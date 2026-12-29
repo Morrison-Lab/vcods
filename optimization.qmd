@@ -51,6 +51,8 @@ goes on to the page that now holds it.
   what to do when a step is too long or the Hessian is not positive definite. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
 - [Quasi-Newton Methods](optimization-quasi-newton.qmd):
   the secant condition, the BFGS update, and L-BFGS. <!-- check-term-links: allow -->
+- The [Nonlinear Least Squares](optimization-gauss-newton.qmd) page:
+  minimizing a sum of squared residuals when the curve is not linear in its unknown numbers.
 
 ## Related pages on dynamical systems
 

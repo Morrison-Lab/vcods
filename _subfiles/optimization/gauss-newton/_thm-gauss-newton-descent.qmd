@@ -1,0 +1,31 @@
+<!-- check-literal-math-letters: ignore-file: r is the vector of residual functions and J is its Jacobian matrix; the macros file has no macros for these -->
+
+::: {#thm-gauss-newton-descent}
+#### The Gauss-Newton step is a descent direction
+
+Let the [gradient](#def-vector-derivative) $\vg$ of the [nonlinear least squares objective](#def-nonlinear-least-squares) at $\vx$ be nonzero,
+and let the [Jacobian matrix](#def-jacobian-matrix) $\matr{J}$ of $\vecf{r}$ at $\vx$ have [full column rank](@lads:def-full-column-rank).
+Then the [Gauss-Newton step](#def-gauss-newton-step) $\stepvec$ at $\vx$ is a [descent direction](#def-descent-direction):
+
+$$\dprod{\vg}{\stepvec} < 0$$ {#eq-gauss-newton-descent}
+
+:::
+
+::: proof
+
+The [matrix](@lads:def-matrix) $\stprod{\matr{J}}$ is [positive definite](@lads:thm-pd-gram),
+and so is its [inverse](@lads:thm-pd-inverse).
+Therefore
+
+$$
+\ba
+\dprod{\vg}{\stepvec}
+&= -\qform{\inv{\stprod{\matr{J}}}}{\vg}
+&& \text{(} \vg = \ccprod{\matr{J}}{\vecf{r}(\vx)} \text{, @thm-nls-gradient)}
+\\
+&< 0
+&& \text{(the inverse is positive definite and } \vg \neq \vzero \text{)}
+\ea
+$$ {#eq-gauss-newton-descent-steps}
+
+:::

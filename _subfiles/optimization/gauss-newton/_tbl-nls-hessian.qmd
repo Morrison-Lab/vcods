@@ -1,0 +1,59 @@
+::: {#tbl-nls-hessian}
+
+```{r}
+#| label: nls-hessian-parts
+#| code-fold: true
+# `enzyme` and `enzyme_best` are made in _fig-enzyme-rates.qmd
+hessian_points <- tibble::tribble(
+  ~point, ~x1, ~x2,
+  "Guess", 100, 200,
+  "Minimizer", enzyme_best[["x1"]], enzyme_best[["x2"]]
+)
+part_columns <- c("part", "entry")
+hessian_points |>
+  tidyr::expand_grid(enzyme) |>
+  dplyr::mutate(
+    residual = rate - x1 * ppb / (x2 + ppb),
+    d1 = -ppb / (x2 + ppb),
+    d2 = x1 * ppb / (x2 + ppb)^2,
+    d12 = ppb / (x2 + ppb)^2,
+    d22 = -2 * x1 * ppb / (x2 + ppb)^3
+  ) |>
+  dplyr::summarize(
+    .by = point,
+    gram_11 = sum(d1^2),
+    gram_12 = sum(d1 * d2),
+    gram_22 = sum(d2^2),
+    rest_11 = 0,
+    rest_12 = sum(residual * d12),
+    rest_22 = sum(residual * d22)
+  ) |>
+  tidyr::pivot_longer(
+    cols = !point,
+    names_to = part_columns,
+    names_sep = "_"
+  ) |>
+  tidyr::pivot_wider(names_from = part, values_from = value) |>
+  dplyr::mutate(
+    entry = dplyr::recode_values(
+      entry,
+      "11" ~ "(1, 1)",
+      "12" ~ "(1, 2)",
+      "22" ~ "(2, 2)"
+    ),
+    whole = gram + rest
+  ) |>
+  dplyr::rename(
+    "Point" = point,
+    "Entry" = entry,
+    "Gram matrix" = gram,
+    "Residual part" = rest,
+    "Hessian" = whole
+  ) |>
+  knitr::kable(format = "pipe", digits = 3)
+```
+
+The two parts of the [Hessian](#def-hessian) of the [objective function](#def-nonlinear-least-squares) in @exm-enzyme-rates.
+Entry $(2, 1)$ equals entry $(1, 2)$.
+
+:::

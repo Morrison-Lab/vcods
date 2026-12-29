@@ -1,0 +1,14 @@
+<!-- check-literal-math-letters: ignore-file: r is the vector of residual functions; the macros file has no macro for it -->
+
+::: {#def-nonlinear-least-squares}
+#### Nonlinear least squares objective
+
+Let $r_1, \ldots, r_\nobs$ be [functions](@mcs:def-function) from $\reals^{\coorddim}$ to $\reals$, called residual functions,
+and let $\vecf{r}(\vx) = \tp{\paren{r_1(\vx), \ldots, r_\nobs(\vx)}}$ be the [vector](@lads:def-column-vector) of their [values](@mcs:def-value).
+The **nonlinear least squares objective** of these residual functions is half the [sum](@mds:def-summation) of their [squares](@mds:def-square)
+[@wikipedia_non_linear_least_squares;
+@nocedal2006numerical, Chapter 10]:
+
+$$\optfnf{\vx} \eqdef \frac{1}{2} \sumto{\iobs}{\nobs} \sb{r_\iobs(\vx)}^2$$ {#eq-nls-objective}
+
+:::

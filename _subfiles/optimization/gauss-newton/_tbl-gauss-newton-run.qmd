@@ -1,0 +1,64 @@
+<!-- check-literal-math-letters: ignore-file: the table's caption names the starts by their coordinates -->
+
+::: {#tbl-gauss-newton-run}
+
+```{r}
+#| label: gauss-newton-run
+#| code-fold: true
+# `enzyme` is made in _fig-enzyme-rates.qmd
+gauss_newton <- tibble::tribble(
+  ~start, ~iteration, ~x1, ~x2,
+  "(150, 100)", 0, 150, 100,
+  "(100, 200)", 0, 100, 200
+)
+
+for (step in 1:5) {
+  next_points <- gauss_newton |>
+    dplyr::filter(iteration == step - 1) |>
+    tidyr::expand_grid(enzyme) |>
+    dplyr::mutate(
+      residual = rate - x1 * ppb / (x2 + ppb),
+      d1 = -ppb / (x2 + ppb),
+      d2 = x1 * ppb / (x2 + ppb)^2
+    ) |>
+    dplyr::summarize(
+      .by = c(start, x1, x2),
+      a11 = sum(d1^2),
+      a12 = sum(d1 * d2),
+      a22 = sum(d2^2),
+      g1 = sum(d1 * residual),
+      g2 = sum(d2 * residual)
+    ) |>
+    dplyr::mutate(
+      iteration = step,
+      determinant = a11 * a22 - a12^2,
+      x1 = x1 - (a22 * g1 - a12 * g2) / determinant,
+      x2 = x2 - (a11 * g2 - a12 * g1) / determinant
+    ) |>
+    dplyr::select("start", "iteration", "x1", "x2")
+  gauss_newton <- dplyr::bind_rows(gauss_newton, next_points)
+}
+
+gauss_newton <- gauss_newton |>
+  tidyr::expand_grid(enzyme) |>
+  dplyr::summarize(
+    .by = c(start, iteration, x1, x2),
+    value = sum((rate - x1 * ppb / (x2 + ppb))^2) / 2
+  )
+
+thousands <- list(big.mark = ",")
+gauss_newton |>
+  dplyr::arrange(dplyr::desc(start), iteration) |>
+  dplyr::rename(
+    "Start" = start,
+    "Step" = iteration,
+    "Largest rate" = x1,
+    "Half-rate concentration" = x2,
+    "Objective" = value
+  ) |>
+  knitr::kable(format = "pipe", digits = 1, format.args = thousands)
+```
+
+Five [Gauss-Newton steps](#def-gauss-newton-step) from each of two starts, for the data of @exm-enzyme-rates
+
+:::

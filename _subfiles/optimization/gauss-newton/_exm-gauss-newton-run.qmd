@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: x is the vector of unknowns; it is not a predictor variable -->
+
+::: {#exm-gauss-newton-run}
+#### Gauss-Newton steps reach the minimizer from one start and not from another
+
+@tbl-gauss-newton-run takes five [Gauss-Newton steps](#def-gauss-newton-step) for the enzyme data of @exm-enzyme-rates from each of two starts.
+From $(150, 100)$ the steps approach the [minimizer](@mds:def-global-minimizer).
+From $(100, 200)$ the first step makes $x_2$ negative,
+which is not a concentration,
+and after five steps both entries are far from those of the minimizer.
+@fig-gauss-newton-run shows the [objective](#def-nonlinear-least-squares) after each step.
+
+{{< include /vcods/_subfiles/optimization/gauss-newton/_tbl-gauss-newton-run.qmd >}}
+
+{{< include /vcods/_subfiles/optimization/gauss-newton/_fig-gauss-newton-run.qmd >}}
+
+:::

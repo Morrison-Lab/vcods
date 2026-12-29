@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: the example names its starts by their coordinates -->
+
+::: {#exm-gauss-newton-descent}
+#### A shorter Gauss-Newton step decreases the objective
+
+The first [Gauss-Newton step](#def-gauss-newton-step) from $(100, 200)$ in @exm-gauss-newton-run increases the [objective](#def-nonlinear-least-squares),
+although @thm-gauss-newton-descent says that it is a [descent direction](#def-descent-direction).
+The step goes the right way but too far.
+@fig-gauss-newton-length shows the objective along the step.
+The objective falls at first,
+and it rises steeply after about a third of the step.
+A [backtracking line search](#def-backtracking-line-search) along the step would find a length that decreases the objective.
+
+{{< include /vcods/_subfiles/optimization/gauss-newton/_fig-gauss-newton-length.qmd >}}
+
+:::

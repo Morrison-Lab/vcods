@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: r is the vector of residual functions, J its Jacobian matrix, and H a Hessian; the macros file has no macros for these -->
+
+::: {#thm-nls-hessian}
+#### The Hessian of a nonlinear least squares objective is a Gram matrix plus a term weighted by the residuals
+
+Let $\optfn$ be the [nonlinear least squares objective](#def-nonlinear-least-squares) of $r_1, \ldots, r_\nobs$,
+let every $r_\iobs$ have [continuous](@mds:def-continuous) [second partial derivatives](#def-second-partial-derivative) near $\vx \in \reals^{\coorddim}$,
+and let $\matr{J}$ be the [Jacobian matrix](#def-jacobian-matrix) of $\vecf{r}$ at $\vx$.
+Then the [Hessian](#def-hessian) of $\optfn$ at $\vx$ is the [Gram matrix](@lads:def-gram-matrix) of the [columns](@lads:def-matrix-column) of $\matr{J}$ plus the [weighted sum](@lads:def-weighted-sum) of the Hessians of the residual [functions](@mcs:def-function):
+
+$$
+\hessmatf{\optfn}{\vx} = \stprod{\matr{J}} + \sumto{\iobs}{\nobs} r_\iobs(\vx) \, \hessmatf{r_\iobs}{\vx}
+$$ {#eq-nls-hessian}
+
+:::
+
+::: proof
+
+Entry $(j, k)$ of the [Hessian](#def-hessian) is
+
+$$
+\ba
+\deriv{x_k} \deriv{x_j} \optfnf{\vx}
+&= \deriv{x_k} \sumto{\iobs}{\nobs} r_\iobs(\vx) \, \deriv{x_j} r_\iobs(\vx)
+&& \text{(@thm-nls-gradient)}
+\\
+&= \sumto{\iobs}{\nobs} \deriv{x_k} r_\iobs(\vx) \, \deriv{x_j} r_\iobs(\vx) + \sumto{\iobs}{\nobs} r_\iobs(\vx) \, \deriv{x_k} \deriv{x_j} r_\iobs(\vx)
+&& \text{(product rule)}
+\ea
+$$ {#eq-nls-hessian-steps}
+
+The first [sum](@mds:def-summation) is entry $(j, k)$ of $\stprod{\matr{J}}$,
+and the second is entry $(j, k)$ of the sum in @eq-nls-hessian.
+
+:::
