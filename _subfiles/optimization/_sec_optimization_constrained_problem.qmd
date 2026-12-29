@@ -1,0 +1,13 @@
+{{< include /vcods/_subfiles/vector-calc/_prose-lagrange-attribution.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-minimization-problem.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_def-optimization-algorithm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-optimization-algorithm.qmd >}}

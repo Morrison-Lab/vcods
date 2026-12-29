@@ -20,4 +20,18 @@ reticulate::py_require(py_packages)
 
 []{#sec-lagrange}
 
-{{< include vcods/_subfiles/optimization/_sec_optimization_constrained.qmd >}}
+# Constrained minimization problems {#sec-constrained-problem}
+
+{{< include vcods/_subfiles/optimization/_sec_optimization_constrained_problem.qmd >}}
+
+# Lagrangians and dual functions {#sec-constrained-lagrangian}
+
+{{< include vcods/_subfiles/optimization/_sec_optimization_constrained_lagrangian.qmd >}}
+
+# Quadratic programs {#sec-constrained-quadratic}
+
+{{< include vcods/_subfiles/optimization/_sec_optimization_constrained_quadratic.qmd >}}
+
+# Sensitivity to the constraints {#sec-constrained-sensitivity}
+
+{{< include vcods/_subfiles/optimization/_sec_optimization_constrained_sensitivity.qmd >}}
