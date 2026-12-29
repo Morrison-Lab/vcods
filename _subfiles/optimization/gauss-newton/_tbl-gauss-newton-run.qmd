@@ -5,6 +5,7 @@
 ```{r}
 #| label: gauss-newton-run
 #| code-fold: true
+# `enzyme` is made in _fig-enzyme-rates.qmd
 gauss_newton <- tibble::tribble(
   ~start, ~iteration, ~x1, ~x2,
   "(150, 100)", 0, 150, 100,

@@ -4,6 +4,8 @@
 #| label: gauss-newton-linearized
 #| code-fold: true
 point_columns <- c("x1", "x2", "value")
+# `gauss_newton` and `thousands` are made in _tbl-gauss-newton-run.qmd,
+# and `enzyme` in _fig-enzyme-rates.qmd
 first_steps <- gauss_newton |>
   dplyr::filter(iteration <= 1) |>
   tidyr::pivot_wider(

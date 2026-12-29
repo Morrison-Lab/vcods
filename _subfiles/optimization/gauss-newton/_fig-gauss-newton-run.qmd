@@ -17,6 +17,7 @@ start_colors <- c("(150, 100)" = "#0072B2", "(100, 200)" = "#D55E00")
 start_lines <- c("(150, 100)" = "solid", "(100, 200)" = "dashed")
 start_aes <- ggplot2::aes(color = start, linetype = start)
 comma_labels <- scales::label_comma()
+# `gauss_newton` is made in _tbl-gauss-newton-run.qmd
 gauss_newton |>
   labelled::set_variable_labels(
     iteration = "Step",

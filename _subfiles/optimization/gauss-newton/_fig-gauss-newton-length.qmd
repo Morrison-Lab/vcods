@@ -13,6 +13,8 @@
 #|   fraction 0, falls to its lowest value a little after one quarter,
 #|   and then rises steeply above its starting height.
 #| fig-height: 4
+# `enzyme` is made in _fig-enzyme-rates.qmd,
+# and `first_steps` in _tbl-gauss-newton-linearized.qmd
 length_fractions <- seq(0, 0.38, by = 0.002)
 long_step <- first_steps |>
   dplyr::filter(start == "(100, 200)")

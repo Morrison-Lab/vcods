@@ -14,6 +14,8 @@
 #|   all the way to about 0.6. The solid blue true curve falls almost as far
 #|   and then turns up, ending near 2.4.
 #| fig-height: 4
+# `enzyme` is made in _fig-enzyme-rates.qmd,
+# and `first_steps` in _tbl-gauss-newton-linearized.qmd
 step_fractions <- seq(0, 1, by = 0.01)
 good_step <- first_steps |>
   dplyr::filter(start == "(150, 100)")

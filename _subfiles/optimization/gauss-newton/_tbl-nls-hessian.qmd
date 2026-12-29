@@ -3,6 +3,7 @@
 ```{r}
 #| label: nls-hessian-parts
 #| code-fold: true
+# `enzyme` and `enzyme_best` are made in _fig-enzyme-rates.qmd
 hessian_points <- tibble::tribble(
   ~point, ~x1, ~x2,
   "Guess", 100, 200,

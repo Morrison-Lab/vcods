@@ -1,7 +1,7 @@
 <!-- check-literal-math-letters: ignore-file: the example names its starts by their coordinates -->
 
 ::: {#exm-gauss-newton-descent}
-#### A shorter step the same way does decrease the objective
+#### A shorter Gauss-Newton step decreases the objective
 
 The first [Gauss-Newton step](#def-gauss-newton-step) from $(100, 200)$ in @exm-gauss-newton-run increases the [objective](#def-nonlinear-least-squares),
 although @thm-gauss-newton-descent says that it is a [descent direction](#def-descent-direction).

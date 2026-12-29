@@ -4,7 +4,7 @@
 #### The Gauss-Newton step solves the least squares problem with linearized residuals
 
 Let $\matr{J}$ be the [Jacobian matrix](#def-jacobian-matrix) of $\vecf{r}$ at $\vx$, with [full column rank](@lads:def-full-column-rank).
-Then the [Gauss-Newton step](#def-gauss-newton-step) $\stepvec$ at $\vx$ is the only [least squares solution](@lads:def-least-squares) for the residuals $\vecf{r}(\vx) + \matr{J} \vecf{d}$ that the first [derivatives](@mds:def-derivative) of $\vecf{r}$ predict:
+Then the [Gauss-Newton step](#def-gauss-newton-step) $\stepvec$ at $\vx$ is the only [minimizer](@mds:def-global-minimizer) of half the squared [norm](@lads:def-euclidean-norm) of the linearized residuals $\vecf{r}(\vx) + \matr{J} \vecf{d}$:
 
 $$
 \argmin_{\vecf{d} \in \reals^{\coorddim}} \frac{1}{2} \normsq{\vecf{r}(\vx) + \matr{J} \vecf{d}} = \cb{\stepvec}
@@ -14,7 +14,7 @@ $$ {#eq-gauss-newton-linearized}
 
 ::: proof
 
-Write $\vg = \ccprod{\matr{J}}{\vecf{r}(\vx)}$.
+Let $\vg = \ccprod{\matr{J}}{\vecf{r}(\vx)}$.
 The [objective](#def-nonlinear-least-squares) is $\frac{1}{2} \normsq{\vecf{r}(\vx)}$, and for every $\vecf{d}$,
 
 $$
