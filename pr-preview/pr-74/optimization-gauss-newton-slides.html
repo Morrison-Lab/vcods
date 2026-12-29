@@ -373,7 +373,7 @@ mark[class^="preview-"] code { background-color: transparent !important; }
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2026-12-29 04:15:51 (PST)</p>
+  <p class="date">Last modified: 2026-12-29 04:33:58 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -540,53 +540,54 @@ Figure&nbsp;1: The 12 treated readings of <code>Puromycin</code>, with the curve
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: r is a residual function, J is a Jacobian matrix, and s is a concentration; the macros file has no macros for these --><div id="exm-nls-hessian" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (The two parts of the Hessian for the enzyme data)</strong></span> <a href="#/tbl-nls-hessian" class="quarto-xref">Table&nbsp;1</a> splits each entry of the <a href="./vector-calculus-hessian.html#def-hessian">Hessian</a> for <a href="#/exm-enzyme-rates" class="quarto-xref">Example&nbsp;1</a> into the two parts of <a href="#/thm-nls-hessian" class="quarto-xref">Theorem&nbsp;2</a>. At the guess <span class="math inline">\((100, 200)\)</span> the residuals are large, and the second part makes entry <span class="math inline">\((2, 2)\)</span> of the Hessian negative. The Hessian is therefore not <a href="https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite" class="cross-site-xref">positive definite</a> there, and the <a href="./optimization-newton.html#def-newton-step">Newton step</a> need not be a <a href="./optimization-gradient-descent.html#def-descent-direction">descent direction</a>. At the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer" class="cross-site-xref">minimizer</a> the residuals are small and have both signs, and the first part is close to the whole Hessian.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a>hessian_points <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb3-2"><a aria-label="2"></a>  <span class="sc">~</span>point, <span class="sc">~</span>x1, <span class="sc">~</span>x2,</span>
-<span id="cb3-3"><a aria-label="3"></a>  <span class="st">"Guess"</span>, <span class="dv">100</span>, <span class="dv">200</span>,</span>
-<span id="cb3-4"><a aria-label="4"></a>  <span class="st">"Minimizer"</span>, enzyme_best[[<span class="st">"x1"</span>]], enzyme_best[[<span class="st">"x2"</span>]]</span>
-<span id="cb3-5"><a aria-label="5"></a>)</span>
-<span id="cb3-6"><a aria-label="6"></a>part_columns <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"part"</span>, <span class="st">"entry"</span>)</span>
-<span id="cb3-7"><a aria-label="7"></a>hessian_points <span class="sc">|&gt;</span></span>
-<span id="cb3-8"><a aria-label="8"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
-<span id="cb3-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb3-10"><a aria-label="10"></a>    <span class="at">residual =</span> rate <span class="sc">-</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb),</span>
-<span id="cb3-11"><a aria-label="11"></a>    <span class="at">d1 =</span> <span class="sc">-</span>ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb),</span>
-<span id="cb3-12"><a aria-label="12"></a>    <span class="at">d2 =</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb)<span class="sc">^</span><span class="dv">2</span>,</span>
-<span id="cb3-13"><a aria-label="13"></a>    <span class="at">d12 =</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb)<span class="sc">^</span><span class="dv">2</span>,</span>
-<span id="cb3-14"><a aria-label="14"></a>    <span class="at">d22 =</span> <span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb)<span class="sc">^</span><span class="dv">3</span></span>
-<span id="cb3-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb3-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
-<span id="cb3-17"><a aria-label="17"></a>    <span class="at">.by =</span> point,</span>
-<span id="cb3-18"><a aria-label="18"></a>    <span class="at">gram_11 =</span> <span class="fu">sum</span>(d1<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb3-19"><a aria-label="19"></a>    <span class="at">gram_12 =</span> <span class="fu">sum</span>(d1 <span class="sc">*</span> d2),</span>
-<span id="cb3-20"><a aria-label="20"></a>    <span class="at">gram_22 =</span> <span class="fu">sum</span>(d2<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb3-21"><a aria-label="21"></a>    <span class="at">rest_11 =</span> <span class="dv">0</span>,</span>
-<span id="cb3-22"><a aria-label="22"></a>    <span class="at">rest_12 =</span> <span class="fu">sum</span>(residual <span class="sc">*</span> d12),</span>
-<span id="cb3-23"><a aria-label="23"></a>    <span class="at">rest_22 =</span> <span class="fu">sum</span>(residual <span class="sc">*</span> d22)</span>
-<span id="cb3-24"><a aria-label="24"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb3-25"><a aria-label="25"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
-<span id="cb3-26"><a aria-label="26"></a>    <span class="at">cols =</span> <span class="sc">!</span>point,</span>
-<span id="cb3-27"><a aria-label="27"></a>    <span class="at">names_to =</span> part_columns,</span>
-<span id="cb3-28"><a aria-label="28"></a>    <span class="at">names_sep =</span> <span class="st">"_"</span></span>
-<span id="cb3-29"><a aria-label="29"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb3-30"><a aria-label="30"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(<span class="at">names_from =</span> part, <span class="at">values_from =</span> value) <span class="sc">|&gt;</span></span>
-<span id="cb3-31"><a aria-label="31"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb3-32"><a aria-label="32"></a>    <span class="at">entry =</span> dplyr<span class="sc">::</span><span class="fu">recode_values</span>(</span>
-<span id="cb3-33"><a aria-label="33"></a>      entry,</span>
-<span id="cb3-34"><a aria-label="34"></a>      <span class="st">"11"</span> <span class="sc">~</span> <span class="st">"(1, 1)"</span>,</span>
-<span id="cb3-35"><a aria-label="35"></a>      <span class="st">"12"</span> <span class="sc">~</span> <span class="st">"(1, 2)"</span>,</span>
-<span id="cb3-36"><a aria-label="36"></a>      <span class="st">"22"</span> <span class="sc">~</span> <span class="st">"(2, 2)"</span></span>
-<span id="cb3-37"><a aria-label="37"></a>    ),</span>
-<span id="cb3-38"><a aria-label="38"></a>    <span class="at">whole =</span> gram <span class="sc">+</span> rest</span>
-<span id="cb3-39"><a aria-label="39"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb3-40"><a aria-label="40"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(</span>
-<span id="cb3-41"><a aria-label="41"></a>    <span class="st">"Point"</span> <span class="ot">=</span> point,</span>
-<span id="cb3-42"><a aria-label="42"></a>    <span class="st">"Entry"</span> <span class="ot">=</span> entry,</span>
-<span id="cb3-43"><a aria-label="43"></a>    <span class="st">"Gram matrix"</span> <span class="ot">=</span> gram,</span>
-<span id="cb3-44"><a aria-label="44"></a>    <span class="st">"Residual part"</span> <span class="ot">=</span> rest,</span>
-<span id="cb3-45"><a aria-label="45"></a>    <span class="st">"Hessian"</span> <span class="ot">=</span> whole</span>
-<span id="cb3-46"><a aria-label="46"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb3-47"><a aria-label="47"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">format =</span> <span class="st">"pipe"</span>, <span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-label="1"></a><span class="co"># `enzyme` and `enzyme_best` are made in _fig-enzyme-rates.qmd</span></span>
+<span id="cb3-2"><a aria-label="2"></a>hessian_points <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb3-3"><a aria-label="3"></a>  <span class="sc">~</span>point, <span class="sc">~</span>x1, <span class="sc">~</span>x2,</span>
+<span id="cb3-4"><a aria-label="4"></a>  <span class="st">"Guess"</span>, <span class="dv">100</span>, <span class="dv">200</span>,</span>
+<span id="cb3-5"><a aria-label="5"></a>  <span class="st">"Minimizer"</span>, enzyme_best[[<span class="st">"x1"</span>]], enzyme_best[[<span class="st">"x2"</span>]]</span>
+<span id="cb3-6"><a aria-label="6"></a>)</span>
+<span id="cb3-7"><a aria-label="7"></a>part_columns <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"part"</span>, <span class="st">"entry"</span>)</span>
+<span id="cb3-8"><a aria-label="8"></a>hessian_points <span class="sc">|&gt;</span></span>
+<span id="cb3-9"><a aria-label="9"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
+<span id="cb3-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb3-11"><a aria-label="11"></a>    <span class="at">residual =</span> rate <span class="sc">-</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb),</span>
+<span id="cb3-12"><a aria-label="12"></a>    <span class="at">d1 =</span> <span class="sc">-</span>ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb),</span>
+<span id="cb3-13"><a aria-label="13"></a>    <span class="at">d2 =</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb)<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb3-14"><a aria-label="14"></a>    <span class="at">d12 =</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb)<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb3-15"><a aria-label="15"></a>    <span class="at">d22 =</span> <span class="sc">-</span><span class="dv">2</span> <span class="sc">*</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb)<span class="sc">^</span><span class="dv">3</span></span>
+<span id="cb3-16"><a aria-label="16"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-17"><a aria-label="17"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb3-18"><a aria-label="18"></a>    <span class="at">.by =</span> point,</span>
+<span id="cb3-19"><a aria-label="19"></a>    <span class="at">gram_11 =</span> <span class="fu">sum</span>(d1<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb3-20"><a aria-label="20"></a>    <span class="at">gram_12 =</span> <span class="fu">sum</span>(d1 <span class="sc">*</span> d2),</span>
+<span id="cb3-21"><a aria-label="21"></a>    <span class="at">gram_22 =</span> <span class="fu">sum</span>(d2<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb3-22"><a aria-label="22"></a>    <span class="at">rest_11 =</span> <span class="dv">0</span>,</span>
+<span id="cb3-23"><a aria-label="23"></a>    <span class="at">rest_12 =</span> <span class="fu">sum</span>(residual <span class="sc">*</span> d12),</span>
+<span id="cb3-24"><a aria-label="24"></a>    <span class="at">rest_22 =</span> <span class="fu">sum</span>(residual <span class="sc">*</span> d22)</span>
+<span id="cb3-25"><a aria-label="25"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-26"><a aria-label="26"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(</span>
+<span id="cb3-27"><a aria-label="27"></a>    <span class="at">cols =</span> <span class="sc">!</span>point,</span>
+<span id="cb3-28"><a aria-label="28"></a>    <span class="at">names_to =</span> part_columns,</span>
+<span id="cb3-29"><a aria-label="29"></a>    <span class="at">names_sep =</span> <span class="st">"_"</span></span>
+<span id="cb3-30"><a aria-label="30"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-31"><a aria-label="31"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(<span class="at">names_from =</span> part, <span class="at">values_from =</span> value) <span class="sc">|&gt;</span></span>
+<span id="cb3-32"><a aria-label="32"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb3-33"><a aria-label="33"></a>    <span class="at">entry =</span> dplyr<span class="sc">::</span><span class="fu">recode_values</span>(</span>
+<span id="cb3-34"><a aria-label="34"></a>      entry,</span>
+<span id="cb3-35"><a aria-label="35"></a>      <span class="st">"11"</span> <span class="sc">~</span> <span class="st">"(1, 1)"</span>,</span>
+<span id="cb3-36"><a aria-label="36"></a>      <span class="st">"12"</span> <span class="sc">~</span> <span class="st">"(1, 2)"</span>,</span>
+<span id="cb3-37"><a aria-label="37"></a>      <span class="st">"22"</span> <span class="sc">~</span> <span class="st">"(2, 2)"</span></span>
+<span id="cb3-38"><a aria-label="38"></a>    ),</span>
+<span id="cb3-39"><a aria-label="39"></a>    <span class="at">whole =</span> gram <span class="sc">+</span> rest</span>
+<span id="cb3-40"><a aria-label="40"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-41"><a aria-label="41"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(</span>
+<span id="cb3-42"><a aria-label="42"></a>    <span class="st">"Point"</span> <span class="ot">=</span> point,</span>
+<span id="cb3-43"><a aria-label="43"></a>    <span class="st">"Entry"</span> <span class="ot">=</span> entry,</span>
+<span id="cb3-44"><a aria-label="44"></a>    <span class="st">"Gram matrix"</span> <span class="ot">=</span> gram,</span>
+<span id="cb3-45"><a aria-label="45"></a>    <span class="st">"Residual part"</span> <span class="ot">=</span> rest,</span>
+<span id="cb3-46"><a aria-label="46"></a>    <span class="st">"Hessian"</span> <span class="ot">=</span> whole</span>
+<span id="cb3-47"><a aria-label="47"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-48"><a aria-label="48"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">format =</span> <span class="st">"pipe"</span>, <span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-nls-hessian" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nls-hessian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;1: The two parts of the <a href="./vector-calculus-hessian.html#def-hessian">Hessian</a> of the <a href="#/def-nonlinear-least-squares">objective function</a> in <a href="#/exm-enzyme-rates" class="quarto-xref">Example&nbsp;1</a>. Entry <span class="math inline">\((2, 1)\)</span> equals entry <span class="math inline">\((1, 2)\)</span>.
@@ -656,63 +657,64 @@ Table&nbsp;1: The two parts of the <a href="./vector-calculus-hessian.html#def-h
 </section><section id="sec-gauss-newton" class="slide level2" data-number="2"><h2>
 <span class="header-section-number">2</span> The Gauss-Newton method</h2>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: r is the vector of residual functions and J is its Jacobian matrix; the macros file has no macros for these --><div id="def-gauss-newton-step" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 2 (Gauss-Newton step)</strong></span> Let <span class="math inline">\(f\)</span> be the <a href="#/def-nonlinear-least-squares">nonlinear least squares objective</a> of <span class="math inline">\(r_1, \ldots, r_n\)</span>, and let the <a href="./vector-calculus-derivative-rules.html#def-jacobian-matrix">Jacobian matrix</a> <span class="math inline">\(\mathbf{J}\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> have <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank" class="cross-site-xref">full column rank</a>. The <strong>Gauss-Newton step</strong> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="./optimization-newton.html#def-newton-step">Newton step</a> with <span class="math inline">\({\mathbf{J}}^{\top} \mathbf{J}\)</span> in place of the <a href="./vector-calculus-hessian.html#def-hessian">Hessian</a> <span class="citation" data-cites="wikipedia_gauss_newton_algorithm nocedal2006numerical"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 10.3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
+<p><span class="theorem-title"><strong>Definition 2 (Gauss-Newton step)</strong></span> Let a <a href="#/def-nonlinear-least-squares">nonlinear least squares objective</a> have the residuals <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}\)</span>, and let the <a href="./vector-calculus-derivative-rules.html#def-jacobian-matrix">Jacobian matrix</a> <span class="math inline">\(\mathbf{J}\)</span> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> have <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank" class="cross-site-xref">full column rank</a>. The <strong>Gauss-Newton step</strong> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the <a href="./optimization-newton.html#def-newton-step">Newton step</a> with <span class="math inline">\({\mathbf{J}}^{\top} \mathbf{J}\)</span> in place of the <a href="./vector-calculus-hessian.html#def-hessian">Hessian</a> <span class="citation" data-cites="wikipedia_gauss_newton_algorithm nocedal2006numerical"><a href="#/references" role="doc-biblioref" onclick="">[1, Sec. 10.3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>:</p>
 <p><span id="eq-gauss-newton-step"><span class="math display">\[\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}\stackrel{\text{def}}{=}-{\mathopen{}\left({\mathbf{J}}^{\top} \mathbf{J}\right)\mathclose{}}^{-1} {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \tag{8}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: x is the vector of unknowns; it is not a predictor variable --><div id="exm-gauss-newton-run" class="theorem example">
 <p><span class="theorem-title"><strong>Example 4 (Gauss-Newton steps reach the minimizer from one start and not from another)</strong></span> <a href="#/tbl-gauss-newton-run" class="quarto-xref">Table&nbsp;2</a> takes five <a href="#/def-gauss-newton-step">Gauss-Newton steps</a> for the enzyme data of <a href="#/exm-enzyme-rates" class="quarto-xref">Example&nbsp;1</a> from each of two starts. From <span class="math inline">\((150, 100)\)</span> the steps approach the <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer" class="cross-site-xref">minimizer</a>. From <span class="math inline">\((100, 200)\)</span> the first step makes <span class="math inline">\(x_2\)</span> negative, which is not a concentration, and after five steps both entries are far from those of the minimizer. <a href="#/fig-gauss-newton-run" class="quarto-xref">Figure&nbsp;2</a> shows the <a href="#/def-nonlinear-least-squares">objective</a> after each step.</p>
 <!-- check-literal-math-letters: ignore-file: the table's caption names the starts by their coordinates -->
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a>gauss_newton <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
-<span id="cb4-2"><a aria-label="2"></a>  <span class="sc">~</span>start, <span class="sc">~</span>iteration, <span class="sc">~</span>x1, <span class="sc">~</span>x2,</span>
-<span id="cb4-3"><a aria-label="3"></a>  <span class="st">"(150, 100)"</span>, <span class="dv">0</span>, <span class="dv">150</span>, <span class="dv">100</span>,</span>
-<span id="cb4-4"><a aria-label="4"></a>  <span class="st">"(100, 200)"</span>, <span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">200</span></span>
-<span id="cb4-5"><a aria-label="5"></a>)</span>
-<span id="cb4-6"><a aria-label="6"></a></span>
-<span id="cb4-7"><a aria-label="7"></a><span class="cf">for</span> (step <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) {</span>
-<span id="cb4-8"><a aria-label="8"></a>  next_points <span class="ot">&lt;-</span> gauss_newton <span class="sc">|&gt;</span></span>
-<span id="cb4-9"><a aria-label="9"></a>    dplyr<span class="sc">::</span><span class="fu">filter</span>(iteration <span class="sc">==</span> step <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-10"><a aria-label="10"></a>    tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
-<span id="cb4-11"><a aria-label="11"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb4-12"><a aria-label="12"></a>      <span class="at">residual =</span> rate <span class="sc">-</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb),</span>
-<span id="cb4-13"><a aria-label="13"></a>      <span class="at">d1 =</span> <span class="sc">-</span>ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb),</span>
-<span id="cb4-14"><a aria-label="14"></a>      <span class="at">d2 =</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb)<span class="sc">^</span><span class="dv">2</span></span>
-<span id="cb4-15"><a aria-label="15"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb4-16"><a aria-label="16"></a>    dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
-<span id="cb4-17"><a aria-label="17"></a>      <span class="at">.by =</span> <span class="fu">c</span>(start, x1, x2),</span>
-<span id="cb4-18"><a aria-label="18"></a>      <span class="at">a11 =</span> <span class="fu">sum</span>(d1<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb4-19"><a aria-label="19"></a>      <span class="at">a12 =</span> <span class="fu">sum</span>(d1 <span class="sc">*</span> d2),</span>
-<span id="cb4-20"><a aria-label="20"></a>      <span class="at">a22 =</span> <span class="fu">sum</span>(d2<span class="sc">^</span><span class="dv">2</span>),</span>
-<span id="cb4-21"><a aria-label="21"></a>      <span class="at">g1 =</span> <span class="fu">sum</span>(d1 <span class="sc">*</span> residual),</span>
-<span id="cb4-22"><a aria-label="22"></a>      <span class="at">g2 =</span> <span class="fu">sum</span>(d2 <span class="sc">*</span> residual)</span>
-<span id="cb4-23"><a aria-label="23"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb4-24"><a aria-label="24"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb4-25"><a aria-label="25"></a>      <span class="at">iteration =</span> step,</span>
-<span id="cb4-26"><a aria-label="26"></a>      <span class="at">determinant =</span> a11 <span class="sc">*</span> a22 <span class="sc">-</span> a12<span class="sc">^</span><span class="dv">2</span>,</span>
-<span id="cb4-27"><a aria-label="27"></a>      <span class="at">x1 =</span> x1 <span class="sc">-</span> (a22 <span class="sc">*</span> g1 <span class="sc">-</span> a12 <span class="sc">*</span> g2) <span class="sc">/</span> determinant,</span>
-<span id="cb4-28"><a aria-label="28"></a>      <span class="at">x2 =</span> x2 <span class="sc">-</span> (a11 <span class="sc">*</span> g2 <span class="sc">-</span> a12 <span class="sc">*</span> g1) <span class="sc">/</span> determinant</span>
-<span id="cb4-29"><a aria-label="29"></a>    ) <span class="sc">|&gt;</span></span>
-<span id="cb4-30"><a aria-label="30"></a>    dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="st">"start"</span>, <span class="st">"iteration"</span>, <span class="st">"x1"</span>, <span class="st">"x2"</span>)</span>
-<span id="cb4-31"><a aria-label="31"></a>  gauss_newton <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(gauss_newton, next_points)</span>
-<span id="cb4-32"><a aria-label="32"></a>}</span>
-<span id="cb4-33"><a aria-label="33"></a></span>
-<span id="cb4-34"><a aria-label="34"></a>gauss_newton <span class="ot">&lt;-</span> gauss_newton <span class="sc">|&gt;</span></span>
-<span id="cb4-35"><a aria-label="35"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
-<span id="cb4-36"><a aria-label="36"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
-<span id="cb4-37"><a aria-label="37"></a>    <span class="at">.by =</span> <span class="fu">c</span>(start, iteration, x1, x2),</span>
-<span id="cb4-38"><a aria-label="38"></a>    <span class="at">value =</span> <span class="fu">sum</span>((rate <span class="sc">-</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb))<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">2</span></span>
-<span id="cb4-39"><a aria-label="39"></a>  )</span>
-<span id="cb4-40"><a aria-label="40"></a></span>
-<span id="cb4-41"><a aria-label="41"></a>thousands <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>)</span>
-<span id="cb4-42"><a aria-label="42"></a>gauss_newton <span class="sc">|&gt;</span></span>
-<span id="cb4-43"><a aria-label="43"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(dplyr<span class="sc">::</span><span class="fu">desc</span>(start), iteration) <span class="sc">|&gt;</span></span>
-<span id="cb4-44"><a aria-label="44"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(</span>
-<span id="cb4-45"><a aria-label="45"></a>    <span class="st">"Start"</span> <span class="ot">=</span> start,</span>
-<span id="cb4-46"><a aria-label="46"></a>    <span class="st">"Step"</span> <span class="ot">=</span> iteration,</span>
-<span id="cb4-47"><a aria-label="47"></a>    <span class="st">"Largest rate"</span> <span class="ot">=</span> x1,</span>
-<span id="cb4-48"><a aria-label="48"></a>    <span class="st">"Half-rate concentration"</span> <span class="ot">=</span> x2,</span>
-<span id="cb4-49"><a aria-label="49"></a>    <span class="st">"Objective"</span> <span class="ot">=</span> value</span>
-<span id="cb4-50"><a aria-label="50"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb4-51"><a aria-label="51"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">format =</span> <span class="st">"pipe"</span>, <span class="at">digits =</span> <span class="dv">1</span>, <span class="at">format.args =</span> thousands)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-label="1"></a><span class="co"># `enzyme` is made in _fig-enzyme-rates.qmd</span></span>
+<span id="cb4-2"><a aria-label="2"></a>gauss_newton <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tribble</span>(</span>
+<span id="cb4-3"><a aria-label="3"></a>  <span class="sc">~</span>start, <span class="sc">~</span>iteration, <span class="sc">~</span>x1, <span class="sc">~</span>x2,</span>
+<span id="cb4-4"><a aria-label="4"></a>  <span class="st">"(150, 100)"</span>, <span class="dv">0</span>, <span class="dv">150</span>, <span class="dv">100</span>,</span>
+<span id="cb4-5"><a aria-label="5"></a>  <span class="st">"(100, 200)"</span>, <span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">200</span></span>
+<span id="cb4-6"><a aria-label="6"></a>)</span>
+<span id="cb4-7"><a aria-label="7"></a></span>
+<span id="cb4-8"><a aria-label="8"></a><span class="cf">for</span> (step <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) {</span>
+<span id="cb4-9"><a aria-label="9"></a>  next_points <span class="ot">&lt;-</span> gauss_newton <span class="sc">|&gt;</span></span>
+<span id="cb4-10"><a aria-label="10"></a>    dplyr<span class="sc">::</span><span class="fu">filter</span>(iteration <span class="sc">==</span> step <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb4-11"><a aria-label="11"></a>    tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
+<span id="cb4-12"><a aria-label="12"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb4-13"><a aria-label="13"></a>      <span class="at">residual =</span> rate <span class="sc">-</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb),</span>
+<span id="cb4-14"><a aria-label="14"></a>      <span class="at">d1 =</span> <span class="sc">-</span>ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb),</span>
+<span id="cb4-15"><a aria-label="15"></a>      <span class="at">d2 =</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb)<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb4-16"><a aria-label="16"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb4-17"><a aria-label="17"></a>    dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb4-18"><a aria-label="18"></a>      <span class="at">.by =</span> <span class="fu">c</span>(start, x1, x2),</span>
+<span id="cb4-19"><a aria-label="19"></a>      <span class="at">a11 =</span> <span class="fu">sum</span>(d1<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb4-20"><a aria-label="20"></a>      <span class="at">a12 =</span> <span class="fu">sum</span>(d1 <span class="sc">*</span> d2),</span>
+<span id="cb4-21"><a aria-label="21"></a>      <span class="at">a22 =</span> <span class="fu">sum</span>(d2<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb4-22"><a aria-label="22"></a>      <span class="at">g1 =</span> <span class="fu">sum</span>(d1 <span class="sc">*</span> residual),</span>
+<span id="cb4-23"><a aria-label="23"></a>      <span class="at">g2 =</span> <span class="fu">sum</span>(d2 <span class="sc">*</span> residual)</span>
+<span id="cb4-24"><a aria-label="24"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb4-25"><a aria-label="25"></a>    dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb4-26"><a aria-label="26"></a>      <span class="at">iteration =</span> step,</span>
+<span id="cb4-27"><a aria-label="27"></a>      <span class="at">determinant =</span> a11 <span class="sc">*</span> a22 <span class="sc">-</span> a12<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb4-28"><a aria-label="28"></a>      <span class="at">x1 =</span> x1 <span class="sc">-</span> (a22 <span class="sc">*</span> g1 <span class="sc">-</span> a12 <span class="sc">*</span> g2) <span class="sc">/</span> determinant,</span>
+<span id="cb4-29"><a aria-label="29"></a>      <span class="at">x2 =</span> x2 <span class="sc">-</span> (a11 <span class="sc">*</span> g2 <span class="sc">-</span> a12 <span class="sc">*</span> g1) <span class="sc">/</span> determinant</span>
+<span id="cb4-30"><a aria-label="30"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb4-31"><a aria-label="31"></a>    dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="st">"start"</span>, <span class="st">"iteration"</span>, <span class="st">"x1"</span>, <span class="st">"x2"</span>)</span>
+<span id="cb4-32"><a aria-label="32"></a>  gauss_newton <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(gauss_newton, next_points)</span>
+<span id="cb4-33"><a aria-label="33"></a>}</span>
+<span id="cb4-34"><a aria-label="34"></a></span>
+<span id="cb4-35"><a aria-label="35"></a>gauss_newton <span class="ot">&lt;-</span> gauss_newton <span class="sc">|&gt;</span></span>
+<span id="cb4-36"><a aria-label="36"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
+<span id="cb4-37"><a aria-label="37"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb4-38"><a aria-label="38"></a>    <span class="at">.by =</span> <span class="fu">c</span>(start, iteration, x1, x2),</span>
+<span id="cb4-39"><a aria-label="39"></a>    <span class="at">value =</span> <span class="fu">sum</span>((rate <span class="sc">-</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb))<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb4-40"><a aria-label="40"></a>  )</span>
+<span id="cb4-41"><a aria-label="41"></a></span>
+<span id="cb4-42"><a aria-label="42"></a>thousands <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>)</span>
+<span id="cb4-43"><a aria-label="43"></a>gauss_newton <span class="sc">|&gt;</span></span>
+<span id="cb4-44"><a aria-label="44"></a>  dplyr<span class="sc">::</span><span class="fu">arrange</span>(dplyr<span class="sc">::</span><span class="fu">desc</span>(start), iteration) <span class="sc">|&gt;</span></span>
+<span id="cb4-45"><a aria-label="45"></a>  dplyr<span class="sc">::</span><span class="fu">rename</span>(</span>
+<span id="cb4-46"><a aria-label="46"></a>    <span class="st">"Start"</span> <span class="ot">=</span> start,</span>
+<span id="cb4-47"><a aria-label="47"></a>    <span class="st">"Step"</span> <span class="ot">=</span> iteration,</span>
+<span id="cb4-48"><a aria-label="48"></a>    <span class="st">"Largest rate"</span> <span class="ot">=</span> x1,</span>
+<span id="cb4-49"><a aria-label="49"></a>    <span class="st">"Half-rate concentration"</span> <span class="ot">=</span> x2,</span>
+<span id="cb4-50"><a aria-label="50"></a>    <span class="st">"Objective"</span> <span class="ot">=</span> value</span>
+<span id="cb4-51"><a aria-label="51"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb4-52"><a aria-label="52"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">format =</span> <span class="st">"pipe"</span>, <span class="at">digits =</span> <span class="dv">1</span>, <span class="at">format.args =</span> thousands)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-gauss-newton-run" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gauss-newton-run-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;2: Five <a href="#/def-gauss-newton-step">Gauss-Newton steps</a> from each of two starts, for the data of <a href="#/exm-enzyme-rates" class="quarto-xref">Example&nbsp;1</a>
@@ -823,20 +825,21 @@ Table&nbsp;2: Five <a href="#/def-gauss-newton-step">Gauss-Newton steps</a> from
 <span id="cb5-2"><a aria-label="2"></a>start_lines <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"(150, 100)"</span> <span class="ot">=</span> <span class="st">"solid"</span>, <span class="st">"(100, 200)"</span> <span class="ot">=</span> <span class="st">"dashed"</span>)</span>
 <span id="cb5-3"><a aria-label="3"></a>start_aes <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">color =</span> start, <span class="at">linetype =</span> start)</span>
 <span id="cb5-4"><a aria-label="4"></a>comma_labels <span class="ot">&lt;-</span> scales<span class="sc">::</span><span class="fu">label_comma</span>()</span>
-<span id="cb5-5"><a aria-label="5"></a>gauss_newton <span class="sc">|&gt;</span></span>
-<span id="cb5-6"><a aria-label="6"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
-<span id="cb5-7"><a aria-label="7"></a>    <span class="at">iteration =</span> <span class="st">"Step"</span>,</span>
-<span id="cb5-8"><a aria-label="8"></a>    <span class="at">value =</span> <span class="st">"Objective"</span>,</span>
-<span id="cb5-9"><a aria-label="9"></a>    <span class="at">start =</span> <span class="st">"Start"</span></span>
-<span id="cb5-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb5-11"><a aria-label="11"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb5-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> iteration, <span class="at">y =</span> value) <span class="sc">+</span></span>
-<span id="cb5-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(start_aes) <span class="sc">+</span></span>
-<span id="cb5-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">color =</span> start)) <span class="sc">+</span></span>
-<span id="cb5-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_log10</span>(<span class="at">labels =</span> comma_labels) <span class="sc">+</span></span>
-<span id="cb5-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(<span class="at">values =</span> start_colors) <span class="sc">+</span></span>
-<span id="cb5-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> start_lines) <span class="sc">+</span></span>
-<span id="cb5-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-5"><a aria-label="5"></a><span class="co"># `gauss_newton` is made in _tbl-gauss-newton-run.qmd</span></span>
+<span id="cb5-6"><a aria-label="6"></a>gauss_newton <span class="sc">|&gt;</span></span>
+<span id="cb5-7"><a aria-label="7"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb5-8"><a aria-label="8"></a>    <span class="at">iteration =</span> <span class="st">"Step"</span>,</span>
+<span id="cb5-9"><a aria-label="9"></a>    <span class="at">value =</span> <span class="st">"Objective"</span>,</span>
+<span id="cb5-10"><a aria-label="10"></a>    <span class="at">start =</span> <span class="st">"Start"</span></span>
+<span id="cb5-11"><a aria-label="11"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-12"><a aria-label="12"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb5-13"><a aria-label="13"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> iteration, <span class="at">y =</span> value) <span class="sc">+</span></span>
+<span id="cb5-14"><a aria-label="14"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(start_aes) <span class="sc">+</span></span>
+<span id="cb5-15"><a aria-label="15"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">color =</span> start)) <span class="sc">+</span></span>
+<span id="cb5-16"><a aria-label="16"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_y_log10</span>(<span class="at">labels =</span> comma_labels) <span class="sc">+</span></span>
+<span id="cb5-17"><a aria-label="17"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(<span class="at">values =</span> start_colors) <span class="sc">+</span></span>
+<span id="cb5-18"><a aria-label="18"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> start_lines) <span class="sc">+</span></span>
+<span id="cb5-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb6-2"><a aria-label="2"></a></span>
 <span id="cb6-3"><a aria-label="3"></a>run_indexed <span class="op">=</span> r.gauss_newton.set_index(<span class="st">"start"</span>)</span>
@@ -888,13 +891,13 @@ Figure&nbsp;2: The <a href="#/def-nonlinear-least-squares">objective</a> after e
 </div>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: r is the vector of residual functions, J is its Jacobian matrix, and d is a candidate step; the macros file has no macros for these --><div id="thm-gauss-newton-linearized" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3 (The Gauss-Newton step solves the least squares problem with linearized residuals)</strong></span> Let <span class="math inline">\(\mathbf{J}\)</span> be the <a href="./vector-calculus-derivative-rules.html#def-jacobian-matrix">Jacobian matrix</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, with <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank" class="cross-site-xref">full column rank</a>. Then the <a href="#/def-gauss-newton-step">Gauss-Newton step</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the only <a href="https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares" class="cross-site-xref">least squares solution</a> for the residuals <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\)</span> that the first <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivatives</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}\)</span> predict:</p>
+<p><span class="theorem-title"><strong>Theorem 3 (The Gauss-Newton step solves the least squares problem with linearized residuals)</strong></span> Let <span class="math inline">\(\mathbf{J}\)</span> be the <a href="./vector-calculus-derivative-rules.html#def-jacobian-matrix">Jacobian matrix</a> of <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, with <a href="https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank" class="cross-site-xref">full column rank</a>. Then the <a href="#/def-gauss-newton-step">Gauss-Newton step</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}\)</span> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> is the only <a href="https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer" class="cross-site-xref">minimizer</a> of half the squared <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-norm" class="cross-site-xref">norm</a> of the linearized residuals <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\)</span>:</p>
 <p><span id="eq-gauss-newton-linearized"><span class="math display">\[
 \arg \min_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} \in \mathbb{R}^{p}} \frac{1}{2} {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right\rVert\mathclose{}}^2 = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}\right\}\mathclose{}
 \tag{9}\]</span></span></p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>Write <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}= {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. The <a href="#/def-nonlinear-least-squares">objective</a> is <span class="math inline">\(\frac{1}{2} {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\rVert\mathclose{}}^2\)</span>, and for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\)</span>,</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Let <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}= {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. The <a href="#/def-nonlinear-least-squares">objective</a> is <span class="math inline">\(\frac{1}{2} {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\rVert\mathclose{}}^2\)</span>, and for every <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\)</span>,</p>
 <p><span id="eq-gauss-newton-linearized-steps"><span class="math display">\[
 \begin{aligned}
 \frac{1}{2} {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right\rVert\mathclose{}}^2
@@ -910,31 +913,33 @@ Figure&nbsp;2: The <a href="#/def-nonlinear-least-squares">objective</a> after e
 </section><section class="slide level2"><div id="exm-gauss-newton-linearized" class="theorem example">
 <p><span class="theorem-title"><strong>Example 5 (The linearized residuals predict one first step well and the other badly)</strong></span> <a href="#/tbl-gauss-newton-linearized" class="quarto-xref">Table&nbsp;3</a> compares, for the first step from each start of <a href="#/exm-gauss-newton-run" class="quarto-xref">Example&nbsp;4</a>, the <a href="#/def-nonlinear-least-squares">objective</a> that the linearized residuals predict with the objective that the step reaches. From <span class="math inline">\((150, 100)\)</span> the step reaches a much smaller value than the start, though not as small as predicted. From <span class="math inline">\((100, 200)\)</span> the prediction is nearly as small, but the step reaches a value larger than the start’s. The linearized residuals are accurate only near the start, and that step is long. <a href="#/fig-gauss-newton-linearized" class="quarto-xref">Figure&nbsp;3</a> shows both objectives along the step from <span class="math inline">\((150, 100)\)</span>.</p>
 <details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>point_columns <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"x1"</span>, <span class="st">"x2"</span>, <span class="st">"value"</span>)</span>
-<span id="cb7-2"><a aria-label="2"></a>first_steps <span class="ot">&lt;-</span> gauss_newton <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(iteration <span class="sc">&lt;=</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-4"><a aria-label="4"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(</span>
-<span id="cb7-5"><a aria-label="5"></a>    <span class="at">names_from =</span> iteration,</span>
-<span id="cb7-6"><a aria-label="6"></a>    <span class="at">values_from =</span> dplyr<span class="sc">::</span><span class="fu">all_of</span>(point_columns)</span>
-<span id="cb7-7"><a aria-label="7"></a>  )</span>
-<span id="cb7-8"><a aria-label="8"></a>first_steps <span class="sc">|&gt;</span></span>
-<span id="cb7-9"><a aria-label="9"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
-<span id="cb7-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb7-11"><a aria-label="11"></a>    <span class="at">residual =</span> rate <span class="sc">-</span> x1_0 <span class="sc">*</span> ppb <span class="sc">/</span> (x2_0 <span class="sc">+</span> ppb),</span>
-<span id="cb7-12"><a aria-label="12"></a>    <span class="at">d1 =</span> <span class="sc">-</span>ppb <span class="sc">/</span> (x2_0 <span class="sc">+</span> ppb),</span>
-<span id="cb7-13"><a aria-label="13"></a>    <span class="at">d2 =</span> x1_0 <span class="sc">*</span> ppb <span class="sc">/</span> (x2_0 <span class="sc">+</span> ppb)<span class="sc">^</span><span class="dv">2</span>,</span>
-<span id="cb7-14"><a aria-label="14"></a>    <span class="at">predicted =</span> residual <span class="sc">+</span> d1 <span class="sc">*</span> (x1_1 <span class="sc">-</span> x1_0) <span class="sc">+</span> d2 <span class="sc">*</span> (x2_1 <span class="sc">-</span> x2_0)</span>
-<span id="cb7-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb7-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
-<span id="cb7-17"><a aria-label="17"></a>    <span class="at">.by =</span> <span class="fu">c</span>(start, value_0, value_1),</span>
-<span id="cb7-18"><a aria-label="18"></a>    <span class="at">predicted =</span> <span class="fu">sum</span>(predicted<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">2</span></span>
-<span id="cb7-19"><a aria-label="19"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb7-20"><a aria-label="20"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(</span>
-<span id="cb7-21"><a aria-label="21"></a>    <span class="st">"Start"</span> <span class="ot">=</span> start,</span>
-<span id="cb7-22"><a aria-label="22"></a>    <span class="st">"Objective at the start"</span> <span class="ot">=</span> value_0,</span>
-<span id="cb7-23"><a aria-label="23"></a>    <span class="st">"Predicted after the step"</span> <span class="ot">=</span> predicted,</span>
-<span id="cb7-24"><a aria-label="24"></a>    <span class="st">"Reached by the step"</span> <span class="ot">=</span> value_1</span>
-<span id="cb7-25"><a aria-label="25"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb7-26"><a aria-label="26"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">format =</span> <span class="st">"pipe"</span>, <span class="at">digits =</span> <span class="dv">0</span>, <span class="at">format.args =</span> thousands)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-2"><a aria-label="2"></a><span class="co"># `gauss_newton` and `thousands` are made in _tbl-gauss-newton-run.qmd,</span></span>
+<span id="cb7-3"><a aria-label="3"></a><span class="co"># and `enzyme` in _fig-enzyme-rates.qmd</span></span>
+<span id="cb7-4"><a aria-label="4"></a>first_steps <span class="ot">&lt;-</span> gauss_newton <span class="sc">|&gt;</span></span>
+<span id="cb7-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(iteration <span class="sc">&lt;=</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-6"><a aria-label="6"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_wider</span>(</span>
+<span id="cb7-7"><a aria-label="7"></a>    <span class="at">names_from =</span> iteration,</span>
+<span id="cb7-8"><a aria-label="8"></a>    <span class="at">values_from =</span> dplyr<span class="sc">::</span><span class="fu">all_of</span>(point_columns)</span>
+<span id="cb7-9"><a aria-label="9"></a>  )</span>
+<span id="cb7-10"><a aria-label="10"></a>first_steps <span class="sc">|&gt;</span></span>
+<span id="cb7-11"><a aria-label="11"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
+<span id="cb7-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb7-13"><a aria-label="13"></a>    <span class="at">residual =</span> rate <span class="sc">-</span> x1_0 <span class="sc">*</span> ppb <span class="sc">/</span> (x2_0 <span class="sc">+</span> ppb),</span>
+<span id="cb7-14"><a aria-label="14"></a>    <span class="at">d1 =</span> <span class="sc">-</span>ppb <span class="sc">/</span> (x2_0 <span class="sc">+</span> ppb),</span>
+<span id="cb7-15"><a aria-label="15"></a>    <span class="at">d2 =</span> x1_0 <span class="sc">*</span> ppb <span class="sc">/</span> (x2_0 <span class="sc">+</span> ppb)<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb7-16"><a aria-label="16"></a>    <span class="at">predicted =</span> residual <span class="sc">+</span> d1 <span class="sc">*</span> (x1_1 <span class="sc">-</span> x1_0) <span class="sc">+</span> d2 <span class="sc">*</span> (x2_1 <span class="sc">-</span> x2_0)</span>
+<span id="cb7-17"><a aria-label="17"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-18"><a aria-label="18"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb7-19"><a aria-label="19"></a>    <span class="at">.by =</span> <span class="fu">c</span>(start, value_0, value_1),</span>
+<span id="cb7-20"><a aria-label="20"></a>    <span class="at">predicted =</span> <span class="fu">sum</span>(predicted<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb7-21"><a aria-label="21"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-22"><a aria-label="22"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(</span>
+<span id="cb7-23"><a aria-label="23"></a>    <span class="st">"Start"</span> <span class="ot">=</span> start,</span>
+<span id="cb7-24"><a aria-label="24"></a>    <span class="st">"Objective at the start"</span> <span class="ot">=</span> value_0,</span>
+<span id="cb7-25"><a aria-label="25"></a>    <span class="st">"Predicted after the step"</span> <span class="ot">=</span> predicted,</span>
+<span id="cb7-26"><a aria-label="26"></a>    <span class="st">"Reached by the step"</span> <span class="ot">=</span> value_1</span>
+<span id="cb7-27"><a aria-label="27"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-28"><a aria-label="28"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="at">format =</span> <span class="st">"pipe"</span>, <span class="at">digits =</span> <span class="dv">0</span>, <span class="at">format.args =</span> thousands)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div id="tbl-gauss-newton-linearized" class="quarto-float quarto-figure quarto-figure-center">
 <figure class="quarto-float quarto-float-tbl"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gauss-newton-linearized-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;3: The <a href="#/def-nonlinear-least-squares">objective</a> before and after the first <a href="#/def-gauss-newton-step">Gauss-Newton step</a>, with the value predicted from the linearized residuals
@@ -974,43 +979,45 @@ Table&nbsp;3: The <a href="#/def-nonlinear-least-squares">objective</a> before a
 </div>
 </figure>
 </div>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a>step_fractions <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
-<span id="cb8-2"><a aria-label="2"></a>good_step <span class="ot">&lt;-</span> first_steps <span class="sc">|&gt;</span></span>
-<span id="cb8-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(start <span class="sc">==</span> <span class="st">"(150, 100)"</span>)</span>
-<span id="cb8-4"><a aria-label="4"></a>linearized_curves <span class="ot">&lt;-</span> good_step <span class="sc">|&gt;</span></span>
-<span id="cb8-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="st">"x1_0"</span>, <span class="st">"x2_0"</span>, <span class="st">"x1_1"</span>, <span class="st">"x2_1"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb8-6"><a aria-label="6"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">fraction =</span> step_fractions) <span class="sc">|&gt;</span></span>
-<span id="cb8-7"><a aria-label="7"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
-<span id="cb8-8"><a aria-label="8"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb8-9"><a aria-label="9"></a>    <span class="at">change1 =</span> fraction <span class="sc">*</span> (x1_1 <span class="sc">-</span> x1_0),</span>
-<span id="cb8-10"><a aria-label="10"></a>    <span class="at">change2 =</span> fraction <span class="sc">*</span> (x2_1 <span class="sc">-</span> x2_0),</span>
-<span id="cb8-11"><a aria-label="11"></a>    <span class="at">residual =</span> rate <span class="sc">-</span> x1_0 <span class="sc">*</span> ppb <span class="sc">/</span> (x2_0 <span class="sc">+</span> ppb),</span>
-<span id="cb8-12"><a aria-label="12"></a>    <span class="at">d1 =</span> <span class="sc">-</span>ppb <span class="sc">/</span> (x2_0 <span class="sc">+</span> ppb),</span>
-<span id="cb8-13"><a aria-label="13"></a>    <span class="at">d2 =</span> x1_0 <span class="sc">*</span> ppb <span class="sc">/</span> (x2_0 <span class="sc">+</span> ppb)<span class="sc">^</span><span class="dv">2</span>,</span>
-<span id="cb8-14"><a aria-label="14"></a>    <span class="at">predicted =</span> residual <span class="sc">+</span> d1 <span class="sc">*</span> change1 <span class="sc">+</span> d2 <span class="sc">*</span> change2,</span>
-<span id="cb8-15"><a aria-label="15"></a>    <span class="at">reached =</span> rate <span class="sc">-</span> (x1_0 <span class="sc">+</span> change1) <span class="sc">*</span> ppb <span class="sc">/</span> (x2_0 <span class="sc">+</span> change2 <span class="sc">+</span> ppb)</span>
-<span id="cb8-16"><a aria-label="16"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb8-17"><a aria-label="17"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
-<span id="cb8-18"><a aria-label="18"></a>    <span class="at">.by =</span> fraction,</span>
-<span id="cb8-19"><a aria-label="19"></a>    <span class="at">Predicted =</span> <span class="fu">sum</span>(predicted<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">2000</span>,</span>
-<span id="cb8-20"><a aria-label="20"></a>    <span class="at">True =</span> <span class="fu">sum</span>(reached<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">2000</span></span>
-<span id="cb8-21"><a aria-label="21"></a>  )</span>
-<span id="cb8-22"><a aria-label="22"></a>linearized_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"True"</span> <span class="ot">=</span> <span class="st">"#0072B2"</span>, <span class="st">"Predicted"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>)</span>
-<span id="cb8-23"><a aria-label="23"></a>linearized_lines <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"True"</span> <span class="ot">=</span> <span class="st">"solid"</span>, <span class="st">"Predicted"</span> <span class="ot">=</span> <span class="st">"dashed"</span>)</span>
-<span id="cb8-24"><a aria-label="24"></a></span>
-<span id="cb8-25"><a aria-label="25"></a>linearized_curves <span class="sc">|&gt;</span></span>
-<span id="cb8-26"><a aria-label="26"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">!</span>fraction) <span class="sc">|&gt;</span></span>
-<span id="cb8-27"><a aria-label="27"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
-<span id="cb8-28"><a aria-label="28"></a>    <span class="at">fraction =</span> <span class="st">"Fraction of the Gauss-Newton step"</span>,</span>
-<span id="cb8-29"><a aria-label="29"></a>    <span class="at">value =</span> <span class="st">"Objective (thousands)"</span>,</span>
-<span id="cb8-30"><a aria-label="30"></a>    <span class="at">name =</span> <span class="st">"Objective"</span></span>
-<span id="cb8-31"><a aria-label="31"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb8-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb8-33"><a aria-label="33"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> fraction, <span class="at">y =</span> value, <span class="at">color =</span> name, <span class="at">linetype =</span> name) <span class="sc">+</span></span>
-<span id="cb8-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
-<span id="cb8-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(<span class="at">values =</span> linearized_colors) <span class="sc">+</span></span>
-<span id="cb8-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> linearized_lines) <span class="sc">+</span></span>
-<span id="cb8-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-label="1"></a><span class="co"># `enzyme` is made in _fig-enzyme-rates.qmd,</span></span>
+<span id="cb8-2"><a aria-label="2"></a><span class="co"># and `first_steps` in _tbl-gauss-newton-linearized.qmd</span></span>
+<span id="cb8-3"><a aria-label="3"></a>step_fractions <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb8-4"><a aria-label="4"></a>good_step <span class="ot">&lt;-</span> first_steps <span class="sc">|&gt;</span></span>
+<span id="cb8-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(start <span class="sc">==</span> <span class="st">"(150, 100)"</span>)</span>
+<span id="cb8-6"><a aria-label="6"></a>linearized_curves <span class="ot">&lt;-</span> good_step <span class="sc">|&gt;</span></span>
+<span id="cb8-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="st">"x1_0"</span>, <span class="st">"x2_0"</span>, <span class="st">"x1_1"</span>, <span class="st">"x2_1"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-8"><a aria-label="8"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">fraction =</span> step_fractions) <span class="sc">|&gt;</span></span>
+<span id="cb8-9"><a aria-label="9"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
+<span id="cb8-10"><a aria-label="10"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb8-11"><a aria-label="11"></a>    <span class="at">change1 =</span> fraction <span class="sc">*</span> (x1_1 <span class="sc">-</span> x1_0),</span>
+<span id="cb8-12"><a aria-label="12"></a>    <span class="at">change2 =</span> fraction <span class="sc">*</span> (x2_1 <span class="sc">-</span> x2_0),</span>
+<span id="cb8-13"><a aria-label="13"></a>    <span class="at">residual =</span> rate <span class="sc">-</span> x1_0 <span class="sc">*</span> ppb <span class="sc">/</span> (x2_0 <span class="sc">+</span> ppb),</span>
+<span id="cb8-14"><a aria-label="14"></a>    <span class="at">d1 =</span> <span class="sc">-</span>ppb <span class="sc">/</span> (x2_0 <span class="sc">+</span> ppb),</span>
+<span id="cb8-15"><a aria-label="15"></a>    <span class="at">d2 =</span> x1_0 <span class="sc">*</span> ppb <span class="sc">/</span> (x2_0 <span class="sc">+</span> ppb)<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb8-16"><a aria-label="16"></a>    <span class="at">predicted =</span> residual <span class="sc">+</span> d1 <span class="sc">*</span> change1 <span class="sc">+</span> d2 <span class="sc">*</span> change2,</span>
+<span id="cb8-17"><a aria-label="17"></a>    <span class="at">reached =</span> rate <span class="sc">-</span> (x1_0 <span class="sc">+</span> change1) <span class="sc">*</span> ppb <span class="sc">/</span> (x2_0 <span class="sc">+</span> change2 <span class="sc">+</span> ppb)</span>
+<span id="cb8-18"><a aria-label="18"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-19"><a aria-label="19"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb8-20"><a aria-label="20"></a>    <span class="at">.by =</span> fraction,</span>
+<span id="cb8-21"><a aria-label="21"></a>    <span class="at">Predicted =</span> <span class="fu">sum</span>(predicted<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">2000</span>,</span>
+<span id="cb8-22"><a aria-label="22"></a>    <span class="at">True =</span> <span class="fu">sum</span>(reached<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">2000</span></span>
+<span id="cb8-23"><a aria-label="23"></a>  )</span>
+<span id="cb8-24"><a aria-label="24"></a>linearized_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"True"</span> <span class="ot">=</span> <span class="st">"#0072B2"</span>, <span class="st">"Predicted"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>)</span>
+<span id="cb8-25"><a aria-label="25"></a>linearized_lines <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"True"</span> <span class="ot">=</span> <span class="st">"solid"</span>, <span class="st">"Predicted"</span> <span class="ot">=</span> <span class="st">"dashed"</span>)</span>
+<span id="cb8-26"><a aria-label="26"></a></span>
+<span id="cb8-27"><a aria-label="27"></a>linearized_curves <span class="sc">|&gt;</span></span>
+<span id="cb8-28"><a aria-label="28"></a>  tidyr<span class="sc">::</span><span class="fu">pivot_longer</span>(<span class="at">cols =</span> <span class="sc">!</span>fraction) <span class="sc">|&gt;</span></span>
+<span id="cb8-29"><a aria-label="29"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb8-30"><a aria-label="30"></a>    <span class="at">fraction =</span> <span class="st">"Fraction of the Gauss-Newton step"</span>,</span>
+<span id="cb8-31"><a aria-label="31"></a>    <span class="at">value =</span> <span class="st">"Objective (thousands)"</span>,</span>
+<span id="cb8-32"><a aria-label="32"></a>    <span class="at">name =</span> <span class="st">"Objective"</span></span>
+<span id="cb8-33"><a aria-label="33"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-34"><a aria-label="34"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb8-35"><a aria-label="35"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> fraction, <span class="at">y =</span> value, <span class="at">color =</span> name, <span class="at">linetype =</span> name) <span class="sc">+</span></span>
+<span id="cb8-36"><a aria-label="36"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb8-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_color_manual</span>(<span class="at">values =</span> linearized_colors) <span class="sc">+</span></span>
+<span id="cb8-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> linearized_lines) <span class="sc">+</span></span>
+<span id="cb8-39"><a aria-label="39"></a>  ggplot2<span class="sc">::</span><span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb9-2"><a aria-label="2"></a></span>
 <span id="cb9-3"><a aria-label="3"></a>linearized_curves <span class="op">=</span> r.linearized_curves</span>
@@ -1077,31 +1084,33 @@ Figure&nbsp;3: The <a href="#/def-nonlinear-least-squares">objective</a> along t
 \tag{12}\]</span></span></p>
 </div>
 </section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: the example names its starts by their coordinates --><div id="exm-gauss-newton-descent" class="theorem example">
-<p><span class="theorem-title"><strong>Example 6 (A shorter step the same way does decrease the objective)</strong></span> The first <a href="#/def-gauss-newton-step">Gauss-Newton step</a> from <span class="math inline">\((100, 200)\)</span> in <a href="#/exm-gauss-newton-run" class="quarto-xref">Example&nbsp;4</a> increases the <a href="#/def-nonlinear-least-squares">objective</a>, although <a href="#/thm-gauss-newton-descent" class="quarto-xref">Theorem&nbsp;4</a> says that it is a <a href="./optimization-gradient-descent.html#def-descent-direction">descent direction</a>. The step goes the right way but too far. <a href="#/fig-gauss-newton-length" class="quarto-xref">Figure&nbsp;4</a> shows the objective along the step. The objective falls at first, and it rises steeply after about a third of the step. A <a href="./optimization-step-length.html#def-backtracking-line-search">backtracking line search</a> along the step would find a length that decreases the objective.</p>
-<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a>length_fractions <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">0.38</span>, <span class="at">by =</span> <span class="fl">0.002</span>)</span>
-<span id="cb10-2"><a aria-label="2"></a>long_step <span class="ot">&lt;-</span> first_steps <span class="sc">|&gt;</span></span>
-<span id="cb10-3"><a aria-label="3"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(start <span class="sc">==</span> <span class="st">"(100, 200)"</span>)</span>
-<span id="cb10-4"><a aria-label="4"></a>length_curve <span class="ot">&lt;-</span> long_step <span class="sc">|&gt;</span></span>
-<span id="cb10-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="st">"x1_0"</span>, <span class="st">"x2_0"</span>, <span class="st">"x1_1"</span>, <span class="st">"x2_1"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb10-6"><a aria-label="6"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">fraction =</span> length_fractions) <span class="sc">|&gt;</span></span>
-<span id="cb10-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
-<span id="cb10-8"><a aria-label="8"></a>    <span class="at">x1 =</span> x1_0 <span class="sc">+</span> fraction <span class="sc">*</span> (x1_1 <span class="sc">-</span> x1_0),</span>
-<span id="cb10-9"><a aria-label="9"></a>    <span class="at">x2 =</span> x2_0 <span class="sc">+</span> fraction <span class="sc">*</span> (x2_1 <span class="sc">-</span> x2_0)</span>
-<span id="cb10-10"><a aria-label="10"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb10-11"><a aria-label="11"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
-<span id="cb10-12"><a aria-label="12"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
-<span id="cb10-13"><a aria-label="13"></a>    <span class="at">.by =</span> fraction,</span>
-<span id="cb10-14"><a aria-label="14"></a>    <span class="at">value =</span> <span class="fu">sum</span>((rate <span class="sc">-</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb))<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">2000</span></span>
-<span id="cb10-15"><a aria-label="15"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb10-16"><a aria-label="16"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
-<span id="cb10-17"><a aria-label="17"></a>    <span class="at">fraction =</span> <span class="st">"Fraction of the Gauss-Newton step"</span>,</span>
-<span id="cb10-18"><a aria-label="18"></a>    <span class="at">value =</span> <span class="st">"Objective (thousands)"</span></span>
-<span id="cb10-19"><a aria-label="19"></a>  )</span>
-<span id="cb10-20"><a aria-label="20"></a></span>
-<span id="cb10-21"><a aria-label="21"></a>length_curve <span class="sc">|&gt;</span></span>
-<span id="cb10-22"><a aria-label="22"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb10-23"><a aria-label="23"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> fraction, <span class="at">y =</span> value) <span class="sc">+</span></span>
-<span id="cb10-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#0072B2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><span class="theorem-title"><strong>Example 6 (A shorter Gauss-Newton step decreases the objective)</strong></span> The first <a href="#/def-gauss-newton-step">Gauss-Newton step</a> from <span class="math inline">\((100, 200)\)</span> in <a href="#/exm-gauss-newton-run" class="quarto-xref">Example&nbsp;4</a> increases the <a href="#/def-nonlinear-least-squares">objective</a>, although <a href="#/thm-gauss-newton-descent" class="quarto-xref">Theorem&nbsp;4</a> says that it is a <a href="./optimization-gradient-descent.html#def-descent-direction">descent direction</a>. The step goes the right way but too far. <a href="#/fig-gauss-newton-length" class="quarto-xref">Figure&nbsp;4</a> shows the objective along the step. The objective falls at first, and it rises steeply after about a third of the step. A <a href="./optimization-step-length.html#def-backtracking-line-search">backtracking line search</a> along the step would find a length that decreases the objective.</p>
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-label="1"></a><span class="co"># `enzyme` is made in _fig-enzyme-rates.qmd,</span></span>
+<span id="cb10-2"><a aria-label="2"></a><span class="co"># and `first_steps` in _tbl-gauss-newton-linearized.qmd</span></span>
+<span id="cb10-3"><a aria-label="3"></a>length_fractions <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">0.38</span>, <span class="at">by =</span> <span class="fl">0.002</span>)</span>
+<span id="cb10-4"><a aria-label="4"></a>long_step <span class="ot">&lt;-</span> first_steps <span class="sc">|&gt;</span></span>
+<span id="cb10-5"><a aria-label="5"></a>  dplyr<span class="sc">::</span><span class="fu">filter</span>(start <span class="sc">==</span> <span class="st">"(100, 200)"</span>)</span>
+<span id="cb10-6"><a aria-label="6"></a>length_curve <span class="ot">&lt;-</span> long_step <span class="sc">|&gt;</span></span>
+<span id="cb10-7"><a aria-label="7"></a>  dplyr<span class="sc">::</span><span class="fu">select</span>(<span class="st">"x1_0"</span>, <span class="st">"x2_0"</span>, <span class="st">"x1_1"</span>, <span class="st">"x2_1"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb10-8"><a aria-label="8"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">fraction =</span> length_fractions) <span class="sc">|&gt;</span></span>
+<span id="cb10-9"><a aria-label="9"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb10-10"><a aria-label="10"></a>    <span class="at">x1 =</span> x1_0 <span class="sc">+</span> fraction <span class="sc">*</span> (x1_1 <span class="sc">-</span> x1_0),</span>
+<span id="cb10-11"><a aria-label="11"></a>    <span class="at">x2 =</span> x2_0 <span class="sc">+</span> fraction <span class="sc">*</span> (x2_1 <span class="sc">-</span> x2_0)</span>
+<span id="cb10-12"><a aria-label="12"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb10-13"><a aria-label="13"></a>  tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(enzyme) <span class="sc">|&gt;</span></span>
+<span id="cb10-14"><a aria-label="14"></a>  dplyr<span class="sc">::</span><span class="fu">summarize</span>(</span>
+<span id="cb10-15"><a aria-label="15"></a>    <span class="at">.by =</span> fraction,</span>
+<span id="cb10-16"><a aria-label="16"></a>    <span class="at">value =</span> <span class="fu">sum</span>((rate <span class="sc">-</span> x1 <span class="sc">*</span> ppb <span class="sc">/</span> (x2 <span class="sc">+</span> ppb))<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">2000</span></span>
+<span id="cb10-17"><a aria-label="17"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb10-18"><a aria-label="18"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb10-19"><a aria-label="19"></a>    <span class="at">fraction =</span> <span class="st">"Fraction of the Gauss-Newton step"</span>,</span>
+<span id="cb10-20"><a aria-label="20"></a>    <span class="at">value =</span> <span class="st">"Objective (thousands)"</span></span>
+<span id="cb10-21"><a aria-label="21"></a>  )</span>
+<span id="cb10-22"><a aria-label="22"></a></span>
+<span id="cb10-23"><a aria-label="23"></a>length_curve <span class="sc">|&gt;</span></span>
+<span id="cb10-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb10-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> fraction, <span class="at">y =</span> value) <span class="sc">+</span></span>
+<span id="cb10-26"><a aria-label="26"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#0072B2"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb11-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb11-3"><a aria-label="3"></a></span>

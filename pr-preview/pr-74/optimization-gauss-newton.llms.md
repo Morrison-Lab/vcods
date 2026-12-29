@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 04:15:51 (PST)
+Last modified: 2026-12-29 04:33:58 (PST)
 
 > **NOTE:**
 >
@@ -171,6 +171,7 @@ Fitting a curve to data by [least squares](https://morrison-lab.github.io/lads/l
 > > Show code
 > >
 > > ``` downlit
+> > # `enzyme` and `enzyme_best` are made in _fig-enzyme-rates.qmd
 > > hessian_points <- tibble::tribble(
 > >   ~point, ~x1, ~x2,
 > >   "Guess", 100, 200,
@@ -235,7 +236,7 @@ Fitting a curve to data by [least squares](https://morrison-lab.github.io/lads/l
 
 > **NOTE:**
 >
-> **Definition 2 (Gauss-Newton step)** Let $f$ be the [nonlinear least squares objective](#def-nonlinear-least-squares) of $r_1, \ldots, r_n$, and let the [Jacobian matrix](vector-calculus-derivative-rules.llms.md#def-jacobian-matrix) $\mathbf{J}$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ have [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). The **Gauss-Newton step** at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [Newton step](optimization-newton.llms.md#def-newton-step) with ${\mathbf{J}}^{\top} \mathbf{J}$ in place of the [Hessian](vector-calculus-hessian.llms.md#def-hessian) [\[1, Sec. 10.3\]](#ref-nocedal2006numerical), [\[4\]](#ref-wikipedia_gauss_newton_algorithm):
+> **Definition 2 (Gauss-Newton step)** Let a [nonlinear least squares objective](#def-nonlinear-least-squares) have the residuals $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}$, and let the [Jacobian matrix](vector-calculus-derivative-rules.llms.md#def-jacobian-matrix) $\mathbf{J}$ of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ have [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). The **Gauss-Newton step** at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the [Newton step](optimization-newton.llms.md#def-newton-step) with ${\mathbf{J}}^{\top} \mathbf{J}$ in place of the [Hessian](vector-calculus-hessian.llms.md#def-hessian) [\[1, Sec. 10.3\]](#ref-nocedal2006numerical), [\[4\]](#ref-wikipedia_gauss_newton_algorithm):
 >
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}\stackrel{\text{def}}{=}-{\mathopen{}\left({\mathbf{J}}^{\top} \mathbf{J}\right)\mathclose{}}^{-1} {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) \tag{8}$$
 
@@ -248,6 +249,7 @@ Fitting a curve to data by [least squares](https://morrison-lab.github.io/lads/l
 > > Show code
 > >
 > > ``` downlit
+> > # `enzyme` is made in _fig-enzyme-rates.qmd
 > > gauss_newton <- tibble::tribble(
 > >   ~start, ~iteration, ~x1, ~x2,
 > >   "(150, 100)", 0, 150, 100,
@@ -327,6 +329,7 @@ Fitting a curve to data by [least squares](https://morrison-lab.github.io/lads/l
 > > start_lines <- c("(150, 100)" = "solid", "(100, 200)" = "dashed")
 > > start_aes <- ggplot2::aes(color = start, linetype = start)
 > > comma_labels <- scales::label_comma()
+> > # `gauss_newton` is made in _tbl-gauss-newton-run.qmd
 > > gauss_newton |>
 > >   labelled::set_variable_labels(
 > >     iteration = "Step",
@@ -374,14 +377,14 @@ Fitting a curve to data by [least squares](https://morrison-lab.github.io/lads/l
 
 > **NOTE:**
 >
-> **Theorem 3 (The Gauss-Newton step solves the least squares problem with linearized residuals)** Let $\mathbf{J}$ be the [Jacobian matrix](vector-calculus-derivative-rules.llms.md#def-jacobian-matrix) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, with [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). Then the [Gauss-Newton step](#def-gauss-newton-step) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the only [least squares solution](https://morrison-lab.github.io/lads/linear-algebra-least-squares.html#def-least-squares) for the residuals $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$ that the first [derivatives](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}$ predict:
+> **Theorem 3 (The Gauss-Newton step solves the least squares problem with linearized residuals)** Let $\mathbf{J}$ be the [Jacobian matrix](vector-calculus-derivative-rules.llms.md#def-jacobian-matrix) of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, with [full column rank](https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank). Then the [Gauss-Newton step](#def-gauss-newton-step) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ is the only [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) of half the squared [norm](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-norm) of the linearized residuals $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$:
 >
 > $$\arg \min_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} \in \mathbb{R}^{p}} \frac{1}{2} {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right\rVert\mathclose{}}^2 = \mathopen{}\left\{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}\right\}\mathclose{}
 > \tag{9}$$
 
 > **NOTE:**
 >
-> *Proof*. Write $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}= {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. The [objective](#def-nonlinear-least-squares) is $\frac{1}{2} {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\rVert\mathclose{}}^2$, and for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$,
+> *Proof*. Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}= {\mathbf{J}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$. The [objective](#def-nonlinear-least-squares) is $\frac{1}{2} {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\rVert\mathclose{}}^2$, and for every $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$,
 >
 > $$\begin{aligned}
 > \frac{1}{2} {\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{r}}\vphantom{r}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) + \mathbf{J} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\right\rVert\mathclose{}}^2
@@ -405,6 +408,8 @@ Fitting a curve to data by [least squares](https://morrison-lab.github.io/lads/l
 > >
 > > ``` downlit
 > > point_columns <- c("x1", "x2", "value")
+> > # `gauss_newton` and `thousands` are made in _tbl-gauss-newton-run.qmd,
+> > # and `enzyme` in _fig-enzyme-rates.qmd
 > > first_steps <- gauss_newton |>
 > >   dplyr::filter(iteration <= 1) |>
 > >   tidyr::pivot_wider(
@@ -444,6 +449,8 @@ Fitting a curve to data by [least squares](https://morrison-lab.github.io/lads/l
 > > Show code
 > >
 > > ``` downlit
+> > # `enzyme` is made in _fig-enzyme-rates.qmd,
+> > # and `first_steps` in _tbl-gauss-newton-linearized.qmd
 > > step_fractions <- seq(0, 1, by = 0.01)
 > > good_step <- first_steps |>
 > >   dplyr::filter(start == "(150, 100)")
@@ -532,13 +539,15 @@ Fitting a curve to data by [least squares](https://morrison-lab.github.io/lads/l
 
 > **NOTE:**
 >
-> **Example 6 (A shorter step the same way does decrease the objective)** The first [Gauss-Newton step](#def-gauss-newton-step) from $(100, 200)$ in [Example 4](#exm-gauss-newton-run) increases the [objective](#def-nonlinear-least-squares), although [Theorem 4](#thm-gauss-newton-descent) says that it is a [descent direction](optimization-gradient-descent.llms.md#def-descent-direction). The step goes the right way but too far. [Figure 4](#fig-gauss-newton-length) shows the objective along the step. The objective falls at first, and it rises steeply after about a third of the step. A [backtracking line search](optimization-step-length.llms.md#def-backtracking-line-search) along the step would find a length that decreases the objective.
+> **Example 6 (A shorter Gauss-Newton step decreases the objective)** The first [Gauss-Newton step](#def-gauss-newton-step) from $(100, 200)$ in [Example 4](#exm-gauss-newton-run) increases the [objective](#def-nonlinear-least-squares), although [Theorem 4](#thm-gauss-newton-descent) says that it is a [descent direction](optimization-gradient-descent.llms.md#def-descent-direction). The step goes the right way but too far. [Figure 4](#fig-gauss-newton-length) shows the objective along the step. The objective falls at first, and it rises steeply after about a third of the step. A [backtracking line search](optimization-step-length.llms.md#def-backtracking-line-search) along the step would find a length that decreases the objective.
 >
 > > **NOTE:**
 > >
 > > Show code
 > >
 > > ``` downlit
+> > # `enzyme` is made in _fig-enzyme-rates.qmd,
+> > # and `first_steps` in _tbl-gauss-newton-linearized.qmd
 > > length_fractions <- seq(0, 0.38, by = 0.002)
 > > long_step <- first_steps |>
 > >   dplyr::filter(start == "(100, 200)")
