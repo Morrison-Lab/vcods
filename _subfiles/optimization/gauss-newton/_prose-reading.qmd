@@ -1,6 +1,6 @@
 - @nocedal2006numerical, Chapter 10,
-  covers the method,
-  including when it [converges](@mds:def-convergent-sequence) and what to do when the residuals at the [minimizer](@mds:def-global-minimizer) are large.
+  covers both methods,
+  including when they [converge](@mds:def-convergent-sequence) and what to do when the residuals at the [minimizer](@mds:def-global-minimizer) are large.
 - @bates1988nonlinear
   is a book on nonlinear regression.
   R's [help page for the `Puromycin` data](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Puromycin.html) gives it as a source.

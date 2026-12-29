@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: tau is the shift; the macros file has no macro for it -->
+
+::: {#exm-levenberg-marquardt-step}
+#### Larger shifts give shorter steps
+
+@tbl-levenberg-marquardt-step shows the [Levenberg-Marquardt step](#def-levenberg-marquardt-step) from $(100, 200)$ for the enzyme data of @exm-enzyme-rates with several [shifts](#def-shifted-newton-step).
+The length of the step falls as the shift grows.
+The three smallest shifts give long steps, and those steps increase the [objective](#def-nonlinear-least-squares).
+The four larger shifts decrease it,
+but the largest one gives a very short step.
+@fig-levenberg-marquardt-step shows the objective reached with more shifts.
+
+{{< include /vcods/_subfiles/optimization/gauss-newton/_tbl-levenberg-marquardt-step.qmd >}}
+
+{{< include /vcods/_subfiles/optimization/gauss-newton/_fig-levenberg-marquardt-step.qmd >}}
+
+:::

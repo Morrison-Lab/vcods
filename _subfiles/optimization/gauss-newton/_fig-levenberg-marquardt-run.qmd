@@ -1,0 +1,115 @@
+
+<!-- no-3d: the paths are read off the coordinates, and a surface over this region would hide the narrow valley that holds them -->
+
+::: {#fig-levenberg-marquardt-run}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: levenberg-marquardt-run-r
+#| code-fold: true
+#| fig-alt: >-
+#|   Level curves of the objective over the largest rate and the half-rate
+#|   concentration, with a low region around (213, 64). Both paths start at
+#|   (100, 200). The dashed vermilion Gauss-Newton step runs steeply down and
+#|   leaves the plot at the bottom. The solid blue Levenberg-Marquardt path
+#|   goes to about (251, 63) and then left to the minimizer.
+#| fig-height: 4.5
+surface_x1 <- seq(80, 280, length.out = 121)
+surface_x2 <- seq(2, 250, length.out = 121)
+enzyme_surface <- tidyr::expand_grid(x1 = surface_x1, x2 = surface_x2) |>
+  tidyr::expand_grid(enzyme) |>
+  dplyr::summarize(
+    .by = c(x1, x2),
+    value = log10(sum((rate - x1 * ppb / (x2 + ppb))^2) / 2)
+  ) |>
+  labelled::set_variable_labels(
+    x1 = "Largest rate",
+    x2 = "Half-rate concentration"
+  )
+marquardt_path <- marquardt_tries |>
+  dplyr::filter(accepted) |>
+  dplyr::select(x1 = new_x1, x2 = new_x2) |>
+  dplyr::add_row(x1 = 100, x2 = 200, .before = 1) |>
+  dplyr::mutate(method = "Levenberg-Marquardt")
+newton_path <- long_step |>
+  dplyr::mutate(
+    fraction = 200 / (x2_0 - x2_1),
+    exit_x1 = x1_0 + fraction * (x1_1 - x1_0)
+  )
+run_paths <- tibble::tibble(x1 = 100, x2 = 200) |>
+  dplyr::add_row(x1 = newton_path[["exit_x1"]], x2 = 0) |>
+  dplyr::mutate(method = "Gauss-Newton") |>
+  dplyr::bind_rows(marquardt_path) |>
+  labelled::set_variable_labels(
+    x1 = "Largest rate",
+    x2 = "Half-rate concentration",
+    method = "Method"
+  )
+run_colors <- c("Gauss-Newton" = "#D55E00", "Levenberg-Marquardt" = "#0072B2")
+run_lines <- c("Gauss-Newton" = "dashed", "Levenberg-Marquardt" = "solid")
+
+run_paths |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = x1, y = x2) +
+  ggplot2::geom_contour(
+    data = enzyme_surface,
+    ggplot2::aes(z = value),
+    color = "grey70", bins = 15
+  ) +
+  ggplot2::geom_path(ggplot2::aes(color = method, linetype = method)) +
+  ggplot2::geom_point(data = marquardt_path, color = "#0072B2", size = 2) +
+  ggplot2::scale_color_manual(values = run_colors) +
+  ggplot2::scale_linetype_manual(values = run_lines) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: levenberg-marquardt-run-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Level curves of the objective over the largest rate and the half-rate
+#|   concentration, with a low region around (213, 64). Both paths start at
+#|   (100, 200). The dashed vermilion Gauss-Newton step runs steeply down and
+#|   leaves the plot at the bottom. The solid blue Levenberg-Marquardt path
+#|   goes to about (251, 63) and then left to the minimizer.
+#| fig-height: 4.5
+import matplotlib.pyplot as plt
+import numpy as np
+
+surface_first = np.linspace(80, 280, 121)
+surface_second = np.linspace(2, 250, 121)
+surface_x1, surface_x2 = np.meshgrid(surface_first, surface_second)
+surface_top = surface_x1[..., np.newaxis]
+surface_half = surface_x2[..., np.newaxis]
+surface_fit = surface_top * enzyme_ppb / (surface_half + enzyme_ppb)
+surface_squares = (enzyme_rate - surface_fit) ** 2
+surface_sum = surface_squares.sum(axis=2) / 2
+surface_value = np.log10(surface_sum)
+marquardt_path = r.marquardt_path
+
+fig, ax = plt.subplots(figsize=(7, 4.5), layout="constrained")
+ax.contour(surface_x1, surface_x2, surface_value, levels=15, colors="0.7",
+           linestyles="solid")
+ax.plot([100, long_step["x1_1"]], [200, long_step["x2_1"]], "--",
+        color="#D55E00", label="Gauss-Newton")
+ax.plot(marquardt_path["x1"], marquardt_path["x2"], "o-",
+        color="#0072B2", label="Levenberg-Marquardt")
+limits = ax.axis([80, 280, 0, 250])
+ax.set_xlabel("Largest rate")
+ax.set_ylabel("Half-rate concentration")
+fig.legend(loc="outside lower center", ncols=2)
+plt.show();
+```
+
+:::
+
+[Level curves](#def-level-set) of the [logarithm](@mds:def-logarithm) of the [objective](#def-nonlinear-least-squares) in @exm-enzyme-rates, with the first [Gauss-Newton step](#def-gauss-newton-step) and the accepted [Levenberg-Marquardt steps](#def-levenberg-marquardt-step) from $(100, 200)$.
+We chose 15 bins of values for the curves:
+enough to show the valley, and few enough to leave the paths readable.
+
+:::

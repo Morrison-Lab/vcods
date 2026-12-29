@@ -1,0 +1,13 @@
+<!-- check-literal-math-letters: ignore-file: J is a Jacobian matrix and tau is the shift; the macros file has no macros for these -->
+
+::: {#rem-levenberg-marquardt-scale}
+#### The Levenberg-Marquardt step depends on the units
+
+The [shift](#def-shifted-newton-step) $\tau \matr{I}_{\coorddim}$ adds the same number to every [diagonal entry](@lads:def-diagonal-entry) of $\stprod{\matr{J}}$,
+so changing the unit of one variable changes the step.
+The enzyme data come in parts per million,
+and we converted them to parts per billion to give $x_1$ and $x_2$ similar sizes.
+@marquardt1963algorithm instead scales the variables,
+which amounts to replacing $\tau \matr{I}_{\coorddim}$ with $\tau$ times the [diagonal matrix](@lads:def-diagonal-matrix) of the diagonal entries of $\stprod{\matr{J}}$.
+
+:::

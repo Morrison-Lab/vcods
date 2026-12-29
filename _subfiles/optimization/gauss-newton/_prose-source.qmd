@@ -1,8 +1,9 @@
 ::: {.callout-note collapse="true"}
 #### Source
 
-Chapter 10 of @nocedal2006numerical covers the method on this page,
+Chapter 10 of @nocedal2006numerical covers the methods on this page,
 and the definitions follow it.
+The method of @def-levenberg-marquardt-method is due to @levenberg1944method and @marquardt1963algorithm.
 The proofs, examples, and figures were written for this page.
 
 :::

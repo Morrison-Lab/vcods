@@ -68,6 +68,30 @@ reticulate::py_require(py_packages)
 
 {{< include vcods/_subfiles/optimization/gauss-newton/_exm-gauss-newton-descent.qmd >}}
 
+# The Levenberg-Marquardt method {#sec-levenberg-marquardt}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_def-levenberg-marquardt-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_exm-levenberg-marquardt-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_thm-levenberg-marquardt-descent.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_def-levenberg-marquardt-method.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_exm-levenberg-marquardt-run.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/optimization/gauss-newton/_rem-levenberg-marquardt-scale.qmd >}}
+
 # Further reading {#sec-gauss-newton-reading}
 
 {{< include vcods/_subfiles/optimization/gauss-newton/_prose-reading.qmd >}}

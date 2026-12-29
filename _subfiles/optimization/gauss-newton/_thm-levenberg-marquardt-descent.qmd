@@ -1,0 +1,35 @@
+<!-- check-literal-math-letters: ignore-file: r is the vector of residual functions, J is its Jacobian matrix, and tau is the shift; the macros file has no macros for these -->
+
+::: {#thm-levenberg-marquardt-descent}
+#### The Levenberg-Marquardt step is a descent direction for every Jacobian matrix
+
+Let the [gradient](#def-vector-derivative) $\vg$ of the [nonlinear least squares objective](#def-nonlinear-least-squares) at $\vx \in \reals^{\coorddim}$ be nonzero,
+and let the [shift](#def-shifted-newton-step) $\tau$ be positive.
+Then the [Levenberg-Marquardt step](#def-levenberg-marquardt-step) $\stepvec_\tau$ at $\vx$ is a [descent direction](#def-descent-direction):
+
+$$\dprod{\vg}{\stepvec_\tau} < 0$$ {#eq-levenberg-marquardt-descent}
+
+<!-- check-example-placement: allow: the example of the method, two divs later, uses this theorem -->
+
+:::
+
+::: proof
+
+For every $\vecf{v} \neq \vzero$ in $\reals^{\coorddim}$,
+
+$$
+\ba
+\qform{\paren{\stprod{\matr{J}} + \tau \matr{I}_{\coorddim}}}{\vecf{v}}
+&= \normsq{\matr{J} \vecf{v}} + \tau \normsq{\vecf{v}}
+&& \text{(distribute)}
+\\
+&> 0
+&& \text{(} \tau > 0 \text{ and } \vecf{v} \neq \vzero \text{)}
+\ea
+$$ {#eq-levenberg-marquardt-pd}
+
+The [matrix](@lads:def-matrix) is therefore [positive definite](@lads:def-positive-definite),
+and so is its [inverse](@lads:thm-pd-inverse).
+The rest is the proof of @thm-gauss-newton-descent, with $\stprod{\matr{J}} + \tau \matr{I}_{\coorddim}$ in place of $\stprod{\matr{J}}$.
+
+:::
