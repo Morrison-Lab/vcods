@@ -13,3 +13,5 @@
 ## Sensitivity to the constraints {#sec-constrained-sensitivity}
 
 {{< include /vcods/_subfiles/optimization/_sec_optimization_constrained_sensitivity.qmd >}}
+
+<!-- check-submodule-includes: allow-orphan: _sec_optimization.qmd includes it, to hold the whole chapter in one file -->
