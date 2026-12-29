@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: tau is the shift and nu is the factor that changes it; the macros file has no macros for these -->
+
+::: {#def-levenberg-marquardt-method}
+#### Levenberg-Marquardt method, Levenberg-Marquardt algorithm
+
+Let $\nu > 1$,
+and let $\iterpoint{\tau}{0} > 0$ be the first [shift](#def-shifted-newton-step) to try.
+The **Levenberg-Marquardt method** moves from each [iterate](#def-iterate) $\iterpoint{\vx}{\iter}$ by the [Levenberg-Marquardt step](#def-levenberg-marquardt-step) $\stepvec_\tau$ with the first shift $\tau$ in $\iterpoint{\tau}{\iter}, \nu \iterpoint{\tau}{\iter}, \nu^2 \iterpoint{\tau}{\iter}, \ldots$ that decreases the [objective](#def-nonlinear-least-squares),
+and it tries a smaller shift first at the next iterate
+[@wikipedia_levenberg_marquardt_algorithm;
+@marquardt1963algorithm]:
+
+$$
+\ba
+\iterpoint{\vx}{\iter + 1} &\eqdef \iterpoint{\vx}{\iter} + \stepvec_\tau,
+\\
+\iterpoint{\tau}{\iter + 1} &\eqdef \frac{\tau}{\nu}
+\ea
+$$ {#eq-levenberg-marquardt-method}
+
+:::

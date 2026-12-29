@@ -1,0 +1,74 @@
+<!-- check-literal-math-letters: ignore-file: tau is the shift; the macros file has no macro for it -->
+
+::: {#tbl-levenberg-marquardt-run}
+
+```{r}
+#| label: levenberg-marquardt-run
+#| code-fold: true
+marquardt_tries <- tibble::tibble()
+marquardt_point <- long_step |>
+  dplyr::select(x1 = x1_0, x2 = x2_0, value = value_0) |>
+  dplyr::mutate(shift = 0.01)
+
+for (attempt in 1:6) {
+  marquardt_try <- marquardt_point |>
+    tidyr::expand_grid(enzyme) |>
+    dplyr::mutate(
+      residual = rate - x1 * ppb / (x2 + ppb),
+      d1 = -ppb / (x2 + ppb),
+      d2 = x1 * ppb / (x2 + ppb)^2
+    ) |>
+    dplyr::summarize(
+      .by = c(x1, x2, value, shift),
+      a11 = sum(d1^2) + mean(shift),
+      a12 = sum(d1 * d2),
+      a22 = sum(d2^2) + mean(shift),
+      g1 = sum(d1 * residual),
+      g2 = sum(d2 * residual)
+    ) |>
+    dplyr::mutate(
+      determinant = a11 * a22 - a12^2,
+      new_x1 = x1 - (a22 * g1 - a12 * g2) / determinant,
+      new_x2 = x2 - (a11 * g2 - a12 * g1) / determinant
+    ) |>
+    tidyr::expand_grid(enzyme) |>
+    dplyr::summarize(
+      .by = c(x1, x2, value, shift, new_x1, new_x2),
+      new_value = sum((rate - new_x1 * ppb / (new_x2 + ppb))^2) / 2
+    ) |>
+    dplyr::mutate(attempt = attempt, accepted = new_value < value)
+  marquardt_tries <- dplyr::bind_rows(marquardt_tries, marquardt_try)
+  marquardt_point <- marquardt_try |>
+    dplyr::transmute(
+      x1 = dplyr::if_else(accepted, new_x1, x1),
+      x2 = dplyr::if_else(accepted, new_x2, x2),
+      value = dplyr::if_else(accepted, new_value, value),
+      shift = dplyr::if_else(accepted, shift / 10, shift * 10)
+    )
+}
+
+marquardt_tries |>
+  dplyr::mutate(
+    shift = format(shift, drop0trailing = TRUE, scientific = FALSE),
+    accepted = dplyr::if_else(accepted, "yes", "no")
+  ) |>
+  dplyr::select(
+    "Try" = attempt,
+    "Shift" = shift,
+    "$x_1$" = new_x1,
+    "$x_2$" = new_x2,
+    "Objective" = new_value,
+    "Accepted" = accepted
+  ) |>
+  knitr::kable(
+    format = "pipe",
+    digits = 1,
+    align = "rrrrrl",
+    format.args = thousands
+  )
+```
+
+The first six tries of the [Levenberg-Marquardt method](#def-levenberg-marquardt-method) from $(100, 200)$.
+Here $x_1$ is the largest [rate](@mds:def-rate), and $x_2$ is the half-rate concentration.
+
+:::

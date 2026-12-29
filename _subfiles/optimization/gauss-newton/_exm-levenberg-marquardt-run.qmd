@@ -1,0 +1,22 @@
+<!-- check-literal-math-letters: ignore-file: tau is the shift and nu is the factor that changes it; the macros file has no macros for these -->
+
+::: {#exm-levenberg-marquardt-run}
+#### The Levenberg-Marquardt method succeeds from the start where Gauss-Newton steps fail
+
+Start the [Levenberg-Marquardt method](#def-levenberg-marquardt-method) at $(100, 200)$,
+the second start of @exm-gauss-newton-run,
+with $\nu = 10$ and $\iterpoint{\tau}{0} = 1/100$.
+@tbl-levenberg-marquardt-run shows every step that it tries.
+The first try would increase the [objective](#def-nonlinear-least-squares),
+and the method rejects it.
+A [shift](#def-shifted-newton-step) ten times as large is accepted,
+and every later try is accepted at once.
+The shift shrinks each time,
+so the last steps are nearly [Gauss-Newton steps](#def-gauss-newton-step).
+@fig-levenberg-marquardt-run shows the first [iterates](#def-iterate).
+
+{{< include /vcods/_subfiles/optimization/gauss-newton/_tbl-levenberg-marquardt-run.qmd >}}
+
+{{< include /vcods/_subfiles/optimization/gauss-newton/_fig-levenberg-marquardt-run.qmd >}}
+
+:::

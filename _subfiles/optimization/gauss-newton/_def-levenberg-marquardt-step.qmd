@@ -1,0 +1,15 @@
+<!-- check-literal-math-letters: ignore-file: r is the vector of residual functions, J is its Jacobian matrix, and tau is the shift; the macros file has no macros for these -->
+
+::: {#def-levenberg-marquardt-step}
+#### Levenberg-Marquardt step
+
+Let $\optfn$ be the [nonlinear least squares objective](#def-nonlinear-least-squares) of $r_1, \ldots, r_\nobs$,
+let $\matr{J}$ be the [Jacobian matrix](#def-jacobian-matrix) of $\vecf{r}$ at $\vx \in \reals^{\coorddim}$,
+and let $\tau > 0$.
+The **Levenberg-Marquardt step** at $\vx$ with [shift](#def-shifted-newton-step) $\tau$ is
+[@wikipedia_levenberg_marquardt_algorithm;
+@nocedal2006numerical, Section 10.3]
+
+$$\stepvec_\tau \eqdef -\inv{\stprod{\matr{J}} + \tau \matr{I}_{\coorddim}} \ccprod{\matr{J}}{\vecf{r}(\vx)}$$ {#eq-levenberg-marquardt-step}
+
+:::

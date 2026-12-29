@@ -1,0 +1,59 @@
+<!-- check-literal-math-letters: ignore-file: tau is the shift; the macros file has no macro for it -->
+
+::: {#tbl-levenberg-marquardt-step}
+
+```{r}
+#| label: levenberg-marquardt-steps
+#| code-fold: true
+shifts <- 10^(-4:2)
+guess_parts <- enzyme |>
+  dplyr::mutate(
+    residual = rate - 100 * ppb / (200 + ppb),
+    d1 = -ppb / (200 + ppb),
+    d2 = 100 * ppb / (200 + ppb)^2
+  ) |>
+  dplyr::summarize(
+    a11 = sum(d1^2),
+    a12 = sum(d1 * d2),
+    a22 = sum(d2^2),
+    g1 = sum(d1 * residual),
+    g2 = sum(d2 * residual)
+  )
+guess_parts |>
+  tidyr::expand_grid(shift = shifts) |>
+  dplyr::mutate(
+    determinant = (a11 + shift) * (a22 + shift) - a12^2,
+    step1 = -((a22 + shift) * g1 - a12 * g2) / determinant,
+    step2 = -((a11 + shift) * g2 - a12 * g1) / determinant,
+    step_length = sqrt(step1^2 + step2^2),
+    x1 = 100 + step1,
+    x2 = 200 + step2
+  ) |>
+  tidyr::expand_grid(enzyme) |>
+  dplyr::summarize(
+    .by = c(shift, x1, x2, step_length),
+    value = sum((rate - x1 * ppb / (x2 + ppb))^2) / 2
+  ) |>
+  dplyr::mutate(
+    shift = format(shift, drop0trailing = TRUE, scientific = FALSE)
+  ) |>
+  dplyr::rename(
+    "Shift" = shift,
+    "$x_1$" = x1,
+    "$x_2$" = x2,
+    "Length of the step" = step_length,
+    "Objective" = value
+  ) |>
+  knitr::kable(
+    format = "pipe",
+    digits = 1,
+    align = "r",
+    format.args = thousands
+  )
+```
+
+The [point](@lads:def-real-coordinate-space) that one [Levenberg-Marquardt step](#def-levenberg-marquardt-step) reaches from $(100, 200)$, for several [shifts](#def-shifted-newton-step).
+The [objective](#def-nonlinear-least-squares) at the start is `r format(round(long_step$value_0), big.mark = ",")`.
+Here $x_1$ is the largest [rate](@mds:def-rate), and $x_2$ is the half-rate concentration.
+
+:::

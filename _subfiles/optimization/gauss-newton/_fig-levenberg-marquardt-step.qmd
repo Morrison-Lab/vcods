@@ -1,0 +1,72 @@
+::: {#fig-levenberg-marquardt-step}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: levenberg-marquardt-step-r
+#| code-fold: true
+#| fig-alt: >-
+#|   Objective after one step, in thousands, against the shift from 0.05 to
+#|   100 on a logarithmic scale. The solid blue curve starts high at the
+#|   smallest shift, stays below 10 between shifts 0.1 and 1, then climbs
+#|   toward the dashed grey line at 58, the objective at the start.
+#| fig-height: 4
+shift_labels <- scales::label_comma(drop0trailing = TRUE)
+start_value <- long_step$value_0 / 1000
+shift_curve <- guess_parts |>
+  tidyr::expand_grid(shift = 10^seq(-1.3, 2, by = 0.02)) |>
+  dplyr::mutate(
+    determinant = (a11 + shift) * (a22 + shift) - a12^2,
+    x1 = 100 - ((a22 + shift) * g1 - a12 * g2) / determinant,
+    x2 = 200 - ((a11 + shift) * g2 - a12 * g1) / determinant
+  ) |>
+  tidyr::expand_grid(enzyme) |>
+  dplyr::summarize(
+    .by = shift,
+    value = sum((rate - x1 * ppb / (x2 + ppb))^2) / 2000
+  ) |>
+  labelled::set_variable_labels(
+    shift = "Shift",
+    value = "Objective after the step (thousands)"
+  )
+
+shift_curve |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = shift, y = value) +
+  ggplot2::geom_hline(
+    yintercept = start_value, color = "grey50", linetype = "dashed"
+  ) +
+  ggplot2::geom_line(color = "#0072B2") +
+  ggplot2::scale_x_log10(labels = shift_labels)
+```
+
+### Python
+
+```{python}
+#| label: levenberg-marquardt-step-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Objective after one step, in thousands, against the shift from 0.05 to
+#|   100 on a logarithmic scale. The solid blue curve starts high at the
+#|   smallest shift, stays below 10 between shifts 0.1 and 1, then climbs
+#|   toward the dashed grey line at 58, the objective at the start.
+#| fig-height: 4
+import matplotlib.pyplot as plt
+
+shift_curve = r.shift_curve
+fig, ax = plt.subplots(layout="constrained")
+ax.axhline(r.start_value, linestyle="--", color="0.5")
+ax.semilogx(shift_curve["shift"], shift_curve["value"], color="#0072B2")
+ax.set_xlabel("Shift")
+ax.set_ylabel("Objective after the step (thousands)")
+plt.show();
+```
+
+:::
+
+The [objective](#def-nonlinear-least-squares) after one [Levenberg-Marquardt step](#def-levenberg-marquardt-step) from $(100, 200)$, against the [shift](#def-shifted-newton-step).
+The dashed line is the objective at the start.
+
+:::
