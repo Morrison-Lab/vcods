@@ -104,6 +104,10 @@
     {
      "page": "optimization-quasi-newton",
      "title": "Quasi-Newton Methods"
+    },
+    {
+     "page": "optimization-gauss-newton",
+     "title": "Nonlinear Least Squares"
     }
    ]
   },
@@ -1774,6 +1778,66 @@
    "title": "Second derivative test",
    "external": false,
    "position": 3
+  },
+  {
+   "id": "vcods/optimization-gauss-newton#def-gauss-newton-step",
+   "site": "vcods",
+   "page": "optimization-gauss-newton",
+   "div": "def-gauss-newton-step",
+   "kind": "def",
+   "title": "Gauss-Newton step",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/optimization-gauss-newton#def-nonlinear-least-squares",
+   "site": "vcods",
+   "page": "optimization-gauss-newton",
+   "div": "def-nonlinear-least-squares",
+   "kind": "def",
+   "title": "Nonlinear least squares objective",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/optimization-gauss-newton#thm-gauss-newton-descent",
+   "site": "vcods",
+   "page": "optimization-gauss-newton",
+   "div": "thm-gauss-newton-descent",
+   "kind": "thm",
+   "title": "The Gauss-Newton step is a descent direction",
+   "external": false,
+   "position": 5
+  },
+  {
+   "id": "vcods/optimization-gauss-newton#thm-gauss-newton-linearized",
+   "site": "vcods",
+   "page": "optimization-gauss-newton",
+   "div": "thm-gauss-newton-linearized",
+   "kind": "thm",
+   "title": "The Gauss-Newton step solves the least squares problem with linearized residuals",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/optimization-gauss-newton#thm-nls-gradient",
+   "site": "vcods",
+   "page": "optimization-gauss-newton",
+   "div": "thm-nls-gradient",
+   "kind": "thm",
+   "title": "The gradient of a nonlinear least squares objective is the transposed Jacobian matrix times the residuals",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/optimization-gauss-newton#thm-nls-hessian",
+   "site": "vcods",
+   "page": "optimization-gauss-newton",
+   "div": "thm-nls-hessian",
+   "kind": "thm",
+   "title": "The Hessian of a nonlinear least squares objective is a Gram matrix plus a term weighted by the residuals",
+   "external": false,
+   "position": 2
   },
   {
    "id": "vcods/optimization-gradient-descent#def-descent-direction",
@@ -4068,6 +4132,94 @@
   [
    "vcods/optimization-critical-points#thm-second-derivative-test",
    "vcods/optimization-critical-points#def-flat-point"
+  ],
+  [
+   "vcods/optimization-gauss-newton#def-gauss-newton-step",
+   "vcods/optimization-gauss-newton#def-nonlinear-least-squares"
+  ],
+  [
+   "vcods/optimization-gauss-newton#def-gauss-newton-step",
+   "vcods/optimization-newton#def-newton-step"
+  ],
+  [
+   "vcods/optimization-gauss-newton#def-gauss-newton-step",
+   "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
+  ],
+  [
+   "vcods/optimization-gauss-newton#def-gauss-newton-step",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-descent",
+   "vcods/optimization-gauss-newton#def-gauss-newton-step"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-descent",
+   "vcods/optimization-gauss-newton#def-nonlinear-least-squares"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-descent",
+   "vcods/optimization-gauss-newton#thm-nls-gradient"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-descent",
+   "vcods/optimization-gradient-descent#def-descent-direction"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-descent",
+   "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-descent",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-linearized",
+   "vcods/optimization-gauss-newton#def-gauss-newton-step"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-linearized",
+   "vcods/optimization-gauss-newton#def-nonlinear-least-squares"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-linearized",
+   "vcods/optimization-newton#thm-newton-quadratic"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-linearized",
+   "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-nls-gradient",
+   "vcods/optimization-gauss-newton#def-nonlinear-least-squares"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-nls-gradient",
+   "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-nls-gradient",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-nls-hessian",
+   "vcods/optimization-gauss-newton#def-nonlinear-least-squares"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-nls-hessian",
+   "vcods/optimization-gauss-newton#thm-nls-gradient"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-nls-hessian",
+   "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-nls-hessian",
+   "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-nls-hessian",
+   "vcods/vector-calculus-hessian#def-second-partial-derivative"
   ],
   [
    "vcods/optimization-gradient-descent#def-descent-direction",

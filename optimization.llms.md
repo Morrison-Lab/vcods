@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-29 03:46:29 (PST)
+Last modified: 2026-12-29 05:20:55 (PST)
 
 # 1 Topics by page
 
@@ -32,6 +32,7 @@ The optimization notes are split across several pages, in four groups. Related p
 
 - The [Safeguards for Newton’s Method](optimization-newton-safeguards.llms.md) page: what to do when a step is too long or the Hessian is not positive definite.
 - [Quasi-Newton Methods](optimization-quasi-newton.llms.md): the secant condition, the BFGS update, and L-BFGS.
+- The [Nonlinear Least Squares](optimization-gauss-newton.llms.md) page: minimizing a sum of squared residuals when the curve is not linear in its unknown numbers.
 
 ## 1.5 Related pages on dynamical systems
 
