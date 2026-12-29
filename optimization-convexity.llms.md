@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 23:46:39 (PST)
+Last modified: 2026-12-29 03:46:29 (PST)
 
 > **NOTE:**
 >
@@ -63,10 +63,14 @@ Last modified: 2026-12-28 23:46:39 (PST)
 > > tp_red_tp <- list(tp_stops_tp, tp_red_cols_tp)
 > > tp_eye_tp <- list(x = 1.6, y = -1.6, z = 0.9)
 > > tp_camera_tp <- list(eye = tp_eye_tp)
-> > tp_xaxis_tp <- list(title = "x1")
-> > tp_yaxis_tp <- list(title = "x2")
-> > tp_zaxis_tp <- list(title = "f(x)")
+> > tp_xtitle_tp <- list(text = "First coordinate, x1")
+> > tp_ytitle_tp <- list(text = "Second coordinate, x2")
+> > tp_ztitle_tp <- list(text = "Function value, f(x)")
+> > tp_xaxis_tp <- list(title = tp_xtitle_tp)
+> > tp_yaxis_tp <- list(title = tp_ytitle_tp)
+> > tp_zaxis_tp <- list(title = tp_ztitle_tp)
 > > tp_scene_tp <- list(
+> >   aspectmode = "cube",
 > >   xaxis = tp_xaxis_tp,
 > >   yaxis = tp_yaxis_tp,
 > >   zaxis = tp_zaxis_tp,
@@ -106,28 +110,53 @@ Last modified: 2026-12-28 23:46:39 (PST)
 > > Show code
 > >
 > > ``` python
-> > import matplotlib.pyplot as plt
+> > import html
 > > import numpy as np
+> > import plotly.graph_objects as go
 > >
-> > tp_x1_py, tp_x2_py = np.meshgrid(np.linspace(-1, 3, 41),
-> >                                  np.linspace(-1, 3, 41))
-> > tp_bowl_py = tp_x1_py**2 + tp_x2_py**2
-> > tp_plane_py = 2 * tp_x1_py + 2 * tp_x2_py - 2
-> > fig = plt.figure(figsize=(6, 4.5))
-> > ax = fig.add_subplot(projection="3d")
-> > ax.plot_surface(tp_x1_py, tp_x2_py, tp_bowl_py, color="#0072B2", alpha=0.6)
-> > ax.plot_surface(tp_x1_py, tp_x2_py, tp_plane_py, color="#D55E00", alpha=0.4)
-> > ax.scatter([1], [1], [2], color="black", label="point of tangency")
-> > ax.set_xlabel("x1")
-> > ax.set_ylabel("x2")
-> > ax.set_zlabel("f(x)")
-> > ax.legend(loc="upper right")
-> > plt.show();
+> > fig_alt = (
+> >     "Surface plot of f(x) = x1^2 + x2^2 for x1 and x2 from -1 to 3, a bowl "
+> >     "with its lowest point at the origin. A flat vermilion plane, the tangent "
+> >     "plane 2 x1 + 2 x2 - 2, touches the bowl from below at the point (1, 1, "
+> >     "2), which is marked with a black point."
+> > )
+> >
+> > tp_axis_3d = np.linspace(-1, 3, 41)
+> > tp_x1_3d, tp_x2_3d = np.meshgrid(tp_axis_3d, tp_axis_3d)
+> > tp_bowl_3d = tp_x1_3d**2 + tp_x2_3d**2
+> > tp_plane_3d = 2 * tp_x1_3d + 2 * tp_x2_3d - 2
+> > tp_bowl_surface_3d = go.Surface(
+> >     x=tp_axis_3d, y=tp_axis_3d, z=tp_bowl_3d,
+> >     colorscale=[[0, "#CCE0F0"], [1, "#0072B2"]],
+> >     showscale=False, opacity=0.8, showlegend=False)
+> > tp_plane_surface_3d = go.Surface(
+> >     x=tp_axis_3d, y=tp_axis_3d, z=tp_plane_3d,
+> >     colorscale=[[0, "#D55E00"], [1, "#D55E00"]],
+> >     showscale=False, opacity=0.5, showlegend=False)
+> > tp_point_3d = go.Scatter3d(
+> >     x=[1], y=[1], z=[2], mode="markers", name="point of tangency",
+> >     showlegend=True, marker={"color": "#000000", "size": 5})
+> > fig = go.Figure([tp_bowl_surface_3d, tp_plane_surface_3d, tp_point_3d])
+> > tp_scene_3d = {
+> >     "aspectmode": "cube",
+> >     "xaxis": {"title": "First coordinate, x1", "nticks": 5},
+> >     "yaxis": {"title": "Second coordinate, x2", "nticks": 5},
+> >     "zaxis": {"title": "Function value, f(x)", "nticks": 5},
+> >     "camera": {"eye": {"x": 1.8, "y": -1.8, "z": 1}},
+> > }
+> > tp_margin_3d = {"l": 0, "r": 0, "t": 0, "b": 0}
+> > fig.update_layout(
+> >     scene=tp_scene_3d, margin=tp_margin_3d,
+> >     legend={"orientation": "h"});
+> > print(
+> >     "```{=html}\n"
+> >     + f'<div role="img" aria-label="{html.escape(fig_alt)}">\n'
+> >     + fig.to_html(full_html=False, include_plotlyjs="cdn")
+> >     + "\n</div>\n```"
+> > )
 > > ```
 > >
 > > ## R
-> >
-> > [![Surface plot of f(x) = x1^2 + x2^2 for x1 and x2 from -1 to 3, a bowl with its lowest point at the origin. A flat vermilion plane, the tangent plane 2 x1 + 2 x2 - 2, touches the bowl from below at the point (1, 1, 2), which is marked with a black point.](optimization-convexity_files/figure-html/tangent-plane-python-1.png)](optimization-convexity_files/figure-html/tangent-plane-python-1.png "Figure 1: The tangent plane (vermilion) of the bowl f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2 of Example 1 touches it at {(1, 1)}^{\top} and lies below it.")
 > >
 > > ## Python
 > >
@@ -280,7 +309,7 @@ Last modified: 2026-12-28 23:46:39 (PST)
 >
 > ## R
 >
-> [![Plot of the parabola f of x equals x squared for x from -1 to 3, in blue, and the straight line s equals 2 x minus 1 in dashed vermilion. The line touches the parabola at the point (1, 1), marked by a vermilion circle, and lies below the parabola everywhere else.](optimization-convexity_files/figure-html/tangent-line-r-3.png)](optimization-convexity_files/figure-html/tangent-line-r-3.png "Figure 2: The tangent line s = 2x - 1 of f(x) = x^2 at y = 1 (Example 2). It touches the graph at (1, 1) and lies below it everywhere else, as in Example 3.")
+> [![Plot of the parabola f of x equals x squared for x from -1 to 3, in blue, and the straight line s equals 2 x minus 1 in dashed vermilion. The line touches the parabola at the point (1, 1), marked by a vermilion circle, and lies below the parabola everywhere else.](optimization-convexity_files/figure-html/tangent-line-r-1.png)](optimization-convexity_files/figure-html/tangent-line-r-1.png "Figure 2: The tangent line s = 2x - 1 of f(x) = x^2 at y = 1 (Example 2). It touches the graph at (1, 1) and lies below it everywhere else, as in Example 3.")
 >
 > ## Python
 >
@@ -773,10 +802,14 @@ Last modified: 2026-12-28 23:46:39 (PST)
 > > cc_blue_cc <- list(cc_stops_cc, cc_blue_cols_cc)
 > > cc_eye_cc <- list(x = 1.6, y = -1.6, z = 0.9)
 > > cc_camera_cc <- list(eye = cc_eye_cc)
-> > cc_xaxis_cc <- list(title = "x1")
-> > cc_yaxis_cc <- list(title = "x2")
-> > cc_zaxis_cc <- list(title = "f(x)")
+> > cc_xtitle_cc <- list(text = "First coordinate, x1")
+> > cc_ytitle_cc <- list(text = "Second coordinate, x2")
+> > cc_ztitle_cc <- list(text = "Function value, f(x)")
+> > cc_xaxis_cc <- list(title = cc_xtitle_cc)
+> > cc_yaxis_cc <- list(title = cc_ytitle_cc)
+> > cc_zaxis_cc <- list(title = cc_ztitle_cc)
 > > cc_scene_cc <- list(
+> >   aspectmode = "cube",
 > >   xaxis = cc_xaxis_cc,
 > >   yaxis = cc_yaxis_cc,
 > >   zaxis = cc_zaxis_cc,
@@ -796,24 +829,43 @@ Last modified: 2026-12-28 23:46:39 (PST)
 > > Show code
 > >
 > > ``` python
-> > import matplotlib.pyplot as plt
+> > import html
 > > import numpy as np
+> > import plotly.graph_objects as go
 > >
-> > cc_x1_py, cc_x2_py = np.meshgrid(np.linspace(-1.5, 1.5, 41),
-> >                                  np.linspace(-1.5, 1.5, 41))
-> > cc_dome_py = 1 - cc_x1_py**2 - cc_x2_py**2
-> > fig = plt.figure(figsize=(6, 4.5))
-> > ax = fig.add_subplot(projection="3d")
-> > ax.plot_surface(cc_x1_py, cc_x2_py, cc_dome_py, color="#0072B2", alpha=0.7)
-> > ax.set_xlabel("x1")
-> > ax.set_ylabel("x2")
-> > ax.set_zlabel("f(x)")
-> > plt.show();
+> > fig_alt = (
+> >     "Surface plot of f(x) = 1 - x1^2 - x2^2 for x1 and x2 from -1.5 to 1.5, a "
+> >     "dome with its highest point, height 1, at the origin, falling off "
+> >     "equally in every direction."
+> > )
+> >
+> > cc_axis_3d = np.linspace(-1.5, 1.5, 41)
+> > cc_x1_3d, cc_x2_3d = np.meshgrid(cc_axis_3d, cc_axis_3d)
+> > cc_dome_3d = 1 - cc_x1_3d**2 - cc_x2_3d**2
+> > cc_surface_3d = go.Surface(
+> >     x=cc_axis_3d, y=cc_axis_3d, z=cc_dome_3d,
+> >     colorscale=[[0, "#CCE0F0"], [1, "#0072B2"]], showscale=False)
+> > fig = go.Figure(cc_surface_3d)
+> > cc_scene_3d = {
+> >     "aspectmode": "cube",
+> >     "xaxis": {"title": "First coordinate, x1", "nticks": 5},
+> >     "yaxis": {"title": "Second coordinate, x2", "nticks": 5},
+> >     "zaxis": {"title": "Function value, f(x)", "nticks": 5},
+> >     "camera": {"eye": {"x": 1.8, "y": -1.8, "z": 1}},
+> > }
+> > cc_margin_3d = {"l": 0, "r": 0, "t": 0, "b": 0}
+> > fig.update_layout(
+> >     scene=cc_scene_3d, margin=cc_margin_3d,
+> >     legend={"orientation": "h"});
+> > print(
+> >     "```{=html}\n"
+> >     + f'<div role="img" aria-label="{html.escape(fig_alt)}">\n'
+> >     + fig.to_html(full_html=False, include_plotlyjs="cdn")
+> >     + "\n</div>\n```"
+> > )
 > > ```
 > >
 > > ## R
-> >
-> > [![Surface plot of f(x) = 1 - x1^2 - x2^2 for x1 and x2 from -1.5 to 1.5, a dome with its highest point, height 1, at the origin, falling off equally in every direction.](optimization-convexity_files/figure-html/concave-hessian-python-1.png)](optimization-convexity_files/figure-html/concave-hessian-python-1.png "Figure 6: The graph of the strictly concave function f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 1 - x_1^2 - x_2^2 of Example 9 is a dome with its highest point at \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}.")
 > >
 > > ## Python
 > >
@@ -1043,7 +1095,7 @@ Last modified: 2026-12-28 23:46:39 (PST)
 > >
 > > ## R
 > >
-> > [![Two feasible sets in the plane. A blue line, 3 x1 + 4 x2 = 5, holds two blue points, (-1, 2) and (1, 0.5), and the segment between them lies on the line. A vermilion unit circle holds two vermilion points, (1, 0) and (-1, 0); the dashed segment between them crosses the inside of the circle, through an open circle at the origin, which is not on the circle.](optimization-convexity_files/figure-html/convex-optimization-problem-r-3.png)](optimization-convexity_files/figure-html/convex-optimization-problem-r-3.png "Figure 7: The two feasible sets of Example 12. The segment between two points of the line stays on the line, so minimizing over the line is a convex problem. The segment between two points of the circle leaves it, through \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, so minimizing over the circle is not.")
+> > [![Two feasible sets in the plane. A blue line, 3 x1 + 4 x2 = 5, holds two blue points, (-1, 2) and (1, 0.5), and the segment between them lies on the line. A vermilion unit circle holds two vermilion points, (1, 0) and (-1, 0); the dashed segment between them crosses the inside of the circle, through an open circle at the origin, which is not on the circle.](optimization-convexity_files/figure-html/convex-optimization-problem-r-1.png)](optimization-convexity_files/figure-html/convex-optimization-problem-r-1.png "Figure 7: The two feasible sets of Example 12. The segment between two points of the line stays on the line, so minimizing over the line is a convex problem. The segment between two points of the circle leaves it, through \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, so minimizing over the circle is not.")
 > >
 > > ## Python
 > >

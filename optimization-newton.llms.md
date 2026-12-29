@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 23:46:39 (PST)
+Last modified: 2026-12-29 03:46:29 (PST)
 
 > **NOTE:**
 >
@@ -763,10 +763,14 @@ Last modified: 2026-12-28 23:46:39 (PST)
 > > nq_scale_sf <- list(nq_stops_sf, nq_cols_sf)
 > > nq_eye_sf <- list(x = 1.6, y = -1.6, z = 0.9)
 > > nq_camera_sf <- list(eye = nq_eye_sf)
-> > nq_xaxis_sf <- list(title = "x1")
-> > nq_yaxis_sf <- list(title = "x2")
-> > nq_zaxis_sf <- list(title = "f(x)")
+> > nq_xtitle_sf <- list(text = "First coordinate, x1")
+> > nq_ytitle_sf <- list(text = "Second coordinate, x2")
+> > nq_ztitle_sf <- list(text = "Function value, f(x)")
+> > nq_xaxis_sf <- list(title = nq_xtitle_sf)
+> > nq_yaxis_sf <- list(title = nq_ytitle_sf)
+> > nq_zaxis_sf <- list(title = nq_ztitle_sf)
 > > nq_scene_sf <- list(
+> >   aspectmode = "cube",
 > >   xaxis = nq_xaxis_sf,
 > >   yaxis = nq_yaxis_sf,
 > >   zaxis = nq_zaxis_sf,
@@ -808,27 +812,53 @@ Last modified: 2026-12-28 23:46:39 (PST)
 > > Show code
 > >
 > > ``` python
-> > import matplotlib.pyplot as plt
+> > import html
 > > import numpy as np
+> > import plotly.graph_objects as go
 > >
-> > nq_x1_3d, nq_x2_3d = np.meshgrid(np.linspace(-4, 4, 61),
-> >                                  np.linspace(-2, 2, 61))
+> > fig_alt = (
+> >     "Surface plot of f(x) = (x1^2 + 3 x2^2) / 2 for x1 from -4 to 4 and x2 "
+> >     "from -2 to 2. The surface is a bowl with its lowest point at the origin, "
+> >     "rising more steeply along x2 than along x1. A vermilion point marks the "
+> >     "start (3, 1) on the bowl's side and a black point marks the minimizer at "
+> >     "the origin."
+> > )
+> >
+> > nq_axis1_3d = np.linspace(-4, 4, 61)
+> > nq_axis2_3d = np.linspace(-2, 2, 61)
+> > nq_x1_3d, nq_x2_3d = np.meshgrid(nq_axis1_3d, nq_axis2_3d)
 > > nq_z_3d = (nq_x1_3d**2 + 3 * nq_x2_3d**2) / 2
-> > fig = plt.figure(figsize=(6, 4.5))
-> > ax = fig.add_subplot(projection="3d")
-> > ax.plot_surface(nq_x1_3d, nq_x2_3d, nq_z_3d, color="#0072B2", alpha=0.6)
-> > ax.scatter([3], [1], [6], color="#D55E00", label="start")
-> > ax.scatter([0], [0], [0], color="black", label="minimizer")
-> > ax.set_xlabel("x1")
-> > ax.set_ylabel("x2")
-> > ax.set_zlabel("f(x)")
-> > ax.legend(loc="upper right")
-> > plt.show();
+> > nq_surface_3d = go.Surface(
+> >     x=nq_axis1_3d, y=nq_axis2_3d, z=nq_z_3d,
+> >     colorscale=[[0, "#CCE0F0"], [1, "#0072B2"]],
+> >     showscale=False, opacity=0.8, showlegend=False)
+> > nq_start_3d = go.Scatter3d(
+> >     x=[3], y=[1], z=[6], mode="markers", name="start",
+> >     marker={"color": "#D55E00", "size": 5})
+> > nq_minimizer_3d = go.Scatter3d(
+> >     x=[0], y=[0], z=[0], mode="markers", name="minimizer",
+> >     marker={"color": "#000000", "size": 5})
+> > fig = go.Figure([nq_surface_3d, nq_start_3d, nq_minimizer_3d])
+> > nq_scene_3d = {
+> >     "aspectmode": "cube",
+> >     "xaxis": {"title": "First coordinate, x1", "nticks": 5},
+> >     "yaxis": {"title": "Second coordinate, x2", "nticks": 5},
+> >     "zaxis": {"title": "Function value, f(x)", "nticks": 5},
+> >     "camera": {"eye": {"x": 1.8, "y": -1.8, "z": 1}},
+> > }
+> > nq_margin_3d = {"l": 0, "r": 0, "t": 0, "b": 0}
+> > fig.update_layout(
+> >     scene=nq_scene_3d, margin=nq_margin_3d,
+> >     legend={"orientation": "h"});
+> > print(
+> >     "```{=html}\n"
+> >     + f'<div role="img" aria-label="{html.escape(fig_alt)}">\n'
+> >     + fig.to_html(full_html=False, include_plotlyjs="cdn")
+> >     + "\n</div>\n```"
+> > )
 > > ```
 > >
 > > ## R
-> >
-> > [![Surface plot of f(x) = (x1^2 + 3 x2^2) / 2 for x1 from -4 to 4 and x2 from -2 to 2. The surface is a bowl with its lowest point at the origin, rising more steeply along x2 than along x1. A vermilion point marks the start (3, 1) on the bowl's side and a black point marks the minimizer at the origin.](optimization-newton_files/figure-html/newton-quadratic-3d-python-1.png)](optimization-newton_files/figure-html/newton-quadratic-3d-python-1.png "Figure 6: The graph of f in Example 12 is a bowl whose lowest point is the origin.")
 > >
 > > ## Python
 > >
