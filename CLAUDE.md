@@ -41,7 +41,8 @@ Authoritative style guides:
   a site that vendors `anchor-landing.html` needs this step too, or its moved ids are not followed.
   The index also records each cross-referenceable id's number and title, each page's title and the site's title, for `cross-site-xrefs.lua`
 - `_extensions/Morrison-Lab/qwx/` --- the lab's shared filters, from [`Morrison-Lab/qwx`](https://github.com/Morrison-Lab/qwx)
-  (do not edit them here; fix them in qwx and run `quarto update Morrison-Lab/qwx`):
+  (do not edit them here; fix them in qwx,
+  and the weekly file sync (`.github/workflows/sync-site-scaffolding.yml`) brings the change here):
   - `cross-site-xrefs.lua` turns `@mcs:def-function`, a label on another lab notes site, into a link to the page of that site that holds it, labeled "Definition 1 in Functions (Math for Computer Science)";
     it fetches that site's `anchor-index.json` at render time and caches it in `.quarto/cross-site-xrefs/`
   - `cross-page-refs.lua` turns a citation of an id on another page of this site into a link to that page.
