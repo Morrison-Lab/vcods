@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2026-12-28 18:02:21 (PST)
+Last modified: 2026-12-28 19:09:30 (PST)
 
 # 1 Optimality conditions in several variables
 
