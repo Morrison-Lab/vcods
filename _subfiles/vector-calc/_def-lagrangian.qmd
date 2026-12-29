@@ -1,14 +1,16 @@
 :::{#def-lagrangian}
 #### Lagrangian
 
-For the [problem](#def-minimization-problem) of minimizing $f(\vx)$ over $\vx \in \reals^p$ subject to $\tp{\matr{A}} \vx = \vecf{b}$,
-with $\matr{A}$ a $p \times m$ [matrix](@lads:def-matrix) and $\vecf{b} \in \reals^m$,
-the **Lagrangian**
-[@wikipedia_lagrange_multiplier]
-is the function of $\vx \in \reals^p$ and $\vlagmult \in \reals^m$
+For the [problem](#def-minimization-problem) of minimizing $\optfnf{\vx}$ over $\vx \in \reals^{\coorddim}$
+subject to the $\nconstr$ [constraints](#def-constraints) $\ccprod{\constrmat}{\vx} = \linrhs$,
+with $\constrmat$ a $\coorddim \times \nconstr$ [matrix](@lads:def-matrix) and $\linrhs \in \reals^{\nconstr}$,
+the **Lagrangian** is the [objective](#def-objective-function)
+plus a weighted combination of the amounts by which $\vx$ misses the constraints
+[@wikipedia_lagrange_multiplier; @wiktionary_lagrangian].
+It is a [function](@mcs:def-function) of $\vx \in \reals^{\coorddim}$ and $\vlagmult \in \reals^{\nconstr}$:
 
 $$
-L(\vx, \vlagmult) \eqdef f(\vx) + \tp{\vlagmult} \paren{\tp{\matr{A}} \vx - \vecf{b}}.
-$$
+\lagrf{\vx, \vlagmult} \eqdef \optfnf{\vx} + \ccprod{\vlagmult}{\paren{\ccprod{\constrmat}{\vx} - \linrhs}}.
+$$ {#eq-lagrangian}
 
 :::

@@ -1,75 +1,99 @@
 :::{#exm-lagrangian}
 #### The gradients of the Lagrangian of a quadratic
 
-Let $f(\vx) = \tfrac{1}{2}\,\qform{\matr{S}}{\vx}$ with $\matr{S}$ symmetric and constant.
+Let $\optfnf{\vx} = \tfrac{1}{2}\,\qform{\quadmat}{\vx}$ with $\quadmat$ a [symmetric matrix](@lads:def-symmetric-matrix) that does not depend on $\vx$,
+and denote the [vector](@lads:def-column-vector) of [Lagrange multipliers](#def-lagrange-multipliers) by $\vlagmult$.
 By the [transpose of a product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#thm-transpose-product),
-$\tp{\vlagmult} \tp{\matr{A}} = \tp{(\matr{A} \vlagmult)}$, so
+$\ccprod{\vlagmult}{\tp{\constrmat}} = \tp{\paren{\constrmat \vlagmult}}$.
+The [Lagrangian](#def-lagrangian) is therefore
 
 $$
 \ba
-L(\vx, \vlagmult)
-&= \tfrac{1}{2}\,\qform{\matr{S}}{\vx} + \tp{\vlagmult} \tp{\matr{A}} \vx - \tp{\vlagmult} \vecf{b}
-&& \text{(distribute)}
+&\lagrf{\vx, \vlagmult}
 \\
-&= \tfrac{1}{2}\,\qform{\matr{S}}{\vx} + \tp{(\matr{A} \vlagmult)} \vx - \tp{\vlagmult} \vecf{b},
-&& \text{(transpose of a product)}
+&= \tfrac{1}{2}\,\qform{\quadmat}{\vx} + \ccprod{\vlagmult}{\ccprod{\constrmat}{\vx}} - \ccprod{\vlagmult}{\linrhs}
+\\
+&\quad \text{(distribute)}
+\\
+&= \tfrac{1}{2}\,\qform{\quadmat}{\vx} + \ccprod{\paren{\constrmat \vlagmult}}{\vx} - \ccprod{\vlagmult}{\linrhs}.
+\\
+&\quad \text{(transpose of a product)}
 \ea
-$$
+$$ {#eq-lagrangian-quadratic}
 
-and, since $\tp{\vlagmult} \paren{\tp{\matr{A}} \vx - \vecf{b}}$ is $1 \times 1$ and so equals its transpose,
+The product $\ccprod{\vlagmult}{\paren{\ccprod{\constrmat}{\vx} - \linrhs}}$ is $1 \times 1$,
+so it equals its transpose.
+The Lagrangian then has a second form:
 
 $$
-L(\vx, \vlagmult) = \tfrac{1}{2}\,\qform{\matr{S}}{\vx} + \tp{\paren{\tp{\matr{A}} \vx - \vecf{b}}} \vlagmult.
-$$
+\lagrf{\vx, \vlagmult} = \tfrac{1}{2}\,\qform{\quadmat}{\vx} + \ccprod{\paren{\ccprod{\constrmat}{\vx} - \linrhs}}{\vlagmult}.
+$$ {#eq-lagrangian-quadratic-transposed}
 
 The partial derivatives of a sum are the sums of the partial derivatives, entry by entry.
 Using the first of these forms, the [derivative of a quadratic form](vector-calculus-derivative-rules.qmd#cor-quadratic-form-symmetric) applies to the first [term](https://morrison-lab.github.io/mds/algebra-sums.html#def-term),
-the [derivative of a linear combination](vector-calculus-derivative-rules.qmd#cor-deriv-lincom-tp) to the second ($\matr{A} \vlagmult$ is constant in $\vx$),
-and the third is [constant with respect to a vector](vector-calculus-derivative-rules.qmd#def-constant-wrt-vector),
+the [derivative of a linear combination](vector-calculus-derivative-rules.qmd#cor-deriv-lincom-tp) to the second ($\constrmat \vlagmult$ is [constant](#def-constant-wrt-vector) in $\vx$),
+and the third is also constant in $\vx$:
 
 $$
 \ba
-\deriv{\vx} L(\vx, \vlagmult)
-&= \tfrac{1}{2}\,\deriv{\vx} \paren{\qform{\matr{S}}{\vx}} + \deriv{\vx} \paren{\tp{(\matr{A} \vlagmult)} \vx} - \deriv{\vx} \paren{\tp{\vlagmult} \vecf{b}}
-&& \text{(sum and constant multiple)}
+&\deriv{\vx} \lagrf{\vx, \vlagmult}
 \\
-&= \tfrac{1}{2} \paren{2 \matr{S} \vx} + \matr{A} \vlagmult - \vzero_{p \times 1}
-&& \text{(the three derivatives)}
+&= \tfrac{1}{2}\,\deriv{\vx} \paren{\qform{\quadmat}{\vx}} + \deriv{\vx} \paren{\ccprod{\paren{\constrmat \vlagmult}}{\vx}}
 \\
-&= \matr{S} \vx + \matr{A} \vlagmult.
-&& \text{(simplify)}
+&\quad {}- \deriv{\vx} \paren{\ccprod{\vlagmult}{\linrhs}}
+\\
+&\quad \text{(sum)}
+\\
+&= \tfrac{1}{2} \paren{2 \quadmat \vx} + \constrmat \vlagmult - \vzero_{\coorddim \times 1}
+\\
+&\quad \text{(differentiate)}
+\\
+&= \quadmat \vx + \constrmat \vlagmult.
+\\
+&\quad \text{(simplify)}
 \ea
-$$
+$$ {#eq-lagrangian-deriv-x}
 
-Using the second form, in which $f(\vx)$ and $\tp{\matr{A}} \vx - \vecf{b}$ are constant in $\vlagmult$,
-and the [derivative of a linear combination](vector-calculus-derivative-rules.qmd#cor-deriv-lincom-tp) again,
+In the second form, $\optfnf{\vx}$ and $\ccprod{\constrmat}{\vx} - \linrhs$ are constant in $\vlagmult$.
+The [derivative of a linear combination](vector-calculus-derivative-rules.qmd#cor-deriv-lincom-tp) applies again:
 
 $$
 \ba
-\deriv{\vlagmult} L(\vx, \vlagmult)
-&= \deriv{\vlagmult} f(\vx) + \deriv{\vlagmult} \paren{\tp{\paren{\tp{\matr{A}} \vx - \vecf{b}}} \vlagmult}
-&& \text{(sum)}
+&\deriv{\vlagmult} \lagrf{\vx, \vlagmult}
 \\
-&= \vzero_{m \times 1} + \paren{\tp{\matr{A}} \vx - \vecf{b}}
-&& \text{(the two derivatives)}
+&= \deriv{\vlagmult} \optfnf{\vx} + \deriv{\vlagmult} \paren{\ccprod{\paren{\ccprod{\constrmat}{\vx} - \linrhs}}{\vlagmult}}
 \\
-&= \tp{\matr{A}} \vx - \vecf{b}.
-&& \text{(simplify)}
+&\quad \text{(sum)}
+\\
+&= \vzero_{\nconstr \times 1} + \paren{\ccprod{\constrmat}{\vx} - \linrhs}
+\\
+&\quad \text{(differentiate)}
+\\
+&= \ccprod{\constrmat}{\vx} - \linrhs.
+\\
+&\quad \text{(simplify)}
 \ea
-$$
+$$ {#eq-lagrangian-deriv-multipliers}
 
-So $(\vx, \vlagmult)$ makes the gradients equal $\vzero_{p \times 1}$ and $\vzero_{m \times 1}$ exactly when
+Both [gradients](#def-vector-derivative) are zero exactly when
 
 $$
-\matr{S} \vx + \matr{A} \vlagmult = \vzero_{p \times 1}
-\quad \text{and} \quad
-\tp{\matr{A}} \vx = \vecf{b},
-\qquad\text{that is,}\qquad
-\underbrace{\sbmat{ \matr{S} & \matr{A} \\ \tp{\matr{A}} & \vzero_{m \times m} }}_{(p + m) \times (p + m)}
-\underbrace{\sbmat{ \vx \\ \vlagmult }}_{(p + m) \times 1}
-= \underbrace{\sbmat{ \vzero_{p \times 1} \\ \vecf{b} }}_{(p + m) \times 1},
+\ba
+\quadmat \vx + \constrmat \vlagmult &= \vzero_{\coorddim \times 1}
+\\
+\ccprod{\constrmat}{\vx} &= \linrhs.
+\ea
+$$ {#eq-kkt-rows}
+
+The second equation is the constraint itself.
+As one system in both unknowns, the two equations are
+
+$$
+\underbrace{\sbmat{ \quadmat & \constrmat \\ \tp{\constrmat} & \vzero_{\nconstr \times \nconstr} }}_{(\coorddim + \nconstr) \times (\coorddim + \nconstr)}
+\underbrace{\sbmat{ \vx \\ \vlagmult }}_{(\coorddim + \nconstr) \times 1}
+= \underbrace{\sbmat{ \vzero_{\coorddim \times 1} \\ \linrhs }}_{(\coorddim + \nconstr) \times 1}.
 $$ {#eq-kkt}
 
-the second equation being the constraint itself.
+<!-- no-figure: a symbolic calculation for any quadratic and any linear constraints, with no numbers to plot -->
 
 :::
