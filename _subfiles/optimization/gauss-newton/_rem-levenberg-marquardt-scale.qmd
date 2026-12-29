@@ -3,7 +3,7 @@
 ::: {#rem-levenberg-marquardt-scale}
 #### The Levenberg-Marquardt step depends on the units
 
-Let $\matr{J}$ be the [Jacobian matrix](#def-jacobian-matrix) of the residual functions.
+Let $\matr{J}$ be the [Jacobian matrix](#def-jacobian-matrix) of the residual [functions](@mcs:def-function).
 The [shift](#def-shifted-newton-step) $\tau \matr{I}_{\coorddim}$ adds the same number to every [diagonal entry](@lads:def-diagonal-entry) of $\stprod{\matr{J}}$,
 so changing the unit of one variable changes the step.
 The enzyme data of @exm-enzyme-rates come in parts per million,
