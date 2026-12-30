@@ -1,0 +1,9 @@
+::: {#exr-rosenbrock-gradient}
+
+#### Slope of the Rosenbrock function
+
+Let $\optfn$ be the [Rosenbrock function](#def-rosenbrock-function).
+
+Compute the [gradient](#def-vector-derivative) of $\optfn$ at $\vx$.
+
+:::

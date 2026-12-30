@@ -1,0 +1,59 @@
+<!-- The chunks here use start_rg and rosenbrock_grad_rg from _sol-rosenbrock-gradient.qmd: include that file first. -->
+
+::: {#sol-rosenbrock-path}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: rosenbrock-path-r
+#| code-fold: show
+n_steps_rg <- 1000
+path_rg <- matrix(start_rg, n_steps_rg + 1, 2, byrow = TRUE)
+for (k in seq_len(n_steps_rg)) {
+  slope_rg <- rosenbrock_grad_rg(path_rg[k, ])
+  path_rg[k + 1, ] <- path_rg[k, ] - 0.001 * slope_rg
+}
+last_rg <- path_rg[n_steps_rg + 1, ]
+square_rg <- sum((last_rg - c(1, 1))^2)
+distance_rg <- sqrt(square_rg)
+last_value_rg <- rosenbrock_rf(last_rg[1], last_rg[2])
+c(last_rg, value = last_value_rg, distance = distance_rg)
+```
+
+### Python
+
+```{python}
+#| label: rosenbrock-path-python
+#| code-fold: show
+n_steps_rg = 1000
+path_rg = np.tile(start_rg, (n_steps_rg + 1, 1))
+for k in range(n_steps_rg):
+    slope_rg = rosenbrock_grad_rg(path_rg[k])
+    path_rg[k + 1] = path_rg[k] - 0.001 * slope_rg
+last_rg = path_rg[-1]
+square_rg = np.sum((last_rg - 1) ** 2)
+distance_rg = np.sqrt(square_rg)
+print("last iterate:", last_rg)
+last_value_rg = rosenbrock_rf(last_rg[0], last_rg[1])
+print("value:", last_value_rg)
+print("distance:", distance_rg)
+```
+
+:::
+
+The last [iterate](#def-iterate) is about $(`{r} round(last_rg[1], 2)`, `{r} round(last_rg[2], 2)`)$.
+It is still $`{r} round(distance_rg, 2)`$ away from the [minimizer](@mds:def-global-minimizer) $(1, 1)$.
+The distance at the start was `{r} round(sqrt(sum((start_rg - c(1, 1))^2)), 2)`.
+
+The first step lowered the function by `{r} round(rosenbrock_rf(-1.2, 1) - rosenbrock_rf(path_rg[2, 1], path_rg[2, 2]), 1)`,
+and the other $999$ steps together lowered it by only `{r} round(rosenbrock_rf(path_rg[2, 1], path_rg[2, 2]) - rosenbrock_rf(last_rg[1], last_rg[2]), 1)`.
+@fig-rosenbrock-path shows why.
+The first step lands on the valley floor.
+The rest follow the floor,
+where the [gradient](#def-vector-derivative) is small.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-rosenbrock-path.qmd >}}
+
+:::

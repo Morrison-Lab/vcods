@@ -1,0 +1,101 @@
+<!-- The chunks here use path_rg from _sol-rosenbrock-path.qmd, and rf_grid, g1_rf and g2_rf from _fig-rosenbrock-function.qmd. -->
+
+::: {#fig-rosenbrock-path}
+
+<!-- no-3d: fig-rosenbrock-function-3d, earlier in the section, shows this surface, and its walls would hide the path -->
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: rosenbrock-path-figure-r
+#| fig-alt: >-
+#|   Contour plot of the Rosenbrock function over first coordinates
+#|   from -2 to 2 and second coordinates from -1 to 3,
+#|   with the path of 1000 gradient descent steps.
+#|   From the start at (-1.2, 1), an orange triangle,
+#|   the path drops onto the curved valley floor in one step.
+#|   It then follows the floor down past the origin
+#|   and ends at a purple diamond near (0.33, 0.10),
+#|   far short of the minimizer at (1, 1), a blue circle.
+#| fig-height: 4
+#| fig-width: 5
+# The same contour levels as in the first figure of the valley.
+levels_rg <- c(1, 3, 10, 30, 100, 300, 1000)
+path_data_rg <- data.frame(x1 = path_rg[, 1], x2 = path_rg[, 2])
+ends_rg <- rbind(start_rg, last_rg, c(1, 1))
+names_rg <- c("start", "after 1000 steps", "minimizer")
+ends_data_rg <- data.frame(
+  name = names_rg,
+  x1 = ends_rg[, 1],
+  x2 = ends_rg[, 2]
+)
+colours_rg <- c("#D55E00", "#8E4585", "#0072B2")
+shapes_rg <- c(17, 18, 16)
+aes_rg <- ggplot2::aes(x1, x2)
+contour_aes_rg <- ggplot2::aes(z = f)
+ends_aes_rg <- ggplot2::aes(colour = name, shape = name)
+ggplot2::ggplot(rf_grid, aes_rg) +
+  ggplot2::geom_contour(
+    contour_aes_rg,
+    colour = "grey60",
+    breaks = levels_rg # check-unexplained-choices: allow
+  ) +
+  ggplot2::geom_path(data = path_data_rg, linewidth = 0.8) +
+  ggplot2::geom_point(ends_aes_rg, data = ends_data_rg, size = 3) +
+  ggplot2::scale_colour_manual(values = colours_rg, limits = names_rg) +
+  ggplot2::scale_shape_manual(values = shapes_rg, limits = names_rg) +
+  ggplot2::coord_equal(xlim = c(-2, 2), ylim = c(-1, 3)) +
+  ggplot2::labs(
+    x = "first coordinate", y = "second coordinate",
+    colour = NULL, shape = NULL
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: rosenbrock-path-figure-python
+#| fig-alt: >-
+#|   Contour plot of the Rosenbrock function over first coordinates
+#|   from -2 to 2 and second coordinates from -1 to 3,
+#|   with the path of 1000 gradient descent steps.
+#|   From the start at (-1.2, 1), an orange triangle,
+#|   the path drops onto the curved valley floor in one step.
+#|   It then follows the floor down past the origin
+#|   and ends at a purple diamond near (0.33, 0.10),
+#|   far short of the minimizer at (1, 1), a blue circle.
+#| fig-height: 4
+#| fig-width: 5
+# The same contour levels as in the first figure of the valley.
+levels_rg = [1, 3, 10, 30, 100, 300, 1000]
+heights_rg = rosenbrock_rf(g1_rf, g2_rf)
+fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
+ax.contour(g1_rf, g2_rf, heights_rg, levels=levels_rg, colors="grey")
+ax.plot(path_rg[:, 0], path_rg[:, 1], color="black")
+ax.plot(start_rg[0], start_rg[1], "^", color="#D55E00",
+        markersize=8, label="start")
+ax.plot(last_rg[0], last_rg[1], "D", color="#8E4585",
+        markersize=8, label="after 1000 steps")
+ax.plot(1, 1, "o", color="#0072B2", markersize=8, label="minimizer")
+ax.set_aspect("equal")
+ax.set_xlim(-2, 2)
+ax.set_ylim(-1, 3)
+ax.set_xlabel("first coordinate")
+ax.set_ylabel("second coordinate")
+fig.legend(loc="outside lower center", ncol=3)
+plt.show()
+```
+
+:::
+
+The path of $1000$ [gradient descent](#def-gradient-descent) steps on the [Rosenbrock function](#def-rosenbrock-function),
+from the start in @exr-rosenbrock-first-step,
+over the [level curves](#def-level-curve).
+The levels are those of @fig-rosenbrock-function,
+about three times apart,
+because equal gaps would leave the valley floor empty.
+
+:::
