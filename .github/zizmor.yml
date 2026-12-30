@@ -1,4 +1,4 @@
-# zizmor configuration for qwt.
+# zizmor configuration for vcods.
 #
 # See https://docs.zizmor.sh/configuration/. `check-quarto-website.yml` runs zizmor
 # in its default `regular` persona; this file adjusts one audit and nothing
