@@ -12,3 +12,27 @@ and @fig-rosenbrock-function-3d shows how steep its sides are.
 {{< include /vcods/_subfiles/vector-calc/_fig-rosenbrock-function.qmd >}}
 
 {{< include /vcods/_subfiles/vector-calc/_fig-rosenbrock-function-3d.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-rosenbrock-gradient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-rosenbrock-gradient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-rosenbrock-first-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-rosenbrock-first-step.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exr-rosenbrock-path.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_sol-rosenbrock-path.qmd >}}

@@ -1,0 +1,32 @@
+::: {#sol-rosenbrock-first-step}
+
+At the starting [point](@lads:def-real-coordinate-space), $\devof{\decvar_2}{\decvar_1^2}$ is $-0.44$ and $\devof{1}{\decvar_1}$ is $2.2$.
+So the [gradient](#def-vector-derivative) of @eq-rosenbrock-gradient is
+
+$$
+\ba
+\gradf{\optfn}(\iterpoint{\vx}{0})
+&= \sbmat{480 \times (-0.44) - 4.4 \\ 200 \times (-0.44)}
+\\
+&= \sbmat{-215.6 \\ -88}.
+\ea
+$$ {#eq-rosenbrock-start-gradient}
+
+The first [iterate](#def-iterate)
+follows from @def-gradient-descent and @eq-rosenbrock-start-gradient:
+
+$$
+\ba
+\iterpoint{\vx}{1}
+&= \sbmat{-1.2 \\ 1} - 0.001 \sbmat{-215.6 \\ -88}
+\\
+&= \sbmat{-0.9844 \\ 1.088}.
+\ea
+$$ {#eq-rosenbrock-first-iterate}
+
+This one step lowers $\optfn$ from $`{r} round(rosenbrock_rf(-1.2, 1), 1)`$
+to $`{r} round(rosenbrock_rf(-0.9844, 1.088), 2)`$.
+
+<!-- no-figure: the figure in the solution of exr-rosenbrock-path shows this step -->
+
+:::

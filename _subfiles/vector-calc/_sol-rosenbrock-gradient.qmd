@@ -1,0 +1,96 @@
+::: {#sol-rosenbrock-gradient}
+
+The first [term](@mds:def-term) of $\optfn$ involves both [coordinates](@lads:def-coordinates),
+and the second involves only $\decvar_1$.
+The chain rule, applied to each term, gives both [partial derivatives](#def-partial-derivative):
+
+$$
+\ba
+&\deriv{\decvar_1} \optfnf{\vx}
+\\
+&\quad = 200 \devof{\decvar_2}{\decvar_1^2} \paren{-2 \decvar_1} + 2 \devof{1}{\decvar_1} \paren{-1}
+\\
+&\quad = -400 \decvar_1 \devof{\decvar_2}{\decvar_1^2} - 2 \devof{1}{\decvar_1},
+\ea
+$$ {#eq-rosenbrock-partial-1}
+
+and
+
+$$
+\deriv{\decvar_2} \optfnf{\vx}
+= 200 \devof{\decvar_2}{\decvar_1^2}.
+$$ {#eq-rosenbrock-partial-2}
+
+They are the entries of the [gradient](#def-vector-derivative):
+
+$$
+\gradf{\optfn}(\vx) =
+\sbmat{
+-400 \decvar_1 \devof{\decvar_2}{\decvar_1^2} - 2 \devof{1}{\decvar_1} \\
+200 \devof{\decvar_2}{\decvar_1^2}
+}.
+$$ {#eq-rosenbrock-gradient}
+
+<!-- no-figure: the solution is a formula; the path in the solution of exr-rosenbrock-path shows the gradient at work -->
+
+:::
+
+{{< slidebreak >}}
+
+The next code block compares @eq-rosenbrock-gradient
+with central finite differences at the starting [point](@lads:def-real-coordinate-space) $(-1.2, 1)$.
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: rosenbrock-gradient-r
+#| code-fold: show
+rosenbrock_grad_rg <- function(x) {
+  gap <- x[1]^2 - x[2]
+  c(400 * x[1] * gap - 2 * (1 - x[1]), -200 * gap)
+}
+
+start_rg <- c(-1.2, 1)
+h_rg <- 1e-5
+rise_first_rg <- rosenbrock_rf(-1.2 + h_rg, 1) -
+  rosenbrock_rf(-1.2 - h_rg, 1)
+rise_second_rg <- rosenbrock_rf(-1.2, 1 + h_rg) -
+  rosenbrock_rf(-1.2, 1 - h_rg)
+rises_rg <- c(rise_first_rg, rise_second_rg)
+rbind(
+  formula = rosenbrock_grad_rg(start_rg),
+  differences = rises_rg / (2 * h_rg)
+)
+```
+
+### Python
+
+```{python}
+#| label: rosenbrock-gradient-python
+#| code-fold: show
+import numpy as np
+
+
+def rosenbrock_grad_rg(x):
+    gap = x[0] ** 2 - x[1]
+    return np.array([400 * x[0] * gap - 2 * (1 - x[0]), -200 * gap])
+
+
+start_rg = np.array([-1.2, 1.0])
+h_rg = 1e-5
+rise_first_rg = (
+    rosenbrock_rf(-1.2 + h_rg, 1) - rosenbrock_rf(-1.2 - h_rg, 1)
+)
+rise_second_rg = (
+    rosenbrock_rf(-1.2, 1 + h_rg) - rosenbrock_rf(-1.2, 1 - h_rg)
+)
+rises_rg = np.array([rise_first_rg, rise_second_rg])
+print("formula:    ", rosenbrock_grad_rg(start_rg))
+print("differences:", rises_rg / (2 * h_rg))
+```
+
+:::
+
+The formula and the differences agree.

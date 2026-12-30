@@ -1,0 +1,11 @@
+::: {#exr-rosenbrock-first-step}
+
+#### First step on the Rosenbrock function
+
+[Gradient descent](#def-gradient-descent) on the [Rosenbrock function](#def-rosenbrock-function) $\optfn$
+starts from $\iterpoint{\vx}{0} = \tp{(-1.2, 1)}$,
+with [step length](#def-gradient-descent) $\steplen = 0.001$.
+
+Compute the first [iterate](#def-iterate), $\iterpoint{\vx}{1}$.
+
+:::
