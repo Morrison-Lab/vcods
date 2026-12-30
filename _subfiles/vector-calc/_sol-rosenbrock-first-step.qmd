@@ -1,6 +1,6 @@
 ::: {#sol-rosenbrock-first-step}
 
-At the starting [point](@lads:def-real-coordinate-space), $\devof{\decvar_2}{\decvar_1^2}$ is $-0.44$ and $\devof{1}{\decvar_1}$ is $2.2$.
+At the starting [point](@lads:def-real-coordinate-space), $\devof{\decvar_2}{\decvar_1^2}$ is $-0.44$ and $1 - \decvar_1$ is $2.2$.
 So the [gradient](#def-vector-derivative) of @eq-rosenbrock-gradient is
 
 $$

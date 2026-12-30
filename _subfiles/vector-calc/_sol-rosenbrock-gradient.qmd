@@ -10,9 +10,9 @@ $$
 \ba
 &\deriv{\decvar_1} \optfnf{\vx}
 \\
-&\quad = 200 \devof{\decvar_2}{\decvar_1^2} \paren{-2 \decvar_1} + 2 \devof{1}{\decvar_1} \paren{-1}
+&\quad = 200 \devof{\decvar_2}{\decvar_1^2} \paren{-2 \decvar_1} + 2 \paren{1 - \decvar_1} \paren{-1}
 \\
-&\quad = -400 \decvar_1 \devof{\decvar_2}{\decvar_1^2} - 2 \devof{1}{\decvar_1},
+&\quad = -400 \decvar_1 \devof{\decvar_2}{\decvar_1^2} - 2 \paren{1 - \decvar_1},
 \ea
 $$ {#eq-rosenbrock-partial-1}
 
@@ -28,7 +28,7 @@ They are the entries of the [gradient](#def-vector-derivative):
 $$
 \gradf{\optfn}(\vx) =
 \sbmat{
--400 \decvar_1 \devof{\decvar_2}{\decvar_1^2} - 2 \devof{1}{\decvar_1} \\
+-400 \decvar_1 \devof{\decvar_2}{\decvar_1^2} - 2 \paren{1 - \decvar_1} \\
 200 \devof{\decvar_2}{\decvar_1^2}
 }.
 $$ {#eq-rosenbrock-gradient}
