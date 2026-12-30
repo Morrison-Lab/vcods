@@ -1,3 +1,5 @@
+<!-- The chunks here use path_rg from _sol-rosenbrock-path.qmd, and rf_grid, g1_rf and g2_rf from _fig-rosenbrock-function.qmd. -->
+
 ::: {#fig-rosenbrock-path}
 
 <!-- no-3d: fig-rosenbrock-function-3d, earlier in the section, shows this surface, and its walls would hide the path -->

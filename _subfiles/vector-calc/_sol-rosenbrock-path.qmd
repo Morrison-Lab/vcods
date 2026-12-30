@@ -1,3 +1,5 @@
+<!-- The chunks here use start_rg and rosenbrock_grad_rg from _sol-rosenbrock-gradient.qmd: include that file first. -->
+
 ::: {#sol-rosenbrock-path}
 
 ::: {.panel-tabset group="language"}
@@ -42,8 +44,8 @@ print("distance:", distance_rg)
 :::
 
 The last [iterate](#def-iterate) is about $(`{r} round(last_rg[1], 2)`, `{r} round(last_rg[2], 2)`)$.
-It is still $`{r} round(distance_rg, 2)`$ away from the [minimizer](@mds:def-global-minimizer) $(1, 1)$,
-about half of the `{r} round(sqrt(sum((start_rg - c(1, 1))^2)), 2)` that separated them at the start.
+It is still $`{r} round(distance_rg, 2)`$ away from the [minimizer](@mds:def-global-minimizer) $(1, 1)$.
+The distance at the start was `{r} round(sqrt(sum((start_rg - c(1, 1))^2)), 2)`.
 
 The first step lowered the function by `{r} round(rosenbrock_rf(-1.2, 1) - rosenbrock_rf(path_rg[2, 1], path_rg[2, 2]), 1)`,
 and the other $999$ steps together lowered it by only `{r} round(rosenbrock_rf(path_rg[2, 1], path_rg[2, 2]) - rosenbrock_rf(last_rg[1], last_rg[2]), 1)`.

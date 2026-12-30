@@ -2,7 +2,7 @@
 
 #### A thousand steps along the valley
 
-Run $1000$ steps of the [gradient descent](#def-gradient-descent) of @exr-rosenbrock-first-step.
+Continue the [gradient descent](#def-gradient-descent) of @exr-rosenbrock-first-step to $1000$ steps.
 
 Compare the last [iterate](#def-iterate) with the [minimizer](@mds:def-global-minimizer) $(1, 1)$.
 

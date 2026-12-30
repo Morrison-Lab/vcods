@@ -1,3 +1,5 @@
+<!-- The chunks here use rosenbrock_rf from _exm-rosenbrock-function.qmd: include that file first. -->
+
 ::: {#sol-rosenbrock-gradient}
 
 The first [term](@mds:def-term) of $\optfn$ involves both [coordinates](@lads:def-coordinates),
