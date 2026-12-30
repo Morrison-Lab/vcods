@@ -18,6 +18,11 @@ jobs:
     uses: Morrison-Lab/gha/.github/workflows/check-template-identity.yml@v3
     with:
       template: Morrison-Lab/qwt
+      # The check's own default list, plus the package help page, which kept
+      # the template's title and author.
+      files: >-
+        _quarto.yml _quarto-website.yml _quarto-book.yml DESCRIPTION index.qmd
+        man/*.Rd
       strings: |
         Quarto Website Template
         Your Name
