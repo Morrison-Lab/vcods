@@ -14,7 +14,7 @@ Code
 
 Published
 
-Last modified: 2026-12-30 09:22:05 (PST)
+Last modified: 2026-12-30 14:11:54 (PST)
 
 # 1 Orbits that separate
 
@@ -240,7 +240,7 @@ Last modified: 2026-12-30 09:22:05 (PST)
 >
 > **The map is [topologically transitive](#def-topologically-transitive).** Let $V$ be another open interval that contains a state $y$ of $[0, 1]$. Some orbit that starts in $U$ reaches $y$, so it visits $V$.
 >
-> $U$ contains a [periodic point](discrete-dynamical-systems.llms.md#def-periodic-point). Choose $k\ge 1$ so large that $(2^{k} - 1)(b - a) \ge 1$. Then there is a $\theta \in [a, b]$ for which $n = (2^{k} - 1)\,\theta$ is an [integer](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-integers), and
+> $U$ contains a [periodic point](discrete-dynamical-systems.llms.md#def-periodic-point). Choose $k\ge 1$ so large that $(2^{k} - 1)(b - a) \ge 1$. Then there is a $\theta \in [a, b]$ for which $n = (2^{k} - 1)\,\theta$ is an [integer](https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers), and
 >
 > $$\begin{aligned}
 > {{x}^{(k)}}
