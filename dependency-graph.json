@@ -138,6 +138,7 @@
    ]
   }
  ],
+ "groupNoun": "module",
  "nodes": [
   {
    "id": "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
