@@ -9,7 +9,8 @@ rules:
       policies:
         # The lab's own actions and reusable workflows are used at a moving
         # tag such as `@v3` on purpose, so that a fix reaches every site.
-        # `ref-pin` accepts any tag, and a branch such as `@main` too.
+        # `ref-pin` accepts any ref, so a branch such as `@main` passes too:
+        # https://docs.zizmor.sh/audits/#unpinned-uses
         "Morrison-Lab/*": ref-pin
         # Every other action names the full commit of a release, with the
         # version in a comment, because its owner can move a tag to other code.
