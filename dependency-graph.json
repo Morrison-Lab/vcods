@@ -35,6 +35,10 @@
     {
      "page": "vector-calculus-directional-derivatives",
      "title": "Directional Derivatives"
+    },
+    {
+     "page": "vector-calculus-differentiability",
+     "title": "Differentiability in Several Variables"
     }
    ]
   },
@@ -903,6 +907,16 @@
    "title": "Set",
    "external": true,
    "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-set"
+  },
+  {
+   "id": "mcs/subsets#def-bound",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-bound",
+   "kind": "def",
+   "title": "Lower bound and upper bound",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound"
   },
   {
    "id": "mcs/subsets#def-interval",
@@ -3213,6 +3227,46 @@
    "title": "Row and column derivatives are transposes",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "vcods/vector-calculus-differentiability#def-differentiable-several",
+   "site": "vcods",
+   "page": "vector-calculus-differentiability",
+   "div": "def-differentiable-several",
+   "kind": "def",
+   "title": "Differentiability at a point in several variables",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/vector-calculus-differentiability#thm-continuous-partials-differentiable",
+   "site": "vcods",
+   "page": "vector-calculus-differentiability",
+   "div": "thm-continuous-partials-differentiable",
+   "kind": "thm",
+   "title": "Continuous partial derivatives make a function differentiable",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/vector-calculus-differentiability#thm-differentiable-continuous",
+   "site": "vcods",
+   "page": "vector-calculus-differentiability",
+   "div": "thm-differentiable-continuous",
+   "kind": "thm",
+   "title": "A function is continuous where it is differentiable",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/vector-calculus-differentiability#thm-differentiable-directional",
+   "site": "vcods",
+   "page": "vector-calculus-differentiability",
+   "div": "thm-differentiable-directional",
+   "kind": "thm",
+   "title": "A differentiable function has a directional derivative along every direction",
+   "external": false,
+   "position": 2
   },
   {
    "id": "vcods/vector-calculus-directional-derivatives#cor-gradient-steepest-decrease",
@@ -6788,6 +6842,106 @@
   ],
   [
    "vcods/vector-calculus-derivative-rules#thm-row-deriv-tp-col-deriv",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#def-differentiable-several",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#def-differentiable-several",
+   "vcods/vector-calculus-gradients#def-linear-approximation-vector"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#def-differentiable-several",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-continuous-partials-differentiable",
+   "lads/linear-algebra-bases#def-coordinates"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-continuous-partials-differentiable",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-continuous-partials-differentiable",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-continuous-partials-differentiable",
+   "mds/algebra-basics#def-signed-difference"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-continuous-partials-differentiable",
+   "vcods/vector-calculus-differentiability#def-differentiable-several"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-continuous-partials-differentiable",
+   "vcods/vector-calculus-gradients#def-linear-approximation-vector"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-continuous-partials-differentiable",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-continuous-partials-differentiable",
+   "vcods/vector-calculus-hessian#def-continuous-several"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-differentiable-continuous",
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-differentiable-continuous",
+   "lads/linear-algebra-inner-products#thm-triangle-inequality"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-differentiable-continuous",
+   "mcs/subsets#def-bound"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-differentiable-continuous",
+   "vcods/vector-calculus-differentiability#def-differentiable-several"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-differentiable-continuous",
+   "vcods/vector-calculus-hessian#def-continuous-several"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-differentiable-directional",
+   "lads/linear-algebra-orthogonality#def-unit-vector"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-differentiable-directional",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-differentiable-directional",
+   "mcs/divisibility#def-inequality"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-differentiable-directional",
+   "mcs/subsets#def-bound"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-differentiable-directional",
+   "mds/calculus-derivatives#def-difference-quotient"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-differentiable-directional",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-differentiable-directional",
+   "vcods/vector-calculus-differentiability#def-differentiable-several"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-differentiable-directional",
+   "vcods/vector-calculus-directional-derivatives#def-directional-derivative"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-differentiable-directional",
    "vcods/vector-calculus-gradients#def-vector-derivative"
   ],
   [

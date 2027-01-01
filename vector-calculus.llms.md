@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 13:20:26 (PST)
+Last modified: 2027-01-01 14:21:12 (PST)
 
 # 1 Pages on this topic
 
@@ -14,6 +14,7 @@ The notes on this topic are split across these pages:
 - The [Jacobians and Derivative Rules](vector-calculus-derivative-rules.llms.md) page: [Jacobian matrices](vector-calculus-derivative-rules.llms.md#def-jacobian-matrix), derivatives of linear forms and [quadratic forms](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form), and the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) chain rule.
 - The [Second Partial Derivatives and the Hessian](vector-calculus-hessian.llms.md) page: [Hessian matrices](vector-calculus-hessian.llms.md#def-hessian), [continuity in several variables](vector-calculus-hessian.llms.md#def-continuous-several), and the [symmetry of the Hessian](vector-calculus-hessian.llms.md#thm-hessian-symmetric).
 - The [Directional Derivatives](vector-calculus-directional-derivatives.llms.md) page: why a step along the gradient increases a function fastest, and the [vector field](vector-calculus-directional-derivatives.llms.md#def-vector-field) of its gradients.
+- The [Differentiability in Several Variables](vector-calculus-differentiability.llms.md) page: when the [linear approximation](vector-calculus-gradients.llms.md#def-linear-approximation-vector) is [close enough](vector-calculus-differentiability.llms.md#def-differentiable-several) for the gradient to give every directional derivative.
 
 A link to a section, theorem or definition on this page from before the split goes on to the page that now holds it.
 

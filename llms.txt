@@ -23,6 +23,7 @@
 - [Step Length and Momentum](https://morrison-lab.github.io/vcods/optimization-step-length.llms.md)
 - [Optimization](https://morrison-lab.github.io/vcods/optimization.llms.md)
 - [Jacobians and Derivative Rules](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.llms.md)
+- [Differentiability in Several Variables](https://morrison-lab.github.io/vcods/vector-calculus-differentiability.llms.md)
 - [Directional Derivatives](https://morrison-lab.github.io/vcods/vector-calculus-directional-derivatives.llms.md)
 - [Partial Derivatives and Gradients](https://morrison-lab.github.io/vcods/vector-calculus-gradients.llms.md)
 - [Second Partial Derivatives and the Hessian](https://morrison-lab.github.io/vcods/vector-calculus-hessian.llms.md)
