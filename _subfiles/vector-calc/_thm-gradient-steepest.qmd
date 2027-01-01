@@ -3,10 +3,10 @@
 :::{#thm-gradient-steepest}
 #### The gradient points in the direction of steepest increase
 
-Let $f : \reals^p \to \reals$ have continuous [partial derivatives](#def-partial-derivative),
-and let $\vx \in \reals^p$ be a [point](@lads:def-real-coordinate-space) with $\gradf{f}(\vx) \ne \vzero$.
+Let $f : \reals^p \to \reals$ have [continuous](#def-continuous-several) [partial derivatives](#def-partial-derivative),
+and let $\vx \in \reals^p$ be a [point](@lads:def-real-coordinate-space) at which the [gradient](#def-vector-derivative) $\gradf{f}(\vx)$ is not the [zero vector](@lads:def-zero-vector) $\vzero$.
 Among the [directional derivatives](#def-directional-derivative) of $f$ at $\vx$,
-the largest is the one along the [gradient](#def-vector-derivative),
+the largest is the one along the gradient,
 and it equals the [length](@lads:def-norm) of the gradient:
 
 $$
@@ -36,6 +36,6 @@ D_{\vu} f(\vx)
 $$ {#eq-gradient-steepest-bound}
 
 The second line is the [Cauchy-Schwarz inequality](@lads:thm-cauchy-schwarz).
-It is an equality only when $\vu = \alpha \gradf{f}(\vx)$ for some $\alpha > 0$,
-and then $\norm{\vu} = 1$ gives $\alpha = 1 / \norm{\gradf{f}(\vx)}$.
+It is an equality only when $\vu$ is a positive multiple of $\gradf{f}(\vx)$.
+The only such multiple with length $1$ is $\gradf{f}(\vx) / \norm{\gradf{f}(\vx)}$.
 :::

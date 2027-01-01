@@ -17,6 +17,9 @@ The notes on this topic are split across these pages:
 - The [Jacobians and Derivative Rules](vector-calculus-derivative-rules.qmd) page:
   [Jacobian matrices](vector-calculus-derivative-rules.qmd#def-jacobian-matrix),
   derivatives of linear forms and [quadratic forms](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form), and the [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) chain rule.
+- The [Directional Derivatives](vector-calculus-directional-derivatives.qmd) page:
+  the [rate of change along any direction](vector-calculus-directional-derivatives.qmd#def-directional-derivative),
+  and [why the gradient is the steepest direction](vector-calculus-directional-derivatives.qmd#thm-gradient-steepest).
 - The [Second Partial Derivatives and the Hessian](vector-calculus-hessian.qmd) page:
   [Hessian matrices](vector-calculus-hessian.qmd#def-hessian),
   [continuity in several variables](vector-calculus-hessian.qmd#def-continuous-several),

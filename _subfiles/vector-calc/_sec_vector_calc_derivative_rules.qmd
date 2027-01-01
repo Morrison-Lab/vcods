@@ -177,31 +177,3 @@
 {{< slidebreak >}}
 
 {{< include /vcods/_subfiles/vector-calc/_exm-gradient-of-linear.qmd >}}
-
-# Directional derivatives {#sec-directional-derivatives}
-
-{{< include /vcods/_subfiles/vector-calc/_def-directional-derivative.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_exm-directional-derivative.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_thm-directional-derivative-gradient.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_exm-directional-derivative-gradient.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_thm-gradient-steepest.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_cor-gradient-steepest-decrease.qmd >}}
-
-{{< slidebreak >}}
-
-{{< include /vcods/_subfiles/vector-calc/_exm-gradient-steepest.qmd >}}

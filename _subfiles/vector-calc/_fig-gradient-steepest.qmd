@@ -22,18 +22,27 @@ along_gs <- atan2(
   x = 2
 )
 marks_gs <- tibble::tribble(
-  ~direction, ~angle, ~rate,
+  ~direction, ~radians, ~rate,
   "along the gradient", along_gs, sqrt(20),
   "against the gradient", along_gs + pi, -sqrt(20)
-)
-waves_gs <- tibble::tibble(angle = pi * seq(0, 2, by = 0.01)) |>
-  dplyr::mutate(
-    rate = 2 * cos(angle) + 4 * sin(angle)
+) |>
+  dplyr::mutate(angle = radians * 180 / pi)
+angles_gs <- seq(0, 360, by = 2)
+waves_gs <- tibble::tibble(
+  angle = angles_gs,
+  radians = angle * pi / 180,
+  rate = 2 * cos(radians) + 4 * sin(radians)
+) |>
+  labelled::set_variable_labels(
+    angle = "angle of the direction (degrees)",
+    rate = "directional derivative"
   )
+mark_colours_gs <- c("#D55E00", "#009E73")
+mark_shapes_gs <- c(17, 16)
 waves_gs |>
   ggplot2::ggplot() +
   ggplot2::aes(
-    x = angle * 180 / pi,
+    x = angle,
     y = rate
   ) +
   ggplot2::geom_hline(
@@ -52,12 +61,8 @@ waves_gs |>
     data = marks_gs,
     size = 3
   ) +
-  ggplot2::scale_colour_manual(values = c("#D55E00", "#009E73")) +
-  ggplot2::scale_shape_manual(values = c(17, 16)) +
-  ggplot2::labs(
-    x = "angle of the direction (degrees)",
-    y = "directional derivative"
-  ) +
+  ggplot2::scale_colour_manual(values = mark_colours_gs) +
+  ggplot2::scale_shape_manual(values = mark_shapes_gs) +
   ggplot2::theme(legend.position = "bottom")
 ```
 
@@ -80,7 +85,8 @@ import numpy as np
 angle_gs = np.linspace(0, 360, 361)
 radians_gs = np.radians(angle_gs)
 rate_gs = 2 * np.cos(radians_gs) + 4 * np.sin(radians_gs)
-top_gs = np.degrees(np.arctan2(4, 2))
+top_radians_gs = np.arctan2(4, 2)
+top_gs = np.degrees(top_radians_gs)
 size_gs = np.sqrt(20)
 fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
 ax.axhline(0, color="dimgrey")
@@ -102,7 +108,7 @@ plt.show()
 :::
 
 The [directional derivatives](#def-directional-derivative) of @exm-gradient-steepest at one [point](@lads:def-real-coordinate-space),
-against the [angle](@lads:def-angle) of the direction.
+against the [angle](@lads:def-angle) of the [direction](#def-direction).
 The largest is along the [gradient](#def-vector-derivative) (green dot),
 and the smallest is against it (vermilion triangle).
 

@@ -15,9 +15,14 @@
 #|   touches the parabola at a dot, at step 0 and value 3.
 #| fig-height: 3.5
 #| fig-width: 6
-slice_dd <- tibble::tibble(step = seq(-1, 1, by = 0.02)) |>
-  dplyr::mutate(
-    value = (1 + 0.6 * step)^2 + 2 * (1 + 0.8 * step)^2
+step_dd <- seq(-1, 1, by = 0.02)
+slice_dd <- tibble::tibble(
+  step = step_dd,
+  value = (1 + 0.6 * step)^2 + 2 * (1 + 0.8 * step)^2
+) |>
+  labelled::set_variable_labels(
+    step = "step, h",
+    value = "function value"
   )
 start_dd <- tibble::tibble(
   step = 0,
@@ -41,10 +46,6 @@ slice_dd |>
   ggplot2::geom_point(
     data = start_dd,
     size = 3
-  ) +
-  ggplot2::labs(
-    x = "step, h",
-    y = "function value"
   )
 ```
 

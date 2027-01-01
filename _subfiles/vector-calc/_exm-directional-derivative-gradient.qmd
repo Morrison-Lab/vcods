@@ -3,8 +3,6 @@
 :::{#exm-directional-derivative-gradient}
 #### The same directional derivative from the gradient
 
-<!-- no-figure: the example repeats the computation that the figure of the example above draws -->
-
 The [gradient](#def-vector-derivative) of the $f(\vx) = x_1^2 + 2 x_2^2$ of @exm-directional-derivative
 is $\gradf{f}(\vx) = \tp{(2 x_1, 4 x_2)}$,
 which is $\tp{(2, 4)}$ at $\vx = \tp{(1, 1)}$.
@@ -24,8 +22,12 @@ D_{\vu} f(\vx)
 \ea
 $$ {#eq-directional-derivative-dot}
 
-which agrees with the limit.
-No limit is needed for any other direction at $\vx$:
-each takes one more [dot product](@lads:def-dot-product) with the same gradient.
+which agrees with the [limit](@mds:def-limit).
+For any other [direction](#def-direction) at $\vx$,
+one more [dot product](@lads:def-dot-product) with the same gradient is enough.
+
+@fig-directional-derivative-plane draws the two vectors on the [level curves](#def-level-curve) of $f$.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-directional-derivative-plane.qmd >}}
 
 :::

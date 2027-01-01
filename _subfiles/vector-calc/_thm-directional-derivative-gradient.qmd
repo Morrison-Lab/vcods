@@ -3,7 +3,7 @@
 :::{#thm-directional-derivative-gradient}
 #### A directional derivative is the dot product of the direction and the gradient
 
-Let $f : \reals^p \to \reals$ have continuous [partial derivatives](#def-partial-derivative).
+Let $f : \reals^p \to \reals$ have [continuous](#def-continuous-several) [partial derivatives](#def-partial-derivative).
 Then for every $\vx \in \reals^p$ and every [unit vector](@lads:def-unit-vector) $\vu \in \reals^p$,
 the [directional derivative](#def-directional-derivative) of $f$ at $\vx$ along $\vu$
 is the [dot product](@lads:def-dot-product) of $\vu$ and the [gradient](#def-vector-derivative) of $f$ at $\vx$:
@@ -18,7 +18,7 @@ $$ {#eq-directional-derivative-gradient}
 Let $\vec{g}(h) \eqdef \vx + h \vu$.
 Its output $j$ is $x_j + h u_j$,
 whose [derivative](@mds:def-derivative) is $u_j$,
-so $\derivf{\vec{g}}{h}$ is the [row vector](@lads:def-row-vector) $\tp{\vu}$.
+so $\derivf{\vec{g}}{h}$ is the [row vector](@lads:def-transpose) $\tp{\vu}$.
 The [limit](@mds:def-limit) in @eq-directional-derivative is the derivative of $f(\vec{g}(h))$ at $h = 0$:
 
 $$
