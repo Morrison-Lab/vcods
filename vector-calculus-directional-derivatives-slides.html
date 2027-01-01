@@ -354,7 +354,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 12:16:31 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 12:53:31 (PST)</p>
 </section><section id="sec-directional-derivatives" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> The rate of change along a direction</h2>
 
@@ -641,7 +641,7 @@ D_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphanto
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>The <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> of <span class="math inline">\(-f\)</span> is <span class="math inline">\(-\nabla f\)</span>, and the <a href="#/def-directional-derivative">directional derivative</a> of <span class="math inline">\(-f\)</span> along <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}\)</span> is <span class="math inline">\(-D_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. The <a href="#/thm-gradient-steepest">theorem on steepest increase</a>, applied to <span class="math inline">\(-f\)</span>, says that <span class="math inline">\(-D_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> is largest, with value <span class="math inline">\(\mathopen{}\left\lVert\nabla f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right\rVert\mathclose{}\)</span>, along <span class="math inline">\(-\nabla f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span>. There <span class="math inline">\(D_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> is smallest.</p>
 </div>
-</section><section class="slide level2 smaller scrollable" id="references"><!-- check-literal-math-letters: ignore-file: f, x, u, h and g are the function, the point, the direction, the step and the path that this section is stated in --><div id="exm-gradient-steepest" class="theorem example">
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: f, x, u, h and g are the function, the point, the direction, the step and the path that this section is stated in --><div id="exm-gradient-steepest" class="theorem example">
 <p><span class="theorem-title"><strong>Example 3 (Every directional derivative at one point)</strong></span> Take the <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + 2 x_2^2\)</span> of <a href="#/exm-directional-derivative" class="quarto-xref">Example&nbsp;1</a> at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 1)}^{\top}\)</span>, where <span class="math inline">\(\nabla f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {(2, 4)}^{\top}\)</span>. A <a href="https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-unit-vector" class="cross-site-xref">unit vector</a> at <a href="https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle" class="cross-site-xref">angle</a> <span class="math inline">\(\theta\)</span> from the <span class="math inline">\(x_1\)</span> axis is <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}= {(\cos \theta, \sin \theta)}^{\top}\)</span>, so the <a href="#/def-directional-derivative">directional derivative</a> along it is</p>
 <p><span id="eq-gradient-steepest-angle"><span class="math display">\[
 D_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 \cos \theta + 4 \sin \theta
@@ -749,6 +749,126 @@ Figure&nbsp;3: The <a href="#/def-directional-derivative">directional derivative
 <div class="cell-output-display">
 <div>
 <figure><p><a href="vector-calculus-directional-derivatives_files/figure-revealjs/gradient-steepest-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;3: The directional derivatives of Example&nbsp;3 at one point, against the angle of the direction. The largest is along the gradient (green dot), and the smallest is against it (vermilion triangle)."><img data-src="vector-calculus-directional-derivatives_files/figure-revealjs/gradient-steepest-python-1.png" alt="Plot of the directional derivative against the angle of the direction, from 0 to 360 degrees. A blue wave starts at 2, rises to about 4.5 near 63 degrees, crosses 0 near 153 degrees, falls to about minus 4.5 near 243 degrees, and crosses 0 again near 333 degrees. A green dot marks the top, and a vermilion triangle marks the bottom." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</div>
+</section><section id="sec-vector-fields" class="slide level2" data-number="3"><h2>
+<span class="header-section-number">3</span> The gradient at every point</h2>
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: f, g and x are the function, the field and the point that this section is stated in --><div id="def-vector-field" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (Vector field)</strong></span> Let <span class="math inline">\(D \subseteq \mathbb{R}^p\)</span>. A <strong>vector field</strong> on <span class="math inline">\(D\)</span> is a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} : D \to \mathbb{R}^p\)</span> <span class="citation" data-cites="wikipedia_vector_field wiktionary_vector_field"><a href="#/references" role="doc-biblioref" onclick="">[3]</a>, <a href="#/references" role="doc-biblioref" onclick="">[4]</a></span>. It gives each <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">point</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in D\)</span> one <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> with <span class="math inline">\(p\)</span> entries. <!-- def-prose-ok: a vector field is a kind of function, and its domain and codomain in the sentence are its whole mathematical form --></p>
+</div>
+</section><section class="slide level2 smaller scrollable" id="references"><!-- check-literal-math-letters: ignore-file: f, g and x are the function, the field and the point that this section is stated in --><div id="exm-gradient-field" class="theorem example">
+<p><span class="theorem-title"><strong>Example 4 (The gradient field of <span class="math inline">\(x_1^2 + 2 x_2^2\)</span>)</strong></span> Let <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + 2 x_2^2\)</span>. Its <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a></p>
+<p><span id="eq-gradient-field"><span class="math display">\[\nabla f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {(2 x_1, 4 x_2)}^{\top} \tag{10}\]</span></span></p>
+<p>is a <a href="#/def-vector-field">vector field</a> on <span class="math inline">\(\mathbb{R}^2\)</span>: it gives each <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">point</a> of the plane its own <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector" class="cross-site-xref">vector</a>. In <a href="#/fig-gradient-field" class="quarto-xref">Figure&nbsp;4</a>, every arrow crosses the <a href="./vector-calculus-gradients.html#def-level-curve">level curve</a> through its start at a <a href="https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle" class="cross-site-xref">right angle</a>. Along any ray from the origin, the arrows get longer.</p>
+<!-- check-literal-math-letters: ignore-file: f, g and x are the function, the field and the point that this section is stated in -->
+<!-- no-3d: the arrows lie in the input plane, and a surface would tilt them -->
+<details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-label="1"></a>axis_gf <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="at">by =</span> <span class="fl">0.05</span>)</span>
+<span id="cb7-2"><a aria-label="2"></a>plane_gf <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb7-3"><a aria-label="3"></a>  <span class="at">first =</span> axis_gf,</span>
+<span id="cb7-4"><a aria-label="4"></a>  <span class="at">second =</span> axis_gf</span>
+<span id="cb7-5"><a aria-label="5"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb7-6"><a aria-label="6"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(<span class="at">value =</span> first<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> second<span class="sc">^</span><span class="dv">2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-7"><a aria-label="7"></a>  labelled<span class="sc">::</span><span class="fu">set_variable_labels</span>(</span>
+<span id="cb7-8"><a aria-label="8"></a>    <span class="at">first =</span> <span class="st">"first coordinate"</span>,</span>
+<span id="cb7-9"><a aria-label="9"></a>    <span class="at">second =</span> <span class="st">"second coordinate"</span></span>
+<span id="cb7-10"><a aria-label="10"></a>  )</span>
+<span id="cb7-11"><a aria-label="11"></a><span class="co"># One tenth of the gradient (2 first, 4 second) at each grid point.</span></span>
+<span id="cb7-12"><a aria-label="12"></a>field_gf <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(</span>
+<span id="cb7-13"><a aria-label="13"></a>  <span class="at">first =</span> <span class="sc">-</span><span class="dv">2</span><span class="sc">:</span><span class="dv">2</span>,</span>
+<span id="cb7-14"><a aria-label="14"></a>  <span class="at">second =</span> <span class="sc">-</span><span class="dv">2</span><span class="sc">:</span><span class="dv">2</span></span>
+<span id="cb7-15"><a aria-label="15"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb7-16"><a aria-label="16"></a>  dplyr<span class="sc">::</span><span class="fu">mutate</span>(</span>
+<span id="cb7-17"><a aria-label="17"></a>    <span class="at">first_end =</span> first <span class="sc">+</span> <span class="fl">0.1</span> <span class="sc">*</span> <span class="dv">2</span> <span class="sc">*</span> first,</span>
+<span id="cb7-18"><a aria-label="18"></a>    <span class="at">second_end =</span> second <span class="sc">+</span> <span class="fl">0.1</span> <span class="sc">*</span> <span class="dv">4</span> <span class="sc">*</span> second,</span>
+<span id="cb7-19"><a aria-label="19"></a>    <span class="at">is_origin =</span> first <span class="sc">==</span> <span class="dv">0</span> <span class="sc">&amp;</span> second <span class="sc">==</span> <span class="dv">0</span></span>
+<span id="cb7-20"><a aria-label="20"></a>  )</span>
+<span id="cb7-21"><a aria-label="21"></a>arrows_gf <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(field_gf, <span class="sc">!</span>is_origin)</span>
+<span id="cb7-22"><a aria-label="22"></a>origin_gf <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">filter</span>(field_gf, is_origin)</span>
+<span id="cb7-23"><a aria-label="23"></a>head_length_gf <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.08</span>, <span class="st">"inches"</span>)</span>
+<span id="cb7-24"><a aria-label="24"></a>head_gf <span class="ot">&lt;-</span> ggplot2<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> head_length_gf)</span>
+<span id="cb7-25"><a aria-label="25"></a>levels_gf <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">9</span>)</span>
+<span id="cb7-26"><a aria-label="26"></a>plane_gf <span class="sc">|&gt;</span></span>
+<span id="cb7-27"><a aria-label="27"></a>  ggplot2<span class="sc">::</span><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb7-28"><a aria-label="28"></a>  ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb7-29"><a aria-label="29"></a>    <span class="at">x =</span> first,</span>
+<span id="cb7-30"><a aria-label="30"></a>    <span class="at">y =</span> second</span>
+<span id="cb7-31"><a aria-label="31"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-32"><a aria-label="32"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_contour</span>(</span>
+<span id="cb7-33"><a aria-label="33"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">z =</span> value),</span>
+<span id="cb7-34"><a aria-label="34"></a>    <span class="at">breaks =</span> levels_gf, <span class="co"># check-unexplained-choices: allow</span></span>
+<span id="cb7-35"><a aria-label="35"></a>    <span class="at">colour =</span> <span class="st">"grey50"</span></span>
+<span id="cb7-36"><a aria-label="36"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_segment</span>(</span>
+<span id="cb7-38"><a aria-label="38"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(</span>
+<span id="cb7-39"><a aria-label="39"></a>      <span class="at">xend =</span> first_end,</span>
+<span id="cb7-40"><a aria-label="40"></a>      <span class="at">yend =</span> second_end</span>
+<span id="cb7-41"><a aria-label="41"></a>    ),</span>
+<span id="cb7-42"><a aria-label="42"></a>    <span class="at">data =</span> arrows_gf,</span>
+<span id="cb7-43"><a aria-label="43"></a>    <span class="at">arrow =</span> head_gf,</span>
+<span id="cb7-44"><a aria-label="44"></a>    <span class="at">colour =</span> <span class="st">"#009E73"</span>,</span>
+<span id="cb7-45"><a aria-label="45"></a>    <span class="at">linewidth =</span> <span class="fl">0.8</span></span>
+<span id="cb7-46"><a aria-label="46"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-47"><a aria-label="47"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb7-48"><a aria-label="48"></a>    <span class="at">data =</span> origin_gf,</span>
+<span id="cb7-49"><a aria-label="49"></a>    <span class="at">colour =</span> <span class="st">"#009E73"</span></span>
+<span id="cb7-50"><a aria-label="50"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-51"><a aria-label="51"></a>  ggplot2<span class="sc">::</span><span class="fu">coord_equal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb8-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb8-3"><a aria-label="3"></a></span>
+<span id="cb8-4"><a aria-label="4"></a>axis_gf <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">121</span>)</span>
+<span id="cb8-5"><a aria-label="5"></a>first_gf, second_gf <span class="op">=</span> np.meshgrid(axis_gf, axis_gf)</span>
+<span id="cb8-6"><a aria-label="6"></a>value_gf <span class="op">=</span> first_gf<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> <span class="dv">2</span> <span class="op">*</span> second_gf<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb8-7"><a aria-label="7"></a>whole_gf <span class="op">=</span> np.arange(<span class="op">-</span><span class="dv">2</span>, <span class="dv">3</span>)</span>
+<span id="cb8-8"><a aria-label="8"></a>start_first, start_second <span class="op">=</span> np.meshgrid(whole_gf, whole_gf)</span>
+<span id="cb8-9"><a aria-label="9"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">5</span>), layout<span class="op">=</span><span class="st">"constrained"</span>)</span>
+<span id="cb8-10"><a aria-label="10"></a>ax.contour(</span>
+<span id="cb8-11"><a aria-label="11"></a>    first_gf, second_gf, value_gf, levels<span class="op">=</span>[<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">9</span>], colors<span class="op">=</span><span class="st">"grey"</span>,</span>
+<span id="cb8-12"><a aria-label="12"></a>)</span>
+<span id="cb8-13"><a aria-label="13"></a><span class="co"># One tenth of the gradient (2 first, 4 second) at each grid point.</span></span>
+<span id="cb8-14"><a aria-label="14"></a>ax.quiver(</span>
+<span id="cb8-15"><a aria-label="15"></a>    start_first, start_second, <span class="dv">2</span> <span class="op">*</span> start_first, <span class="dv">4</span> <span class="op">*</span> start_second,</span>
+<span id="cb8-16"><a aria-label="16"></a>    angles<span class="op">=</span><span class="st">"xy"</span>, scale_units<span class="op">=</span><span class="st">"xy"</span>, scale<span class="op">=</span><span class="dv">10</span>, color<span class="op">=</span><span class="st">"#009E73"</span>,</span>
+<span id="cb8-17"><a aria-label="17"></a>)</span>
+<span id="cb8-18"><a aria-label="18"></a>ax.plot(<span class="dv">0</span>, <span class="dv">0</span>, marker<span class="op">=</span><span class="st">"o"</span>, color<span class="op">=</span><span class="st">"#009E73"</span>)</span>
+<span id="cb8-19"><a aria-label="19"></a>ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb8-20"><a aria-label="20"></a>ax.set_xlabel(<span class="st">"first coordinate"</span>)</span>
+<span id="cb8-21"><a aria-label="21"></a>ax.set_ylabel(<span class="st">"second coordinate"</span>)</span>
+<span id="cb8-22"><a aria-label="22"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-gradient-field" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-gradient-field-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> of <span class="math inline">\(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + 2 x_2^2\)</span> at 25 <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">points</a>, over the <a href="./vector-calculus-gradients.html#def-level-curve">level curves</a> of <span class="math inline">\(f\)</span> for the levels 1, 4, and 9. Each arrow starts at its point. It is drawn at one tenth of its length, so that the arrows do not overlap. At the origin the gradient is zero (dot).
+</figcaption><div aria-describedby="fig-gradient-field-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-4" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-4-1">R</a></li>
+<li><a href="#tabset-4-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-4-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="vector-calculus-directional-derivatives_files/figure-revealjs/gradient-field-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;4: The gradient of f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + 2 x_2^2 at 25 points, over the level curves of f for the levels 1, 4, and 9. Each arrow starts at its point. It is drawn at one tenth of its length, so that the arrows do not overlap. At the origin the gradient is zero (dot)."><img data-src="vector-calculus-directional-derivatives_files/figure-revealjs/gradient-field-r-3.png" alt="Three ellipses around the origin, wider than they are tall, with an arrow at each point whose coordinates are whole numbers from -2 to 2. Every arrow points away from the origin, at a right angle to the ellipse through its start. They grow with the distance from the origin, fastest in the vertical direction. The origin itself has a dot and no arrow." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-4-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="vector-calculus-directional-derivatives_files/figure-revealjs/gradient-field-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;4: The gradient of f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + 2 x_2^2 at 25 points, over the level curves of f for the levels 1, 4, and 9. Each arrow starts at its point. It is drawn at one tenth of its length, so that the arrows do not overlap. At the origin the gradient is zero (dot)."><img data-src="vector-calculus-directional-derivatives_files/figure-revealjs/gradient-field-python-1.png" alt="Three ellipses around the origin, wider than they are tall, with an arrow at each point whose coordinates are whole numbers from -2 to 2. Every arrow points away from the origin, at a right angle to the ellipse through its start. They grow with the distance from the origin, fastest in the vertical direction. The origin itself has a dot and no arrow." width="576"></a></p>
 </figure>
 </div>
 </div>
@@ -885,6 +1005,16 @@ Figure&nbsp;3: The <a href="#/def-directional-derivative">directional derivative
 <div id="ref-wiktionary_directional_derivative" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[2] </div>
 <div class="csl-right-inline">Wiktionary contributors, <span>“Directional derivative — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2027. Available: <a href="https://en.wiktionary.org/wiki/directional_derivative">https://en.wiktionary.org/wiki/directional_derivative</a>
+</div>
+</div>
+<div id="ref-wikipedia_vector_field" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div>
+<div class="csl-right-inline">Wikipedia contributors, <span>“Vector field — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2027. Available: <a href="https://en.wikipedia.org/wiki/Vector_field">https://en.wikipedia.org/wiki/Vector_field</a>
+</div>
+</div>
+<div id="ref-wiktionary_vector_field" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div>
+<div class="csl-right-inline">Wiktionary contributors, <span>“Vector field — <span>Wiktionary</span><span>,</span> the free dictionary.”</span> 2027. Available: <a href="https://en.wiktionary.org/wiki/vector_field">https://en.wiktionary.org/wiki/vector_field</a>
 </div>
 </div>
 </div>

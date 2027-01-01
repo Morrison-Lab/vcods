@@ -3235,6 +3235,16 @@
    "position": 0
   },
   {
+   "id": "vcods/vector-calculus-directional-derivatives#def-vector-field",
+   "site": "vcods",
+   "page": "vector-calculus-directional-derivatives",
+   "div": "def-vector-field",
+   "kind": "def",
+   "title": "Vector field",
+   "external": false,
+   "position": 4
+  },
+  {
    "id": "vcods/vector-calculus-directional-derivatives#thm-directional-derivative-gradient",
    "site": "vcods",
    "page": "vector-calculus-directional-derivatives",
@@ -6819,6 +6829,18 @@
   [
    "vcods/vector-calculus-directional-derivatives#def-directional-derivative",
    "vcods/vector-calculus-gradients#def-direction"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#def-vector-field",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#def-vector-field",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#def-vector-field",
+   "mcs/functions#def-function"
   ],
   [
    "vcods/vector-calculus-directional-derivatives#thm-directional-derivative-gradient",

@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 12:16:30 (PST)
+Last modified: 2027-01-01 12:53:29 (PST)
 
 # 1 The rate of change along a direction
 
@@ -385,9 +385,119 @@ Last modified: 2027-01-01 12:16:30 (PST)
 > >
 > > Figure 3: The [directional derivatives](#def-directional-derivative) of [Example 3](#exm-gradient-steepest) at one [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space), against the [angle](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle) of the [direction](vector-calculus-gradients.llms.md#def-direction). The largest is along the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) (green dot), and the smallest is against it (vermilion triangle).
 
+# 3 The gradient at every point
+
+> **NOTE:**
+>
+> **Definition 2 (Vector field)** Let $D \subseteq \mathbb{R}^p$. A **vector field** on $D$ is a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} : D \to \mathbb{R}^p$ [\[3\]](#ref-wikipedia_vector_field), [\[4\]](#ref-wiktionary_vector_field). It gives each [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\in D$ one [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ with $p$ entries.
+
+> **NOTE:**
+>
+> **Example 4 (The gradient field of** $x_1^2 + 2 x_2^2$) Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + 2 x_2^2$. Its [gradient](vector-calculus-gradients.llms.md#def-vector-derivative)
+>
+> $$\nabla f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {(2 x_1, 4 x_2)}^{\top} \tag{10}$$
+>
+> is a [vector field](#def-vector-field) on $\mathbb{R}^2$: it gives each [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of the plane its own [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector). In [Figure 4](#fig-gradient-field), every arrow crosses the [level curve](vector-calculus-gradients.llms.md#def-level-curve) through its start at a [right angle](https://morrison-lab.github.io/lads/linear-algebra-angles.html#def-angle). Along any ray from the origin, the arrows get longer.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > axis_gf <- seq(-3, 3, by = 0.05)
+> > plane_gf <- tidyr::expand_grid(
+> >   first = axis_gf,
+> >   second = axis_gf
+> > ) |>
+> >   dplyr::mutate(value = first^2 + 2 * second^2) |>
+> >   labelled::set_variable_labels(
+> >     first = "first coordinate",
+> >     second = "second coordinate"
+> >   )
+> > # One tenth of the gradient (2 first, 4 second) at each grid point.
+> > field_gf <- tidyr::expand_grid(
+> >   first = -2:2,
+> >   second = -2:2
+> > ) |>
+> >   dplyr::mutate(
+> >     first_end = first + 0.1 * 2 * first,
+> >     second_end = second + 0.1 * 4 * second,
+> >     is_origin = first == 0 & second == 0
+> >   )
+> > arrows_gf <- dplyr::filter(field_gf, !is_origin)
+> > origin_gf <- dplyr::filter(field_gf, is_origin)
+> > head_length_gf <- grid::unit(0.08, "inches")
+> > head_gf <- ggplot2::arrow(length = head_length_gf)
+> > levels_gf <- c(1, 4, 9)
+> > plane_gf |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = first,
+> >     y = second
+> >   ) +
+> >   ggplot2::geom_contour(
+> >     ggplot2::aes(z = value),
+> >     breaks = levels_gf, # check-unexplained-choices: allow
+> >     colour = "grey50"
+> >   ) +
+> >   ggplot2::geom_segment(
+> >     ggplot2::aes(
+> >       xend = first_end,
+> >       yend = second_end
+> >     ),
+> >     data = arrows_gf,
+> >     arrow = head_gf,
+> >     colour = "#009E73",
+> >     linewidth = 0.8
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = origin_gf,
+> >     colour = "#009E73"
+> >   ) +
+> >   ggplot2::coord_equal()
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > axis_gf = np.linspace(-3, 3, 121)
+> > first_gf, second_gf = np.meshgrid(axis_gf, axis_gf)
+> > value_gf = first_gf**2 + 2 * second_gf**2
+> > whole_gf = np.arange(-2, 3)
+> > start_first, start_second = np.meshgrid(whole_gf, whole_gf)
+> > fig, ax = plt.subplots(figsize=(6, 5), layout="constrained")
+> > ax.contour(
+> >     first_gf, second_gf, value_gf, levels=[1, 4, 9], colors="grey",
+> > )
+> > # One tenth of the gradient (2 first, 4 second) at each grid point.
+> > ax.quiver(
+> >     start_first, start_second, 2 * start_first, 4 * start_second,
+> >     angles="xy", scale_units="xy", scale=10, color="#009E73",
+> > )
+> > ax.plot(0, 0, marker="o", color="#009E73")
+> > ax.set_aspect("equal")
+> > ax.set_xlabel("first coordinate")
+> > ax.set_ylabel("second coordinate")
+> > plt.show()
+> > ```
+> >
+> > ## R
+> >
+> > [![Three ellipses around the origin, wider than they are tall, with an arrow at each point whose coordinates are whole numbers from -2 to 2. Every arrow points away from the origin, at a right angle to the ellipse through its start. They grow with the distance from the origin, fastest in the vertical direction. The origin itself has a dot and no arrow.](vector-calculus-directional-derivatives_files/figure-html/gradient-field-r-3.png)](vector-calculus-directional-derivatives_files/figure-html/gradient-field-r-3.png "Figure 4: The gradient of f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + 2 x_2^2 at 25 points, over the level curves of f for the levels 1, 4, and 9. Each arrow starts at its point. It is drawn at one tenth of its length, so that the arrows do not overlap. At the origin the gradient is zero (dot).")
+> >
+> > ## Python
+> >
+> > [![Three ellipses around the origin, wider than they are tall, with an arrow at each point whose coordinates are whole numbers from -2 to 2. Every arrow points away from the origin, at a right angle to the ellipse through its start. They grow with the distance from the origin, fastest in the vertical direction. The origin itself has a dot and no arrow.](vector-calculus-directional-derivatives_files/figure-html/gradient-field-python-1.png)](vector-calculus-directional-derivatives_files/figure-html/gradient-field-python-1.png "Figure 4: The gradient of f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + 2 x_2^2 at 25 points, over the level curves of f for the levels 1, 4, and 9. Each arrow starts at its point. It is drawn at one tenth of its length, so that the arrows do not overlap. At the origin the gradient is zero (dot).")
+> >
+> > Figure 4: The [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) of $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + 2 x_2^2$ at 25 [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space), over the [level curves](vector-calculus-gradients.llms.md#def-level-curve) of $f$ for the levels 1, 4, and 9. Each arrow starts at its point. It is drawn at one tenth of its length, so that the arrows do not overlap. At the origin the gradient is zero (dot).
+
 # Definitions on this page
 
 - [Definition 1 (Directional derivative)](#def-directional-derivative)
+- [Definition 2 (Vector field)](#def-vector-field)
 
 Back to top
 
@@ -400,3 +510,11 @@ Wikipedia contributors, “Directional derivative — Wikipedia, the free encycl
 \[2\]
 
 Wiktionary contributors, “Directional derivative — Wiktionary, the free dictionary.” 2027. Available: <https://en.wiktionary.org/wiki/directional_derivative>
+
+\[3\]
+
+Wikipedia contributors, “Vector field — Wikipedia, the free encyclopedia.” 2027. Available: <https://en.wikipedia.org/wiki/Vector_field>
+
+\[4\]
+
+Wiktionary contributors, “Vector field — Wiktionary, the free dictionary.” 2027. Available: <https://en.wiktionary.org/wiki/vector_field>
