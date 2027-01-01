@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 05:10:07 (PST)
+Last modified: 2027-01-01 05:59:22 (PST)
 
 > **NOTE:**
 >
@@ -898,6 +898,64 @@ Last modified: 2027-01-01 05:10:07 (PST)
 > - $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 + x_2^2 - 2 x_1$ is convex by [Theorem 2](#thm-convex-hessian), since its Hessian is $2 \mathbf{I}_2$ ([Example 10 in Optimality Conditions in Several Variables](optimization-optimality.llms.md#exm-second-order-condition)), so its stationary point ${(1, 0)}^{\top}$ ([Example 2 in Optimality Conditions in Several Variables](optimization-optimality.llms.md#exm-stationary-point)) is a global minimizer, as completing the square showed in [Example 3 in Optimality Conditions in Several Variables](optimization-optimality.llms.md#exm-first-order-condition).
 > - Without convexity, a stationary point need not be a minimizer at all: $x_1^2 - x_2^2$ has the stationary point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, which is not a minimizer ([Example 3 in Optimality Conditions in Several Variables](optimization-optimality.llms.md#exm-first-order-condition)).
 > - The corollary says nothing about whether a minimizer exists: $e^{2x_1 + x_2} - x_1$ is convex ([Example 4](#exm-convex-hessian)) but has no stationary point, and so no local minimizer ([Example 3 in Optimality Conditions in Several Variables](optimization-optimality.llms.md#exm-first-order-condition)).
+>
+> [Figure 7](#fig-convex-stationary) draws one slice of each of the first two [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > cs_t <- seq(-2, 2, length.out = 101)
+> > cs_names <- c("Convex function", "Non-convex function")
+> > cs_curves <- tibble::tibble(
+> >   input = c(cs_t + 1, cs_t),
+> >   value = c(cs_t^2 - 1, -cs_t^2),
+> >   panel = rep(cs_names, each = 101)
+> > )
+> > cs_points <- tibble::tibble(
+> >   input = c(1, 0),
+> >   value = c(-1, 0),
+> >   panel = cs_names
+> > )
+> > ggplot2::ggplot(cs_curves, ggplot2::aes(x = input, y = value)) +
+> >   ggplot2::geom_line(color = "#0072B2") +
+> >   ggplot2::geom_point(data = cs_points, size = 3) +
+> >   ggplot2::facet_wrap("panel", scales = "free_x") +
+> >   ggplot2::labs(x = "Input that varies", y = "Value")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > cs_t_ax = np.linspace(-2, 2, 101)
+> > fig, (ax_convex, ax_saddle) = plt.subplots(
+> >     1, 2, figsize=(6, 3.5), sharey=True, layout="constrained"
+> > )
+> > cs_line = ax_convex.plot(cs_t_ax + 1, cs_t_ax**2 - 1, color="#0072B2")
+> > cs_line = ax_convex.plot(1, -1, "o", color="black")
+> > ax_convex.set_title("Convex function");
+> > ax_convex.set_xlabel("Input that varies")
+> > ax_convex.set_ylabel("Value")
+> > cs_line = ax_saddle.plot(cs_t_ax, -(cs_t_ax**2), color="#0072B2")
+> > cs_line = ax_saddle.plot(0, 0, "o", color="black")
+> > ax_saddle.set_title("Non-convex function");
+> > ax_saddle.set_xlabel("Input that varies")
+> > plt.show();
+> > ```
+> >
+> > ## R
+> >
+> > [![Two panels, each with a curve and a black point where the slope is 0. Left: a parabola that opens upward, with its lowest point at input 1 and value minus 1. Right: a parabola that opens downward, with its highest point at input 0 and value 0.](optimization-convexity_files/figure-html/convex-stationary-fig-r-1.png)](optimization-convexity_files/figure-html/convex-stationary-fig-r-1.png "Figure 7: Each panel is a slice through the stationary point of one function in Example 10. On the left, the second coordinate is 0, and the convex function is lowest at its stationary point. On the right, the first coordinate is 0, and the other function is highest at its stationary point.")
+> >
+> > ## Python
+> >
+> > [![Two panels, each with a curve and a black point where the slope is 0. Left: a parabola that opens upward, with its lowest point at input 1 and value minus 1. Right: a parabola that opens downward, with its highest point at input 0 and value 0.](optimization-convexity_files/figure-html/convex-stationary-fig-python-1.png)](optimization-convexity_files/figure-html/convex-stationary-fig-python-1.png "Figure 7: Each panel is a slice through the stationary point of one function in Example 10. On the left, the second coordinate is 0, and the convex function is lowest at its stationary point. On the right, the first coordinate is 0, and the other function is highest at its stationary point.")
+> >
+> > Figure 7: Each panel is a slice through the [stationary point](optimization-optimality.llms.md#def-stationary-point) of one function in [Example 10](#exm-convex-stationary). On the left, the second coordinate is $0$, and the [convex function](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function) is lowest at its stationary point. On the right, the first coordinate is $0$, and the other function is highest at its stationary point.
 
 # 3 One-sided derivatives
 
@@ -1018,7 +1076,7 @@ Last modified: 2027-01-01 05:10:07 (PST)
 >
 > - Minimizing the same $f$ subject to $x_1^2 + x_2^2 = 1$ is not a [convex problem](#def-convex-optimization-problem), because its [feasible set](optimization-constrained.llms.md#def-feasible-set), the [unit circle](https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-unit-circle) $C$, is not a [convex set](optimization-convex-sets.llms.md#def-convex-set): ${(1, 0)}^{\top}$ and ${(-1, 0)}^{\top}$ are in $C$, but with $t = \tfrac{1}{2}$ the point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is not, since $0^2 + 0^2 = 0 \ne 1$.
 >
-> [Figure 7](#fig-convex-optimization-problem) shows both feasible sets.
+> [Figure 8](#fig-convex-optimization-problem) shows both feasible sets.
 >
 > > **NOTE:**
 > >
@@ -1095,13 +1153,13 @@ Last modified: 2027-01-01 05:10:07 (PST)
 > >
 > > ## R
 > >
-> > [![Two feasible sets in the plane. A blue line, 3 x1 + 4 x2 = 5, holds two blue points, (-1, 2) and (1, 0.5), and the segment between them lies on the line. A vermilion unit circle holds two vermilion points, (1, 0) and (-1, 0); the dashed segment between them crosses the inside of the circle, through an open circle at the origin, which is not on the circle.](optimization-convexity_files/figure-html/convex-optimization-problem-r-1.png)](optimization-convexity_files/figure-html/convex-optimization-problem-r-1.png "Figure 7: The two feasible sets of Example 12. The segment between two points of the line stays on the line, so minimizing over the line is a convex problem. The segment between two points of the circle leaves it, through \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, so minimizing over the circle is not.")
+> > [![Two feasible sets in the plane. A blue line, 3 x1 + 4 x2 = 5, holds two blue points, (-1, 2) and (1, 0.5), and the segment between them lies on the line. A vermilion unit circle holds two vermilion points, (1, 0) and (-1, 0); the dashed segment between them crosses the inside of the circle, through an open circle at the origin, which is not on the circle.](optimization-convexity_files/figure-html/convex-optimization-problem-r-3.png)](optimization-convexity_files/figure-html/convex-optimization-problem-r-3.png "Figure 8: The two feasible sets of Example 12. The segment between two points of the line stays on the line, so minimizing over the line is a convex problem. The segment between two points of the circle leaves it, through \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, so minimizing over the circle is not.")
 > >
 > > ## Python
 > >
-> > [![Two feasible sets in the plane. A blue line, 3 x1 + 4 x2 = 5, holds two blue points, (-1, 2) and (1, 0.5), and the segment between them lies on the line. A vermilion unit circle holds two vermilion points, (1, 0) and (-1, 0); the dashed segment between them crosses the inside of the circle, through an open circle at the origin, which is not on the circle.](optimization-convexity_files/figure-html/convex-optimization-problem-python-1.png)](optimization-convexity_files/figure-html/convex-optimization-problem-python-1.png "Figure 7: The two feasible sets of Example 12. The segment between two points of the line stays on the line, so minimizing over the line is a convex problem. The segment between two points of the circle leaves it, through \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, so minimizing over the circle is not.")
+> > [![Two feasible sets in the plane. A blue line, 3 x1 + 4 x2 = 5, holds two blue points, (-1, 2) and (1, 0.5), and the segment between them lies on the line. A vermilion unit circle holds two vermilion points, (1, 0) and (-1, 0); the dashed segment between them crosses the inside of the circle, through an open circle at the origin, which is not on the circle.](optimization-convexity_files/figure-html/convex-optimization-problem-python-1.png)](optimization-convexity_files/figure-html/convex-optimization-problem-python-1.png "Figure 8: The two feasible sets of Example 12. The segment between two points of the line stays on the line, so minimizing over the line is a convex problem. The segment between two points of the circle leaves it, through \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, so minimizing over the circle is not.")
 > >
-> > Figure 7: The two [feasible sets](optimization-constrained.llms.md#def-feasible-set) of [Example 12](#exm-convex-optimization-problem). The segment between two points of the line stays on the line, so minimizing over the line is a [convex problem](#def-convex-optimization-problem). The segment between two points of the circle leaves it, through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so minimizing over the circle is not.
+> > Figure 8: The two [feasible sets](optimization-constrained.llms.md#def-feasible-set) of [Example 12](#exm-convex-optimization-problem). The segment between two points of the line stays on the line, so minimizing over the line is a [convex problem](#def-convex-optimization-problem). The segment between two points of the circle leaves it, through $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, so minimizing over the circle is not.
 
 # 5 Bounds from tangent lines
 
@@ -1121,7 +1179,7 @@ Last modified: 2027-01-01 05:10:07 (PST)
 
 > **NOTE:**
 >
-> **Example 13 (The bound at three values)** [Figure 8](#fig-exp-above-tangent) draws the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) and its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at $0$:
+> **Example 13 (The bound at three values)** [Figure 9](#fig-exp-above-tangent) draws the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) and its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at $0$:
 >
 > - At $x = 1$, ${\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}}$ is about $2.718$ and $1 + x$ is $2$.
 > - At $x = -1$, ${\operatorname{exp}\mathopen{}\left\{x\right\}\mathclose{}}$ is about $0.368$ and $1 + x$ is $0$.
@@ -1168,13 +1226,13 @@ Last modified: 2027-01-01 05:10:07 (PST)
 > >
 > > ## R
 > >
-> > [![The blue curve exp(x) and the dashed vermilion line 1 + x, for x from -2 to 1.5. They touch at x equal to 0, where both are 1, and the curve is above the line everywhere else.](optimization-convexity_files/figure-html/exp-above-tangent-r-3.png)](optimization-convexity_files/figure-html/exp-above-tangent-r-3.png "Figure 8: The exponential function (solid blue) and its tangent line at 0 (dashed) touch only at 0.")
+> > [![The blue curve exp(x) and the dashed vermilion line 1 + x, for x from -2 to 1.5. They touch at x equal to 0, where both are 1, and the curve is above the line everywhere else.](optimization-convexity_files/figure-html/exp-above-tangent-r-3.png)](optimization-convexity_files/figure-html/exp-above-tangent-r-3.png "Figure 9: The exponential function (solid blue) and its tangent line at 0 (dashed) touch only at 0.")
 > >
 > > ## Python
 > >
-> > [![The blue curve exp(x) and the dashed vermilion line 1 + x, for x from -2 to 1.5. They touch at x equal to 0, where both are 1, and the curve is above the line everywhere else.](optimization-convexity_files/figure-html/exp-above-tangent-python-1.png)](optimization-convexity_files/figure-html/exp-above-tangent-python-1.png "Figure 8: The exponential function (solid blue) and its tangent line at 0 (dashed) touch only at 0.")
+> > [![The blue curve exp(x) and the dashed vermilion line 1 + x, for x from -2 to 1.5. They touch at x equal to 0, where both are 1, and the curve is above the line everywhere else.](optimization-convexity_files/figure-html/exp-above-tangent-python-1.png)](optimization-convexity_files/figure-html/exp-above-tangent-python-1.png "Figure 9: The exponential function (solid blue) and its tangent line at 0 (dashed) touch only at 0.")
 > >
-> > Figure 8: The [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) (solid blue) and its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at $0$ (dashed) touch only at $0$.
+> > Figure 9: The [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) (solid blue) and its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at $0$ (dashed) touch only at $0$.
 
 > **NOTE:**
 >

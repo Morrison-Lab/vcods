@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 05:10:07 (PST)
+Last modified: 2027-01-01 05:59:22 (PST)
 
 > **NOTE:**
 >
@@ -49,6 +49,61 @@ Last modified: 2027-01-01 05:10:07 (PST)
 > \end{aligned}$$
 >
 > which converges to $0$, so the iterates converge to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+>
+> [Figure 1](#fig-vector-sequence-limit) shows the iterates closing in on $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > vl_scale <- 0.5^(0:6)
+> > vl_iterates <- tibble::tibble(
+> >   x = 4 * vl_scale,
+> >   y = 2 * vl_scale
+> > )
+> > ggplot2::ggplot(vl_iterates, ggplot2::aes(x = x, y = y)) +
+> >   ggplot2::geom_line(linetype = "dashed", color = "gray60") +
+> >   ggplot2::geom_point(color = "#0072B2", size = 2) +
+> >   ggplot2::annotate(
+> >     "point",
+> >     x = 0,
+> >     y = 0,
+> >     color = "#D55E00",
+> >     shape = 4,
+> >     size = 3
+> >   ) +
+> >   ggplot2::coord_equal() +
+> >   ggplot2::labs(x = "First coordinate, x1", y = "Second coordinate, x2")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > vl_power_ax = np.linspace(0, 6, 7)
+> > vl_scale_ax = 0.5**vl_power_ax
+> > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+> > ax.plot(4 * vl_scale_ax, 2 * vl_scale_ax, "--", color="0.6")
+> > ax.plot(4 * vl_scale_ax, 2 * vl_scale_ax, "o", color="#0072B2")
+> > ax.plot(0, 0, "x", color="#D55E00", markersize=9)
+> > ax.set_aspect("equal")
+> > ax.set_xlabel("First coordinate, x1")
+> > ax.set_ylabel("Second coordinate, x2")
+> > plt.show();
+> > ```
+> >
+> > ## R
+> >
+> > [![Scatter plot of seven points on a dashed line through the origin. They start at (4, 2), then (2, 1) and (1, 0.5), and each is half as far from the origin as the one before. A vermilion cross marks the origin.](optimization-newton_files/figure-html/vector-sequence-limit-fig-r-1.png)](optimization-newton_files/figure-html/vector-sequence-limit-fig-r-1.png "Figure 1: The points are the first seven iterates of Example 1. They start at {(4, 2)}^{\top} and approach the limit \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, marked with a cross. Each iterate is half as far from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} as the one before it.")
+> >
+> > ## Python
+> >
+> > [![Scatter plot of seven points on a dashed line through the origin. They start at (4, 2), then (2, 1) and (1, 0.5), and each is half as far from the origin as the one before. A vermilion cross marks the origin.](optimization-newton_files/figure-html/vector-sequence-limit-fig-python-1.png)](optimization-newton_files/figure-html/vector-sequence-limit-fig-python-1.png "Figure 1: The points are the first seven iterates of Example 1. They start at {(4, 2)}^{\top} and approach the limit \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}, marked with a cross. Each iterate is half as far from \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} as the one before it.")
+> >
+> > Figure 1: The [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) are the first seven [iterates](#def-iterate) of [Example 1](#exm-vector-sequence-limit). They start at ${(4, 2)}^{\top}$ and approach the [limit](#def-vector-sequence-limit) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$, marked with a cross. Each iterate is half as far from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ as the one before it.
 
 # 2 Newton’s method and the quadratic approximation
 
@@ -250,13 +305,13 @@ Last modified: 2027-01-01 05:10:07 (PST)
 >
 > ## R
 >
-> [![Plot of the cubic f of x equals x cubed over 3 minus 4 x for x from 0.5 to 4, in blue, and its quadratic approximation at x equal to 2.5 in dashed vermilion. The approximation touches the cubic at 2.5, is a parabola opening upward, and has its lowest point at 2.05, marked by a vermilion triangle. A vermilion circle marks the starting point 2.5, and a blue square marks the minimizer 2 of the cubic.](optimization-newton_files/figure-html/newton-model-r-1.png)](optimization-newton_files/figure-html/newton-model-r-1.png "Figure 1: The cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its quadratic approximation at x = 2.5 (dashed). The approximation touches f at 2.5 (circle), and its minimizer 2.05 (triangle) is the iterate after one Newton step from 2.5 (Example 4). It lies close to the minimizer 2 of f (blue marker).")
+> [![Plot of the cubic f of x equals x cubed over 3 minus 4 x for x from 0.5 to 4, in blue, and its quadratic approximation at x equal to 2.5 in dashed vermilion. The approximation touches the cubic at 2.5, is a parabola opening upward, and has its lowest point at 2.05, marked by a vermilion triangle. A vermilion circle marks the starting point 2.5, and a blue square marks the minimizer 2 of the cubic.](optimization-newton_files/figure-html/newton-model-r-3.png)](optimization-newton_files/figure-html/newton-model-r-3.png "Figure 2: The cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its quadratic approximation at x = 2.5 (dashed). The approximation touches f at 2.5 (circle), and its minimizer 2.05 (triangle) is the iterate after one Newton step from 2.5 (Example 4). It lies close to the minimizer 2 of f (blue marker).")
 >
 > ## Python
 >
-> [![Plot of the cubic f of x equals x cubed over 3 minus 4 x for x from 0.5 to 4, in blue, and its quadratic approximation at x equal to 2.5 in dashed vermilion. The approximation touches the cubic at 2.5, is a parabola opening upward, and has its lowest point at 2.05, marked by a vermilion triangle. A vermilion circle marks the starting point 2.5, and a blue square marks the minimizer 2 of the cubic.](optimization-newton_files/figure-html/newton-model-python-1.png)](optimization-newton_files/figure-html/newton-model-python-1.png "Figure 1: The cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its quadratic approximation at x = 2.5 (dashed). The approximation touches f at 2.5 (circle), and its minimizer 2.05 (triangle) is the iterate after one Newton step from 2.5 (Example 4). It lies close to the minimizer 2 of f (blue marker).")
+> [![Plot of the cubic f of x equals x cubed over 3 minus 4 x for x from 0.5 to 4, in blue, and its quadratic approximation at x equal to 2.5 in dashed vermilion. The approximation touches the cubic at 2.5, is a parabola opening upward, and has its lowest point at 2.05, marked by a vermilion triangle. A vermilion circle marks the starting point 2.5, and a blue square marks the minimizer 2 of the cubic.](optimization-newton_files/figure-html/newton-model-python-1.png)](optimization-newton_files/figure-html/newton-model-python-1.png "Figure 2: The cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its quadratic approximation at x = 2.5 (dashed). The approximation touches f at 2.5 (circle), and its minimizer 2.05 (triangle) is the iterate after one Newton step from 2.5 (Example 4). It lies close to the minimizer 2 of f (blue marker).")
 >
-> Figure 1: The [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) $f(x) = \tfrac{1}{3} x^3 - 4x$ (blue) and its [quadratic approximation](#def-quadratic-model) at $x = 2.5$ (dashed). The approximation touches $f$ at $2.5$ (circle), and its [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) $2.05$ (triangle) is the [iterate](#def-iterate) after one [Newton step](#def-newton-step) from $2.5$ ([Example 4](#exm-newton-model)). It lies close to the minimizer $2$ of $f$ (blue marker).
+> Figure 2: The [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) $f(x) = \tfrac{1}{3} x^3 - 4x$ (blue) and its [quadratic approximation](#def-quadratic-model) at $x = 2.5$ (dashed). The approximation touches $f$ at $2.5$ (circle), and its [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) $2.05$ (triangle) is the [iterate](#def-iterate) after one [Newton step](#def-newton-step) from $2.5$ ([Example 4](#exm-newton-model)). It lies close to the minimizer $2$ of $f$ (blue marker).
 
 # 3 The Newton step as a root of the linear approximation of the gradient
 
@@ -284,7 +339,7 @@ Last modified: 2027-01-01 05:10:07 (PST)
 > \end{aligned}
 > \tag{6}$$
 >
-> [Figure 2](#fig-gradient-linear-approximation) shows $f'$ and $\ell$.
+> [Figure 3](#fig-gradient-linear-approximation) shows $f'$ and $\ell$.
 >
 > > **NOTE:**
 > >
@@ -341,13 +396,13 @@ Last modified: 2027-01-01 05:10:07 (PST)
 > >
 > > ## R
 > >
-> > [![The derivative x squared minus 4 for x from minus 3 to minus 1.5 (blue), its tangent line at minus 2.5 (dashed vermilion, with a circle at the point of tangency, height 2.25) and a horizontal line at 0. The tangent line crosses 0 at minus 2.05 (vermilion triangle), near the root minus 2 of the derivative (blue square).](optimization-newton_files/figure-html/gradient-linear-approximation-r-3.png)](optimization-newton_files/figure-html/gradient-linear-approximation-r-3.png "Figure 2: The derivative f'(x) = x^2 - 4 of the cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its linear approximation at x = -2.5 (dashed, Equation 6). The tangent line crosses 0 at -2.05 (triangle marker), the next Newton iterate, near the root -2 of f' (square marker). ")
+> > [![The derivative x squared minus 4 for x from minus 3 to minus 1.5 (blue), its tangent line at minus 2.5 (dashed vermilion, with a circle at the point of tangency, height 2.25) and a horizontal line at 0. The tangent line crosses 0 at minus 2.05 (vermilion triangle), near the root minus 2 of the derivative (blue square).](optimization-newton_files/figure-html/gradient-linear-approximation-r-3.png)](optimization-newton_files/figure-html/gradient-linear-approximation-r-3.png "Figure 3: The derivative f'(x) = x^2 - 4 of the cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its linear approximation at x = -2.5 (dashed, Equation 6). The tangent line crosses 0 at -2.05 (triangle marker), the next Newton iterate, near the root -2 of f' (square marker). ")
 > >
 > > ## Python
 > >
-> > [![The derivative x squared minus 4 for x from minus 3 to minus 1.5 (blue), its tangent line at minus 2.5 (dashed vermilion, with a circle at the point of tangency, height 2.25) and a horizontal line at 0. The tangent line crosses 0 at minus 2.05 (vermilion triangle), near the root minus 2 of the derivative (blue square).](optimization-newton_files/figure-html/gradient-linear-approximation-python-1.png)](optimization-newton_files/figure-html/gradient-linear-approximation-python-1.png "Figure 2: The derivative f'(x) = x^2 - 4 of the cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its linear approximation at x = -2.5 (dashed, Equation 6). The tangent line crosses 0 at -2.05 (triangle marker), the next Newton iterate, near the root -2 of f' (square marker). ")
+> > [![The derivative x squared minus 4 for x from minus 3 to minus 1.5 (blue), its tangent line at minus 2.5 (dashed vermilion, with a circle at the point of tangency, height 2.25) and a horizontal line at 0. The tangent line crosses 0 at minus 2.05 (vermilion triangle), near the root minus 2 of the derivative (blue square).](optimization-newton_files/figure-html/gradient-linear-approximation-python-1.png)](optimization-newton_files/figure-html/gradient-linear-approximation-python-1.png "Figure 3: The derivative f'(x) = x^2 - 4 of the cubic f(x) = \tfrac{1}{3} x^3 - 4x (blue) and its linear approximation at x = -2.5 (dashed, Equation 6). The tangent line crosses 0 at -2.05 (triangle marker), the next Newton iterate, near the root -2 of f' (square marker). ")
 > >
-> > Figure 2: The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $f'(x) = x^2 - 4$ of the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) $f(x) = \tfrac{1}{3} x^3 - 4x$ (blue) and [its linear approximation](#def-gradient-linear-approximation) at $x = -2.5$ (dashed, [Equation 6](#eq-gradient-linear-approximation-cubic)). The [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) crosses $0$ at $-2.05$ (triangle marker), the next Newton [iterate](#def-iterate), near the root $-2$ of $f'$ (square marker).
+> > Figure 3: The [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $f'(x) = x^2 - 4$ of the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) $f(x) = \tfrac{1}{3} x^3 - 4x$ (blue) and [its linear approximation](#def-gradient-linear-approximation) at $x = -2.5$ (dashed, [Equation 6](#eq-gradient-linear-approximation-cubic)). The [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) crosses $0$ at $-2.05$ (triangle marker), the next Newton [iterate](#def-iterate), near the root $-2$ of $f'$ (square marker).
 
 > **NOTE:**
 >
@@ -462,7 +517,7 @@ Last modified: 2027-01-01 05:10:07 (PST)
 > \end{aligned}
 > \tag{13}$$
 >
-> so the next [iterate](#def-iterate) is $-2.5 + 0.45 = -2.05$, the point where the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) in [Figure 2](#fig-gradient-linear-approximation) crosses $0$. The [Newton’s method](#def-newton-method) iteration $x^{(t+1)} = \tfrac{1}{2} \mathopen{}\left(x^{(t)} + 4 / x^{(t)}\right)\mathclose{}$ of [Example 2](#exm-newton-method) gives the same iterate. Here $H = [-5]$ is not [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), so [Theorem 1](#thm-newton-model) does not describe this step, but [Theorem 2](#thm-newton-linearized-gradient) does.
+> so the next [iterate](#def-iterate) is $-2.5 + 0.45 = -2.05$, the point where the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) in [Figure 3](#fig-gradient-linear-approximation) crosses $0$. The [Newton’s method](#def-newton-method) iteration $x^{(t+1)} = \tfrac{1}{2} \mathopen{}\left(x^{(t)} + 4 / x^{(t)}\right)\mathclose{}$ of [Example 2](#exm-newton-method) gives the same iterate. Here $H = [-5]$ is not [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), so [Theorem 1](#thm-newton-model) does not describe this step, but [Theorem 2](#thm-newton-linearized-gradient) does.
 
 > **NOTE:**
 >
@@ -499,7 +554,7 @@ Last modified: 2027-01-01 05:10:07 (PST)
 >
 > So near $2$ the error is roughly squared and divided by $4$ at each step: the errors are $0.05$, then $0.00061$, then $0.000000093$, and $0.05^2 / (2 \cdot 2.05) \approx 0.00061$. The iterates converge quadratically ([Definition 9](#def-quadratic-convergence)): $C = \tfrac{1}{2}$ works for every $x^{(t)} \ge 1$, since then $\tfrac{1}{2 x^{(t)}} \le \tfrac{1}{2}$, and every iterate from $2.5$ is at least $2$, since the identity makes $x^{(t+1)} - 2 \ge 0$ whenever $x^{(t)} > 0$. Zhou [\[1\]](#ref-zhou2024optim) states such a bound for Newton’s method in general; it holds from starting points close enough to a minimizer where the Hessian is positive definite, when near that minimizer the Hessian changes by at most a constant times the distance moved, which is not proved here.
 
-[Figure 3](#fig-newton-convergence) shows the [errors](#def-iterate-error) of the first three steps.
+[Figure 4](#fig-newton-convergence) shows the [errors](#def-iterate-error) of the first three steps.
 
 > **NOTE:**
 >
@@ -539,19 +594,19 @@ Last modified: 2027-01-01 05:10:07 (PST)
 >
 > ## R
 >
-> [![Line graph with the iteration number 0 to 3 on the horizontal axis and the error of the Newton iterate on a logarithmic vertical axis. Four blue points fall from 0.5 at iteration 0 to 0.05, then about 0.0006, then about 0.0000001, each drop larger than the last.](optimization-newton_files/figure-html/newton-convergence-fig-r-3.png)](optimization-newton_files/figure-html/newton-convergence-fig-r-3.png "Figure 3: The error x^{(t)} - 2 of Example 10 on a logarithmic scale. Each drop is steeper than the one before, because the error is roughly squared at every step, which is quadratic convergence.")
+> [![Line graph with the iteration number 0 to 3 on the horizontal axis and the error of the Newton iterate on a logarithmic vertical axis. Four blue points fall from 0.5 at iteration 0 to 0.05, then about 0.0006, then about 0.0000001, each drop larger than the last.](optimization-newton_files/figure-html/newton-convergence-fig-r-3.png)](optimization-newton_files/figure-html/newton-convergence-fig-r-3.png "Figure 4: The error x^{(t)} - 2 of Example 10 on a logarithmic scale. Each drop is steeper than the one before, because the error is roughly squared at every step, which is quadratic convergence.")
 >
 > ## Python
 >
-> [![Line graph with the iteration number 0 to 3 on the horizontal axis and the error of the Newton iterate on a logarithmic vertical axis. Four blue points fall from 0.5 at iteration 0 to 0.05, then about 0.0006, then about 0.0000001, each drop larger than the last.](optimization-newton_files/figure-html/newton-convergence-fig-python-1.png)](optimization-newton_files/figure-html/newton-convergence-fig-python-1.png "Figure 3: The error x^{(t)} - 2 of Example 10 on a logarithmic scale. Each drop is steeper than the one before, because the error is roughly squared at every step, which is quadratic convergence.")
+> [![Line graph with the iteration number 0 to 3 on the horizontal axis and the error of the Newton iterate on a logarithmic vertical axis. Four blue points fall from 0.5 at iteration 0 to 0.05, then about 0.0006, then about 0.0000001, each drop larger than the last.](optimization-newton_files/figure-html/newton-convergence-fig-python-1.png)](optimization-newton_files/figure-html/newton-convergence-fig-python-1.png "Figure 4: The error x^{(t)} - 2 of Example 10 on a logarithmic scale. Each drop is steeper than the one before, because the error is roughly squared at every step, which is quadratic convergence.")
 >
-> Figure 3: The [error](#def-iterate-error) $x^{(t)} - 2$ of [Example 10](#exm-newton-convergence) on a logarithmic scale. Each drop is steeper than the one before, because the error is roughly squared at every step, which is [quadratic convergence](#def-quadratic-convergence).
+> Figure 4: The [error](#def-iterate-error) $x^{(t)} - 2$ of [Example 10](#exm-newton-convergence) on a logarithmic scale. Each drop is steeper than the one before, because the error is roughly squared at every step, which is [quadratic convergence](#def-quadratic-convergence).
 
 > **NOTE:**
 >
 > **Example 11 (Newton’s method can find a maximum)** From $x^{(0)} = -2.5$ the same iteration gives $-2.05$, $-2.000610$, $-2.0000001$, approaching $-2$. But $-2$ is not a minimizer of $f$: it is a [stationary point](optimization-optimality.llms.md#def-stationary-point) of $-f$, whose [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) at $-2$ is $-f''(-2) = 4 > 0$, so it is a strict local minimizer of $-f$ ([Theorem 5 in Optimality Conditions in Several Variables](optimization-optimality.llms.md#thm-second-order-condition)), that is, $f$ is strictly larger at $-2$ than at all nearby points. [Newton’s method](#def-newton-method) looks only for a stationary point. In this example, the [Hessian](vector-calculus-hessian.llms.md#def-hessian) $H = f''(x) = 2x$ is negative at every [iterate](#def-iterate). If $H < 0$, then [Theorem 1](#thm-newton-model) does not apply, because it requires a [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite) Hessian. Instead, the [quadratic approximation](#def-quadratic-model) ${q\mathopen{}\left(\delta\right)\mathclose{}} = f + g\,\delta+ \tfrac{1}{2} H \delta^2$ tends to $-\infty$ as $\mathopen{}\left|\delta\right|\mathclose{} \to \infty$, so it has no minimizer.
 >
-> [Figure 4](#fig-newton-maximum) shows the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) and its quadratic approximation.
+> [Figure 5](#fig-newton-maximum) shows the [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) and its quadratic approximation.
 >
 > > **NOTE:**
 > >
@@ -618,13 +673,13 @@ Last modified: 2027-01-01 05:10:07 (PST)
 > >
 > > ## R
 > >
-> > [![Plot of the cubic f of x equals x cubed over 3 minus 4 x for x from -4 to -0.5, in blue, with a local maximum at x equal to -2, marked by a blue square. A dashed vermilion parabola opening downward is the quadratic approximation at the start -2.5. It touches the cubic at -2.5 and has its highest point at -2.05, marked by a vermilion triangle. A vermilion circle marks the start -2.5.](optimization-newton_files/figure-html/newton-maximum-r-3.png)](optimization-newton_files/figure-html/newton-maximum-r-3.png "Figure 4: The cubic f(x) = x^3 / 3 - 4x of Example 11 is blue, and its quadratic approximation at the start -2.5 is dashed vermilion. The approximation opens downward, so its stationary point -2.05 (triangle) is the point where the approximation is largest, and the Newton step moves uphill. The iterates approach the local maximum at -2 (blue marker).")
+> > [![Plot of the cubic f of x equals x cubed over 3 minus 4 x for x from -4 to -0.5, in blue, with a local maximum at x equal to -2, marked by a blue square. A dashed vermilion parabola opening downward is the quadratic approximation at the start -2.5. It touches the cubic at -2.5 and has its highest point at -2.05, marked by a vermilion triangle. A vermilion circle marks the start -2.5.](optimization-newton_files/figure-html/newton-maximum-r-3.png)](optimization-newton_files/figure-html/newton-maximum-r-3.png "Figure 5: The cubic f(x) = x^3 / 3 - 4x of Example 11 is blue, and its quadratic approximation at the start -2.5 is dashed vermilion. The approximation opens downward, so its stationary point -2.05 (triangle) is the point where the approximation is largest, and the Newton step moves uphill. The iterates approach the local maximum at -2 (blue marker).")
 > >
 > > ## Python
 > >
-> > [![Plot of the cubic f of x equals x cubed over 3 minus 4 x for x from -4 to -0.5, in blue, with a local maximum at x equal to -2, marked by a blue square. A dashed vermilion parabola opening downward is the quadratic approximation at the start -2.5. It touches the cubic at -2.5 and has its highest point at -2.05, marked by a vermilion triangle. A vermilion circle marks the start -2.5.](optimization-newton_files/figure-html/newton-maximum-python-1.png)](optimization-newton_files/figure-html/newton-maximum-python-1.png "Figure 4: The cubic f(x) = x^3 / 3 - 4x of Example 11 is blue, and its quadratic approximation at the start -2.5 is dashed vermilion. The approximation opens downward, so its stationary point -2.05 (triangle) is the point where the approximation is largest, and the Newton step moves uphill. The iterates approach the local maximum at -2 (blue marker).")
+> > [![Plot of the cubic f of x equals x cubed over 3 minus 4 x for x from -4 to -0.5, in blue, with a local maximum at x equal to -2, marked by a blue square. A dashed vermilion parabola opening downward is the quadratic approximation at the start -2.5. It touches the cubic at -2.5 and has its highest point at -2.05, marked by a vermilion triangle. A vermilion circle marks the start -2.5.](optimization-newton_files/figure-html/newton-maximum-python-1.png)](optimization-newton_files/figure-html/newton-maximum-python-1.png "Figure 5: The cubic f(x) = x^3 / 3 - 4x of Example 11 is blue, and its quadratic approximation at the start -2.5 is dashed vermilion. The approximation opens downward, so its stationary point -2.05 (triangle) is the point where the approximation is largest, and the Newton step moves uphill. The iterates approach the local maximum at -2 (blue marker).")
 > >
-> > Figure 4: The [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) $f(x) = x^3 / 3 - 4x$ of [Example 11](#exm-newton-maximum) is blue, and its [quadratic approximation](#def-quadratic-model) at the start $-2.5$ is dashed vermilion. The approximation opens downward, so its [stationary point](optimization-optimality.llms.md#def-stationary-point) $-2.05$ (triangle) is the point where the approximation is largest, and the [Newton step](#def-newton-step) moves uphill. The [iterates](#def-iterate) approach the [local maximum](optimization-optimality.llms.md#def-local-maximizer) at $-2$ (blue marker).
+> > Figure 5: The [cubic](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-cubic-polynomial) $f(x) = x^3 / 3 - 4x$ of [Example 11](#exm-newton-maximum) is blue, and its [quadratic approximation](#def-quadratic-model) at the start $-2.5$ is dashed vermilion. The approximation opens downward, so its [stationary point](optimization-optimality.llms.md#def-stationary-point) $-2.05$ (triangle) is the point where the approximation is largest, and the [Newton step](#def-newton-step) moves uphill. The [iterates](#def-iterate) approach the [local maximum](optimization-optimality.llms.md#def-local-maximizer) at $-2$ (blue marker).
 
 > **NOTE:**
 >
@@ -669,7 +724,7 @@ Last modified: 2027-01-01 05:10:07 (PST)
 >
 > the minimizer.
 >
-> [Figure 5](#fig-newton-quadratic) shows the step on the [level curves](vector-calculus-gradients.llms.md#def-level-set) of $f$.
+> [Figure 6](#fig-newton-quadratic) shows the step on the [level curves](vector-calculus-gradients.llms.md#def-level-set) of $f$.
 >
 > > **NOTE:**
 > >
@@ -733,15 +788,15 @@ Last modified: 2027-01-01 05:10:07 (PST)
 > >
 > > ## R
 > >
-> > [![Contour plot of f(x) = (x1^2 + 3 x2^2) / 2 for x1 from -4 to 4 and x2 from -2 to 2. The level curves are ellipses centred at the origin, wider along x1 than along x2. A point at (3, 1) lies on one ellipse. A vermilion arrow runs from that point straight to the origin, which is the Newton step. A grey arrow of the same length points along the negative gradient, down and left at 45 degrees, and does not reach the origin.](optimization-newton_files/figure-html/newton-quadratic-fig-r-3.png)](optimization-newton_files/figure-html/newton-quadratic-fig-r-3.png "Figure 5: The level curves of f in Example 12 are ellipses. From the start {(3, 1)}^{\top}, the Newton step (vermilion arrow) goes straight to the minimizer at the origin. The negative gradient -{(3, 3)}^{\top} (gray arrow, drawn as long as the Newton step) points across the narrow side of the ellipses and misses the origin.")
+> > [![Contour plot of f(x) = (x1^2 + 3 x2^2) / 2 for x1 from -4 to 4 and x2 from -2 to 2. The level curves are ellipses centred at the origin, wider along x1 than along x2. A point at (3, 1) lies on one ellipse. A vermilion arrow runs from that point straight to the origin, which is the Newton step. A grey arrow of the same length points along the negative gradient, down and left at 45 degrees, and does not reach the origin.](optimization-newton_files/figure-html/newton-quadratic-fig-r-3.png)](optimization-newton_files/figure-html/newton-quadratic-fig-r-3.png "Figure 6: The level curves of f in Example 12 are ellipses. From the start {(3, 1)}^{\top}, the Newton step (vermilion arrow) goes straight to the minimizer at the origin. The negative gradient -{(3, 3)}^{\top} (gray arrow, drawn as long as the Newton step) points across the narrow side of the ellipses and misses the origin.")
 > >
 > > ## Python
 > >
-> > [![Contour plot of f(x) = (x1^2 + 3 x2^2) / 2 for x1 from -4 to 4 and x2 from -2 to 2. The level curves are ellipses centred at the origin, wider along x1 than along x2. A point at (3, 1) lies on one ellipse. A vermilion arrow runs from that point straight to the origin, which is the Newton step. A grey arrow of the same length points along the negative gradient, down and left at 45 degrees, and does not reach the origin.](optimization-newton_files/figure-html/newton-quadratic-fig-python-1.png)](optimization-newton_files/figure-html/newton-quadratic-fig-python-1.png "Figure 5: The level curves of f in Example 12 are ellipses. From the start {(3, 1)}^{\top}, the Newton step (vermilion arrow) goes straight to the minimizer at the origin. The negative gradient -{(3, 3)}^{\top} (gray arrow, drawn as long as the Newton step) points across the narrow side of the ellipses and misses the origin.")
+> > [![Contour plot of f(x) = (x1^2 + 3 x2^2) / 2 for x1 from -4 to 4 and x2 from -2 to 2. The level curves are ellipses centred at the origin, wider along x1 than along x2. A point at (3, 1) lies on one ellipse. A vermilion arrow runs from that point straight to the origin, which is the Newton step. A grey arrow of the same length points along the negative gradient, down and left at 45 degrees, and does not reach the origin.](optimization-newton_files/figure-html/newton-quadratic-fig-python-1.png)](optimization-newton_files/figure-html/newton-quadratic-fig-python-1.png "Figure 6: The level curves of f in Example 12 are ellipses. From the start {(3, 1)}^{\top}, the Newton step (vermilion arrow) goes straight to the minimizer at the origin. The negative gradient -{(3, 3)}^{\top} (gray arrow, drawn as long as the Newton step) points across the narrow side of the ellipses and misses the origin.")
 > >
-> > Figure 5: The [level curves](vector-calculus-gradients.llms.md#def-level-set) of $f$ in [Example 12](#exm-newton-quadratic) are [ellipses](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-ellipse). From the start ${(3, 1)}^{\top}$, the [Newton step](#def-newton-step) (vermilion arrow) goes straight to the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) at the origin. The negative [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) $-{(3, 3)}^{\top}$ (gray arrow, drawn as long as the Newton step) points across the narrow side of the ellipses and misses the origin.
+> > Figure 6: The [level curves](vector-calculus-gradients.llms.md#def-level-set) of $f$ in [Example 12](#exm-newton-quadratic) are [ellipses](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-ellipse). From the start ${(3, 1)}^{\top}$, the [Newton step](#def-newton-step) (vermilion arrow) goes straight to the [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) at the origin. The negative [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) $-{(3, 3)}^{\top}$ (gray arrow, drawn as long as the Newton step) points across the narrow side of the ellipses and misses the origin.
 >
-> [Figure 6](#fig-newton-quadratic-3d) shows the same [function](https://morrison-lab.github.io/mcs/functions.html#def-function) as a surface.
+> [Figure 7](#fig-newton-quadratic-3d) shows the same [function](https://morrison-lab.github.io/mcs/functions.html#def-function) as a surface.
 >
 > > **NOTE:**
 > >
@@ -862,7 +917,7 @@ Last modified: 2027-01-01 05:10:07 (PST)
 > >
 > > ## Python
 > >
-> > Figure 6: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ in [Example 12](#exm-newton-quadratic) is a bowl whose lowest point is the origin.
+> > Figure 7: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f$ in [Example 12](#exm-newton-quadratic) is a bowl whose lowest point is the origin.
 
 # Definitions on this page
 

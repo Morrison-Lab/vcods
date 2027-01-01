@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 05:10:07 (PST)
+Last modified: 2027-01-01 05:59:22 (PST)
 
 # 1 Constrained minimization problems
 
@@ -240,6 +240,102 @@ Last modified: 2027-01-01 05:10:07 (PST)
 > \end{aligned}$$
 >
 > so it returns ${(1, 0.5)}^{\top}$, a [minimizer of](#def-minimizer-over-feasible-set) $f$ over this feasible set.
+>
+> [Figure 3](#fig-optimization-algorithm) marks the three values and the point that the procedure returns.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > oa_x <- c(1, 3, -1)
+> > oa_y <- c(0.5, -1, 2)
+> > oa_points <- tibble::tibble(
+> >   x = oa_x,
+> >   y = oa_y,
+> >   value = oa_x^2 + oa_y^2,
+> >   returned = c("Returned", "Not returned", "Not returned")
+> > )
+> > oa_angle <- seq(0, 2 * pi, length.out = 181)
+> > oa_circles <- tidyr::expand_grid(
+> >   value = oa_points$value,
+> >   angle = oa_angle
+> > ) |>
+> >   dplyr::mutate(
+> >     x = sqrt(value) * cos(angle),
+> >     y = sqrt(value) * sin(angle)
+> >   )
+> > ggplot2::ggplot(oa_points, ggplot2::aes(x = x, y = y)) +
+> >   ggplot2::geom_path(
+> >     data = oa_circles,
+> >     ggplot2::aes(group = value),
+> >     color = "gray60"
+> >   ) +
+> >   ggplot2::geom_point(ggplot2::aes(color = returned), size = 3) +
+> >   ggplot2::geom_text(
+> >     ggplot2::aes(label = value),
+> >     hjust = 1,
+> >     nudge_x = -0.25
+> >   ) +
+> >   ggplot2::scale_color_manual(values = c("#0072B2", "#D55E00")) +
+> >   ggplot2::coord_equal() +
+> >   ggplot2::labs(
+> >     x = "First coordinate, x1",
+> >     y = "Second coordinate, x2",
+> >     color = NULL
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > oa_x_ax = np.array([1, 3, -1])
+> > oa_y_ax = np.array([0.5, -1, 2])
+> > oa_value_ax = oa_x_ax**2 + oa_y_ax**2
+> > oa_radius_ax = np.sqrt(oa_value_ax)
+> > oa_angle_ax = np.linspace(0, 2 * np.pi, 181)
+> > oa_cos_ax = np.cos(oa_angle_ax)
+> > oa_sin_ax = np.sin(oa_angle_ax)
+> > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+> > for oa_radius in oa_radius_ax:
+> >     oa_line = ax.plot(
+> >         oa_radius * oa_cos_ax,
+> >         oa_radius * oa_sin_ax,
+> >         color="0.6",
+> >     )
+> > oa_other = ax.plot(oa_x_ax[1:], oa_y_ax[1:], "o", color="#0072B2",
+> >                    label="Not returned")
+> > oa_best = ax.plot(oa_x_ax[:1], oa_y_ax[:1], "o", color="#D55E00",
+> >                   label="Returned")
+> > for oa_index in range(3):
+> >     oa_text = ax.annotate(
+> >         f"{oa_value_ax[oa_index]:g}",
+> >         (oa_x_ax[oa_index], oa_y_ax[oa_index]),
+> >         xytext=(-7, 0),
+> >         textcoords="offset points",
+> >         ha="right",
+> >         va="center",
+> >     )
+> > ax.set_aspect("equal")
+> > ax.set_xlabel("First coordinate, x1")
+> > ax.set_ylabel("Second coordinate, x2")
+> > fig.legend(loc="outside lower center", ncols=2)
+> > plt.show();
+> > ```
+> >
+> > ## R
+> >
+> > [![Three labeled points in the plane with circles centered at the origin through each of them. The vermilion point (1, 0.5), labeled 1.25, is on the smallest circle. The blue points (-1, 2), labeled 5, and (3, -1), labeled 10, are on larger circles.](optimization-constrained_files/figure-html/optimization-algorithm-fig-r-3.png)](optimization-constrained_files/figure-html/optimization-algorithm-fig-r-3.png "Figure 3: Each feasible point of Example 3 is labeled with its value. Each circle joins the points of the plane that share a value. The algorithm returns the point on the smallest circle.")
+> >
+> > ## Python
+> >
+> > [![Three labeled points in the plane with circles centered at the origin through each of them. The vermilion point (1, 0.5), labeled 1.25, is on the smallest circle. The blue points (-1, 2), labeled 5, and (3, -1), labeled 10, are on larger circles.](optimization-constrained_files/figure-html/optimization-algorithm-fig-python-1.png)](optimization-constrained_files/figure-html/optimization-algorithm-fig-python-1.png "Figure 3: Each feasible point of Example 3 is labeled with its value. Each circle joins the points of the plane that share a value. The algorithm returns the point on the smallest circle.")
+> >
+> > Figure 3: Each feasible [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of [Example 3](#exm-optimization-algorithm) is labeled with its value. Each [circle](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) joins the points of the plane that share a value. The [algorithm](https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm) returns the point on the smallest circle.
 
 # 2 Lagrangians and dual functions
 
@@ -372,7 +468,7 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > $${{\mathcal{J}_{\mathrm{D}}}\mathopen{}\left(\lambda\right)\mathclose{}} = -\tfrac{\lambda^2}{4} - \lambda.
 > \tag{13}$$
 >
-> [Figure 3](#fig-dual-function-lagrangian) shows the Lagrangian as a function of $x$ for four values of $\lambda$, with the lowest value of each curve marked: the height of each mark is ${{\mathcal{J}_{\mathrm{D}}}\mathopen{}\left(\lambda\right)\mathclose{}}$.
+> [Figure 4](#fig-dual-function-lagrangian) shows the Lagrangian as a function of $x$ for four values of $\lambda$, with the lowest value of each curve marked: the height of each mark is ${{\mathcal{J}_{\mathrm{D}}}\mathopen{}\left(\lambda\right)\mathclose{}}$.
 >
 > > **NOTE:**
 > >
@@ -440,13 +536,13 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > >
 > > ## R
 > >
-> > [![Four upward-opening parabolas, the Lagrangian x squared plus lambda times x minus 1, against x from -3 to 3, one for each of lambda equal to -4, -2, 0 and 2. Each curve's lowest point is marked: at x equal to 2 with height 0 for lambda equal to -4, at x equal to 1 with height 1 for lambda equal to -2, at x equal to 0 with height 0 for lambda equal to 0, and at x equal to -1 with height -3 for lambda equal to 2. The mark for lambda equal to -2 is the highest.](optimization-constrained_files/figure-html/dual-function-lagrangian-fig-r-3.png)](optimization-constrained_files/figure-html/dual-function-lagrangian-fig-r-3.png "Figure 3: The Lagrangian of Example 5, {L\mathopen{}\left(x, \lambda\right)\mathclose{}} = x^2 + \lambda{\mathopen{}\left(x - 1\right)\mathclose{}}, as a function of x for four values of the Lagrange multiplier \lambda. The dot on each curve marks its minimum, whose height is the dual function value {{\mathcal{J}_{\mathrm{D}}}\mathopen{}\left(\lambda\right)\mathclose{}}. Every curve passes through the point (1, 1): at x= 1, the only value the constraint allows, the term \lambda{\mathopen{}\left(x - 1\right)\mathclose{}} is 0 whatever \lambda is, so no dot is higher than 1. The highest dot, at \lambda= -2, has height 1.")
+> > [![Four upward-opening parabolas, the Lagrangian x squared plus lambda times x minus 1, against x from -3 to 3, one for each of lambda equal to -4, -2, 0 and 2. Each curve's lowest point is marked: at x equal to 2 with height 0 for lambda equal to -4, at x equal to 1 with height 1 for lambda equal to -2, at x equal to 0 with height 0 for lambda equal to 0, and at x equal to -1 with height -3 for lambda equal to 2. The mark for lambda equal to -2 is the highest.](optimization-constrained_files/figure-html/dual-function-lagrangian-fig-r-3.png)](optimization-constrained_files/figure-html/dual-function-lagrangian-fig-r-3.png "Figure 4: The Lagrangian of Example 5, {L\mathopen{}\left(x, \lambda\right)\mathclose{}} = x^2 + \lambda{\mathopen{}\left(x - 1\right)\mathclose{}}, as a function of x for four values of the Lagrange multiplier \lambda. The dot on each curve marks its minimum, whose height is the dual function value {{\mathcal{J}_{\mathrm{D}}}\mathopen{}\left(\lambda\right)\mathclose{}}. Every curve passes through the point (1, 1): at x= 1, the only value the constraint allows, the term \lambda{\mathopen{}\left(x - 1\right)\mathclose{}} is 0 whatever \lambda is, so no dot is higher than 1. The highest dot, at \lambda= -2, has height 1.")
 > >
 > > ## Python
 > >
-> > [![Four upward-opening parabolas, the Lagrangian x squared plus lambda times x minus 1, against x from -3 to 3, one for each of lambda equal to -4, -2, 0 and 2. Each curve's lowest point is marked: at x equal to 2 with height 0 for lambda equal to -4, at x equal to 1 with height 1 for lambda equal to -2, at x equal to 0 with height 0 for lambda equal to 0, and at x equal to -1 with height -3 for lambda equal to 2. The mark for lambda equal to -2 is the highest.](optimization-constrained_files/figure-html/dual-function-lagrangian-fig-python-1.png)](optimization-constrained_files/figure-html/dual-function-lagrangian-fig-python-1.png "Figure 3: The Lagrangian of Example 5, {L\mathopen{}\left(x, \lambda\right)\mathclose{}} = x^2 + \lambda{\mathopen{}\left(x - 1\right)\mathclose{}}, as a function of x for four values of the Lagrange multiplier \lambda. The dot on each curve marks its minimum, whose height is the dual function value {{\mathcal{J}_{\mathrm{D}}}\mathopen{}\left(\lambda\right)\mathclose{}}. Every curve passes through the point (1, 1): at x= 1, the only value the constraint allows, the term \lambda{\mathopen{}\left(x - 1\right)\mathclose{}} is 0 whatever \lambda is, so no dot is higher than 1. The highest dot, at \lambda= -2, has height 1.")
+> > [![Four upward-opening parabolas, the Lagrangian x squared plus lambda times x minus 1, against x from -3 to 3, one for each of lambda equal to -4, -2, 0 and 2. Each curve's lowest point is marked: at x equal to 2 with height 0 for lambda equal to -4, at x equal to 1 with height 1 for lambda equal to -2, at x equal to 0 with height 0 for lambda equal to 0, and at x equal to -1 with height -3 for lambda equal to 2. The mark for lambda equal to -2 is the highest.](optimization-constrained_files/figure-html/dual-function-lagrangian-fig-python-1.png)](optimization-constrained_files/figure-html/dual-function-lagrangian-fig-python-1.png "Figure 4: The Lagrangian of Example 5, {L\mathopen{}\left(x, \lambda\right)\mathclose{}} = x^2 + \lambda{\mathopen{}\left(x - 1\right)\mathclose{}}, as a function of x for four values of the Lagrange multiplier \lambda. The dot on each curve marks its minimum, whose height is the dual function value {{\mathcal{J}_{\mathrm{D}}}\mathopen{}\left(\lambda\right)\mathclose{}}. Every curve passes through the point (1, 1): at x= 1, the only value the constraint allows, the term \lambda{\mathopen{}\left(x - 1\right)\mathclose{}} is 0 whatever \lambda is, so no dot is higher than 1. The highest dot, at \lambda= -2, has height 1.")
 > >
-> > Figure 3: The [Lagrangian](#def-lagrangian) of [Example 5](#exm-dual-function), ${L\mathopen{}\left(x, \lambda\right)\mathclose{}} = x^2 + \lambda{\mathopen{}\left(x - 1\right)\mathclose{}}$, as a function of $x$ for four values of the [Lagrange multiplier](#def-lagrange-multipliers) $\lambda$. The dot on each curve marks its [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum), whose height is the [dual function](#def-dual-function) value ${{\mathcal{J}_{\mathrm{D}}}\mathopen{}\left(\lambda\right)\mathclose{}}$. Every curve passes through the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(1, 1)$: at $x= 1$, the only value the constraint allows, the term $\lambda{\mathopen{}\left(x - 1\right)\mathclose{}}$ is $0$ whatever $\lambda$ is, so no dot is higher than $1$. The highest dot, at $\lambda= -2$, has height $1$.
+> > Figure 4: The [Lagrangian](#def-lagrangian) of [Example 5](#exm-dual-function), ${L\mathopen{}\left(x, \lambda\right)\mathclose{}} = x^2 + \lambda{\mathopen{}\left(x - 1\right)\mathclose{}}$, as a function of $x$ for four values of the [Lagrange multiplier](#def-lagrange-multipliers) $\lambda$. The dot on each curve marks its [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum), whose height is the [dual function](#def-dual-function) value ${{\mathcal{J}_{\mathrm{D}}}\mathopen{}\left(\lambda\right)\mathclose{}}$. Every curve passes through the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $(1, 1)$: at $x= 1$, the only value the constraint allows, the term $\lambda{\mathopen{}\left(x - 1\right)\mathclose{}}$ is $0$ whatever $\lambda$ is, so no dot is higher than $1$. The highest dot, at $\lambda= -2$, has height $1$.
 
 > **NOTE:**
 >
@@ -477,7 +573,7 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > $${{\mathcal{J}_{\mathrm{D}}}\mathopen{}\left(-2\right)\mathclose{}} = 1.
 > \tag{16}$$
 >
-> In the original problem, the constraint allows only $x= 1$, where the [objective](#def-objective-function) is $1^2 = 1$. [Figure 4](#fig-dual-function) shows that the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the dual function equals the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) of the original problem.
+> In the original problem, the constraint allows only $x= 1$, where the [objective](#def-objective-function) is $1^2 = 1$. [Figure 5](#fig-dual-function) shows that the [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of the dual function equals the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) of the original problem.
 >
 > > **NOTE:**
 > >
@@ -515,13 +611,13 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > >
 > > ## R
 > >
-> > [![Graph of the dual function of lambda, minus lambda squared over 4 minus lambda, for lambda from -6 to 2. The blue curve is a downward-opening parabola whose peak, marked with a point, is at lambda equal to -2 with height 1. A dashed grey horizontal line at height 1 marks the minimum value of the original problem, and it touches the curve only at the peak.](optimization-constrained_files/figure-html/dual-function-fig-r-3.png)](optimization-constrained_files/figure-html/dual-function-fig-r-3.png "Figure 4: The dual function of Example 5 (blue curve) reaches its maximum of 1 at \lambda= -2 (dot), the same value as the minimum of x^2 subject to x= 1 (dashed line).")
+> > [![Graph of the dual function of lambda, minus lambda squared over 4 minus lambda, for lambda from -6 to 2. The blue curve is a downward-opening parabola whose peak, marked with a point, is at lambda equal to -2 with height 1. A dashed grey horizontal line at height 1 marks the minimum value of the original problem, and it touches the curve only at the peak.](optimization-constrained_files/figure-html/dual-function-fig-r-3.png)](optimization-constrained_files/figure-html/dual-function-fig-r-3.png "Figure 5: The dual function of Example 5 (blue curve) reaches its maximum of 1 at \lambda= -2 (dot), the same value as the minimum of x^2 subject to x= 1 (dashed line).")
 > >
 > > ## Python
 > >
-> > [![Graph of the dual function of lambda, minus lambda squared over 4 minus lambda, for lambda from -6 to 2. The blue curve is a downward-opening parabola whose peak, marked with a point, is at lambda equal to -2 with height 1. A dashed grey horizontal line at height 1 marks the minimum value of the original problem, and it touches the curve only at the peak.](optimization-constrained_files/figure-html/dual-function-fig-python-1.png)](optimization-constrained_files/figure-html/dual-function-fig-python-1.png "Figure 4: The dual function of Example 5 (blue curve) reaches its maximum of 1 at \lambda= -2 (dot), the same value as the minimum of x^2 subject to x= 1 (dashed line).")
+> > [![Graph of the dual function of lambda, minus lambda squared over 4 minus lambda, for lambda from -6 to 2. The blue curve is a downward-opening parabola whose peak, marked with a point, is at lambda equal to -2 with height 1. A dashed grey horizontal line at height 1 marks the minimum value of the original problem, and it touches the curve only at the peak.](optimization-constrained_files/figure-html/dual-function-fig-python-1.png)](optimization-constrained_files/figure-html/dual-function-fig-python-1.png "Figure 5: The dual function of Example 5 (blue curve) reaches its maximum of 1 at \lambda= -2 (dot), the same value as the minimum of x^2 subject to x= 1 (dashed line).")
 > >
-> > Figure 4: The [dual function](#def-dual-function) of [Example 5](#exm-dual-function) (blue curve) reaches its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of $1$ at $\lambda= -2$ (dot), the same value as the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) of $x^2$ subject to $x= 1$ (dashed line).
+> > Figure 5: The [dual function](#def-dual-function) of [Example 5](#exm-dual-function) (blue curve) reaches its [maximum](https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum) of $1$ at $\lambda= -2$ (dot), the same value as the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) of $x^2$ subject to $x= 1$ (dashed line).
 
 # 3 Quadratic programs
 
@@ -544,7 +640,7 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > &= 0.5.
 > \end{aligned}$$
 >
-> [Figure 5](#fig-quadratic-program) shows that it is the [minimizer](#def-minimizer-over-feasible-set): it is where the smallest contour [circle](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) of the objective touches the feasible [half-plane](optimization-convex-sets.llms.md#def-half-plane).
+> [Figure 6](#fig-quadratic-program) shows that it is the [minimizer](#def-minimizer-over-feasible-set): it is where the smallest contour [circle](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) of the objective touches the feasible [half-plane](optimization-convex-sets.llms.md#def-half-plane).
 >
 > > **NOTE:**
 > >
@@ -583,11 +679,11 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > >   ggplot2::labs(x = "first coordinate", y = "second coordinate")
 > > ```
 > >
-> > [![Contour circles of x1 squared plus x2 squared around the origin, at heights 0.25, 0.5, 1 and 2, drawn on equal axes. The shaded region above the line x1 + x2 = 1 is the feasible half-plane. A dot at (0.5, 0.5) marks where the circle at height 0.5 touches the line.](optimization-constrained_files/figure-html/quadratic-program-plot-3.png)](optimization-constrained_files/figure-html/quadratic-program-plot-3.png "Figure 5: The objective x_1^2 + x_2^2 has circular contours at heights 0.25, 0.5, 1 and 2. The shaded half-plane satisfies x_1 + x_2 \ge 1, and the dot at (0.5, 0.5) is where the contour at height 0.5 touches its edge.")
+> > [![Contour circles of x1 squared plus x2 squared around the origin, at heights 0.25, 0.5, 1 and 2, drawn on equal axes. The shaded region above the line x1 + x2 = 1 is the feasible half-plane. A dot at (0.5, 0.5) marks where the circle at height 0.5 touches the line.](optimization-constrained_files/figure-html/quadratic-program-plot-3.png)](optimization-constrained_files/figure-html/quadratic-program-plot-3.png "Figure 6: The objective x_1^2 + x_2^2 has circular contours at heights 0.25, 0.5, 1 and 2. The shaded half-plane satisfies x_1 + x_2 \ge 1, and the dot at (0.5, 0.5) is where the contour at height 0.5 touches its edge.")
 > >
-> > Figure 5: The [objective](#def-objective-function) $x_1^2 + x_2^2$ has circular contours at heights $0.25$, $0.5$, $1$ and $2$. The shaded [half-plane](optimization-convex-sets.llms.md#def-half-plane) satisfies $x_1 + x_2 \ge 1$, and the dot at $(0.5, 0.5)$ is where the contour at height $0.5$ touches its edge.
+> > Figure 6: The [objective](#def-objective-function) $x_1^2 + x_2^2$ has circular contours at heights $0.25$, $0.5$, $1$ and $2$. The shaded [half-plane](optimization-convex-sets.llms.md#def-half-plane) satisfies $x_1 + x_2 \ge 1$, and the dot at $(0.5, 0.5)$ is where the contour at height $0.5$ touches its edge.
 >
-> [Figure 6](#fig-quadratic-program-3d) shows the same [function](https://morrison-lab.github.io/mcs/functions.html#def-function) as a surface.
+> [Figure 7](#fig-quadratic-program-3d) shows the same [function](https://morrison-lab.github.io/mcs/functions.html#def-function) as a surface.
 >
 > > **NOTE:**
 > >
@@ -654,7 +750,7 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > >   plotly::layout(scene = qp_scene_sf, legend = qp_legend_sf)
 > > ```
 > >
-> > Figure 6: The [objective](#def-objective-function) $x_1^2 + x_2^2$ of [Example 7](#exm-quadratic-program) as a surface, whose [level curves](vector-calculus-gradients.llms.md#def-level-set) are the [circles](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) in [Figure 5](#fig-quadratic-program). The dashed curve lies above the edge $x_1 + x_2 = 1$ of the feasible [half-plane](optimization-convex-sets.llms.md#def-half-plane), and its lowest point, at ${(0.5, 0.5)}^{\top}$ and height $0.5$, is the dot.
+> > Figure 7: The [objective](#def-objective-function) $x_1^2 + x_2^2$ of [Example 7](#exm-quadratic-program) as a surface, whose [level curves](vector-calculus-gradients.llms.md#def-level-set) are the [circles](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) in [Figure 6](#fig-quadratic-program). The dashed curve lies above the edge $x_1 + x_2 = 1$ of the feasible [half-plane](optimization-convex-sets.llms.md#def-half-plane), and its lowest point, at ${(0.5, 0.5)}^{\top}$ and height $0.5$, is the dot.
 
 > **NOTE:**
 >
@@ -893,13 +989,13 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 >
 > ## R
 >
-> [![Plot over the plane of concentric circles centered at the origin, in grey, with radii 0.5, 1 and 1.5, and a blue straight line 3 x1 plus 4 x2 equals 5 running from upper left to lower right. The line touches the circle of radius 1 at the point (0.6, 0.8), marked by a vermilion circle, and stays outside the circle everywhere else. A vermilion arrow from the origin to that point is perpendicular to the line.](optimization-constrained_files/figure-html/lagrange-line-r-1.png)](optimization-constrained_files/figure-html/lagrange-line-r-1.png "Figure 7: The level curves x_1^2 + x_2^2 = c of the objective (circles) and the constraint line 3 x_1 + 4 x_2 = 5. The line touches the circle c = 1 at the minimizer {(0.6, 0.8)}^{\top} (Example 8), and the arrow from the origin to that point points along the gradient there, which is perpendicular to the line.")
+> [![Plot over the plane of concentric circles centered at the origin, in grey, with radii 0.5, 1 and 1.5, and a blue straight line 3 x1 plus 4 x2 equals 5 running from upper left to lower right. The line touches the circle of radius 1 at the point (0.6, 0.8), marked by a vermilion circle, and stays outside the circle everywhere else. A vermilion arrow from the origin to that point is perpendicular to the line.](optimization-constrained_files/figure-html/lagrange-line-r-1.png)](optimization-constrained_files/figure-html/lagrange-line-r-1.png "Figure 8: The level curves x_1^2 + x_2^2 = c of the objective (circles) and the constraint line 3 x_1 + 4 x_2 = 5. The line touches the circle c = 1 at the minimizer {(0.6, 0.8)}^{\top} (Example 8), and the arrow from the origin to that point points along the gradient there, which is perpendicular to the line.")
 >
 > ## Python
 >
-> [![Plot over the plane of concentric circles centered at the origin, in grey, with radii 0.5, 1 and 1.5, and a blue straight line 3 x1 plus 4 x2 equals 5 running from upper left to lower right. The line touches the circle of radius 1 at the point (0.6, 0.8), marked by a vermilion circle, and stays outside the circle everywhere else. A vermilion arrow from the origin to that point is perpendicular to the line.](optimization-constrained_files/figure-html/lagrange-line-python-1.png)](optimization-constrained_files/figure-html/lagrange-line-python-1.png "Figure 7: The level curves x_1^2 + x_2^2 = c of the objective (circles) and the constraint line 3 x_1 + 4 x_2 = 5. The line touches the circle c = 1 at the minimizer {(0.6, 0.8)}^{\top} (Example 8), and the arrow from the origin to that point points along the gradient there, which is perpendicular to the line.")
+> [![Plot over the plane of concentric circles centered at the origin, in grey, with radii 0.5, 1 and 1.5, and a blue straight line 3 x1 plus 4 x2 equals 5 running from upper left to lower right. The line touches the circle of radius 1 at the point (0.6, 0.8), marked by a vermilion circle, and stays outside the circle everywhere else. A vermilion arrow from the origin to that point is perpendicular to the line.](optimization-constrained_files/figure-html/lagrange-line-python-1.png)](optimization-constrained_files/figure-html/lagrange-line-python-1.png "Figure 8: The level curves x_1^2 + x_2^2 = c of the objective (circles) and the constraint line 3 x_1 + 4 x_2 = 5. The line touches the circle c = 1 at the minimizer {(0.6, 0.8)}^{\top} (Example 8), and the arrow from the origin to that point points along the gradient there, which is perpendicular to the line.")
 >
-> Figure 7: The [level curves](vector-calculus-gradients.llms.md#def-level-curve) $x_1^2 + x_2^2 = c$ of the [objective](#def-objective-function) ([circles](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle)) and the constraint line $3 x_1 + 4 x_2 = 5$. The line touches the circle $c = 1$ at the [minimizer](#def-minimizer-over-feasible-set) ${(0.6, 0.8)}^{\top}$ ([Example 8](#exm-qp-equality)), and the arrow from the origin to that [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) points along the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) there, which is perpendicular to the line.
+> Figure 8: The [level curves](vector-calculus-gradients.llms.md#def-level-curve) $x_1^2 + x_2^2 = c$ of the [objective](#def-objective-function) ([circles](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle)) and the constraint line $3 x_1 + 4 x_2 = 5$. The line touches the circle $c = 1$ at the [minimizer](#def-minimizer-over-feasible-set) ${(0.6, 0.8)}^{\top}$ ([Example 8](#exm-qp-equality)), and the arrow from the origin to that [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) points along the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) there, which is perpendicular to the line.
 
 > **NOTE:**
 >
@@ -1023,7 +1119,7 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 >
 > ## Python
 >
-> Figure 8: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [objective](#def-objective-function) $x_1^2 + x_2^2$, the surface whose [level curves](vector-calculus-gradients.llms.md#def-level-curve) ([circles](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle)) are in [Figure 7](#fig-lagrange-line), with the constraint line $3 x_1 + 4 x_2 = 5$ lifted onto it. Along the constraint the objective is lowest above the [minimizer](#def-minimizer-over-feasible-set) ${(0.6, 0.8)}^{\top}$ ([Example 8](#exm-qp-equality)), where the line touches the circle $c = 1$.
+> Figure 9: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the [objective](#def-objective-function) $x_1^2 + x_2^2$, the surface whose [level curves](vector-calculus-gradients.llms.md#def-level-curve) ([circles](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-circle)) are in [Figure 8](#fig-lagrange-line), with the constraint line $3 x_1 + 4 x_2 = 5$ lifted onto it. Along the constraint the objective is lowest above the [minimizer](#def-minimizer-over-feasible-set) ${(0.6, 0.8)}^{\top}$ ([Example 8](#exm-qp-equality)), where the line touches the circle $c = 1$.
 
 > **NOTE:**
 >
@@ -1075,13 +1171,13 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 >
 > ## R
 >
-> [![Graph of the value of f along the constraint line x1 equals 1, against x2 from -3 to 3. The blue curve is a downward-opening parabola with its peak of 0.5 at x2 equal to 0, and it falls without bound on both sides, so it has no lowest point.](optimization-constrained_files/figure-html/qp-equality-fails-fig-r-1.png)](optimization-constrained_files/figure-html/qp-equality-fails-fig-r-1.png "Figure 9: The first case of Example 9: with \mathbf{S} = \operatorname{diag}(1, -1), which is not positive definite, the value f(1, x_2) along the constraint x_1 = 1 falls without bound as \mathopen{}\left|x_2\right|\mathclose{} grows, so this problem has no minimizer.")
+> [![Graph of the value of f along the constraint line x1 equals 1, against x2 from -3 to 3. The blue curve is a downward-opening parabola with its peak of 0.5 at x2 equal to 0, and it falls without bound on both sides, so it has no lowest point.](optimization-constrained_files/figure-html/qp-equality-fails-fig-r-1.png)](optimization-constrained_files/figure-html/qp-equality-fails-fig-r-1.png "Figure 10: The first case of Example 9: with \mathbf{S} = \operatorname{diag}(1, -1), which is not positive definite, the value f(1, x_2) along the constraint x_1 = 1 falls without bound as \mathopen{}\left|x_2\right|\mathclose{} grows, so this problem has no minimizer.")
 >
 > ## Python
 >
-> [![Graph of the value of f along the constraint line x1 equals 1, against x2 from -3 to 3. The blue curve is a downward-opening parabola with its peak of 0.5 at x2 equal to 0, and it falls without bound on both sides, so it has no lowest point.](optimization-constrained_files/figure-html/qp-equality-fails-fig-python-1.png)](optimization-constrained_files/figure-html/qp-equality-fails-fig-python-1.png "Figure 9: The first case of Example 9: with \mathbf{S} = \operatorname{diag}(1, -1), which is not positive definite, the value f(1, x_2) along the constraint x_1 = 1 falls without bound as \mathopen{}\left|x_2\right|\mathclose{} grows, so this problem has no minimizer.")
+> [![Graph of the value of f along the constraint line x1 equals 1, against x2 from -3 to 3. The blue curve is a downward-opening parabola with its peak of 0.5 at x2 equal to 0, and it falls without bound on both sides, so it has no lowest point.](optimization-constrained_files/figure-html/qp-equality-fails-fig-python-1.png)](optimization-constrained_files/figure-html/qp-equality-fails-fig-python-1.png "Figure 10: The first case of Example 9: with \mathbf{S} = \operatorname{diag}(1, -1), which is not positive definite, the value f(1, x_2) along the constraint x_1 = 1 falls without bound as \mathopen{}\left|x_2\right|\mathclose{} grows, so this problem has no minimizer.")
 >
-> Figure 9: The first case of [Example 9](#exm-qp-equality-fails): with $\mathbf{S} = \operatorname{diag}(1, -1)$, which is not [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), the [value](https://morrison-lab.github.io/mcs/functions.html#def-value) $f(1, x_2)$ along the constraint $x_1 = 1$ falls without [bound](https://morrison-lab.github.io/mcs/sets.html#def-bound) as $\mathopen{}\left|x_2\right|\mathclose{}$ grows, so this problem has no [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer).
+> Figure 10: The first case of [Example 9](#exm-qp-equality-fails): with $\mathbf{S} = \operatorname{diag}(1, -1)$, which is not [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite), the [value](https://morrison-lab.github.io/mcs/functions.html#def-value) $f(1, x_2)$ along the constraint $x_1 = 1$ falls without [bound](https://morrison-lab.github.io/mcs/sets.html#def-bound) as $\mathopen{}\left|x_2\right|\mathclose{}$ grows, so this problem has no [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer).
 
 # 4 Sensitivity to the constraints
 
@@ -1093,7 +1189,7 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 >
 > **Example 10 (The sensitivity of a one-point problem)** Minimize $x^2$ subject to $x = b$, for a number $b$. The feasible set ([Definition 1](#def-feasible-set)) is $\mathopen{}\left\{b\right\}\mathclose{}$, so the minimum value is $f^*(b) = b^2$, and its sensitivity to $b$ is $\frac{d }{d b} f^*(b) = 2b$. At $b = 3$ the sensitivity is $6$: moving $b$ from $3$ to $3.1$ raises the minimum value from $9$ to $9.61$, an increase of $0.61$, close to $6 \times 0.1 = 0.6$.
 >
-> [Figure 10](#fig-sensitivity) draws the minimum value and the line with that [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope).
+> [Figure 11](#fig-sensitivity) draws the minimum value and the line with that [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope).
 >
 > > **NOTE:**
 > >
@@ -1143,13 +1239,13 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > >
 > > ## R
 > >
-> > [![Line graph for b from 0 to 5. The blue curve, b squared, rises from 0 to 25. The vermilion dashed line touches it at the black point where b is 3 and the value is 9. The line crosses 0 at b of 1.5 and reaches 21 at b of 5, below the curve.](optimization-constrained_files/figure-html/sensitivity-fig-r-3.png)](optimization-constrained_files/figure-html/sensitivity-fig-r-3.png "Figure 10: The curve shows the minimum value of the problem in Example 10, as the right side of its constraint changes. The slope of the tangent line at the black dot is the sensitivity, 6. The curve stays close to the line near the dot.")
+> > [![Line graph for b from 0 to 5. The blue curve, b squared, rises from 0 to 25. The vermilion dashed line touches it at the black point where b is 3 and the value is 9. The line crosses 0 at b of 1.5 and reaches 21 at b of 5, below the curve.](optimization-constrained_files/figure-html/sensitivity-fig-r-3.png)](optimization-constrained_files/figure-html/sensitivity-fig-r-3.png "Figure 11: The curve shows the minimum value of the problem in Example 10, as the right side of its constraint changes. The slope of the tangent line at the black dot is the sensitivity, 6. The curve stays close to the line near the dot.")
 > >
 > > ## Python
 > >
-> > [![Line graph for b from 0 to 5. The blue curve, b squared, rises from 0 to 25. The vermilion dashed line touches it at the black point where b is 3 and the value is 9. The line crosses 0 at b of 1.5 and reaches 21 at b of 5, below the curve.](optimization-constrained_files/figure-html/sensitivity-fig-python-1.png)](optimization-constrained_files/figure-html/sensitivity-fig-python-1.png "Figure 10: The curve shows the minimum value of the problem in Example 10, as the right side of its constraint changes. The slope of the tangent line at the black dot is the sensitivity, 6. The curve stays close to the line near the dot.")
+> > [![Line graph for b from 0 to 5. The blue curve, b squared, rises from 0 to 25. The vermilion dashed line touches it at the black point where b is 3 and the value is 9. The line crosses 0 at b of 1.5 and reaches 21 at b of 5, below the curve.](optimization-constrained_files/figure-html/sensitivity-fig-python-1.png)](optimization-constrained_files/figure-html/sensitivity-fig-python-1.png "Figure 11: The curve shows the minimum value of the problem in Example 10, as the right side of its constraint changes. The slope of the tangent line at the black dot is the sensitivity, 6. The curve stays close to the line near the dot.")
 > >
-> > Figure 10: The curve shows the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) value of the [problem](#def-minimization-problem) in [Example 10](#exm-sensitivity), as the right side of its constraint changes. The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at the black dot is the [sensitivity](#def-sensitivity), $6$. The curve stays close to the line near the dot.
+> > Figure 11: The curve shows the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) value of the [problem](#def-minimization-problem) in [Example 10](#exm-sensitivity), as the right side of its constraint changes. The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at the black dot is the [sensitivity](#def-sensitivity), $6$. The curve stays close to the line near the dot.
 
 > **NOTE:**
 >
@@ -1197,6 +1293,64 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > \end{aligned}$$
 >
 > moving the line $3 x_1 + 4 x_2 = b$ outward by a small step $\varepsilon$ in $b$ raises the minimum value by about $0.4\,\varepsilon$.
+>
+> [Figure 12](#fig-qp-sensitivity) draws the minimum value and its [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) where the right side is $5$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > qs_b <- seq(0, 10, length.out = 101)
+> > qs_lines <- tibble::tibble(
+> >   b = c(qs_b, qs_b),
+> >   value = c(qs_b^2 / 25, 1 + 0.4 * (qs_b - 5)),
+> >   line = rep(c("Minimum value", "Tangent line"), each = 101)
+> > )
+> > ggplot2::ggplot(
+> >   qs_lines,
+> >   ggplot2::aes(x = b, y = value, color = line, linetype = line)
+> > ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::annotate("point", x = 5, y = 1, size = 3) +
+> >   ggplot2::scale_color_manual(values = c("#0072B2", "#D55E00")) +
+> >   ggplot2::scale_linetype_manual(values = c("solid", "dashed")) +
+> >   ggplot2::labs(
+> >     x = "Right side of the constraint, b",
+> >     y = "Value",
+> >     color = NULL,
+> >     linetype = NULL
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > qs_b_ax = np.linspace(0, 10, 101)
+> > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+> > ax.plot(qs_b_ax, qs_b_ax**2 / 25, color="#0072B2", label="Minimum value")
+> > ax.plot(qs_b_ax, 1 + 0.4 * (qs_b_ax - 5), "--", color="#D55E00",
+> >         label="Tangent line")
+> > ax.plot(5, 1, "o", color="black")
+> > ax.set_xlabel("Right side of the constraint, b")
+> > ax.set_ylabel("Value")
+> > fig.legend(loc="outside lower center", ncols=2)
+> > plt.show();
+> > ```
+> >
+> > ## R
+> >
+> > [![Line graph for b from 0 to 10. The blue curve, b squared over 25, rises from 0 to 4. The vermilion dashed line touches it at the black point where b is 5 and the value is 1. The line crosses 0 at b of 2.5 and reaches 3 at b of 10, below the curve.](optimization-constrained_files/figure-html/qp-sensitivity-fig-r-3.png)](optimization-constrained_files/figure-html/qp-sensitivity-fig-r-3.png "Figure 12: The solid curve is the minimum value in Example 11, as the right side of the constraint changes. The marked point is where the right side is 5. The tangent line there has slope 0.4, which is -\lambda^*.")
+> >
+> > ## Python
+> >
+> > [![Line graph for b from 0 to 10. The blue curve, b squared over 25, rises from 0 to 4. The vermilion dashed line touches it at the black point where b is 5 and the value is 1. The line crosses 0 at b of 2.5 and reaches 3 at b of 10, below the curve.](optimization-constrained_files/figure-html/qp-sensitivity-fig-python-1.png)](optimization-constrained_files/figure-html/qp-sensitivity-fig-python-1.png "Figure 12: The solid curve is the minimum value in Example 11, as the right side of the constraint changes. The marked point is where the right side is 5. The tangent line there has slope 0.4, which is -\lambda^*.")
+> >
+> > Figure 12: The solid curve is the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) value in [Example 11](#exm-qp-sensitivity), as the right side of the constraint changes. The marked [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) is where the right side is $5$. The [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) there has [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) $0.4$, which is $-\lambda^*$.
 
 # Definitions on this page
 

@@ -354,7 +354,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 05:10:11 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 05:59:26 (PST)</p>
 </section><section class="slide level2"><div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1334,9 +1334,105 @@ f(t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphant
 </section><section class="slide level2 smaller scrollable" id="references"><div id="exm-epigraph" class="theorem example">
 <p><span class="theorem-title"><strong>Example 11 (Two epigraphs)</strong></span> &nbsp;</p>
 <ul>
-<li>The epigraph of <span class="math inline">\(f(x) = \mathopen{}\left|x\right|\mathclose{}\)</span> is <span class="math inline">\(\mathopen{}\left\{(x, s) : \mathopen{}\left|x\right|\mathclose{} \le s\right\}\mathclose{}\)</span>, a wedge. It is the intersection of the half-planes <span class="math inline">\(\mathopen{}\left\{(x, s) : s - x \ge 0\right\}\mathclose{}\)</span> and <span class="math inline">\(\mathopen{}\left\{(x, s) : s + x \ge 0\right\}\mathclose{}\)</span>. Each half-plane is convex: if <span class="math inline">\(s_1 - x_1 \ge 0\)</span> and <span class="math inline">\(s_2 - x_2 \ge 0\)</span>, then <span class="math inline">\((t s_1 + (1 - t) s_2) - (t x_1 + (1 - t) x_2) = t (s_1 - x_1) + (1 - t)(s_2 - x_2) \ge 0\)</span>, and the same with <span class="math inline">\(+\)</span> for the other. So the wedge is convex (<a href="#/thm-convex-intersection" class="quarto-xref">Theorem&nbsp;1</a>), and <span class="math inline">\(\mathopen{}\left|x\right|\mathclose{}\)</span> is convex by <a href="#/thm-epigraph" class="quarto-xref">Theorem&nbsp;4</a>.</li>
+<li>The epigraph of <span class="math inline">\(f(x) = \mathopen{}\left|x\right|\mathclose{}\)</span> is <span class="math inline">\(\mathopen{}\left\{(x, s) : \mathopen{}\left|x\right|\mathclose{} \le s\right\}\mathclose{}\)</span>, a wedge. <!-- check-ai-tells: allow: the intersection of two half-planes is the set operation --> It is the intersection of the half-planes <span class="math inline">\(\mathopen{}\left\{(x, s) : s - x \ge 0\right\}\mathclose{}\)</span> and <span class="math inline">\(\mathopen{}\left\{(x, s) : s + x \ge 0\right\}\mathclose{}\)</span>. Each <a href="#/def-half-plane">half-plane</a> is <a href="#/def-convex-set">convex</a> by the reasoning in <a href="#/exm-convex-hull" class="quarto-xref">Example&nbsp;5</a>. So the wedge is convex (<a href="#/thm-convex-intersection" class="quarto-xref">Theorem&nbsp;1</a>), and <span class="math inline">\(\mathopen{}\left|x\right|\mathclose{}\)</span> is convex by <a href="#/thm-epigraph" class="quarto-xref">Theorem&nbsp;4</a>.</li>
 <li>The epigraph of <span class="math inline">\(g(x) = -x^2\)</span> is not convex: <span class="math inline">\((-1, -1)\)</span> and <span class="math inline">\((1, -1)\)</span> are in it, since <span class="math inline">\(g(\pm 1) = -1\)</span>, but their midpoint <span class="math inline">\((0, -1)\)</span> is not, since <span class="math inline">\(g(0) = 0 &gt; -1\)</span>. So <span class="math inline">\(-x^2\)</span> is not convex.</li>
 </ul>
+<p><a href="#/fig-two-epigraphs" class="quarto-xref">Figure&nbsp;10</a> shades both epigraphs.</p>
+<details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a aria-label="1"></a>te_x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">101</span>)</span>
+<span id="cb19-2"><a aria-label="2"></a>te_names <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Absolute value"</span>, <span class="st">"Minus the square"</span>)</span>
+<span id="cb19-3"><a aria-label="3"></a>te_curves <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb19-4"><a aria-label="4"></a>  <span class="at">x =</span> <span class="fu">c</span>(te_x, te_x),</span>
+<span id="cb19-5"><a aria-label="5"></a>  <span class="at">s =</span> <span class="fu">c</span>(<span class="fu">abs</span>(te_x), <span class="sc">-</span>te_x<span class="sc">^</span><span class="dv">2</span>),</span>
+<span id="cb19-6"><a aria-label="6"></a>  <span class="at">panel =</span> <span class="fu">rep</span>(te_names, <span class="at">each =</span> <span class="dv">101</span>)</span>
+<span id="cb19-7"><a aria-label="7"></a>)</span>
+<span id="cb19-8"><a aria-label="8"></a>te_chord <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb19-9"><a aria-label="9"></a>  <span class="at">x =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>),</span>
+<span id="cb19-10"><a aria-label="10"></a>  <span class="at">s =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>),</span>
+<span id="cb19-11"><a aria-label="11"></a>  <span class="at">panel =</span> <span class="st">"Minus the square"</span></span>
+<span id="cb19-12"><a aria-label="12"></a>)</span>
+<span id="cb19-13"><a aria-label="13"></a>te_middle <span class="ot">&lt;-</span> tibble<span class="sc">::</span><span class="fu">tibble</span>(</span>
+<span id="cb19-14"><a aria-label="14"></a>  <span class="at">x =</span> <span class="dv">0</span>,</span>
+<span id="cb19-15"><a aria-label="15"></a>  <span class="at">s =</span> <span class="sc">-</span><span class="dv">1</span>,</span>
+<span id="cb19-16"><a aria-label="16"></a>  <span class="at">panel =</span> <span class="st">"Minus the square"</span></span>
+<span id="cb19-17"><a aria-label="17"></a>)</span>
+<span id="cb19-18"><a aria-label="18"></a>ggplot2<span class="sc">::</span><span class="fu">ggplot</span>(te_curves, ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> s)) <span class="sc">+</span></span>
+<span id="cb19-19"><a aria-label="19"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_ribbon</span>(</span>
+<span id="cb19-20"><a aria-label="20"></a>    ggplot2<span class="sc">::</span><span class="fu">aes</span>(<span class="at">ymin =</span> s, <span class="at">ymax =</span> <span class="dv">3</span>),</span>
+<span id="cb19-21"><a aria-label="21"></a>    <span class="at">fill =</span> <span class="st">"#56B4E9"</span>,</span>
+<span id="cb19-22"><a aria-label="22"></a>    <span class="at">alpha =</span> <span class="fl">0.4</span></span>
+<span id="cb19-23"><a aria-label="23"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-24"><a aria-label="24"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"#0072B2"</span>) <span class="sc">+</span></span>
+<span id="cb19-25"><a aria-label="25"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_line</span>(</span>
+<span id="cb19-26"><a aria-label="26"></a>    <span class="at">data =</span> te_chord,</span>
+<span id="cb19-27"><a aria-label="27"></a>    <span class="at">color =</span> <span class="st">"#D55E00"</span>,</span>
+<span id="cb19-28"><a aria-label="28"></a>    <span class="at">linetype =</span> <span class="st">"dashed"</span></span>
+<span id="cb19-29"><a aria-label="29"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-30"><a aria-label="30"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(<span class="at">data =</span> te_chord, <span class="at">color =</span> <span class="st">"#D55E00"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb19-31"><a aria-label="31"></a>  ggplot2<span class="sc">::</span><span class="fu">geom_point</span>(</span>
+<span id="cb19-32"><a aria-label="32"></a>    <span class="at">data =</span> te_middle,</span>
+<span id="cb19-33"><a aria-label="33"></a>    <span class="at">color =</span> <span class="st">"#D55E00"</span>,</span>
+<span id="cb19-34"><a aria-label="34"></a>    <span class="at">shape =</span> <span class="dv">4</span>,</span>
+<span id="cb19-35"><a aria-label="35"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb19-36"><a aria-label="36"></a>  ) <span class="sc">+</span></span>
+<span id="cb19-37"><a aria-label="37"></a>  ggplot2<span class="sc">::</span><span class="fu">facet_wrap</span>(<span class="st">"panel"</span>) <span class="sc">+</span></span>
+<span id="cb19-38"><a aria-label="38"></a>  ggplot2<span class="sc">::</span><span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Input, x"</span>, <span class="at">y =</span> <span class="st">"Height, s"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><details open="" class="code-fold"><summary>[Code]</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb20-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb20-3"><a aria-label="3"></a></span>
+<span id="cb20-4"><a aria-label="4"></a>te_x_ax <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">101</span>)</span>
+<span id="cb20-5"><a aria-label="5"></a>te_abs_ax <span class="op">=</span> np.<span class="bu">abs</span>(te_x_ax)</span>
+<span id="cb20-6"><a aria-label="6"></a>fig, (ax_abs, ax_sq) <span class="op">=</span> plt.subplots(</span>
+<span id="cb20-7"><a aria-label="7"></a>    <span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>), sharey<span class="op">=</span><span class="va">True</span>, layout<span class="op">=</span><span class="st">"constrained"</span></span>
+<span id="cb20-8"><a aria-label="8"></a>)</span>
+<span id="cb20-9"><a aria-label="9"></a>te_fill <span class="op">=</span> ax_abs.fill_between(te_x_ax, te_abs_ax, <span class="dv">3</span>, color<span class="op">=</span><span class="st">"#56B4E9"</span>,</span>
+<span id="cb20-10"><a aria-label="10"></a>                              alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
+<span id="cb20-11"><a aria-label="11"></a>te_line <span class="op">=</span> ax_abs.plot(te_x_ax, te_abs_ax, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb20-12"><a aria-label="12"></a>ax_abs.set_title(<span class="st">"Absolute value"</span>)<span class="op">;</span></span>
+<span id="cb20-13"><a aria-label="13"></a>ax_abs.set_xlabel(<span class="st">"Input, x"</span>)</span>
+<span id="cb20-14"><a aria-label="14"></a>ax_abs.set_ylabel(<span class="st">"Height, s"</span>)</span>
+<span id="cb20-15"><a aria-label="15"></a>te_fill <span class="op">=</span> ax_sq.fill_between(te_x_ax, <span class="op">-</span>(te_x_ax<span class="op">**</span><span class="dv">2</span>), <span class="dv">3</span>, color<span class="op">=</span><span class="st">"#56B4E9"</span>,</span>
+<span id="cb20-16"><a aria-label="16"></a>                             alpha<span class="op">=</span><span class="fl">0.4</span>)</span>
+<span id="cb20-17"><a aria-label="17"></a>te_line <span class="op">=</span> ax_sq.plot(te_x_ax, <span class="op">-</span>(te_x_ax<span class="op">**</span><span class="dv">2</span>), color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb20-18"><a aria-label="18"></a>te_line <span class="op">=</span> ax_sq.plot([<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>], [<span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>], <span class="st">"o--"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>)</span>
+<span id="cb20-19"><a aria-label="19"></a>te_line <span class="op">=</span> ax_sq.plot(<span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>, <span class="st">"x"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, markersize<span class="op">=</span><span class="dv">9</span>)</span>
+<span id="cb20-20"><a aria-label="20"></a>ax_sq.set_title(<span class="st">"Minus the square"</span>)<span class="op">;</span></span>
+<span id="cb20-21"><a aria-label="21"></a>ax_sq.set_xlabel(<span class="st">"Input, x"</span>)</span>
+<span id="cb20-22"><a aria-label="22"></a>plt.show()<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div id="fig-two-epigraphs" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig"><figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-two-epigraphs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: Each shaded region is the <a href="#/def-epigraph">epigraph</a> of one <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> in <a href="#/exm-epigraph" class="quarto-xref">Example&nbsp;11</a>. The wedge on the left is <a href="#/def-convex-set">convex</a>. On the right, the dashed segment joins two <a href="https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space" class="cross-site-xref">points</a> of the epigraph, and its midpoint, the cross, is outside it.
+</figcaption><div aria-describedby="fig-two-epigraphs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="panel-tabset" data-group="language">
+<ul id="tabset-10" class="panel-tabset-tabby">
+<li><a data-tabby-default="" href="#tabset-10-1">R</a></li>
+<li><a href="#tabset-10-2">Python</a></li>
+</ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-10-1">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-convex-sets_files/figure-revealjs/two-epigraphs-fig-r-3.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19" title="Figure&nbsp;10: Each shaded region is the epigraph of one function in Example&nbsp;11. The wedge on the left is convex. On the right, the dashed segment joins two points of the epigraph, and its midpoint, the cross, is outside it."><img data-src="optimization-convex-sets_files/figure-revealjs/two-epigraphs-fig-r-3.png" alt="Two panels, each with the region on and above a curve shaded light blue. Left: the region above the absolute value is a wedge with its corner at 0. Right: the region above minus x squared. A vermilion dashed segment joins (-1, -1) to (1, -1) on the curve, and its midpoint, a cross at (0, -1), lies below the curve, outside the shaded region." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-10-2">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure><p><a href="optimization-convex-sets_files/figure-revealjs/two-epigraphs-fig-python-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20" title="Figure&nbsp;10: Each shaded region is the epigraph of one function in Example&nbsp;11. The wedge on the left is convex. On the right, the dashed segment joins two points of the epigraph, and its midpoint, the cross, is outside it."><img data-src="optimization-convex-sets_files/figure-revealjs/two-epigraphs-fig-python-1.png" alt="Two panels, each with the region on and above a curve shaded light blue. Left: the region above the absolute value is a wedge with its corner at 0. Right: the region above minus x squared. A vermilion dashed segment joins (-1, -1) to (1, -1) on the curve, and its midpoint, a cross at (0, -1), lies below the curve, outside the shaded region." width="576"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
 </div>
 
 

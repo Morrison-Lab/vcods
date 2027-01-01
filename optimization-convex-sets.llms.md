@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 05:10:07 (PST)
+Last modified: 2027-01-01 05:59:22 (PST)
 
 > **NOTE:**
 >
@@ -866,8 +866,92 @@ Last modified: 2027-01-01 05:10:07 (PST)
 >
 > **Example 11 (Two epigraphs)**  
 >
-> - The epigraph of $f(x) = \mathopen{}\left|x\right|\mathclose{}$ is $\mathopen{}\left\{(x, s) : \mathopen{}\left|x\right|\mathclose{} \le s\right\}\mathclose{}$, a wedge. It is the intersection of the half-planes $\mathopen{}\left\{(x, s) : s - x \ge 0\right\}\mathclose{}$ and $\mathopen{}\left\{(x, s) : s + x \ge 0\right\}\mathclose{}$. Each half-plane is convex: if $s_1 - x_1 \ge 0$ and $s_2 - x_2 \ge 0$, then $(t s_1 + (1 - t) s_2) - (t x_1 + (1 - t) x_2) = t (s_1 - x_1) + (1 - t)(s_2 - x_2) \ge 0$, and the same with $+$ for the other. So the wedge is convex ([Theorem 1](#thm-convex-intersection)), and $\mathopen{}\left|x\right|\mathclose{}$ is convex by [Theorem 4](#thm-epigraph).
+> - The epigraph of $f(x) = \mathopen{}\left|x\right|\mathclose{}$ is $\mathopen{}\left\{(x, s) : \mathopen{}\left|x\right|\mathclose{} \le s\right\}\mathclose{}$, a wedge. It is the intersection of the half-planes $\mathopen{}\left\{(x, s) : s - x \ge 0\right\}\mathclose{}$ and $\mathopen{}\left\{(x, s) : s + x \ge 0\right\}\mathclose{}$. Each [half-plane](#def-half-plane) is [convex](#def-convex-set) by the reasoning in [Example 5](#exm-convex-hull). So the wedge is convex ([Theorem 1](#thm-convex-intersection)), and $\mathopen{}\left|x\right|\mathclose{}$ is convex by [Theorem 4](#thm-epigraph).
 > - The epigraph of $g(x) = -x^2$ is not convex: $(-1, -1)$ and $(1, -1)$ are in it, since $g(\pm 1) = -1$, but their midpoint $(0, -1)$ is not, since $g(0) = 0 > -1$. So $-x^2$ is not convex.
+>
+> [Figure 10](#fig-two-epigraphs) shades both epigraphs.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > te_x <- seq(-2, 2, length.out = 101)
+> > te_names <- c("Absolute value", "Minus the square")
+> > te_curves <- tibble::tibble(
+> >   x = c(te_x, te_x),
+> >   s = c(abs(te_x), -te_x^2),
+> >   panel = rep(te_names, each = 101)
+> > )
+> > te_chord <- tibble::tibble(
+> >   x = c(-1, 1),
+> >   s = c(-1, -1),
+> >   panel = "Minus the square"
+> > )
+> > te_middle <- tibble::tibble(
+> >   x = 0,
+> >   s = -1,
+> >   panel = "Minus the square"
+> > )
+> > ggplot2::ggplot(te_curves, ggplot2::aes(x = x, y = s)) +
+> >   ggplot2::geom_ribbon(
+> >     ggplot2::aes(ymin = s, ymax = 3),
+> >     fill = "#56B4E9",
+> >     alpha = 0.4
+> >   ) +
+> >   ggplot2::geom_line(color = "#0072B2") +
+> >   ggplot2::geom_line(
+> >     data = te_chord,
+> >     color = "#D55E00",
+> >     linetype = "dashed"
+> >   ) +
+> >   ggplot2::geom_point(data = te_chord, color = "#D55E00", size = 2) +
+> >   ggplot2::geom_point(
+> >     data = te_middle,
+> >     color = "#D55E00",
+> >     shape = 4,
+> >     size = 3
+> >   ) +
+> >   ggplot2::facet_wrap("panel") +
+> >   ggplot2::labs(x = "Input, x", y = "Height, s")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > te_x_ax = np.linspace(-2, 2, 101)
+> > te_abs_ax = np.abs(te_x_ax)
+> > fig, (ax_abs, ax_sq) = plt.subplots(
+> >     1, 2, figsize=(6, 3.5), sharey=True, layout="constrained"
+> > )
+> > te_fill = ax_abs.fill_between(te_x_ax, te_abs_ax, 3, color="#56B4E9",
+> >                               alpha=0.4)
+> > te_line = ax_abs.plot(te_x_ax, te_abs_ax, color="#0072B2")
+> > ax_abs.set_title("Absolute value");
+> > ax_abs.set_xlabel("Input, x")
+> > ax_abs.set_ylabel("Height, s")
+> > te_fill = ax_sq.fill_between(te_x_ax, -(te_x_ax**2), 3, color="#56B4E9",
+> >                              alpha=0.4)
+> > te_line = ax_sq.plot(te_x_ax, -(te_x_ax**2), color="#0072B2")
+> > te_line = ax_sq.plot([-1, 1], [-1, -1], "o--", color="#D55E00")
+> > te_line = ax_sq.plot(0, -1, "x", color="#D55E00", markersize=9)
+> > ax_sq.set_title("Minus the square");
+> > ax_sq.set_xlabel("Input, x")
+> > plt.show();
+> > ```
+> >
+> > ## R
+> >
+> > [![Two panels, each with the region on and above a curve shaded light blue. Left: the region above the absolute value is a wedge with its corner at 0. Right: the region above minus x squared. A vermilion dashed segment joins (-1, -1) to (1, -1) on the curve, and its midpoint, a cross at (0, -1), lies below the curve, outside the shaded region.](optimization-convex-sets_files/figure-html/two-epigraphs-fig-r-3.png)](optimization-convex-sets_files/figure-html/two-epigraphs-fig-r-3.png "Figure 10: Each shaded region is the epigraph of one function in Example 11. The wedge on the left is convex. On the right, the dashed segment joins two points of the epigraph, and its midpoint, the cross, is outside it.")
+> >
+> > ## Python
+> >
+> > [![Two panels, each with the region on and above a curve shaded light blue. Left: the region above the absolute value is a wedge with its corner at 0. Right: the region above minus x squared. A vermilion dashed segment joins (-1, -1) to (1, -1) on the curve, and its midpoint, a cross at (0, -1), lies below the curve, outside the shaded region.](optimization-convex-sets_files/figure-html/two-epigraphs-fig-python-1.png)](optimization-convex-sets_files/figure-html/two-epigraphs-fig-python-1.png "Figure 10: Each shaded region is the epigraph of one function in Example 11. The wedge on the left is convex. On the right, the dashed segment joins two points of the epigraph, and its midpoint, the cross, is outside it.")
+> >
+> > Figure 10: Each shaded region is the [epigraph](#def-epigraph) of one [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) in [Example 11](#exm-epigraph). The wedge on the left is [convex](#def-convex-set). On the right, the dashed segment joins two [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of the epigraph, and its midpoint, the cross, is outside it.
 
 # Definitions on this page
 
