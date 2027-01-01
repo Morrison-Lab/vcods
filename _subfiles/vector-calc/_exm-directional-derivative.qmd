@@ -6,16 +6,14 @@
 Let $f(\vx) = x_1^2 + 2 x_2^2$.
 Start at $\vx = \tp{(1, 1)}$, where $f(\vx) = 3$,
 and move along the [unit vector](@lads:def-unit-vector) $\vu = \tp{(0.6, 0.8)}$.
-The value after a step $h$ is
+Substitute $\vx + h \vu$ for $\vx$ and expand:
 
 $$
 \ba
 f(\vx + h \vu)
 &= (1 + 0.6h)^2 + 2 (1 + 0.8h)^2
-&& \text{(substitute)}
 \\
 &= 3 + 4.4h + 1.64h^2
-&& \text{(expand)}
 \ea
 $$ {#eq-directional-derivative-slice}
 
