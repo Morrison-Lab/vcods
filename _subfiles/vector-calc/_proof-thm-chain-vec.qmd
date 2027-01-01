@@ -36,7 +36,7 @@ Adding the $q$ steps and dividing by $h$ gives
 $$
 \ba
 \frac{f(\vy + \vecf{d}) - f(\vy)}{h}
-&= \frac{1}{h} \sumto{j}{q} \paren{f(\vecf{u}_j) - f(\vecf{u}_{j-1})}
+&= \frac{1}{h} \sumtof{j}{q}{f(\vecf{u}_j) - f(\vecf{u}_{j-1})}
 && \text{(the intermediate values appear once with each sign)}
 \\
 &= \sumto{j}{q} \frac{d_j}{h} \, \deriv{y_j} f(\vecf{c}_j).
@@ -49,7 +49,7 @@ By the definition of the partial derivative, $d_j / h \to \derivf{y_j}{x_i}$,
 so $d_j = h \cdot (d_j / h) \to 0$ for every $j$.
 Each coordinate of $\vecf{c}_j$ lies between the matching coordinates of $\vy$ and $\vy + \vecf{d}$,
 so $\vecf{c}_j \to \vy$.
-The theorem assumes that $\deriv{y_j} f$ is [continuous](#def-continuous-several), so $\deriv{y_j} f(\vecf{c}_j) \to \deriv{y_j} f(\vy)$. <!-- check-forward-crossrefs: allow: the theorem assumes continuous partial derivatives, which the next page defines -->
+@thm-chain-vec assumes that $\deriv{y_j} f$ is [continuous](#def-continuous-several), so $\deriv{y_j} f(\vecf{c}_j) \to \deriv{y_j} f(\vy)$. <!-- check-forward-crossrefs: allow: the theorem assumes continuous partial derivatives, which the next page defines -->
 Therefore
 
 $$

@@ -21,7 +21,7 @@ The proof of @thm-chain-vec changes one output at a time (@fig-chain-vec-steps):
 The total change in $z$ is $7 + 2 = 9$.
 
 Now let the step be any nonzero number $h$.
-The change in $z$ per unit of step is
+Dividing the change in $z$ by the step gives the quotient whose limit is the partial derivative:
 
 $$
 \ba
