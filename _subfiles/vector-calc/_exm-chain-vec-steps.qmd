@@ -37,7 +37,8 @@ $$
 \ea
 $$ {#eq-chain-vec-steps-quotient}
 
-As the step shrinks to $0$, this quotient approaches $8$.
+As the step shrinks to $0$,
+this quotient approaches $8$.
 The [vector](@lads:def-column-vector) chain rule gives the same value:
 @exm-chain-vec found $\deriv{x_1} z = 2x_1 + 3x_2$,
 which is $8$ at $\vx = \tp{(1, 2)}$.

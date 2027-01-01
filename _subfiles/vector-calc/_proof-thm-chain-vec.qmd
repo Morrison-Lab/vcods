@@ -30,7 +30,9 @@ $$
 f(\vecf{u}_j) - f(\vecf{u}_{j-1}) = d_j \, \deriv{y_j} f(\vecf{c}_j).
 $$ {#eq-chain-vec-one-step}
 
-When an output does not move, both sides are $0$ for any choice of $\vecf{c}_j$, and we take $\vecf{c}_j = \vecf{u}_j$.
+When an output does not move,
+both sides are $0$ for any choice of $\vecf{c}_j$,
+and we take $\vecf{c}_j = \vecf{u}_j$.
 Adding the $q$ steps and dividing by $h$ gives
 
 $$
@@ -49,7 +51,8 @@ By the definition of the partial derivative, $d_j / h \to \derivf{y_j}{x_i}$,
 so $d_j = h \cdot (d_j / h) \to 0$ for every $j$.
 Each coordinate of $\vecf{c}_j$ lies between the matching coordinates of $\vy$ and $\vy + \vecf{d}$,
 so $\vecf{c}_j \to \vy$.
-@thm-chain-vec assumes that $\deriv{y_j} f$ is [continuous](#def-continuous-several), so $\deriv{y_j} f(\vecf{c}_j) \to \deriv{y_j} f(\vy)$. <!-- check-forward-crossrefs: allow: the theorem assumes continuous partial derivatives, which the next page defines -->
+@thm-chain-vec assumes that $\deriv{y_j} f$ is [continuous](#def-continuous-several), <!-- check-forward-crossrefs: allow: the theorem assumes continuous partial derivatives, which the next page defines -->
+so $\deriv{y_j} f(\vecf{c}_j) \to \deriv{y_j} f(\vy)$.
 Therefore
 
 $$
