@@ -140,7 +140,15 @@
 
 {{< include /vcods/_subfiles/vector-calc/_thm-chain-vec.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_proof-thm-chain-vec.qmd >}}
+
 {{< include /vcods/_subfiles/vector-calc/_rem-chain-vec.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-chain-vec-steps.qmd >}}
 
 {{< slidebreak >}}
 
@@ -149,6 +157,8 @@
 {{< slidebreak >}}
 
 {{< include /vcods/_subfiles/videos/_note-video-chain-partials.qmd >}}
+
+{{< include /vcods/_subfiles/vector-calc/_note-reading-chain-rule.qmd >}}
 
 {{< slidebreak >}}
 

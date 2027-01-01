@@ -1,0 +1,72 @@
+<!-- check-literal-math-letters: ignore-file: x, y, z, f and g are the letters the vector chain rule is stated in, and h is the step of the partial-derivative definition -->
+
+::: proof
+
+Entry $i$ of the left-hand side is the [partial derivative](#def-partial-derivative) $\derivf{z}{x_i}$.
+To find it, move only input $i$, by a nonzero step $h$.
+Let $d_j$ denote the [change](@mds:def-signed-difference) in output $j$:
+
+$$
+d_j \eqdef g_j(x_1, \ldots, x_i + h, \ldots, x_p) - g_j(x_1, \ldots, x_p),
+\qquad j = 1, \ldots, q.
+$$ {#eq-chain-vec-output-change}
+
+Let $\vecf{d} = \tp{(d_1, \ldots, d_q)}$.
+The outputs move from $\vy$ to $\vy + \vecf{d}$.
+Move one output at a time:
+let $\vecf{u}_j$ denote the [point](@lads:def-real-coordinate-space) at which the first $j$ outputs have moved and the others have not,
+
+$$
+\vecf{u}_j \eqdef \tp{(y_1 + d_1, \ldots, y_j + d_j, y_{j+1}, \ldots, y_q)},
+\qquad j = 0, \ldots, q.
+$$ {#eq-chain-vec-corners}
+
+The path starts at $\vecf{u}_0 = \vy$ and ends at $\vecf{u}_q = \vy + \vecf{d}$.
+Only [coordinate](@lads:def-coordinates) $j$ changes between $\vecf{u}_{j-1}$ and $\vecf{u}_j$.
+As a function of that one coordinate, $f$ has the [derivative](@mds:def-derivative) $\deriv{y_j} f$,
+so the mean value theorem [@wikipedia_mean_value_theorem] gives a point $\vecf{c}_j$ on the segment from $\vecf{u}_{j-1}$ to $\vecf{u}_j$ with <!-- check-term-links: allow: mean is part of the name of the mean value theorem, not a population or sample mean -->
+
+$$
+f(\vecf{u}_j) - f(\vecf{u}_{j-1}) = d_j \, \deriv{y_j} f(\vecf{c}_j).
+$$ {#eq-chain-vec-one-step}
+
+When an output does not move,
+both sides are $0$ for any choice of $\vecf{c}_j$,
+and we take $\vecf{c}_j = \vecf{u}_j$.
+Adding the $q$ steps and dividing by $h$ gives
+
+$$
+\ba
+\frac{f(\vy + \vecf{d}) - f(\vy)}{h}
+&= \frac{1}{h} \sumtof{j}{q}{f(\vecf{u}_j) - f(\vecf{u}_{j-1})}
+&& \text{(add the } q \text{ steps)}
+\\
+&= \sumto{j}{q} \frac{d_j}{h} \, \deriv{y_j} f(\vecf{c}_j).
+&& \text{(mean value theorem)}
+\ea
+$$ {#eq-chain-vec-quotient}
+
+Now let $h \to 0$.
+By the definition of the partial derivative, $d_j / h \to \derivf{y_j}{x_i}$,
+so $d_j = h \cdot (d_j / h) \to 0$ for every $j$.
+Each coordinate of $\vecf{c}_j$ lies between the matching coordinates of $\vy$ and $\vy + \vecf{d}$,
+so $\vecf{c}_j \to \vy$.
+@thm-chain-vec assumes that $\deriv{y_j} f$ is [continuous](#def-continuous-several), <!-- check-forward-crossrefs: allow: the theorem assumes continuous partial derivatives, which the next page defines -->
+so $\deriv{y_j} f(\vecf{c}_j) \to \deriv{y_j} f(\vy)$.
+Therefore
+
+$$
+\ba
+\derivf{z}{x_i}
+&= \sumto{j}{q} \derivf{y_j}{x_i} \, \derivf{z}{y_j}
+&& \text{(limit of each term of the sum)}
+\\
+&= \sb{\derivf{\vy}{\vx} \, \derivf{z}{\vy}}_i.
+&& \text{(row } i \text{ of the matrix times the column vector)}
+\ea
+$$ {#eq-chain-vec-entry}
+
+This equality holds for every $i = 1, \ldots, p$,
+so the two $p \times 1$ [vectors](@lads:def-column-vector) are equal.
+
+:::

@@ -1,0 +1,4 @@
+::: {.callout-tip title="Further reading"}
+@thomas_chainrule reviews the [derivative](@mds:def-derivative) as a [linear map](@lads:def-linear-map) and then states the chain rule for [Jacobian matrices](#def-jacobian-matrix).
+It also uses the chain rule to find the [gradient](#def-vector-derivative) in @exm-chain-qf-residuals.
+:::
