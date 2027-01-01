@@ -41,10 +41,11 @@ $$
 \diffquot{f}{c}{th} \le \diffquot{f}{c}{h}.
 $$ {#eq-one-sided-derivative-convex-right-quotient}
 
-The left side is the [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) at the step $th$,
-which is positive and tends to $0$ as $t \to 0^+$.
-So the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of the left side is $f'_+(c)$.
-The right side does not depend on $t$, and a limit keeps the inequality:
+The left side is the [difference quotient](@mds:def-difference-quotient) at the step $th$.
+The step is positive and [tends to](@mds:def-limit) $0$ as $t \to 0^+$.
+So the left side tends to $f'_+(c)$.
+The right side does not depend on $t$.
+A limit keeps the [inequality](@mcs:def-inequality):
 
 $$
 f'_+(c) \le \diffquot{f}{c}{h}.
@@ -62,7 +63,8 @@ $$
 $$ {#eq-one-sided-derivative-convex-left-quotient}
 
 The step $th$ is now negative and tends to $0$ as $t \to 0^+$.
-So the limit of the left side is $f'_-(c)$, and the limit keeps the inequality:
+So the left side tends to $f'_-(c)$.
+The limit keeps the inequality:
 
 $$
 f'_-(c) \ge \diffquot{f}{c}{h}.
