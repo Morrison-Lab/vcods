@@ -7,5 +7,7 @@ the **minimization problem**
 is to find a minimizer of $f$ over $F$ (@def-minimizer-over-feasible-set).
 When $F$ is given by constraints (@def-constraints),
 the problem is to minimize $f$ subject to them.
+<!-- wiktionary-link: allow: Wikipedia covers the term on its page on mathematical optimization, cited here -->
+<!-- def-prose-ok: a problem is a task, not a quantity with a formula -->
 
 :::

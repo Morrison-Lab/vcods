@@ -2,6 +2,9 @@
 #### Constraints
 
 When the feasible set $F$ (@def-feasible-set) is the set of points that satisfy some equations or inequalities,
-those equations or inequalities are the **constraints**.
+those equations or inequalities are the **constraints**
+[@wikipedia_constraint_mathematics; @wiktionary_constraint].
+<!-- wiktionary-link: allow: both pages name the term in the singular, constraint -->
+<!-- def-prose-ok: a constraint can be any equation or inequality, so no one formula gives it -->
 
 :::

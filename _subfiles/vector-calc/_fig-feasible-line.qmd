@@ -13,8 +13,8 @@
 #|   the line, is labeled not feasible.
 #| fig-height: 4
 #| fig-width: 5
-fl_label_x1 <- "x1"
-fl_label_x2 <- "x2"
+fl_label_x1 <- "First coordinate, x1"
+fl_label_x2 <- "Second coordinate, x2"
 fl_line_x1 <- c(-0.5, 2)
 fl_line_x2 <- (5 - 3 * fl_line_x1) / 4
 fl_line <- tibble::tibble(x1 = fl_line_x1, x2 = fl_line_x2)
@@ -69,14 +69,14 @@ ax.text(0.1, 0.05, "not feasible", color="#A04000")
 ax.set_xlim(-0.5, 2)
 ax.set_ylim(-0.5, 2)
 ax.set_aspect("equal")
-ax.set_xlabel("x1")
-ax.set_ylabel("x2")
+ax.set_xlabel("First coordinate, x1")
+ax.set_ylabel("Second coordinate, x2")
 plt.show();
 ```
 
 :::
 
-The blue line is the feasible set of the constraint $3 x_1 + 4 x_2 = 5$.
+The blue line is the [feasible set](#def-feasible-set) of @exm-feasible-set.
 The filled dot $\tp{(1, 0.5)}$ is on the line, and the open dot $\vzero$ is not.
 
 :::

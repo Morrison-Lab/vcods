@@ -14,7 +14,7 @@ $$
 
 $\vzero$ is not feasible, since $3 \cd 0 + 4 \cd 0 = 0 \ne 5$.
 
-@fig-feasible-line shows the two points and the line.
+@fig-feasible-line shows the two [points](@lads:def-real-coordinate-space) and the line.
 
 {{< include /vcods/_subfiles/vector-calc/_fig-feasible-line.qmd >}}
 
