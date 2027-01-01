@@ -1,5 +1,7 @@
 <!-- check-literal-math-letters: ignore-file: f, x, u, h and g are the function, the point, the direction, the step and the path that this section is stated in -->
 
+<!-- no-3d: the figure compares two directions in the input plane, and a surface would tilt them -->
+
 ::: {#fig-directional-derivative-plane}
 
 ::: {.panel-tabset group="language"}
@@ -110,7 +112,7 @@ chosen so that one of them passes through $\vx = \tp{(1, 1)}$.
 Both arrows start at $\vx$.
 The green arrow is along the [gradient](#def-vector-derivative) $\gradf{f}(\vx) = \tp{(2, 4)}$,
 and the blue arrow is $\vu = \tp{(0.6, 0.8)}$.
-They point in nearly the same [direction](#def-direction),
+They have nearly the same [direction](#def-direction),
 so the [directional derivative](#def-directional-derivative) along $\vu$, $4.4$,
 is close to the length of the gradient, $\sqrt{20} \approx 4.47$.
 

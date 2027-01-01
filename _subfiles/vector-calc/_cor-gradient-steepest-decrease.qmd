@@ -5,7 +5,7 @@
 
 Let $f$ and $\vx$ be as in @thm-gradient-steepest.
 The smallest [directional derivative](#def-directional-derivative) of $f$ at $\vx$
-is the one along $-\gradf{f}(\vx)$, the negative of the [gradient](#def-vector-derivative):
+is the one along the negative [gradient](#def-vector-derivative) $-\gradf{f}(\vx)$:
 
 $$
 \min_{\norm{\vu} = 1} D_{\vu} f(\vx) = -\norm{\gradf{f}(\vx)}

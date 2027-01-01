@@ -21,10 +21,11 @@ along_gs <- atan2(
   y = 4,
   x = 2
 )
+longest_gs <- sqrt(20)
 marks_gs <- tibble::tribble(
   ~direction, ~radians, ~rate,
-  "along the gradient", along_gs, sqrt(20),
-  "against the gradient", along_gs + pi, -sqrt(20)
+  "along the gradient", along_gs, longest_gs,
+  "against the gradient", along_gs + pi, -longest_gs
 ) |>
   dplyr::mutate(angle = radians * 180 / pi)
 angles_gs <- seq(0, 360, by = 2)

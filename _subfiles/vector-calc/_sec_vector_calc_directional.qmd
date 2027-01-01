@@ -20,8 +20,8 @@
 
 {{< slidebreak >}}
 
-{{< include /vcods/_subfiles/vector-calc/_exm-gradient-steepest.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_cor-gradient-steepest-decrease.qmd >}}
 
 {{< slidebreak >}}
 
-{{< include /vcods/_subfiles/vector-calc/_cor-gradient-steepest-decrease.qmd >}}
+{{< include /vcods/_subfiles/vector-calc/_exm-gradient-steepest.qmd >}}

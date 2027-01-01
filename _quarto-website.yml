@@ -64,8 +64,8 @@ website:
             href: vector-calculus.qmd
           - href: vector-calculus-gradients.qmd
           - href: vector-calculus-derivative-rules.qmd
-          - href: vector-calculus-directional-derivatives.qmd
           - href: vector-calculus-hessian.qmd
+          - href: vector-calculus-directional-derivatives.qmd
       - text: "Optimization"
         menu:
           - text: "Overview"
@@ -123,8 +123,8 @@ website:
         contents:
           - vector-calculus-gradients.qmd
           - vector-calculus-derivative-rules.qmd
-          - vector-calculus-directional-derivatives.qmd
           - vector-calculus-hessian.qmd
+          - vector-calculus-directional-derivatives.qmd
       - section: "2. Optimization"
         href: optimization.qmd
         contents:

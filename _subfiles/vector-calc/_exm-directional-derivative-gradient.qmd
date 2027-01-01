@@ -26,7 +26,7 @@ which agrees with the [limit](@mds:def-limit).
 For any other [direction](#def-direction) at $\vx$,
 one more [dot product](@lads:def-dot-product) with the same gradient is enough.
 
-@fig-directional-derivative-plane draws the two vectors on the [level curves](#def-level-curve) of $f$.
+@fig-directional-derivative-plane draws the two [vectors](@lads:def-column-vector) on the [level curves](#def-level-curve) of $f$.
 
 {{< include /vcods/_subfiles/vector-calc/_fig-directional-derivative-plane.qmd >}}
 
