@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 03:21:45 (PST)
+Last modified: 2027-01-01 03:37:28 (PST)
 
 # 1 Constrained minimization problems
 
@@ -986,13 +986,13 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > >
 > > ## R
 > >
-> > [![Line graph for b from 0 to 5. The blue curve, b squared, rises from 0 to 25. The vermilion dashed line touches it at the black point where b is 3 and the value is 9. The line crosses 0 at b of 1.5 and reaches 21 at b of 5, below the curve.](optimization-constrained_files/figure-html/sensitivity-fig-r-3.png)](optimization-constrained_files/figure-html/sensitivity-fig-r-3.png "Figure 8: The minimum value of the problem in Example 10, as the right side of its constraint changes. The slope of the tangent line at the black dot is the sensitivity, 6. The curve stays close to the line near the dot.")
+> > [![Line graph for b from 0 to 5. The blue curve, b squared, rises from 0 to 25. The vermilion dashed line touches it at the black point where b is 3 and the value is 9. The line crosses 0 at b of 1.5 and reaches 21 at b of 5, below the curve.](optimization-constrained_files/figure-html/sensitivity-fig-r-3.png)](optimization-constrained_files/figure-html/sensitivity-fig-r-3.png "Figure 8: The curve shows the minimum value of the problem in Example 10, as the right side of its constraint changes. The slope of the tangent line at the black dot is the sensitivity, 6. The curve stays close to the line near the dot.")
 > >
 > > ## Python
 > >
-> > [![Line graph for b from 0 to 5. The blue curve, b squared, rises from 0 to 25. The vermilion dashed line touches it at the black point where b is 3 and the value is 9. The line crosses 0 at b of 1.5 and reaches 21 at b of 5, below the curve.](optimization-constrained_files/figure-html/sensitivity-fig-python-1.png)](optimization-constrained_files/figure-html/sensitivity-fig-python-1.png "Figure 8: The minimum value of the problem in Example 10, as the right side of its constraint changes. The slope of the tangent line at the black dot is the sensitivity, 6. The curve stays close to the line near the dot.")
+> > [![Line graph for b from 0 to 5. The blue curve, b squared, rises from 0 to 25. The vermilion dashed line touches it at the black point where b is 3 and the value is 9. The line crosses 0 at b of 1.5 and reaches 21 at b of 5, below the curve.](optimization-constrained_files/figure-html/sensitivity-fig-python-1.png)](optimization-constrained_files/figure-html/sensitivity-fig-python-1.png "Figure 8: The curve shows the minimum value of the problem in Example 10, as the right side of its constraint changes. The slope of the tangent line at the black dot is the sensitivity, 6. The curve stays close to the line near the dot.")
 > >
-> > Figure 8: The [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) value of the [problem](#def-minimization-problem) in [Example 10](#exm-sensitivity), as the right side of its constraint changes. The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at the black dot is the [sensitivity](#def-sensitivity), $6$. The curve stays close to the line near the dot.
+> > Figure 8: The curve shows the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) value of the [problem](#def-minimization-problem) in [Example 10](#exm-sensitivity), as the right side of its constraint changes. The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at the black dot is the [sensitivity](#def-sensitivity), $6$. The curve stays close to the line near the dot.
 
 > **NOTE:**
 >

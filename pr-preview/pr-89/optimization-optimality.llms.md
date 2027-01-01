@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 03:21:45 (PST)
+Last modified: 2027-01-01 03:37:28 (PST)
 
 # 1 Optimality conditions in several variables
 
@@ -434,7 +434,8 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > $$\begin{aligned}
 > g' &= g'' \\
 > &= g.
-> \end{aligned}$$
+> \end{aligned}
+> \tag{3}$$
 >
 > [Theorem 3](#thm-taylor-1d) says $\text{e}= 1 + 1 + \tfrac{1}{2}\,\text{e}^{\tau}$ for some $\tau\in (0, 1)$. Solving,
 >
@@ -446,7 +447,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > &= 1.43656,
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 >
 > so $\tau= \log 1.43656 \approx 0.362$, where $\log$ is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log). This $\tau$ is in $(0, 1)$.
 >
@@ -510,13 +511,13 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > >
 > > ## R
 > >
-> > [![Line graph for x from 0 to 1. The blue curve, the exponential function, rises from 1 to about 2.72. The vermilion dashed line, 1 plus x, touches it at 0 and rises to 2. A black vertical segment at x of 1 joins the line at 2 to the curve at about 2.72.](optimization-optimality_files/figure-html/taylor-1d-fig-r-1.png)](optimization-optimality_files/figure-html/taylor-1d-fig-r-1.png "Figure 3: The exponential function and the first two terms of its Taylor expansion at 0, for Example 5. The vertical segment at the input 1 is the remainder term, about 0.718 long.")
+> > [![Line graph for x from 0 to 1. The blue curve, the exponential function, rises from 1 to about 2.72. The vermilion dashed line, 1 plus x, touches it at 0 and rises to 2. A black vertical segment at x of 1 joins the line at 2 to the curve at about 2.72.](optimization-optimality_files/figure-html/taylor-1d-fig-r-1.png)](optimization-optimality_files/figure-html/taylor-1d-fig-r-1.png "Figure 3: The figure shows the exponential function and the first two terms of its Taylor expansion at 0, for Example 5. The vertical segment at the input 1 is the remainder term, about 0.718 long.")
 > >
 > > ## Python
 > >
-> > [![Line graph for x from 0 to 1. The blue curve, the exponential function, rises from 1 to about 2.72. The vermilion dashed line, 1 plus x, touches it at 0 and rises to 2. A black vertical segment at x of 1 joins the line at 2 to the curve at about 2.72.](optimization-optimality_files/figure-html/taylor-1d-fig-python-1.png)](optimization-optimality_files/figure-html/taylor-1d-fig-python-1.png "Figure 3: The exponential function and the first two terms of its Taylor expansion at 0, for Example 5. The vertical segment at the input 1 is the remainder term, about 0.718 long.")
+> > [![Line graph for x from 0 to 1. The blue curve, the exponential function, rises from 1 to about 2.72. The vermilion dashed line, 1 plus x, touches it at 0 and rises to 2. A black vertical segment at x of 1 joins the line at 2 to the curve at about 2.72.](optimization-optimality_files/figure-html/taylor-1d-fig-python-1.png)](optimization-optimality_files/figure-html/taylor-1d-fig-python-1.png "Figure 3: The figure shows the exponential function and the first two terms of its Taylor expansion at 0, for Example 5. The vertical segment at the input 1 is the remainder term, about 0.718 long.")
 > >
-> > Figure 3: The [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) and the first two terms of its Taylor expansion at $0$, for [Example 5](#exm-taylor-1d). The vertical segment at the input $1$ is the remainder term, about $0.718$ long.
+> > Figure 3: The figure shows the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) and the first two terms of its Taylor expansion at $0$, for [Example 5](#exm-taylor-1d). The vertical segment at the input $1$ is the remainder term, about $0.718$ long.
 
 > **NOTE:**
 >
@@ -526,7 +527,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > = {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right)\mathclose{}}
 > + {\mathopen{}\left(\left.{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}
 > + \frac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top}\,{\mathbf{H}_{f}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}+ \tau\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right)\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}.
-> \tag{4}$$
+> \tag{5}$$
 
 > **NOTE:**
 >
@@ -540,12 +541,12 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > &= \sum_{j=1}^p{h_{j}}\,\left.{\frac{\partial}{\partial {x_{j}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}+ t\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}.
 > && \text{(matrix product)}
 > \end{aligned}
-> \tag{5}$$
+> \tag{6}$$
 >
 > The second step writes out the [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult). $g'$ is [continuous](vector-calculus-hessian.llms.md#def-continuous-several): $t \mapsto \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}$ is continuous, since $\mathopen{}\left\lVert(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}) - (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})\right\rVert\mathclose{} = \mathopen{}\left|s - t\right|\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right\rVert\mathclose{}$, each $\frac{\partial}{\partial x_j} f$ is continuous by assumption, and compositions, sums and constant multiples of continuous functions are continuous. Each $\frac{\partial}{\partial x_j} f$ has continuous partial derivatives, the second partial derivatives of $f$, so the same chain-rule computation applies to it:
 >
 > $$\frac{\partial}{\partial t} \mathopen{}\left[\left.{\frac{\partial}{\partial {x_{j}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}+ t\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}\right]\mathclose{} = \sum_{i=1}^p{h_{i}}\,\left.{\frac{\partial}{\partial {x_{i}}} \mathopen{}\left(\frac{\partial}{\partial {x_{j}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right)\mathclose{}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}+ t\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}.
-> \tag{6}$$
+> \tag{7}$$
 >
 > So
 >
@@ -560,7 +561,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top}\,\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}.
 > && \text{(matrix product)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{8}$$
 >
 > The last step is again the [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult). Now apply [Theorem 3](#thm-taylor-1d) to $g$ on $[0, 1]$: there is a $\tau\in (0, 1)$ with
 >
@@ -581,7 +582,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > &= {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right)\mathclose{}} + {\mathopen{}\left(\left.{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}+ \frac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top}\,{\mathbf{H}_{f}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}+ \tau\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right)\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}.
 > && \text{(a } 1 \times 1 \text{ matrix equals its transpose)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{9}$$
 
 > **NOTE:**
 >
@@ -721,13 +722,13 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > >
 > > ## R
 > >
-> > [![Line graph over the angle of a unit vector, from 0 to 360 degrees. The blue wave starts at 2, peaks at 3 at 45 and 225 degrees, and dips to 1 at 135 and 315 degrees. A dashed horizontal line at 1 touches the wave only at the two dips.](optimization-optimality_files/figure-html/qf-eigen-bound-fig-r-3.png)](optimization-optimality_files/figure-html/qf-eigen-bound-fig-r-3.png "Figure 4: The quadratic form of Example 8 at every vector of length 1. The dashed line is at the smallest eigenvalue, 1. The curve touches it at 135 and 315 degrees, the two directions of the eigenvectors for that eigenvalue.")
+> > [![Line graph over the angle of a unit vector, from 0 to 360 degrees. The blue wave starts at 2, peaks at 3 at 45 and 225 degrees, and dips to 1 at 135 and 315 degrees. A dashed horizontal line at 1 touches the wave only at the two dips.](optimization-optimality_files/figure-html/qf-eigen-bound-fig-r-3.png)](optimization-optimality_files/figure-html/qf-eigen-bound-fig-r-3.png "Figure 4: The curve shows the quadratic form of Example 8 at every vector of length 1. The dashed line is at the smallest eigenvalue, 1. The curve touches it at 135 and 315 degrees, the two opposite directions of the eigenvectors for that eigenvalue.")
 > >
 > > ## Python
 > >
-> > [![Line graph over the angle of a unit vector, from 0 to 360 degrees. The blue wave starts at 2, peaks at 3 at 45 and 225 degrees, and dips to 1 at 135 and 315 degrees. A dashed horizontal line at 1 touches the wave only at the two dips.](optimization-optimality_files/figure-html/qf-eigen-bound-fig-python-1.png)](optimization-optimality_files/figure-html/qf-eigen-bound-fig-python-1.png "Figure 4: The quadratic form of Example 8 at every vector of length 1. The dashed line is at the smallest eigenvalue, 1. The curve touches it at 135 and 315 degrees, the two directions of the eigenvectors for that eigenvalue.")
+> > [![Line graph over the angle of a unit vector, from 0 to 360 degrees. The blue wave starts at 2, peaks at 3 at 45 and 225 degrees, and dips to 1 at 135 and 315 degrees. A dashed horizontal line at 1 touches the wave only at the two dips.](optimization-optimality_files/figure-html/qf-eigen-bound-fig-python-1.png)](optimization-optimality_files/figure-html/qf-eigen-bound-fig-python-1.png "Figure 4: The curve shows the quadratic form of Example 8 at every vector of length 1. The dashed line is at the smallest eigenvalue, 1. The curve touches it at 135 and 315 degrees, the two opposite directions of the eigenvectors for that eigenvalue.")
 > >
-> > Figure 4: The [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) of [Example 8](#exm-qf-eigen-bound) at every [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of length $1$. The dashed line is at the smallest [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue), $1$. The curve touches it at $135$ and $315$ degrees, the two [directions](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-direction) of the [eigenvectors](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector) for that eigenvalue.
+> > Figure 4: The curve shows the [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) of [Example 8](#exm-qf-eigen-bound) at every [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of length $1$. The dashed line is at the smallest [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue), $1$. The curve touches it at $135$ and $315$ degrees, the two opposite [directions](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-direction) of the [eigenvectors](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector) for that eigenvalue.
 
 > **NOTE:**
 >
@@ -824,13 +825,13 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > >
 > > ## R
 > >
-> > [![Line graph over the angle of a unit vector, from 0 to 360 degrees. The blue wave starts at 0.1, dips to minus 0.1 at 45 and 225 degrees, and peaks at 0.3 at 135 and 315 degrees. Dashed horizontal lines at 0.4 and minus 0.4 stay clear of the wave.](optimization-optimality_files/figure-html/qf-entry-bound-fig-r-3.png)](optimization-optimality_files/figure-html/qf-entry-bound-fig-r-3.png "Figure 5: The quadratic form of Example 9 at every vector of length 1. The dashed lines are at \pm 0.4, the bound of Lemma 2. The curve stays between them.")
+> > [![Line graph over the angle of a unit vector, from 0 to 360 degrees. The blue wave starts at 0.1, dips to minus 0.1 at 45 and 225 degrees, and peaks at 0.3 at 135 and 315 degrees. Dashed horizontal lines at 0.4 and minus 0.4 stay clear of the wave.](optimization-optimality_files/figure-html/qf-entry-bound-fig-r-3.png)](optimization-optimality_files/figure-html/qf-entry-bound-fig-r-3.png "Figure 5: The curve shows the quadratic form of Example 9 at every vector of length 1. The dashed lines are at \pm 0.4, the bound of Lemma 2. The curve stays between them.")
 > >
 > > ## Python
 > >
-> > [![Line graph over the angle of a unit vector, from 0 to 360 degrees. The blue wave starts at 0.1, dips to minus 0.1 at 45 and 225 degrees, and peaks at 0.3 at 135 and 315 degrees. Dashed horizontal lines at 0.4 and minus 0.4 stay clear of the wave.](optimization-optimality_files/figure-html/qf-entry-bound-fig-python-1.png)](optimization-optimality_files/figure-html/qf-entry-bound-fig-python-1.png "Figure 5: The quadratic form of Example 9 at every vector of length 1. The dashed lines are at \pm 0.4, the bound of Lemma 2. The curve stays between them.")
+> > [![Line graph over the angle of a unit vector, from 0 to 360 degrees. The blue wave starts at 0.1, dips to minus 0.1 at 45 and 225 degrees, and peaks at 0.3 at 135 and 315 degrees. Dashed horizontal lines at 0.4 and minus 0.4 stay clear of the wave.](optimization-optimality_files/figure-html/qf-entry-bound-fig-python-1.png)](optimization-optimality_files/figure-html/qf-entry-bound-fig-python-1.png "Figure 5: The curve shows the quadratic form of Example 9 at every vector of length 1. The dashed lines are at \pm 0.4, the bound of Lemma 2. The curve stays between them.")
 > >
-> > Figure 5: The [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) of [Example 9](#exm-qf-entry-bound) at every [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of length $1$. The dashed lines are at $\pm 0.4$, the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) of [Lemma 2](#lem-qf-entry-bound). The curve stays between them.
+> > Figure 5: The curve shows the [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) of [Example 9](#exm-qf-entry-bound) at every [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of length $1$. The dashed lines are at $\pm 0.4$, the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) of [Lemma 2](#lem-qf-entry-bound). The curve stays between them.
 
 > **NOTE:**
 >
@@ -868,7 +869,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > &> 0.
 > && \text{(} \lambda> 0 \text{ and } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{10}$$
 >
 > So $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*) < f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ whenever $0 < \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{} < \delta$ (take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$).
 
