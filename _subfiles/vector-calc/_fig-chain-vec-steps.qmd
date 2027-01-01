@@ -16,7 +16,10 @@
 #| fig-width: 5
 ch_first <- seq(2.5, 4.5, by = 0.01)
 ch_levels <- c(11, 18, 20)
-ch_curves <- tidyr::expand_grid(first = ch_first, level = ch_levels) |>
+ch_curves <- tidyr::expand_grid(
+  first = ch_first,
+  level = ch_levels
+) |>
   dplyr::mutate(second = level - first^2) |>
   dplyr::filter(second >= 1, second <= 5)
 ch_path <- tibble::tribble(
@@ -36,7 +39,10 @@ ch_x <- expression("First output, " * y[1])
 ch_y <- expression("Second output, " * y[2])
 ch_curves |>
   ggplot2::ggplot() +
-  ggplot2::aes(x = first, y = second) +
+  ggplot2::aes(
+    x = first,
+    y = second
+  ) +
   ggplot2::geom_line(
     mapping = ggplot2::aes(group = level),
     colour = "grey60"

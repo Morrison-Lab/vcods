@@ -20,15 +20,21 @@ The proof of @thm-chain-vec changes one output at a time (@fig-chain-vec-steps):
 
 The total change in $z$ is $7 + 2 = 9$.
 
-For any nonzero step $h$, the change in $z$ per unit of step is
+Now let the step be any nonzero number $h$.
+The change in $z$ per unit of step is
 
 $$
-\begin{aligned}
+\ba
 \frac{f(\vec{g}(1 + h, 2)) - f(\vec{g}(1, 2))}{h}
-&= \frac{(3 + h)^2 + 2(1 + h) - 11}{h} \\
-&= \frac{8h + h^2}{h} \\
+&= \frac{(3 + h)^2 + 2(1 + h) - 11}{h}
+&& \text{(substitute } \vec{g} \text{ and } f \text{)}
+\\
+&= \frac{8h + h^2}{h}
+&& \text{(expand the square and collect terms)}
+\\
 &= 8 + h,
-\end{aligned}
+&& \text{(divide by } h \text{)}
+\ea
 $$ {#eq-chain-vec-steps-quotient}
 
 which is $9$ at $h = 1$ and goes to $8$ as $h \to 0$.
