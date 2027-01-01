@@ -36,14 +36,14 @@ Suppose $h > 0$.
 Dividing @eq-one-sided-derivative-convex-chord by the positive number $th$ gives
 
 $$
-\frac{f(c + th) - f(c)}{th} \le \frac{f(c + h) - f(c)}{h}.
+\diffquot{f}{c}{th} \le \diffquot{f}{c}{h}.
 $$ {#eq-one-sided-derivative-convex-right-quotient}
 
 As $t \to 0^+$, the left side is the [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) at the step $th \to 0^+$,
 so its [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) is $f'_+(c)$, and
 
 $$
-f'_+(c) \le \frac{f(c + h) - f(c)}{h}.
+f'_+(c) \le \diffquot{f}{c}{h}.
 $$ {#eq-one-sided-derivative-convex-right-bound}
 
 Multiplying by $h > 0$ gives $f(c + h) - f(c) \ge h f'_+(c)$, <!-- check-term-links: allow: multiplying here is multiplication of real numbers, not a matrix-vector product -->
@@ -54,14 +54,14 @@ Suppose $h < 0$.
 Dividing @eq-one-sided-derivative-convex-chord by the negative number $th$ reverses the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality):
 
 $$
-\frac{f(c + th) - f(c)}{th} \ge \frac{f(c + h) - f(c)}{h}.
+\diffquot{f}{c}{th} \ge \diffquot{f}{c}{h}.
 $$ {#eq-one-sided-derivative-convex-left-quotient}
 
 As $t \to 0^+$, the step $th \to 0^-$,
 so the left side tends to $f'_-(c)$, and
 
 $$
-f'_-(c) \ge \frac{f(c + h) - f(c)}{h}.
+f'_-(c) \ge \diffquot{f}{c}{h}.
 $$ {#eq-one-sided-derivative-convex-left-bound}
 
 Multiplying by $h < 0$ reverses the inequality again: <!-- check-term-links: allow: multiplying here is multiplication of real numbers, not a matrix-vector product -->
