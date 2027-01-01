@@ -4,7 +4,7 @@
 
 {{< include /vcods/_subfiles/vector-calc/_intro-optim.qmd >}}
 
-{{< slidebreak >}}
+# First-order conditions {#sec-optimality-first-order}
 
 {{< include /vcods/_subfiles/vector-calc/_thm-fermat.qmd >}}
 
