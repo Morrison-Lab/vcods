@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: f is any convex function, c is the point, h is the step and t is the weight, the letters of the difference quotient -->
+
 :::{#thm-one-sided-derivative-convex}
 #### For a convex function, a nonpositive left-hand derivative and a nonnegative right-hand derivative give a global minimum
 
@@ -39,8 +41,10 @@ $$
 \diffquot{f}{c}{th} \le \diffquot{f}{c}{h}.
 $$ {#eq-one-sided-derivative-convex-right-quotient}
 
-As $t \to 0^+$, the left side is the [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) at the step $th \to 0^+$,
-so its [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) is $f'_+(c)$, and
+The left side is the [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) at the step $th$,
+which is positive and tends to $0$ as $t \to 0^+$.
+So the [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) of the left side is $f'_+(c)$.
+The right side does not depend on $t$, and a limit keeps the inequality:
 
 $$
 f'_+(c) \le \diffquot{f}{c}{h}.
@@ -57,8 +61,8 @@ $$
 \diffquot{f}{c}{th} \ge \diffquot{f}{c}{h}.
 $$ {#eq-one-sided-derivative-convex-left-quotient}
 
-As $t \to 0^+$, the step $th \to 0^-$,
-so the left side tends to $f'_-(c)$, and
+The step $th$ is now negative and tends to $0$ as $t \to 0^+$.
+So the limit of the left side is $f'_-(c)$, and the limit keeps the inequality:
 
 $$
 f'_-(c) \ge \diffquot{f}{c}{h}.

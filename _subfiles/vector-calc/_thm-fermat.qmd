@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: g is any real-valued function, c is the point and h is the step, the letters of the difference quotient -->
+
 :::{#thm-fermat}
 #### A minimizer has derivative zero
 
