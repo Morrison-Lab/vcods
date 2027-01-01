@@ -14,33 +14,3 @@ $$
 $$
 
 :::
-
-{{< slidebreak >}}
-
-:::{#exm-secant-condition}
-#### The Hessian of a quadratic function satisfies the secant condition
-
-Let $f(\vx) = \tfrac{1}{2} \qform{\matr{Q}}{\vx} - \dprod{\vecf{b}}{\vx}$
-with $\matr{Q}$ [symmetric](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix).
-Then $\deriv{\vx} f(\vx) = \matr{Q} \vx - \vecf{b}$,
-so for any $\vx$ and $\vx^+$
-
-$$
-\ba
-\vy
-&= (\matr{Q} \vx^+ - \vecf{b}) - (\matr{Q} \vx - \vecf{b})
-&& \text{(gradient at each point)}
-\\
-&= \matr{Q} (\vx^+ - \vx)
-&& \text{(collect terms)}
-\\
-&= \matr{Q} \vecf{s}.
-&& \text{(definition of } \vecf{s} \text{)}
-\ea
-$$
-
-So the [Hessian](vector-calculus-hessian.qmd#def-hessian) $\matr{Q}$ of the [quadratic function](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-quadratic-polynomial) satisfies the [secant condition](#def-secant-condition) for every step.
-For a general $f$, $\vy \approx \matr{H}_f \vecf{s}$ holds for a short step, with $\matr{H}_f$ the Hessian of $f$ near the step,
-which is why a [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) that satisfies the secant condition is a reasonable stand-in for the Hessian.
-
-:::

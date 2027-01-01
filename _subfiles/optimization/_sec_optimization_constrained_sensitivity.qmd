@@ -7,3 +7,7 @@
 {{< slidebreak >}}
 
 {{< include /vcods/_subfiles/vector-calc/_cor-qp-sensitivity.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-qp-sensitivity.qmd >}}

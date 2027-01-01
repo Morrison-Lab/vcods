@@ -19,4 +19,8 @@ $$
 
 so it returns $\tp{(1, 0.5)}$, a [minimizer of $f$ over this feasible set](#def-minimizer-over-feasible-set).
 
+@fig-optimization-algorithm marks the three values and the point that the procedure returns.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-optimization-algorithm.qmd >}}
+
 :::

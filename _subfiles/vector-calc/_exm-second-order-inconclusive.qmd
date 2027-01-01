@@ -30,4 +30,8 @@ $$
 
 for $t \ne 0$.
 
+@fig-second-order-inconclusive draws both functions where the first coordinate is $0$.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-second-order-inconclusive.qmd >}}
+
 :::

@@ -1,0 +1,102 @@
+::: {#fig-two-epigraphs}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: two-epigraphs-fig-r
+#| code-fold: show
+#| fig-alt: >-
+#|   Two panels, each with the region on and above a curve shaded light blue.
+#|   Left: the region above the absolute value is a wedge with its corner at
+#|   0. Right: the region above minus x squared. A vermilion dashed segment
+#|   joins (-1, -1) to (1, -1) on the curve, and its midpoint, a cross at
+#|   (0, -1), lies below the curve, outside the shaded region.
+#| fig-height: 3.5
+#| fig-width: 6
+te_x <- seq(-2, 2, length.out = 101)
+te_names <- c("Absolute value", "Minus the square")
+te_curves <- tibble::tibble(
+  x = c(te_x, te_x),
+  s = c(abs(te_x), -te_x^2),
+  panel = rep(te_names, each = 101)
+)
+te_chord <- tibble::tibble(
+  x = c(-1, 1),
+  s = c(-1, -1),
+  panel = "Minus the square"
+)
+te_middle <- tibble::tibble(
+  x = 0,
+  s = -1,
+  panel = "Minus the square"
+)
+ggplot2::ggplot(te_curves, ggplot2::aes(x = x, y = s)) +
+  ggplot2::geom_ribbon(
+    ggplot2::aes(ymin = s, ymax = 3),
+    fill = "#56B4E9",
+    alpha = 0.4
+  ) +
+  ggplot2::geom_line(color = "#0072B2") +
+  ggplot2::geom_line(
+    data = te_chord,
+    color = "#D55E00",
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(data = te_chord, color = "#D55E00", size = 2) +
+  ggplot2::geom_point(
+    data = te_middle,
+    color = "#D55E00",
+    shape = 4,
+    size = 3
+  ) +
+  ggplot2::facet_wrap("panel") +
+  ggplot2::labs(x = "Input, x", y = "Height, s")
+```
+
+### Python
+
+```{python}
+#| label: two-epigraphs-fig-python
+#| code-fold: show
+#| fig-alt: >-
+#|   Two panels, each with the region on and above a curve shaded light blue.
+#|   Left: the region above the absolute value is a wedge with its corner at
+#|   0. Right: the region above minus x squared. A vermilion dashed segment
+#|   joins (-1, -1) to (1, -1) on the curve, and its midpoint, a cross at
+#|   (0, -1), lies below the curve, outside the shaded region.
+#| fig-height: 3.5
+#| fig-width: 6
+import matplotlib.pyplot as plt
+import numpy as np
+
+te_x_ax = np.linspace(-2, 2, 101)
+te_abs_ax = np.abs(te_x_ax)
+fig, (ax_abs, ax_sq) = plt.subplots(
+    1, 2, figsize=(6, 3.5), sharey=True, layout="constrained"
+)
+te_fill = ax_abs.fill_between(te_x_ax, te_abs_ax, 3, color="#56B4E9",
+                              alpha=0.4)
+te_line = ax_abs.plot(te_x_ax, te_abs_ax, color="#0072B2")
+ax_abs.set_title("Absolute value");
+ax_abs.set_xlabel("Input, x")
+ax_abs.set_ylabel("Height, s")
+te_fill = ax_sq.fill_between(te_x_ax, -(te_x_ax**2), 3, color="#56B4E9",
+                             alpha=0.4)
+te_line = ax_sq.plot(te_x_ax, -(te_x_ax**2), color="#0072B2")
+te_line = ax_sq.plot([-1, 1], [-1, -1], "o--", color="#D55E00")
+te_line = ax_sq.plot(0, -1, "x", color="#D55E00", markersize=9)
+ax_sq.set_title("Minus the square");
+ax_sq.set_xlabel("Input, x")
+plt.show();
+```
+
+:::
+
+The two epigraphs of @exm-epigraph, shaded.
+The wedge on the left is convex.
+On the right, the dashed segment joins two points of the epigraph,
+and its midpoint, the cross, is outside it.
+
+:::

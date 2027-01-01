@@ -1,0 +1,76 @@
+::: {#fig-second-order-inconclusive}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: second-order-inconclusive-fig-r
+#| code-fold: show
+#| fig-alt: >-
+#|   Two curves for t from -1 to 1 that meet at a black point at the origin.
+#|   The blue curve, t to the fourth power, rises on both sides to 1. The
+#|   vermilion dashed curve, its negative, falls on both sides to minus 1.
+#|   Both are almost flat near 0.
+#| fig-height: 3.5
+#| fig-width: 5
+si_t <- seq(-1, 1, length.out = 101)
+si_curves <- tibble::tibble(
+  t = c(si_t, si_t),
+  value = c(si_t^4, -si_t^4),
+  function_name = rep(c("f(0, t)", "g(0, t)"), each = 101)
+)
+ggplot2::ggplot(
+  si_curves,
+  ggplot2::aes(
+    x = t,
+    y = value,
+    color = function_name,
+    linetype = function_name
+  )
+) +
+  ggplot2::geom_line() +
+  ggplot2::annotate("point", x = 0, y = 0, size = 3) +
+  ggplot2::scale_color_manual(values = c("#0072B2", "#D55E00")) +
+  ggplot2::scale_linetype_manual(values = c("solid", "dashed")) +
+  ggplot2::labs(
+    x = "Second coordinate, t",
+    y = "Value",
+    color = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: second-order-inconclusive-fig-python
+#| code-fold: show
+#| fig-alt: >-
+#|   Two curves for t from -1 to 1 that meet at a black point at the origin.
+#|   The blue curve, t to the fourth power, rises on both sides to 1. The
+#|   vermilion dashed curve, its negative, falls on both sides to minus 1.
+#|   Both are almost flat near 0.
+#| fig-height: 3.5
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+si_t_ax = np.linspace(-1, 1, 101)
+fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+ax.plot(si_t_ax, si_t_ax**4, color="#0072B2", label="f(0, t)")
+ax.plot(si_t_ax, -(si_t_ax**4), "--", color="#D55E00", label="g(0, t)")
+ax.plot(0, 0, "o", color="black")
+ax.set_xlabel("Second coordinate, t")
+ax.set_ylabel("Value")
+fig.legend(loc="outside lower center", ncols=2)
+plt.show();
+```
+
+:::
+
+The two functions of @exm-second-order-inconclusive have the same gradient and the same Hessian at $\vzero$, yet only the solid one has a minimum there.
+Each is drawn with the first coordinate held at $0$.
+
+:::

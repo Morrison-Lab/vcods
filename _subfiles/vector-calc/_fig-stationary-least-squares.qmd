@@ -1,0 +1,63 @@
+::: {#fig-stationary-least-squares}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: stationary-least-squares-fig-r
+#| code-fold: show
+#| fig-alt: >-
+#|   Scatter plot of miles per gallon against horsepower for the cars. Miles
+#|   per gallon fall from about 45 to 10 as horsepower rises from about 50 to
+#|   230. A vermilion line slopes downward through the points, from about 33
+#|   at the left to about 4 at the right.
+#| fig-height: 3.5
+#| fig-width: 5
+auto_cars <- read.csv("data/auto.csv")
+ggplot2::ggplot(auto_cars, ggplot2::aes(x = horsepower, y = mpg)) +
+  ggplot2::geom_point(color = "#0072B2", alpha = 0.4) +
+  ggplot2::geom_smooth(
+    method = "lm",
+    formula = y ~ x,
+    se = FALSE,
+    color = "#D55E00"
+  ) +
+  ggplot2::labs(x = "Horsepower", y = "Miles per gallon")
+```
+
+### Python
+
+```{python}
+#| label: stationary-least-squares-fig-python
+#| code-fold: show
+#| fig-alt: >-
+#|   Scatter plot of miles per gallon against horsepower for the cars. Miles
+#|   per gallon fall from about 45 to 10 as horsepower rises from about 50 to
+#|   230. A vermilion line slopes downward through the points, from about 33
+#|   at the left to about 4 at the right.
+#| fig-height: 3.5
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+auto_cars = pd.read_csv("data/auto.csv")
+hp_ax = auto_cars["horsepower"]
+mpg_ax = auto_cars["mpg"]
+slope_ax, intercept_ax = np.polyfit(hp_ax, mpg_ax, deg=1)
+hp_ends_ax = np.array([hp_ax.min(), hp_ax.max()])
+fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+ax.plot(hp_ax, mpg_ax, "o", color="#0072B2", alpha=0.4, markersize=4)
+ax.plot(hp_ends_ax, intercept_ax + slope_ax * hp_ends_ax, color="#D55E00")
+ax.set_xlabel("Horsepower")
+ax.set_ylabel("Miles per gallon")
+plt.show();
+```
+
+:::
+
+The cars of @exm-stationary-least-squares and the line whose two coefficients make the gradient $\vzero$.
+No other line has a smaller sum of squared errors.
+
+:::
