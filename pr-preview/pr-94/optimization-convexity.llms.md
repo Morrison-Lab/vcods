@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 09:46:08 (PST)
+Last modified: 2027-01-01 10:06:41 (PST)
 
 > **NOTE:**
 >
@@ -992,7 +992,7 @@ Last modified: 2027-01-01 09:46:08 (PST)
 >
 > Multiplying by $h > 0$ gives $f(c + h) - f(c) \ge h f'_+(c)$, and $h f'_+(c) \ge 0$, so $f(c + h) - f(c) \ge 0$.
 >
-> Suppose $h < 0$. Dividing [Equation 15](#eq-one-sided-derivative-convex-chord) by the negative number $th$ reverses the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality):
+> Suppose $h < 0$. Dividing [Equation 15](#eq-one-sided-derivative-convex-chord) by the negative number $th$ reverses the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality):
 >
 > $${\frac{f\mathopen{}\left(c + th\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{th}} \ge {\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}}.
 > \tag{18}$$
