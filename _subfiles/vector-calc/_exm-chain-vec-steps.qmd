@@ -30,14 +30,14 @@ $$
 && \text{(substitute } \vec{g} \text{ and } f \text{)}
 \\
 &= \frac{8h + h^2}{h}
-&& \text{(expand the square and collect terms)}
+&& \text{(expand)}
 \\
 &= 8 + h.
 && \text{(divide by } h \text{)}
 \ea
 $$ {#eq-chain-vec-steps-quotient}
 
-This quotient is $9$ for the step $h = 1$, and its limit is $8$.
+As the step shrinks to $0$, this quotient approaches $8$.
 The [vector](@lads:def-column-vector) chain rule gives the same value:
 @exm-chain-vec found $\deriv{x_1} z = 2x_1 + 3x_2$,
 which is $8$ at $\vx = \tp{(1, 2)}$.

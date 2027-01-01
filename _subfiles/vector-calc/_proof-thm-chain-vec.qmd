@@ -37,10 +37,10 @@ $$
 \ba
 \frac{f(\vy + \vecf{d}) - f(\vy)}{h}
 &= \frac{1}{h} \sumtof{j}{q}{f(\vecf{u}_j) - f(\vecf{u}_{j-1})}
-&& \text{(the intermediate values appear once with each sign)}
+&& \text{(add the } q \text{ steps)}
 \\
 &= \sumto{j}{q} \frac{d_j}{h} \, \deriv{y_j} f(\vecf{c}_j).
-&& \text{(mean value theorem for each step)}
+&& \text{(mean value theorem)}
 \ea
 $$ {#eq-chain-vec-quotient}
 
