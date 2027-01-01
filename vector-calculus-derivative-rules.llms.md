@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 05:59:22 (PST)
+Last modified: 2027-01-01 09:22:16 (PST)
 
 # 1 Row-vector derivatives and Jacobians
 
@@ -748,6 +748,51 @@ Last modified: 2027-01-01 05:59:22 (PST)
 
 > **NOTE:**
 >
+> *Proof*. Entry $i$ of the left-hand side is the [partial derivative](vector-calculus-gradients.llms.md#def-partial-derivative) $\frac{\partial z}{\partial x_i}$. To find it, move only input $i$, by a nonzero step $h$. Let $d_j$ denote the [change](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in output $j$:
+>
+> $$d_j \stackrel{\text{def}}{=}g_j(x_1, \ldots, x_i + h, \ldots, x_p) - g_j(x_1, \ldots, x_p),
+> \qquad j = 1, \ldots, q.
+> \tag{8}$$
+>
+> Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}} = {(d_1, \ldots, d_q)}^{\top}$. The outputs move from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$. Move one output at a time: let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j$ denote the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) at which the first $j$ outputs have moved and the others have not,
+>
+> $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \stackrel{\text{def}}{=}{(y_1 + d_1, \ldots, y_j + d_j, y_{j+1}, \ldots, y_q)}^{\top},
+> \qquad j = 0, \ldots, q.
+> \tag{9}$$
+>
+> The path starts at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_0 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and ends at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_q = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$. Only [coordinate](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates) $j$ changes between $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j$. As a function of that one coordinate, $f$ has the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{\partial}{\partial y_j} f$, so the mean value theorem [\[9\]](#ref-wikipedia_mean_value_theorem) gives a point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j$ on the segment from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j$ with
+>
+> $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j) - f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1}) = d_j \, \frac{\partial}{\partial y_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j).
+> \tag{10}$$
+>
+> When an output does not move, both sides are $0$ for any choice of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j$, and we take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j$. Adding the $q$ steps and dividing by $h$ gives
+>
+> $$\begin{aligned}
+> \frac{f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}) - f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})}{h}
+> &= \frac{1}{h} {\sum_{j=1}^{q} \mathopen{}\left(f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j) - f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1})\right)\mathclose{}}
+> && \text{(add the } q \text{ steps)}
+> \\
+> &= \sum_{j=1}^{q} \frac{d_j}{h} \, \frac{\partial}{\partial y_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j).
+> && \text{(mean value theorem)}
+> \end{aligned}
+> \tag{11}$$
+>
+> Now let $h \to 0$. By the definition of the partial derivative, $d_j / h \to \frac{\partial y_j}{\partial x_i}$, so $d_j = h \cdot (d_j / h) \to 0$ for every $j$. Each coordinate of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j$ lies between the matching coordinates of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$, so $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j \to \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$. [Theorem 8](#thm-chain-vec) assumes that $\frac{\partial}{\partial y_j} f$ is [continuous](vector-calculus-hessian.llms.md#def-continuous-several), so $\frac{\partial}{\partial y_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j) \to \frac{\partial}{\partial y_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}})$. Therefore
+>
+> $$\begin{aligned}
+> \frac{\partial z}{\partial x_i}
+> &= \sum_{j=1}^{q} \frac{\partial y_j}{\partial x_i} \, \frac{\partial z}{\partial y_j}
+> && \text{(limit of each term of the sum)}
+> \\
+> &= \mathopen{}\left[\frac{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} \, \frac{\partial z}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}\right]\mathclose{}_i.
+> && \text{(row } i \text{ of the matrix times the column vector)}
+> \end{aligned}
+> \tag{12}$$
+>
+> This equality holds for every $i = 1, \ldots, p$, so the two $p \times 1$ [vectors](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) are equal.
+
+> **NOTE:**
+>
 > *Remark 9* (The order of the factors matters). The vector chain rule ([Theorem 8](#thm-chain-vec)) is like the univariate [chain rule](https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule), but the order matters now: $\frac{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}$ is $p \times q$ and $\frac{\partial z}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}$ is $q \times 1$, so the product $\frac{\partial z}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}} \frac{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}$ in the other order is not even defined unless $p = 1$.
 >
 > The version presented here is for the gradient ([Definition 2 in Partial Derivatives and Gradients](vector-calculus-gradients.llms.md#def-vector-derivative)), a column vector. The total derivative ([Definition 1](#def-row-vector-derivative)), a row vector, is the transpose of the gradient ([Theorem 1](#thm-row-deriv-tp-col-deriv)), and transposing both sides gives ${\mathopen{}\left(\frac{\partial z}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}\right)\mathclose{}}^{\top} = {\mathopen{}\left(\frac{\partial z}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}\right)\mathclose{}}^{\top} {\mathopen{}\left(\frac{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}\right)\mathclose{}}^{\top}$, with the factors in the reverse order; there ${\mathopen{}\left(\frac{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}\right)\mathclose{}}^{\top}$ is the Jacobian matrix of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ as a function of $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ ([Definition 4](#def-jacobian-matrix)).
@@ -808,7 +853,147 @@ Last modified: 2027-01-01 05:59:22 (PST)
 >
 > so $\frac{\partial}{\partial x_1} z = 2x_1 + 3x_2$ and $\frac{\partial}{\partial x_2} z = 3x_1 + 2x_2$. The product in the other order, a $2 \times 1$ matrix times a $2 \times 2$ matrix, is not defined. The total derivative is the transpose, the row vector $(2x_1 + 3x_2,\ 3x_1 + 2x_2)$.
 
-See Felippa [\[9\]](#ref-felippa_ifem_matrix_calculus), and Wikipedia contributors [\[10\]](#ref-wp:gradient), section “Relationship with Frechet derivative”.
+See Felippa [\[10\]](#ref-felippa_ifem_matrix_calculus), and Wikipedia contributors [\[11\]](#ref-wp:gradient), section “Relationship with Frechet derivative”.
+
+> **NOTE:**
+>
+> **Example 19 (One input moves both outputs, and each output moves** $z$) Take the [functions](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of [Example 18](#exm-chain-vec) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 2)}^{\top}$, where $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= {(3, 2)}^{\top}$ and $z = 11$. Move the first input from $1$ to $1 + h$ with $h = 1$: the outputs move to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}(2, 2) = {(4, 4)}^{\top}$. So the first output [changes](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) by $d_1 = 1$ and the second by $d_2 = 2$.
+>
+> The proof of [Theorem 8](#thm-chain-vec) changes one output at a time ([Figure 2](#fig-chain-vec-steps)):
+>
+> - **First output:** moving from $(3, 2)$ to $(4, 2)$ changes $z$ by $18 - 11 = 7$. The [partial derivative](vector-calculus-gradients.llms.md#def-partial-derivative) $\frac{\partial}{\partial y_1} f = 2 y_1$ equals $7$ at the [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_1 = (3.5, 2)$, and $d_1 \cdot 7 = 7$.
+> - **Second output:** moving from $(4, 2)$ to $(4, 4)$ changes $z$ by $20 - 18 = 2$. The partial derivative $\frac{\partial}{\partial y_2} f = 1$ at every point, for instance at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_2 = (4, 3)$, and $d_2 \cdot 1 = 2$.
+>
+> The total change in $z$ is $7 + 2 = 9$.
+>
+> Now let the step be any nonzero number $h$. Dividing the change in $z$ by the step gives the [quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) whose [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) is the partial derivative:
+>
+> $$\begin{aligned}
+> \frac{f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}(1 + h, 2)) - f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}(1, 2))}{h}
+> &= \frac{(3 + h)^2 + 2(1 + h) - 11}{h}
+> && \text{(substitute)}
+> \\
+> &= \frac{8h + h^2}{h}
+> && \text{(expand)}
+> \\
+> &= 8 + h.
+> && \text{(divide by } h \text{)}
+> \end{aligned}
+> \tag{13}$$
+>
+> As the step shrinks to $0$, this quotient approaches $8$. The [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) chain rule gives the same value: [Example 18](#exm-chain-vec) found $\frac{\partial}{\partial x_1} z = 2x_1 + 3x_2$, which is $8$ at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= {(1, 2)}^{\top}$.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > ch_first <- seq(2.5, 4.5, by = 0.01)
+> > ch_levels <- c(11, 18, 20)
+> > ch_curves <- tidyr::expand_grid(
+> >   first = ch_first,
+> >   level = ch_levels
+> > ) |>
+> >   dplyr::mutate(second = level - first^2) |>
+> >   dplyr::filter(second >= 1, second <= 5)
+> > ch_path <- tibble::tribble(
+> >   ~first, ~second, ~label,
+> >   3, 2, "z = 11",
+> >   4, 2, "z = 18",
+> >   4, 4, "z = 20"
+> > )
+> > ch_between <- tibble::tribble(
+> >   ~first, ~second, ~label,
+> >   3.5, 2, "c[1]",
+> >   4, 3, "c[2]"
+> > )
+> > ch_length <- grid::unit(0.12, "inches")
+> > ch_arrow <- grid::arrow(length = ch_length)
+> > ch_x <- expression("First output, " * y[1])
+> > ch_y <- expression("Second output, " * y[2])
+> > ch_curves |>
+> >   ggplot2::ggplot() +
+> >   ggplot2::aes(
+> >     x = first,
+> >     y = second
+> >   ) +
+> >   ggplot2::geom_line(
+> >     mapping = ggplot2::aes(group = level),
+> >     colour = "grey60"
+> >   ) +
+> >   ggplot2::geom_path(
+> >     data = ch_path,
+> >     colour = "#0072B2",
+> >     arrow = ch_arrow
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = ch_path,
+> >     colour = "#0072B2",
+> >     size = 2
+> >   ) +
+> >   ggplot2::geom_text(
+> >     data = ch_path,
+> >     mapping = ggplot2::aes(label = label),
+> >     hjust = -0.15,
+> >     vjust = 1.6
+> >   ) +
+> >   ggplot2::geom_point(
+> >     data = ch_between,
+> >     shape = 21,
+> >     fill = "white",
+> >     size = 3
+> >   ) +
+> >   ggplot2::geom_text(
+> >     data = ch_between,
+> >     mapping = ggplot2::aes(label = label),
+> >     parse = TRUE,
+> >     hjust = 1.8,
+> >     vjust = -0.6
+> >   ) +
+> >   ggplot2::labs(
+> >     x = ch_x,
+> >     y = ch_y
+> >   )
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > ch_first_ax = np.linspace(2.5, 4.5, 201)
+> > fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
+> > for ch_level in (11, 18, 20):
+> >     ax.plot(ch_first_ax, ch_level - ch_first_ax**2, color="0.6", linewidth=1)
+> > ch_arrow_style = {"arrowstyle": "->", "color": "#0072B2", "linewidth": 2}
+> > ax.annotate("", xy=(4, 2), xytext=(3, 2), arrowprops=ch_arrow_style)
+> > ax.annotate("", xy=(4, 4), xytext=(4, 2), arrowprops=ch_arrow_style)
+> > ax.plot([3, 4, 4], [2, 2, 4], "o", color="#0072B2")
+> > ax.plot([3.5, 4], [2, 3], "o", markerfacecolor="white", color="black")
+> > ax.text(3.05, 1.72, "z = 11")
+> > ax.text(4.05, 1.72, "z = 18")
+> > ax.text(4.05, 4.1, "z = 20")
+> > ax.text(3.35, 2.12, "$c_1$")
+> > ax.text(3.85, 3.1, "$c_2$")
+> > ax.set_xlim(2.5, 4.5)
+> > #> (2.5, 4.5)
+> > ax.set_ylim(1, 5)
+> > #> (1.0, 5.0)
+> > ax.set_xlabel("First output, $y_1$")
+> > ax.set_ylabel("Second output, $y_2$")
+> > plt.show();
+> > ```
+> >
+> > ## R
+> >
+> > [![Path over curved gray level curves of z. It starts at the point 3, 2, labelled z = 11, goes right to 4, 2, labelled z = 18, and then up to 4, 4, labelled z = 20. Open circles mark c1 at 3.5, 2 and c2 at 4, 3.](vector-calculus-derivative-rules_files/figure-html/chain-vec-steps-fig-r-3.png)](vector-calculus-derivative-rules_files/figure-html/chain-vec-steps-fig-r-3.png "Figure 2: The two steps of Example 19, drawn over level curves of z = y_1^2 + y_2 (gray). The blue path moves the first output and then the second. The open circles are the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_1 and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_2. At each one, the partial derivative times the change in that output equals the change in z over the step.")
+> >
+> > ## Python
+> >
+> > [![Path over curved gray level curves of z. It starts at the point 3, 2, labelled z = 11, goes right to 4, 2, labelled z = 18, and then up to 4, 4, labelled z = 20. Open circles mark c1 at 3.5, 2 and c2 at 4, 3.](vector-calculus-derivative-rules_files/figure-html/chain-vec-steps-fig-python-1.png)](vector-calculus-derivative-rules_files/figure-html/chain-vec-steps-fig-python-1.png "Figure 2: The two steps of Example 19, drawn over level curves of z = y_1^2 + y_2 (gray). The blue path moves the first output and then the second. The open circles are the points \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_1 and \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_2. At each one, the partial derivative times the change in that output equals the change in z over the step.")
+> >
+> > Figure 2: The two steps of [Example 19](#exm-chain-vec-steps), drawn over [level curves](vector-calculus-gradients.llms.md#def-level-curve) of $z = y_1^2 + y_2$ (gray). The blue path moves the first output and then the second. The open [circles](https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-circle) are the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_1$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_2$. At each one, the [partial derivative](vector-calculus-gradients.llms.md#def-partial-derivative) times the [change](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) in that output equals the change in $z$ over the step.
 
 > **NOTE:**
 >
@@ -841,7 +1026,7 @@ See Felippa [\[9\]](#ref-felippa_ifem_matrix_calculus), and Wikipedia contributo
 
 > **NOTE:**
 >
-> **Example 19 (Derivative of the residual sum of squares)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ ($n \times 1$) and $\mathbf{X}$ ($n \times p$) be constant with respect to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ be the residual vector ([Definition 8](#def-residual)). By [Theorem 4](#thm-deriv-linear-map), $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = {\mathbf{X}}^{\top}$, and $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathbf{0}_{p \times n}$ because $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is constant, so $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= -{\mathbf{X}}^{\top}$ ($p \times n$). By [Corollary 4](#cor-chain-qf):
+> **Example 20 (Derivative of the residual sum of squares)** Let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ ($n \times 1$) and $\mathbf{X}$ ($n \times p$) be constant with respect to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$, and let $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}- \mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}$ be the residual vector ([Definition 8](#def-residual)). By [Theorem 4](#thm-deriv-linear-map), $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}(\mathbf{X}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}) = {\mathbf{X}}^{\top}$, and $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}= \mathbf{0}_{p \times n}$ because $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ is constant, so $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}= -{\mathbf{X}}^{\top}$ ($p \times n$). By [Corollary 4](#cor-chain-qf):
 >
 > $$\begin{aligned}
 > \frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\beta}}\vphantom{\beta}}}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\cdot \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\varepsilon}}\vphantom{\varepsilon}}\right)\mathclose{}
@@ -861,6 +1046,10 @@ See Felippa [\[9\]](#ref-felippa_ifem_matrix_calculus), and Wikipedia contributo
 > - [The Chain Rule for Partial Derivatives](https://www.youtube.com/watch?v=_XeqwcVLf-s&list=PLRDl2inPrWQVu2OvnTvtkRpJ-wz-URMJx)
 > - [Exercises on the Multivariate Chain Rule](https://www.youtube.com/watch?v=zjLUIkF4H6M&list=PLRDl2inPrWQVu2OvnTvtkRpJ-wz-URMJx)
 
+> **TIP:**
+>
+> Thomas [\[12\]](#ref-thomas_chainrule) reviews the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) as a [linear map](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-linear-map) and then states the chain rule for [Jacobian matrices](#def-jacobian-matrix). It also uses the chain rule to find the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) in [Example 20](#exm-chain-qf-residuals).
+
 > **NOTE:**
 >
 > **Definition 11 (Matrix derivative (gradient))** For a scalar-valued function $f(\mathbf{X})$ of an $m \times n$ matrix $\mathbf{X}$, the **matrix derivative** [\[2\]](#ref-wikipedia_matrix_calculus) is the $m \times n$ matrix whose $(i,j)$ entry is the partial derivative of $f$ with respect to the $(i,j)$ entry of $\mathbf{X}$:
@@ -871,7 +1060,7 @@ See Felippa [\[9\]](#ref-felippa_ifem_matrix_calculus), and Wikipedia contributo
 
 > **NOTE:**
 >
-> **Example 20 (The matrix derivative of a trace)** Let $\mathbf{X}$ be a $2 \times 2$ matrix and
+> **Example 21 (The matrix derivative of a trace)** Let $\mathbf{X}$ be a $2 \times 2$ matrix and
 >
 > $$\begin{aligned}
 > f(\mathbf{X}) &= \operatorname{tr}(\mathbf{X}) \\
@@ -920,11 +1109,11 @@ See Felippa [\[9\]](#ref-felippa_ifem_matrix_calculus), and Wikipedia contributo
 > &= \mathbf{I}_2,
 > \end{aligned}$$
 >
-> the product $\mathbf{A} \mathbf{X} \mathbf{B} = \mathbf{X}$ has $4$ entries, each with $4$ partial derivatives, $16$ in all, while its trace $X_{11} + X_{22}$ has the $4$ partial derivatives that form the $2 \times 2$ matrix $\mathbf{I}_2$ of [Example 20](#exm-matrix-derivative).
+> the product $\mathbf{A} \mathbf{X} \mathbf{B} = \mathbf{X}$ has $4$ entries, each with $4$ partial derivatives, $16$ in all, while its trace $X_{11} + X_{22}$ has the $4$ partial derivatives that form the $2 \times 2$ matrix $\mathbf{I}_2$ of [Example 21](#exm-matrix-derivative).
 
 > **NOTE:**
 >
-> **Example 21 (Differentiating a weighted trace)** Let $\mathbf{A} = \mathbf{I}_2$ ($2 \times 2$) and $\mathbf{B} = \begin{pmatrix}2 & 0 \\
+> **Example 22 (Differentiating a weighted trace)** Let $\mathbf{A} = \mathbf{I}_2$ ($2 \times 2$) and $\mathbf{B} = \begin{pmatrix}2 & 0 \\
 > 0 & 3\end{pmatrix}$ ($2 \times 2$). Then $\operatorname{tr}(\mathbf{A} \mathbf{X} \mathbf{B}) = 2X_{11} + 3X_{22}$, and:
 >
 > $$\begin{aligned}
@@ -984,7 +1173,7 @@ See Felippa [\[9\]](#ref-felippa_ifem_matrix_calculus), and Wikipedia contributo
 
 > **NOTE:**
 >
-> **Example 22 (A two-by-two fixed matrix)**  
+> **Example 23 (A two-by-two fixed matrix)**  
 >
 > In [Theorem 10](#thm-gradient-of-linear), let $W$ be a $2 \times 2$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix), and let $A = \begin{bmatrix}1 & 0 \\ 2 & -1\end{bmatrix}$. The function is then $g(W) = W_{11} + 2 W_{21} - W_{22}$. Its [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative) with respect to $W_{11}$, $W_{12}$, $W_{21}$, and $W_{22}$ are $1$, $0$, $2$, and $-1$. Put in the positions of the entries of $W$, they are the entries of $A$.
 
@@ -1040,8 +1229,16 @@ Wikipedia contributors, “Residual sum of squares — Wikipedia, the free encyc
 
 \[9\]
 
-C. A. Felippa, “Matrix calculus.” Appendix F of Introduction to Finite Element Methods, course notes, University of Colorado Boulder. Accessed: Oct. 06, 2026. \[Online\]. Available: <https://quickfem.com/wp-content/uploads/IFEM.AppF_.pdf>
+Wikipedia contributors, “Mean value theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Mean_value_theorem>
 
 \[10\]
 
+C. A. Felippa, “Matrix calculus.” Appendix F of Introduction to Finite Element Methods, course notes, University of Colorado Boulder. Accessed: Oct. 06, 2026. \[Online\]. Available: <https://quickfem.com/wp-content/uploads/IFEM.AppF_.pdf>
+
+\[11\]
+
 Wikipedia contributors, “Gradient — Wikipedia, the free encyclopedia.” Available: <https://en.wikipedia.org/wiki/Gradient>
+
+\[12\]
+
+G. Thomas, “A note on the multivariable chain rule.” Course note, Stanford University. Available: <https://ai.stanford.edu/~gwthomas/notes/multivariable-chain-rule>
