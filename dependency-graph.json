@@ -141,6 +141,46 @@
  "groupNoun": "module",
  "nodes": [
   {
+   "id": "lads/linear-algebra-affine-maps#def-affine-offset",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "def-affine-offset",
+   "kind": "def",
+   "title": "Offset of an affine map, intercept, bias",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-affine-offset"
+  },
+  {
+   "id": "lads/linear-algebra-affine-maps#def-hyperplane",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "def-hyperplane",
+   "kind": "def",
+   "title": "Hyperplane",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-hyperplane"
+  },
+  {
+   "id": "lads/linear-algebra-affine-maps#def-normal-vector",
+   "site": "lads",
+   "page": "linear-algebra-affine-maps",
+   "div": "def-normal-vector",
+   "kind": "def",
+   "title": "Normal vector of a hyperplane",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-affine-maps.html#def-normal-vector"
+  },
+  {
+   "id": "lads/linear-algebra-affine-subspaces#def-closed-half-space",
+   "site": "lads",
+   "page": "linear-algebra-affine-subspaces",
+   "div": "def-closed-half-space",
+   "kind": "def",
+   "title": "Closed half-space",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-affine-subspaces.html#def-closed-half-space"
+  },
+  {
    "id": "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace",
    "site": "lads",
    "page": "linear-algebra-affine-subspaces",
@@ -151,14 +191,44 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-affine-subspaces.html#thm-hyperplane-subspace"
   },
   {
+   "id": "lads/linear-algebra-bases#def-basis",
+   "site": "lads",
+   "page": "linear-algebra-bases",
+   "div": "def-basis",
+   "kind": "def",
+   "title": "Basis",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-basis"
+  },
+  {
+   "id": "lads/linear-algebra-bases#def-coordinates",
+   "site": "lads",
+   "page": "linear-algebra-bases",
+   "div": "def-coordinates",
+   "kind": "def",
+   "title": "Coordinates in a basis",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates"
+  },
+  {
    "id": "lads/linear-algebra-bases#def-dimension",
    "site": "lads",
    "page": "linear-algebra-bases",
    "div": "def-dimension",
    "kind": "def",
-   "title": "dimension",
+   "title": "Dimension",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-dimension"
+  },
+  {
+   "id": "lads/linear-algebra-cholesky#thm-pd-gram",
+   "site": "lads",
+   "page": "linear-algebra-cholesky",
+   "div": "thm-pd-gram",
+   "kind": "thm",
+   "title": "Definite matrices are Gram matrices",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-pd-gram"
   },
   {
    "id": "lads/linear-algebra-cholesky#thm-pd-operations",
@@ -166,9 +236,29 @@
    "page": "linear-algebra-cholesky",
    "div": "thm-pd-operations",
    "kind": "thm",
-   "title": "pd operations",
+   "title": "Operations that preserve definiteness",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-pd-operations"
+  },
+  {
+   "id": "lads/linear-algebra-column-null-space#def-gram-matrix",
+   "site": "lads",
+   "page": "linear-algebra-column-null-space",
+   "div": "def-gram-matrix",
+   "kind": "def",
+   "title": "Gram matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-column-null-space.html#def-gram-matrix"
+  },
+  {
+   "id": "lads/linear-algebra-decompositions#def-eigendecomposition",
+   "site": "lads",
+   "page": "linear-algebra-decompositions",
+   "div": "def-eigendecomposition",
+   "kind": "def",
+   "title": "Eigendecomposition, spectral decomposition",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigendecomposition"
   },
   {
    "id": "lads/linear-algebra-decompositions#def-eigenvalue",
@@ -176,9 +266,19 @@
    "page": "linear-algebra-decompositions",
    "div": "def-eigenvalue",
    "kind": "def",
-   "title": "eigenvalue",
+   "title": "Eigenvalue",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue"
+  },
+  {
+   "id": "lads/linear-algebra-decompositions#def-eigenvector",
+   "site": "lads",
+   "page": "linear-algebra-decompositions",
+   "div": "def-eigenvector",
+   "kind": "def",
+   "title": "Eigenvector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector"
   },
   {
    "id": "lads/linear-algebra-decompositions#thm-spectral",
@@ -186,7 +286,7 @@
    "page": "linear-algebra-decompositions",
    "div": "thm-spectral",
    "kind": "thm",
-   "title": "spectral",
+   "title": "Spectral theorem for symmetric matrices",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#thm-spectral"
   },
@@ -206,7 +306,7 @@
    "page": "linear-algebra-definite-matrices",
    "div": "def-positive-definite",
    "kind": "def",
-   "title": "positive definite",
+   "title": "Positive definite matrix",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite"
   },
@@ -216,7 +316,7 @@
    "page": "linear-algebra-definite-matrices",
    "div": "def-positive-semidefinite",
    "kind": "def",
-   "title": "positive semidefinite",
+   "title": "Positive semidefinite matrix",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-semidefinite"
   },
@@ -226,7 +326,7 @@
    "page": "linear-algebra-definite-matrices",
    "div": "thm-definite-eigenvalues",
    "kind": "thm",
-   "title": "definite eigenvalues",
+   "title": "Definiteness and eigenvalues",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-definite-eigenvalues"
   },
@@ -236,9 +336,19 @@
    "page": "linear-algebra-definite-matrices",
    "div": "thm-pd-inverse",
    "kind": "thm",
-   "title": "pd inverse",
+   "title": "A positive definite matrix has a positive definite inverse",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#thm-pd-inverse"
+  },
+  {
+   "id": "lads/linear-algebra-diagonalization#thm-eigen-shift-power",
+   "site": "lads",
+   "page": "linear-algebra-diagonalization",
+   "div": "thm-eigen-shift-power",
+   "kind": "thm",
+   "title": "Eigenvalues of shifts and powers",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-diagonalization.html#thm-eigen-shift-power"
   },
   {
    "id": "lads/linear-algebra-inner-products#thm-cauchy-schwarz",
@@ -246,7 +356,7 @@
    "page": "linear-algebra-inner-products",
    "div": "thm-cauchy-schwarz",
    "kind": "thm",
-   "title": "cauchy schwarz",
+   "title": "Cauchy-Schwarz inequality",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-cauchy-schwarz"
   },
@@ -256,7 +366,7 @@
    "page": "linear-algebra-inner-products",
    "div": "thm-norm-properties",
    "kind": "thm",
-   "title": "norm properties",
+   "title": "Basic properties of the Euclidean norm",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-norm-properties"
   },
@@ -266,39 +376,9 @@
    "page": "linear-algebra-inner-products",
    "div": "thm-triangle-inequality",
    "kind": "thm",
-   "title": "triangle inequality",
+   "title": "Triangle inequality",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#thm-triangle-inequality"
-  },
-  {
-   "id": "lads/linear-algebra-linear-maps#def-affine-offset",
-   "site": "lads",
-   "page": "linear-algebra-linear-maps",
-   "div": "def-affine-offset",
-   "kind": "def",
-   "title": "affine offset",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-affine-offset"
-  },
-  {
-   "id": "lads/linear-algebra-linear-maps#def-hyperplane",
-   "site": "lads",
-   "page": "linear-algebra-linear-maps",
-   "div": "def-hyperplane",
-   "kind": "def",
-   "title": "hyperplane",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-hyperplane"
-  },
-  {
-   "id": "lads/linear-algebra-linear-maps#def-normal-vector",
-   "site": "lads",
-   "page": "linear-algebra-linear-maps",
-   "div": "def-normal-vector",
-   "kind": "def",
-   "title": "normal vector",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-normal-vector"
   },
   {
    "id": "lads/linear-algebra-matrices#def-matrix",
@@ -306,7 +386,7 @@
    "page": "linear-algebra-matrices",
    "div": "def-matrix",
    "kind": "def",
-   "title": "matrix",
+   "title": "Matrix",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix"
   },
@@ -316,9 +396,29 @@
    "page": "linear-algebra-matrices",
    "div": "def-matrix-column",
    "kind": "def",
-   "title": "matrix column",
+   "title": "Column of a matrix",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-column"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-matrix-row",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-row",
+   "kind": "def",
+   "title": "Row of a matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row"
+  },
+  {
+   "id": "lads/linear-algebra-matrices#def-square-matrix",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-square-matrix",
+   "kind": "def",
+   "title": "Square matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-square-matrix"
   },
   {
    "id": "lads/linear-algebra-matrix-multiplication#def-matrix-mult",
@@ -326,29 +426,49 @@
    "page": "linear-algebra-matrix-multiplication",
    "div": "def-matrix-mult",
    "kind": "def",
-   "title": "matrix mult",
+   "title": "Matrix multiplication",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult"
   },
   {
-   "id": "lads/linear-algebra-matrix-multiplication#def-square-matrix",
+   "id": "lads/linear-algebra-orthogonality#def-euclidean-norm",
    "site": "lads",
-   "page": "linear-algebra-matrix-multiplication",
-   "div": "def-square-matrix",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-euclidean-norm",
    "kind": "def",
-   "title": "square matrix",
+   "title": "euclidean norm",
    "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-square-matrix"
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-euclidean-norm"
   },
   {
-   "id": "lads/linear-algebra-matrix-multiplication#thm-transpose-product",
+   "id": "lads/linear-algebra-orthogonality#def-orthogonal-vectors",
    "site": "lads",
-   "page": "linear-algebra-matrix-multiplication",
-   "div": "thm-transpose-product",
-   "kind": "thm",
-   "title": "transpose product",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-orthogonal-vectors",
+   "kind": "def",
+   "title": "Orthogonal vectors",
    "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#thm-transpose-product"
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-orthogonal-vectors"
+  },
+  {
+   "id": "lads/linear-algebra-orthogonality#def-unit-vector",
+   "site": "lads",
+   "page": "linear-algebra-orthogonality",
+   "div": "def-unit-vector",
+   "kind": "def",
+   "title": "Unit vector",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-orthogonality.html#def-unit-vector"
+  },
+  {
+   "id": "lads/linear-algebra-quadratic-forms#def-quadratic-form",
+   "site": "lads",
+   "page": "linear-algebra-quadratic-forms",
+   "div": "def-quadratic-form",
+   "kind": "def",
+   "title": "Quadratic form",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form"
   },
   {
    "id": "lads/linear-algebra-special-matrices#cor-inverse-symmetric",
@@ -356,9 +476,19 @@
    "page": "linear-algebra-special-matrices",
    "div": "cor-inverse-symmetric",
    "kind": "cor",
-   "title": "inverse symmetric",
+   "title": "The inverse of a symmetric matrix is symmetric",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#cor-inverse-symmetric"
+  },
+  {
+   "id": "lads/linear-algebra-special-matrices#def-invertible-matrix",
+   "site": "lads",
+   "page": "linear-algebra-special-matrices",
+   "div": "def-invertible-matrix",
+   "kind": "def",
+   "title": "Invertible matrix, non-singular matrix",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-invertible-matrix"
   },
   {
    "id": "lads/linear-algebra-special-matrices#def-matrix-inverse",
@@ -366,7 +496,7 @@
    "page": "linear-algebra-special-matrices",
    "div": "def-matrix-inverse",
    "kind": "def",
-   "title": "matrix inverse",
+   "title": "Matrix inverse",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-inverse"
   },
@@ -376,7 +506,7 @@
    "page": "linear-algebra-special-matrices",
    "div": "def-matrix-power",
    "kind": "def",
-   "title": "matrix power",
+   "title": "Matrix power",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-matrix-power"
   },
@@ -386,19 +516,9 @@
    "page": "linear-algebra-special-matrices",
    "div": "def-orthogonal-matrix",
    "kind": "def",
-   "title": "orthogonal matrix",
+   "title": "Orthogonal matrix (orthonormal matrix)",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-orthogonal-matrix"
-  },
-  {
-   "id": "lads/linear-algebra-special-matrices#def-quadratic-form",
-   "site": "lads",
-   "page": "linear-algebra-special-matrices",
-   "div": "def-quadratic-form",
-   "kind": "def",
-   "title": "quadratic form",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form"
   },
   {
    "id": "lads/linear-algebra-special-matrices#def-symmetric-matrix",
@@ -406,7 +526,7 @@
    "page": "linear-algebra-special-matrices",
    "div": "def-symmetric-matrix",
    "kind": "def",
-   "title": "symmetric matrix",
+   "title": "Symmetric matrix",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix"
   },
@@ -416,9 +536,19 @@
    "page": "linear-algebra-special-matrices",
    "div": "thm-orthogonal-norm",
    "kind": "thm",
-   "title": "orthogonal norm",
+   "title": "Orthogonal matrices preserve length",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#thm-orthogonal-norm"
+  },
+  {
+   "id": "lads/linear-algebra-subspaces#def-full-column-rank",
+   "site": "lads",
+   "page": "linear-algebra-subspaces",
+   "div": "def-full-column-rank",
+   "kind": "def",
+   "title": "Full column rank",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-full-column-rank"
   },
   {
    "id": "lads/linear-algebra-subspaces#def-linearly-independent",
@@ -426,9 +556,19 @@
    "page": "linear-algebra-subspaces",
    "div": "def-linearly-independent",
    "kind": "def",
-   "title": "linearly independent",
+   "title": "Linearly independent vectors",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent"
+  },
+  {
+   "id": "lads/linear-algebra-transposes#thm-transpose-product",
+   "site": "lads",
+   "page": "linear-algebra-transposes",
+   "div": "thm-transpose-product",
+   "kind": "thm",
+   "title": "Transpose of a product",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-transposes.html#thm-transpose-product"
   },
   {
    "id": "lads/linear-algebra-vectors#def-column-vector",
@@ -436,7 +576,7 @@
    "page": "linear-algebra-vectors",
    "div": "def-column-vector",
    "kind": "def",
-   "title": "column vector",
+   "title": "Column vector",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector"
   },
@@ -446,29 +586,19 @@
    "page": "linear-algebra-vectors",
    "div": "def-dot-product",
    "kind": "def",
-   "title": "dot product",
+   "title": "Dot product",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-dot-product"
   },
   {
-   "id": "lads/linear-algebra-vectors#def-euclidean-norm",
+   "id": "lads/linear-algebra-vectors#def-mean",
    "site": "lads",
    "page": "linear-algebra-vectors",
-   "div": "def-euclidean-norm",
+   "div": "def-mean",
    "kind": "def",
-   "title": "euclidean norm",
+   "title": "Mean, average",
    "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-euclidean-norm"
-  },
-  {
-   "id": "lads/linear-algebra-vectors#def-orthogonal-vectors",
-   "site": "lads",
-   "page": "linear-algebra-vectors",
-   "div": "def-orthogonal-vectors",
-   "kind": "def",
-   "title": "orthogonal vectors",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-orthogonal-vectors"
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-mean"
   },
   {
    "id": "lads/linear-algebra-vectors#def-real-coordinate-space",
@@ -486,19 +616,9 @@
    "page": "linear-algebra-vectors",
    "div": "def-real-vector-valued",
    "kind": "def",
-   "title": "real vector valued",
+   "title": "Real-valued function, scalar-valued function",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued"
-  },
-  {
-   "id": "lads/linear-algebra-vectors#def-unit-vector",
-   "site": "lads",
-   "page": "linear-algebra-vectors",
-   "div": "def-unit-vector",
-   "kind": "def",
-   "title": "unit vector",
-   "external": true,
-   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-unit-vector"
   },
   {
    "id": "lads/linear-algebra-vectors#def-vector-valued",
@@ -506,9 +626,19 @@
    "page": "linear-algebra-vectors",
    "div": "def-vector-valued",
    "kind": "def",
-   "title": "vector valued",
+   "title": "Vector-valued function",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-vector-valued"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-weighted-sum",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-weighted-sum",
+   "kind": "def",
+   "title": "Weighted sum",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-weighted-sum"
   },
   {
    "id": "lads/linear-algebra-vectors#def-zero-vector",
@@ -516,9 +646,49 @@
    "page": "linear-algebra-vectors",
    "div": "def-zero-vector",
    "kind": "def",
-   "title": "zero vector",
+   "title": "Zero vector",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector"
+  },
+  {
+   "id": "mcs/cardinality#def-finite-set",
+   "site": "mcs",
+   "page": "cardinality",
+   "div": "def-finite-set",
+   "kind": "def",
+   "title": "Finite set",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/cardinality.html#def-finite-set"
+  },
+  {
+   "id": "mcs/contrapositive-contradiction#def-proof-by-contradiction",
+   "site": "mcs",
+   "page": "contrapositive-contradiction",
+   "div": "def-proof-by-contradiction",
+   "kind": "def",
+   "title": "Proof by contradiction",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/contrapositive-contradiction.html#def-proof-by-contradiction"
+  },
+  {
+   "id": "mcs/divisibility#def-inequality",
+   "site": "mcs",
+   "page": "divisibility",
+   "div": "def-inequality",
+   "kind": "def",
+   "title": "Inequality",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality"
+  },
+  {
+   "id": "mcs/expressions-algorithms#def-algorithm",
+   "site": "mcs",
+   "page": "expressions-algorithms",
+   "div": "def-algorithm",
+   "kind": "def",
+   "title": "Algorithm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-algorithm"
   },
   {
    "id": "mcs/expressions-algorithms#def-expression",
@@ -526,9 +696,9 @@
    "page": "expressions-algorithms",
    "div": "def-expression",
    "kind": "def",
-   "title": "expression",
+   "title": "Expression",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/expressions-algorithms.html#def-expression"
+   "url": "https://morrison-lab.github.io/mcs/chapters/expressions-algorithms.html#def-expression"
   },
   {
    "id": "mcs/functions#def-argument",
@@ -536,9 +706,9 @@
    "page": "functions",
    "div": "def-argument",
    "kind": "def",
-   "title": "argument",
+   "title": "Argument, input",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-argument"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-argument"
   },
   {
    "id": "mcs/functions#def-composition",
@@ -546,9 +716,19 @@
    "page": "functions",
    "div": "def-composition",
    "kind": "def",
-   "title": "composition",
+   "title": "Composition",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-composition"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-composition"
+  },
+  {
+   "id": "mcs/functions#def-constant",
+   "site": "mcs",
+   "page": "functions",
+   "div": "def-constant",
+   "kind": "def",
+   "title": "Constant of a function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-constant"
   },
   {
    "id": "mcs/functions#def-domain",
@@ -556,19 +736,9 @@
    "page": "functions",
    "div": "def-domain",
    "kind": "def",
-   "title": "domain",
+   "title": "Domain",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-domain"
-  },
-  {
-   "id": "mcs/functions#def-finite-set",
-   "site": "mcs",
-   "page": "functions",
-   "div": "def-finite-set",
-   "kind": "def",
-   "title": "finite set",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-finite-set"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-domain"
   },
   {
    "id": "mcs/functions#def-function",
@@ -576,9 +746,9 @@
    "page": "functions",
    "div": "def-function",
    "kind": "def",
-   "title": "function",
+   "title": "Function, map, mapping, transformation",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-function"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-function"
   },
   {
    "id": "mcs/functions#def-graph",
@@ -586,9 +756,9 @@
    "page": "functions",
    "div": "def-graph",
    "kind": "def",
-   "title": "graph",
+   "title": "Graph of a function",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-graph"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-graph"
   },
   {
    "id": "mcs/functions#def-inner-function",
@@ -596,9 +766,9 @@
    "page": "functions",
    "div": "def-inner-function",
    "kind": "def",
-   "title": "inner function",
+   "title": "Inner function",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-inner-function"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-inner-function"
   },
   {
    "id": "mcs/functions#def-outer-function",
@@ -606,9 +776,9 @@
    "page": "functions",
    "div": "def-outer-function",
    "kind": "def",
-   "title": "outer function",
+   "title": "Outer function",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-outer-function"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-outer-function"
   },
   {
    "id": "mcs/functions#def-preimage",
@@ -616,9 +786,9 @@
    "page": "functions",
    "div": "def-preimage",
    "kind": "def",
-   "title": "preimage",
+   "title": "Preimage, inverse image",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-preimage"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-preimage"
   },
   {
    "id": "mcs/functions#def-sequence",
@@ -626,9 +796,9 @@
    "page": "functions",
    "div": "def-sequence",
    "kind": "def",
-   "title": "sequence",
+   "title": "Sequence",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-sequence"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-sequence"
   },
   {
    "id": "mcs/functions#def-value",
@@ -636,79 +806,69 @@
    "page": "functions",
    "div": "def-value",
    "kind": "def",
-   "title": "value",
+   "title": "Value, output",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/functions.html#def-value"
+   "url": "https://morrison-lab.github.io/mcs/chapters/functions.html#def-value"
   },
   {
-   "id": "mcs/number-systems#def-real-numbers",
+   "id": "mcs/induction#def-proof-by-induction",
    "site": "mcs",
-   "page": "number-systems",
-   "div": "def-real-numbers",
-   "kind": "def",
-   "title": "real numbers",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers"
-  },
-  {
-   "id": "mcs/proof-writing#def-iff",
-   "site": "mcs",
-   "page": "proof-writing",
-   "div": "def-iff",
-   "kind": "def",
-   "title": "iff",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-iff"
-  },
-  {
-   "id": "mcs/proof-writing#def-inequality",
-   "site": "mcs",
-   "page": "proof-writing",
-   "div": "def-inequality",
-   "kind": "def",
-   "title": "inequality",
-   "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality"
-  },
-  {
-   "id": "mcs/proof-writing#def-proof-by-induction",
-   "site": "mcs",
-   "page": "proof-writing",
+   "page": "induction",
    "div": "def-proof-by-induction",
    "kind": "def",
-   "title": "proof by induction",
+   "title": "Proof by induction",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-proof-by-induction"
+   "url": "https://morrison-lab.github.io/mcs/chapters/induction.html#def-proof-by-induction"
   },
   {
-   "id": "mcs/proof-writing#def-universal-quantifier",
+   "id": "mcs/predicates-quantifiers#def-universal-quantifier",
    "site": "mcs",
-   "page": "proof-writing",
+   "page": "predicates-quantifiers",
    "div": "def-universal-quantifier",
    "kind": "def",
-   "title": "universal quantifier",
+   "title": "Universal quantifier",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/proof-writing.html#def-universal-quantifier"
+   "url": "https://morrison-lab.github.io/mcs/chapters/predicates-quantifiers.html#def-universal-quantifier"
   },
   {
-   "id": "mcs/sets#def-interval",
+   "id": "mcs/propositional-logic#def-iff",
    "site": "mcs",
-   "page": "sets",
-   "div": "def-interval",
+   "page": "propositional-logic",
+   "div": "def-iff",
    "kind": "def",
-   "title": "interval",
+   "title": "If and only if, iff",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-interval"
+   "url": "https://morrison-lab.github.io/mcs/chapters/propositional-logic.html#def-iff"
   },
   {
-   "id": "mcs/sets#def-open-interval",
+   "id": "mcs/sets#def-element",
    "site": "mcs",
    "page": "sets",
-   "div": "def-open-interval",
+   "div": "def-element",
    "kind": "def",
-   "title": "open interval",
+   "title": "Element",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-open-interval"
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-element"
+  },
+  {
+   "id": "mcs/sets#def-integers",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-integers",
+   "kind": "def",
+   "title": "Integers",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-integers"
+  },
+  {
+   "id": "mcs/sets#def-real-numbers",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-real-numbers",
+   "kind": "def",
+   "title": "Real numbers",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-real-numbers"
   },
   {
    "id": "mcs/sets#def-set",
@@ -716,9 +876,29 @@
    "page": "sets",
    "div": "def-set",
    "kind": "def",
-   "title": "set",
+   "title": "Set",
    "external": true,
-   "url": "https://morrison-lab.github.io/mcs/sets.html#def-set"
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-set"
+  },
+  {
+   "id": "mcs/subsets#def-interval",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-interval",
+   "kind": "def",
+   "title": "Interval",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-interval"
+  },
+  {
+   "id": "mcs/subsets#def-open-interval",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-open-interval",
+   "kind": "def",
+   "title": "Open interval",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval"
   },
   {
    "id": "mds/algebra-basics#def-absolute-value",
@@ -726,7 +906,7 @@
    "page": "algebra-basics",
    "div": "def-absolute-value",
    "kind": "def",
-   "title": "absolute value",
+   "title": "Absolute value of a real number",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-absolute-value"
   },
@@ -736,7 +916,7 @@
    "page": "algebra-basics",
    "div": "def-global-minimizer",
    "kind": "def",
-   "title": "global minimizer",
+   "title": "Global minimizer",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer"
   },
@@ -746,7 +926,7 @@
    "page": "algebra-basics",
    "div": "def-local-minimizer",
    "kind": "def",
-   "title": "local minimizer",
+   "title": "Local minimizer",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer"
   },
@@ -756,7 +936,7 @@
    "page": "algebra-basics",
    "div": "def-maximum",
    "kind": "def",
-   "title": "maximum",
+   "title": "Maximum",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-maximum"
   },
@@ -766,9 +946,49 @@
    "page": "algebra-basics",
    "div": "def-minimum",
    "kind": "def",
-   "title": "minimum",
+   "title": "Minimum",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum"
+  },
+  {
+   "id": "mds/algebra-basics#def-power",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-power",
+   "kind": "def",
+   "title": "Power",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-power"
+  },
+  {
+   "id": "mds/algebra-basics#def-square",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-square",
+   "kind": "def",
+   "title": "Square",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square"
+  },
+  {
+   "id": "mds/algebra-basics#def-square-root",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-square-root",
+   "kind": "def",
+   "title": "Square root",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-square-root"
+  },
+  {
+   "id": "mds/algebra-convexity#def-bounded",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-bounded",
+   "kind": "def",
+   "title": "Bounded",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-bounded"
   },
   {
    "id": "mds/algebra-convexity#def-concave",
@@ -776,7 +996,7 @@
    "page": "algebra-convexity",
    "div": "def-concave",
    "kind": "def",
-   "title": "concave",
+   "title": "Concave function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-concave"
   },
@@ -786,9 +1006,19 @@
    "page": "algebra-convexity",
    "div": "def-convex-function",
    "kind": "def",
-   "title": "convex function",
+   "title": "Convex function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function"
+  },
+  {
+   "id": "mds/algebra-convexity#def-line-segment",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-line-segment",
+   "kind": "def",
+   "title": "Line segment",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-line-segment"
   },
   {
    "id": "mds/algebra-convexity#def-strictly-concave",
@@ -796,7 +1026,7 @@
    "page": "algebra-convexity",
    "div": "def-strictly-concave",
    "kind": "def",
-   "title": "strictly concave",
+   "title": "Strictly concave function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-concave"
   },
@@ -806,7 +1036,7 @@
    "page": "algebra-convexity",
    "div": "def-strictly-convex",
    "kind": "def",
-   "title": "strictly convex",
+   "title": "Strictly convex function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex"
   },
@@ -816,7 +1046,7 @@
    "page": "algebra-exponentials",
    "div": "def-contour-line",
    "kind": "def",
-   "title": "contour line",
+   "title": "Contour line",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-contour-line"
   },
@@ -826,9 +1056,19 @@
    "page": "algebra-exponentials",
    "div": "def-exponential-function",
    "kind": "def",
-   "title": "exponential function",
+   "title": "Exponential function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function"
+  },
+  {
+   "id": "mds/algebra-exponentials#def-logarithm",
+   "site": "mds",
+   "page": "algebra-exponentials",
+   "div": "def-logarithm",
+   "kind": "def",
+   "title": "Logarithm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-exponentials.html#def-logarithm"
   },
   {
    "id": "mds/algebra-exponentials#thm-exp-log-inverse",
@@ -846,7 +1086,7 @@
    "page": "algebra-polynomials",
    "div": "def-convergent-sequence",
    "kind": "def",
-   "title": "convergent sequence",
+   "title": "Convergent sequence (converges)",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-convergent-sequence"
   },
@@ -856,7 +1096,7 @@
    "page": "algebra-polynomials",
    "div": "def-diverges-to-infinity",
    "kind": "def",
-   "title": "diverges to infinity",
+   "title": "Divergence of a sequence to infinity",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-diverges-to-infinity"
   },
@@ -866,7 +1106,7 @@
    "page": "algebra-polynomials",
    "div": "def-linear-function",
    "kind": "def",
-   "title": "linear function",
+   "title": "Linear function of one variable",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function"
   },
@@ -876,9 +1116,79 @@
    "page": "algebra-polynomials",
    "div": "def-parabola",
    "kind": "def",
-   "title": "parabola",
+   "title": "Parabola",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-parabola"
+  },
+  {
+   "id": "mds/algebra-polynomials#def-polynomial",
+   "site": "mds",
+   "page": "algebra-polynomials",
+   "div": "def-polynomial",
+   "kind": "def",
+   "title": "Polynomial",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-polynomials.html#def-polynomial"
+  },
+  {
+   "id": "mds/algebra-sums#def-denominator",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-denominator",
+   "kind": "def",
+   "title": "Denominator",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-denominator"
+  },
+  {
+   "id": "mds/algebra-sums#def-fraction",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-fraction",
+   "kind": "def",
+   "title": "Fraction",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-fraction"
+  },
+  {
+   "id": "mds/algebra-sums#def-proportional",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-proportional",
+   "kind": "def",
+   "title": "Proportional",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-proportional"
+  },
+  {
+   "id": "mds/algebra-sums#def-rate",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-rate",
+   "kind": "def",
+   "title": "Rate",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-rate"
+  },
+  {
+   "id": "mds/algebra-sums#def-ratio",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-ratio",
+   "kind": "def",
+   "title": "Ratios",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-ratio"
+  },
+  {
+   "id": "mds/algebra-sums#def-summation",
+   "site": "mds",
+   "page": "algebra-sums",
+   "div": "def-summation",
+   "kind": "def",
+   "title": "Summation notation",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-summation"
   },
   {
    "id": "mds/algebra-sums#def-term",
@@ -886,9 +1196,29 @@
    "page": "algebra-sums",
    "div": "def-term",
    "kind": "def",
-   "title": "term",
+   "title": "Term of a sum",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-sums.html#def-term"
+  },
+  {
+   "id": "mds/algebra-trigonometry#def-radian",
+   "site": "mds",
+   "page": "algebra-trigonometry",
+   "div": "def-radian",
+   "kind": "def",
+   "title": "Radian",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-radian"
+  },
+  {
+   "id": "mds/algebra-trigonometry#def-sine",
+   "site": "mds",
+   "page": "algebra-trigonometry",
+   "div": "def-sine",
+   "kind": "def",
+   "title": "Sine",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-trigonometry.html#def-sine"
   },
   {
    "id": "mds/calculus-derivatives#def-derivative",
@@ -896,7 +1226,7 @@
    "page": "calculus-derivatives",
    "div": "def-derivative",
    "kind": "def",
-   "title": "derivative",
+   "title": "Derivative (rate of change)",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative"
   },
@@ -906,7 +1236,7 @@
    "page": "calculus-derivatives",
    "div": "def-differentiable",
    "kind": "def",
-   "title": "differentiable",
+   "title": "Differentiable function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable"
   },
@@ -916,7 +1246,7 @@
    "page": "calculus-derivatives",
    "div": "def-left-hand-derivative",
    "kind": "def",
-   "title": "left hand derivative",
+   "title": "Left-hand derivative",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-left-hand-derivative"
   },
@@ -926,7 +1256,7 @@
    "page": "calculus-derivatives",
    "div": "def-limit",
    "kind": "def",
-   "title": "limit",
+   "title": "Limit of a function at a point",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit"
   },
@@ -936,7 +1266,7 @@
    "page": "calculus-derivatives",
    "div": "def-one-sided-derivative",
    "kind": "def",
-   "title": "one sided derivative",
+   "title": "One-sided derivatives",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-derivative"
   },
@@ -946,7 +1276,7 @@
    "page": "calculus-derivatives",
    "div": "def-one-sided-limit",
    "kind": "def",
-   "title": "one sided limit",
+   "title": "One-sided limits",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-limit"
   },
@@ -956,7 +1286,7 @@
    "page": "calculus-derivatives",
    "div": "def-right-hand-derivative",
    "kind": "def",
-   "title": "right hand derivative",
+   "title": "Right-hand derivative",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-right-hand-derivative"
   },
@@ -966,9 +1296,19 @@
    "page": "calculus-derivatives",
    "div": "def-second-derivative",
    "kind": "def",
-   "title": "second derivative",
+   "title": "Second derivative",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative"
+  },
+  {
+   "id": "mds/calculus-derivatives#thm-chain-rule",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "thm-chain-rule",
+   "kind": "thm",
+   "title": "Chain rule",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule"
   },
   {
    "id": "mds/calculus-integration#def-continuous",
@@ -976,7 +1316,7 @@
    "page": "calculus-integration",
    "div": "def-continuous",
    "kind": "def",
-   "title": "continuous",
+   "title": "Continuous function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous"
   },
@@ -986,7 +1326,7 @@
    "page": "calculus-integration",
    "div": "def-continuous-on-interval",
    "kind": "def",
-   "title": "continuous on interval",
+   "title": "Continuous on a closed interval",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval"
   },
@@ -3074,6 +3414,18 @@
  "edges": [
   [
    "vcods/chaos#def-chaotic-function",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/chaos#def-chaotic-function",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "vcods/chaos#def-chaotic-function",
+   "mcs/subsets#def-open-interval"
+  ],
+  [
+   "vcods/chaos#def-chaotic-function",
    "vcods/chaos#def-sensitive-dependence"
   ],
   [
@@ -3086,11 +3438,47 @@
   ],
   [
    "vcods/chaos#def-lorenz-system",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/chaos#def-lorenz-system",
    "vcods/differential-equations#def-differential-equation"
   ],
   [
    "vcods/chaos#def-lyapunov-exponent",
+   "lads/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "vcods/chaos#def-lyapunov-exponent",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/chaos#def-lyapunov-exponent",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "vcods/chaos#def-lyapunov-exponent",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/chaos#def-lyapunov-exponent",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "vcods/chaos#def-lyapunov-exponent",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/chaos#def-lyapunov-exponent",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "vcods/chaos#def-lyapunov-exponent",
    "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/chaos#def-sensitive-dependence",
+   "mcs/functions#def-function"
   ],
   [
    "vcods/chaos#def-sensitive-dependence",
@@ -3102,11 +3490,63 @@
   ],
   [
    "vcods/chaos#def-topologically-transitive",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/chaos#def-topologically-transitive",
+   "mcs/subsets#def-open-interval"
+  ],
+  [
+   "vcods/chaos#def-topologically-transitive",
    "vcods/discrete-dynamical-systems#def-orbit"
   ],
   [
    "vcods/chaos#lem-logistic-angle",
+   "mcs/induction#def-proof-by-induction"
+  ],
+  [
+   "vcods/chaos#lem-logistic-angle",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "vcods/chaos#lem-logistic-angle",
+   "mds/algebra-trigonometry#def-radian"
+  ],
+  [
+   "vcods/chaos#lem-logistic-angle",
+   "mds/algebra-trigonometry#def-sine"
+  ],
+  [
+   "vcods/chaos#lem-logistic-angle",
    "vcods/discrete-dynamical-systems#def-logistic-map"
+  ],
+  [
+   "vcods/chaos#prp-lyapunov-separation",
+   "lads/linear-algebra-vectors#def-mean"
+  ],
+  [
+   "vcods/chaos#prp-lyapunov-separation",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/chaos#prp-lyapunov-separation",
+   "mds/algebra-exponentials#def-logarithm"
+  ],
+  [
+   "vcods/chaos#prp-lyapunov-separation",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "vcods/chaos#prp-lyapunov-separation",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/chaos#prp-lyapunov-separation",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "vcods/chaos#prp-lyapunov-separation",
+   "mds/calculus-derivatives#thm-chain-rule"
   ],
   [
    "vcods/chaos#prp-lyapunov-separation",
@@ -3115,6 +3555,34 @@
   [
    "vcods/chaos#prp-lyapunov-separation",
    "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/chaos#thm-logistic-map-chaotic",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/chaos#thm-logistic-map-chaotic",
+   "mcs/sets#def-integers"
+  ],
+  [
+   "vcods/chaos#thm-logistic-map-chaotic",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "vcods/chaos#thm-logistic-map-chaotic",
+   "mcs/subsets#def-open-interval"
+  ],
+  [
+   "vcods/chaos#thm-logistic-map-chaotic",
+   "mds/algebra-trigonometry#def-radian"
+  ],
+  [
+   "vcods/chaos#thm-logistic-map-chaotic",
+   "mds/algebra-trigonometry#def-sine"
+  ],
+  [
+   "vcods/chaos#thm-logistic-map-chaotic",
+   "mds/calculus-integration#def-continuous"
   ],
   [
    "vcods/chaos#thm-logistic-map-chaotic",
@@ -3147,6 +3615,22 @@
   [
    "vcods/chaos#thm-logistic-map-chaotic",
    "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/differential-equations#cor-gradient-flow-stability",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "vcods/differential-equations#cor-gradient-flow-stability",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/differential-equations#cor-gradient-flow-stability",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "vcods/differential-equations#cor-gradient-flow-stability",
+   "mds/algebra-sums#def-rate"
   ],
   [
    "vcods/differential-equations#cor-gradient-flow-stability",
@@ -3213,8 +3697,24 @@
    "vcods/vector-calculus-hessian#def-ball"
   ],
   [
+   "vcods/differential-equations#def-differential-equation",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/differential-equations#def-equilibrium",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/differential-equations#def-equilibrium",
+   "mds/algebra-sums#def-rate"
+  ],
+  [
    "vcods/differential-equations#def-equilibrium",
    "vcods/differential-equations#def-differential-equation"
+  ],
+  [
+   "vcods/differential-equations#def-euler-method",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "vcods/differential-equations#def-euler-method",
@@ -3222,7 +3722,23 @@
   ],
   [
    "vcods/differential-equations#def-linear-dynamical-system",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "vcods/differential-equations#def-linear-dynamical-system",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/differential-equations#def-linear-dynamical-system",
+   "mds/algebra-sums#def-rate"
+  ],
+  [
+   "vcods/differential-equations#def-linear-dynamical-system",
    "vcods/differential-equations#def-differential-equation"
+  ],
+  [
+   "vcods/differential-equations#def-logistic-equation",
+   "mds/algebra-sums#def-fraction"
   ],
   [
    "vcods/differential-equations#def-logistic-equation",
@@ -3230,7 +3746,19 @@
   ],
   [
    "vcods/differential-equations#def-ode-solution",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/differential-equations#def-ode-solution",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "vcods/differential-equations#def-ode-solution",
    "vcods/differential-equations#def-differential-equation"
+  ],
+  [
+   "vcods/differential-equations#def-stable-equilibrium",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
   ],
   [
    "vcods/differential-equations#def-stable-equilibrium",
@@ -3249,12 +3777,128 @@
    "vcods/vector-calculus-hessian#def-ball"
   ],
   [
+   "vcods/differential-equations#lem-distance-decay",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "vcods/differential-equations#lem-distance-decay",
+   "mcs/contrapositive-contradiction#def-proof-by-contradiction"
+  ],
+  [
+   "vcods/differential-equations#lem-distance-decay",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "vcods/differential-equations#lem-distance-decay",
+   "mds/algebra-basics#def-square-root"
+  ],
+  [
+   "vcods/differential-equations#lem-distance-decay",
+   "mds/algebra-sums#def-proportional"
+  ],
+  [
+   "vcods/differential-equations#lem-distance-decay",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/differential-equations#lem-distance-decay",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "vcods/differential-equations#lem-distance-decay",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "vcods/differential-equations#thm-instability-one-variable",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/differential-equations#thm-instability-one-variable",
+   "mcs/contrapositive-contradiction#def-proof-by-contradiction"
+  ],
+  [
+   "vcods/differential-equations#thm-instability-one-variable",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "vcods/differential-equations#thm-instability-one-variable",
+   "mds/algebra-sums#def-proportional"
+  ],
+  [
+   "vcods/differential-equations#thm-instability-one-variable",
+   "mds/algebra-sums#def-ratio"
+  ],
+  [
+   "vcods/differential-equations#thm-instability-one-variable",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/differential-equations#thm-instability-one-variable",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
    "vcods/differential-equations#thm-instability-one-variable",
    "vcods/differential-equations#def-equilibrium"
   ],
   [
    "vcods/differential-equations#thm-instability-one-variable",
    "vcods/differential-equations#def-ode-solution"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "lads/linear-algebra-bases#def-coordinates"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "lads/linear-algebra-decompositions#def-eigenvector"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "mcs/propositional-logic#def-iff"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-stability",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "vcods/differential-equations#thm-linear-stability",
@@ -3282,6 +3926,58 @@
   ],
   [
    "vcods/differential-equations#thm-linear-system-solution",
+   "lads/linear-algebra-bases#def-basis"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-system-solution",
+   "lads/linear-algebra-bases#def-coordinates"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-system-solution",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-system-solution",
+   "lads/linear-algebra-decompositions#def-eigenvector"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-system-solution",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-system-solution",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-system-solution",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-system-solution",
+   "mcs/functions#def-constant"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-system-solution",
+   "mcs/propositional-logic#def-iff"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-system-solution",
+   "mcs/sets#def-real-numbers"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-system-solution",
+   "mds/algebra-exponentials#def-exponential-function"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-system-solution",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-system-solution",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "vcods/differential-equations#thm-linear-system-solution",
    "vcods/differential-equations#def-differential-equation"
   ],
   [
@@ -3291,6 +3987,34 @@
   [
    "vcods/differential-equations#thm-linear-system-solution",
    "vcods/differential-equations#def-ode-solution"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
+   "mds/algebra-convexity#def-bounded"
+  ],
+  [
+   "vcods/differential-equations#thm-linearized-stability",
+   "mds/algebra-sums#def-ratio"
   ],
   [
    "vcods/differential-equations#thm-linearized-stability",
@@ -3334,6 +4058,30 @@
   ],
   [
    "vcods/differential-equations#thm-stability-one-variable",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/differential-equations#thm-stability-one-variable",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "vcods/differential-equations#thm-stability-one-variable",
+   "mds/algebra-sums#def-rate"
+  ],
+  [
+   "vcods/differential-equations#thm-stability-one-variable",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/differential-equations#thm-stability-one-variable",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "vcods/differential-equations#thm-stability-one-variable",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "vcods/differential-equations#thm-stability-one-variable",
    "vcods/differential-equations#def-asymptotically-stable-equilibrium"
   ],
   [
@@ -3351,6 +4099,22 @@
   [
    "vcods/differential-equations#thm-stability-one-variable",
    "vcods/differential-equations#lem-distance-decay"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#cor-gradient-descent-fixed-point",
+   "mds/algebra-basics#def-local-minimizer"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#cor-gradient-descent-fixed-point",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#cor-gradient-descent-fixed-point",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#cor-gradient-descent-fixed-point",
+   "mds/calculus-derivatives#def-second-derivative"
   ],
   [
    "vcods/discrete-dynamical-systems#cor-gradient-descent-fixed-point",
@@ -3382,7 +4146,15 @@
   ],
   [
    "vcods/discrete-dynamical-systems#def-bifurcation-diagram",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-bifurcation-diagram",
    "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-cycle",
+   "mcs/sets#def-set"
   ],
   [
    "vcods/discrete-dynamical-systems#def-cycle",
@@ -3393,12 +4165,84 @@
    "vcods/discrete-dynamical-systems#def-periodic-point"
   ],
   [
+   "vcods/discrete-dynamical-systems#def-discrete-dynamical-system",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-discrete-dynamical-system",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-fixed-point",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-fixed-point",
+   "mcs/sets#def-element"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-fixed-point",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-logistic-map",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-orbit",
+   "mcs/functions#def-sequence"
+  ],
+  [
    "vcods/discrete-dynamical-systems#def-orbit",
    "vcods/discrete-dynamical-systems#def-discrete-dynamical-system"
   ],
   [
    "vcods/discrete-dynamical-systems#def-periodic-point",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-periodic-point",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#def-periodic-point",
    "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-attracting-fixed-point",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-attracting-fixed-point",
+   "mcs/induction#def-proof-by-induction"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-attracting-fixed-point",
+   "mcs/sets#def-element"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-attracting-fixed-point",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-attracting-fixed-point",
+   "mds/algebra-sums#def-denominator"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-attracting-fixed-point",
+   "mds/algebra-sums#def-fraction"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-attracting-fixed-point",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-attracting-fixed-point",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-attracting-fixed-point",
+   "mds/calculus-derivatives#def-limit"
   ],
   [
    "vcods/discrete-dynamical-systems#thm-attracting-fixed-point",
@@ -3431,6 +4275,38 @@
   [
    "vcods/discrete-dynamical-systems#thm-euler-logistic-map",
    "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-repelling-fixed-point",
+   "mcs/contrapositive-contradiction#def-proof-by-contradiction"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-repelling-fixed-point",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-repelling-fixed-point",
+   "mcs/induction#def-proof-by-induction"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-repelling-fixed-point",
+   "mcs/sets#def-element"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-repelling-fixed-point",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-repelling-fixed-point",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-repelling-fixed-point",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "vcods/discrete-dynamical-systems#thm-repelling-fixed-point",
+   "mds/calculus-derivatives#def-limit"
   ],
   [
    "vcods/discrete-dynamical-systems#thm-repelling-fixed-point",
@@ -3501,8 +4377,20 @@
    "vcods/optimization-constrained#def-minimization-problem"
   ],
   [
+   "vcods/optimization-constrained#def-feasible-set",
+   "mcs/sets#def-set"
+  ],
+  [
    "vcods/optimization-constrained#def-lagrange-multipliers",
    "vcods/optimization-constrained#def-lagrangian"
+  ],
+  [
+   "vcods/optimization-constrained#def-lagrangian",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "vcods/optimization-constrained#def-lagrangian",
+   "mcs/functions#def-function"
   ],
   [
    "vcods/optimization-constrained#def-lagrangian",
@@ -3562,7 +4450,7 @@
   ],
   [
    "vcods/optimization-constrained#def-quadratic-program",
-   "mcs/proof-writing#def-inequality"
+   "mcs/divisibility#def-inequality"
   ],
   [
    "vcods/optimization-constrained#def-quadratic-program",
@@ -3614,10 +4502,6 @@
   ],
   [
    "vcods/optimization-constrained#thm-qp-equality",
-   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
-  ],
-  [
-   "vcods/optimization-constrained#thm-qp-equality",
    "lads/linear-algebra-special-matrices#cor-inverse-symmetric"
   ],
   [
@@ -3627,6 +4511,10 @@
   [
    "vcods/optimization-constrained#thm-qp-equality",
    "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "vcods/optimization-constrained#thm-qp-equality",
+   "lads/linear-algebra-transposes#thm-transpose-product"
   ],
   [
    "vcods/optimization-convex-sets#def-convex-at",
@@ -3646,11 +4534,19 @@
   ],
   [
    "vcods/optimization-convex-sets#def-convex-on",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "vcods/optimization-convex-sets#def-convex-on",
    "vcods/optimization-convex-sets#def-convex-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-convex-set",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-convex-set",
+   "mds/algebra-convexity#def-line-segment"
   ],
   [
    "vcods/optimization-convex-sets#def-epigraph",
@@ -3659,6 +4555,22 @@
   [
    "vcods/optimization-convex-sets#def-epigraph",
    "mcs/sets#def-set"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-half-plane",
+   "lads/linear-algebra-affine-subspaces#def-closed-half-space"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-half-plane",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-half-plane",
+   "lads/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "vcods/optimization-convex-sets#def-half-plane",
+   "mcs/sets#def-real-numbers"
   ],
   [
    "vcods/optimization-convex-sets#thm-convex-intersection",
@@ -3706,7 +4618,7 @@
   ],
   [
    "vcods/optimization-convexity#cor-convex-iff-hessian",
-   "mcs/proof-writing#def-iff"
+   "mcs/propositional-logic#def-iff"
   ],
   [
    "vcods/optimization-convexity#cor-convex-iff-hessian",
@@ -3790,7 +4702,7 @@
   ],
   [
    "vcods/optimization-convexity#thm-concave-hessian",
-   "mcs/proof-writing#def-iff"
+   "mcs/propositional-logic#def-iff"
   ],
   [
    "vcods/optimization-convexity#thm-concave-hessian",
@@ -3834,7 +4746,7 @@
   ],
   [
    "vcods/optimization-convexity#thm-convex-at-hessian",
-   "lads/linear-algebra-special-matrices#def-quadratic-form"
+   "lads/linear-algebra-quadratic-forms#def-quadratic-form"
   ],
   [
    "vcods/optimization-convexity#thm-convex-at-hessian",
@@ -3846,7 +4758,7 @@
   ],
   [
    "vcods/optimization-convexity#thm-convex-at-hessian",
-   "mcs/proof-writing#def-inequality"
+   "mcs/divisibility#def-inequality"
   ],
   [
    "vcods/optimization-convexity#thm-convex-at-hessian",
@@ -3882,15 +4794,15 @@
   ],
   [
    "vcods/optimization-convexity#thm-convex-first-order",
+   "mcs/divisibility#def-inequality"
+  ],
+  [
+   "vcods/optimization-convexity#thm-convex-first-order",
    "mcs/functions#def-inner-function"
   ],
   [
    "vcods/optimization-convexity#thm-convex-first-order",
-   "mcs/proof-writing#def-iff"
-  ],
-  [
-   "vcods/optimization-convexity#thm-convex-first-order",
-   "mcs/proof-writing#def-inequality"
+   "mcs/propositional-logic#def-iff"
   ],
   [
    "vcods/optimization-convexity#thm-convex-first-order",
@@ -3978,7 +4890,7 @@
   ],
   [
    "vcods/optimization-convexity#thm-exp-above-tangent",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "vcods/optimization-convexity#thm-exp-above-tangent",
@@ -4046,7 +4958,7 @@
   ],
   [
    "vcods/optimization-critical-points#def-critical-point",
-   "mcs/sets#def-open-interval"
+   "mcs/subsets#def-open-interval"
   ],
   [
    "vcods/optimization-critical-points#def-critical-point",
@@ -4062,7 +4974,7 @@
   ],
   [
    "vcods/optimization-critical-points#def-inflection-point",
-   "mcs/sets#def-open-interval"
+   "mcs/subsets#def-open-interval"
   ],
   [
    "vcods/optimization-critical-points#def-inflection-point",
@@ -4074,7 +4986,7 @@
   ],
   [
    "vcods/optimization-critical-points#thm-first-derivative-test",
-   "mcs/functions#def-finite-set"
+   "mcs/cardinality#def-finite-set"
   ],
   [
    "vcods/optimization-critical-points#thm-first-derivative-test",
@@ -4082,7 +4994,7 @@
   ],
   [
    "vcods/optimization-critical-points#thm-first-derivative-test",
-   "mcs/sets#def-interval"
+   "mcs/subsets#def-interval"
   ],
   [
    "vcods/optimization-critical-points#thm-first-derivative-test",
@@ -4118,7 +5030,7 @@
   ],
   [
    "vcods/optimization-critical-points#thm-one-sided-derivative-necessary",
-   "mcs/sets#def-open-interval"
+   "mcs/subsets#def-open-interval"
   ],
   [
    "vcods/optimization-critical-points#thm-one-sided-derivative-necessary",
@@ -4146,7 +5058,7 @@
   ],
   [
    "vcods/optimization-critical-points#thm-one-sided-derivative-strict",
-   "mcs/sets#def-open-interval"
+   "mcs/subsets#def-open-interval"
   ],
   [
    "vcods/optimization-critical-points#thm-one-sided-derivative-strict",
@@ -4162,7 +5074,7 @@
   ],
   [
    "vcods/optimization-critical-points#thm-second-derivative-test",
-   "mcs/sets#def-open-interval"
+   "mcs/subsets#def-open-interval"
   ],
   [
    "vcods/optimization-critical-points#thm-second-derivative-test",
@@ -4171,6 +5083,10 @@
   [
    "vcods/optimization-critical-points#thm-second-derivative-test",
    "vcods/optimization-critical-points#def-flat-point"
+  ],
+  [
+   "vcods/optimization-gauss-newton#def-gauss-newton-step",
+   "lads/linear-algebra-subspaces#def-full-column-rank"
   ],
   [
    "vcods/optimization-gauss-newton#def-gauss-newton-step",
@@ -4217,6 +5133,42 @@
    "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
   ],
   [
+   "vcods/optimization-gauss-newton#def-nonlinear-least-squares",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "vcods/optimization-gauss-newton#def-nonlinear-least-squares",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-gauss-newton#def-nonlinear-least-squares",
+   "mcs/functions#def-value"
+  ],
+  [
+   "vcods/optimization-gauss-newton#def-nonlinear-least-squares",
+   "mds/algebra-basics#def-square"
+  ],
+  [
+   "vcods/optimization-gauss-newton#def-nonlinear-least-squares",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-descent",
+   "lads/linear-algebra-cholesky#thm-pd-gram"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-descent",
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-descent",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-descent",
+   "lads/linear-algebra-subspaces#def-full-column-rank"
+  ],
+  [
    "vcods/optimization-gauss-newton#thm-gauss-newton-descent",
    "vcods/optimization-gauss-newton#def-gauss-newton-step"
   ],
@@ -4242,6 +5194,38 @@
   ],
   [
    "vcods/optimization-gauss-newton#thm-gauss-newton-linearized",
+   "lads/linear-algebra-cholesky#thm-pd-gram"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-linearized",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-linearized",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-linearized",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-linearized",
+   "lads/linear-algebra-subspaces#def-full-column-rank"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-linearized",
+   "lads/linear-algebra-subspaces#def-linearly-independent"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-linearized",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-linearized",
+   "mds/algebra-sums#def-term"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-gauss-newton-linearized",
    "vcods/optimization-gauss-newton#def-gauss-newton-step"
   ],
   [
@@ -4255,6 +5239,22 @@
   [
    "vcods/optimization-gauss-newton#thm-gauss-newton-linearized",
    "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-levenberg-marquardt-descent",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-levenberg-marquardt-descent",
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-levenberg-marquardt-descent",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-levenberg-marquardt-descent",
+   "mcs/functions#def-function"
   ],
   [
    "vcods/optimization-gauss-newton#thm-levenberg-marquardt-descent",
@@ -4286,6 +5286,10 @@
   ],
   [
    "vcods/optimization-gauss-newton#thm-nls-gradient",
+   "mds/calculus-derivatives#def-differentiable"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-nls-gradient",
    "vcods/optimization-gauss-newton#def-nonlinear-least-squares"
   ],
   [
@@ -4295,6 +5299,30 @@
   [
    "vcods/optimization-gauss-newton#thm-nls-gradient",
    "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-nls-hessian",
+   "lads/linear-algebra-column-null-space#def-gram-matrix"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-nls-hessian",
+   "lads/linear-algebra-matrices#def-matrix-column"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-nls-hessian",
+   "lads/linear-algebra-vectors#def-weighted-sum"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-nls-hessian",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-nls-hessian",
+   "mds/algebra-sums#def-summation"
+  ],
+  [
+   "vcods/optimization-gauss-newton#thm-nls-hessian",
+   "mds/calculus-integration#def-continuous"
   ],
   [
    "vcods/optimization-gauss-newton#thm-nls-hessian",
@@ -4374,7 +5402,7 @@
   ],
   [
    "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
-   "lads/linear-algebra-vectors#def-orthogonal-vectors"
+   "lads/linear-algebra-orthogonality#def-orthogonal-vectors"
   ],
   [
    "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
@@ -4386,7 +5414,7 @@
   ],
   [
    "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
-   "mcs/sets#def-open-interval"
+   "mcs/subsets#def-open-interval"
   ],
   [
    "vcods/optimization-gradient-descent#thm-line-search-orthogonal",
@@ -4474,7 +5502,7 @@
   ],
   [
    "vcods/optimization-hard-surfaces#def-cliff",
-   "lads/linear-algebra-vectors#def-euclidean-norm"
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
   ],
   [
    "vcods/optimization-hard-surfaces#def-cliff",
@@ -4490,7 +5518,7 @@
   ],
   [
    "vcods/optimization-hard-surfaces#def-plateau",
-   "lads/linear-algebra-vectors#def-euclidean-norm"
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
   ],
   [
    "vcods/optimization-hard-surfaces#def-plateau",
@@ -4505,8 +5533,12 @@
    "vcods/vector-calculus-gradients#def-vector-derivative"
   ],
   [
+   "vcods/optimization-hard-surfaces#def-rosenbrock-function",
+   "mds/algebra-polynomials#def-polynomial"
+  ],
+  [
    "vcods/optimization-hard-surfaces#prp-double-well-divergence",
-   "mcs/proof-writing#def-proof-by-induction"
+   "mcs/induction#def-proof-by-induction"
   ],
   [
    "vcods/optimization-hard-surfaces#prp-double-well-divergence",
@@ -4542,7 +5574,19 @@
   ],
   [
    "vcods/optimization-newton#def-iterate",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "vcods/optimization-newton#def-iterate",
    "vcods/optimization-newton#def-iterative-method"
+  ],
+  [
+   "vcods/optimization-newton#def-iterate-error",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "vcods/optimization-newton#def-iterate-error",
+   "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
    "vcods/optimization-newton#def-iterate-error",
@@ -4553,12 +5597,24 @@
    "vcods/optimization-newton#def-iterative-method"
   ],
   [
+   "vcods/optimization-newton#def-iterative-method",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "vcods/optimization-newton#def-iterative-method",
+   "mcs/expressions-algorithms#def-algorithm"
+  ],
+  [
    "vcods/optimization-newton#def-newton-method",
    "vcods/vector-calculus-gradients#def-partial-derivative"
   ],
   [
    "vcods/optimization-newton#def-newton-method",
    "vcods/vector-calculus-hessian#def-second-partial-derivative"
+  ],
+  [
+   "vcods/optimization-newton#def-newton-step",
+   "lads/linear-algebra-vectors#def-column-vector"
   ],
   [
    "vcods/optimization-newton#def-newton-step",
@@ -4718,6 +5774,10 @@
   ],
   [
    "vcods/optimization-newton-safeguards#def-damped-newton-method",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#def-damped-newton-method",
    "vcods/optimization-gradient-descent#def-gradient-descent"
   ],
   [
@@ -4746,6 +5806,10 @@
   ],
   [
    "vcods/optimization-newton-safeguards#def-newton-decrement",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#def-newton-decrement",
    "vcods/vector-calculus-gradients#def-vector-derivative"
   ],
   [
@@ -4754,11 +5818,27 @@
   ],
   [
    "vcods/optimization-newton-safeguards#def-shifted-newton-step",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#def-shifted-newton-step",
    "vcods/vector-calculus-gradients#def-vector-derivative"
   ],
   [
    "vcods/optimization-newton-safeguards#def-shifted-newton-step",
    "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-damped-newton-decrease",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-damped-newton-decrease",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-damped-newton-decrease",
+   "mds/calculus-derivatives#def-derivative"
   ],
   [
    "vcods/optimization-newton-safeguards#thm-damped-newton-decrease",
@@ -4794,6 +5874,10 @@
   ],
   [
    "vcods/optimization-newton-safeguards#thm-newton-decrement",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-newton-decrement",
    "vcods/optimization-newton#def-newton-step"
   ],
   [
@@ -4814,6 +5898,18 @@
   ],
   [
    "vcods/optimization-newton-safeguards#thm-newton-step-descent",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-newton-step-descent",
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-newton-step-descent",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-newton-step-descent",
    "vcods/optimization-gradient-descent#def-descent-direction"
   ],
   [
@@ -4827,6 +5923,38 @@
   [
    "vcods/optimization-newton-safeguards#thm-newton-step-descent",
    "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-shifted-newton-descent",
+   "lads/linear-algebra-decompositions#def-eigendecomposition"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-shifted-newton-descent",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-shifted-newton-descent",
+   "lads/linear-algebra-decompositions#def-eigenvector"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-shifted-newton-descent",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-shifted-newton-descent",
+   "lads/linear-algebra-definite-matrices#thm-definite-eigenvalues"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-shifted-newton-descent",
+   "lads/linear-algebra-definite-matrices#thm-pd-inverse"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-shifted-newton-descent",
+   "lads/linear-algebra-diagonalization#thm-eigen-shift-power"
+  ],
+  [
+   "vcods/optimization-newton-safeguards#thm-shifted-newton-descent",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
   ],
   [
    "vcods/optimization-newton-safeguards#thm-shifted-newton-descent",
@@ -4846,7 +5974,7 @@
   ],
   [
    "vcods/optimization-optimality#def-local-maximizer",
-   "mcs/proof-writing#def-universal-quantifier"
+   "mcs/predicates-quantifiers#def-universal-quantifier"
   ],
   [
    "vcods/optimization-optimality#def-local-maximizer",
@@ -4894,11 +6022,7 @@
   ],
   [
    "vcods/optimization-optimality#lem-qf-eigen-bound",
-   "lads/linear-algebra-matrix-multiplication#def-square-matrix"
-  ],
-  [
-   "vcods/optimization-optimality#lem-qf-eigen-bound",
-   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+   "lads/linear-algebra-matrices#def-square-matrix"
   ],
   [
    "vcods/optimization-optimality#lem-qf-eigen-bound",
@@ -4907,6 +6031,10 @@
   [
    "vcods/optimization-optimality#lem-qf-eigen-bound",
    "lads/linear-algebra-special-matrices#thm-orthogonal-norm"
+  ],
+  [
+   "vcods/optimization-optimality#lem-qf-eigen-bound",
+   "lads/linear-algebra-transposes#thm-transpose-product"
   ],
   [
    "vcods/optimization-optimality#lem-qf-entry-bound",
@@ -4926,7 +6054,7 @@
   ],
   [
    "vcods/optimization-optimality#thm-fermat",
-   "mcs/sets#def-open-interval"
+   "mcs/subsets#def-open-interval"
   ],
   [
    "vcods/optimization-optimality#thm-fermat",
@@ -5014,7 +6142,7 @@
   ],
   [
    "vcods/optimization-optimality#thm-taylor-1d",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "vcods/optimization-optimality#thm-taylor-1d",
@@ -5082,6 +6210,14 @@
   ],
   [
    "vcods/optimization-quasi-newton#def-dfp-update",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-dfp-update",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "vcods/optimization-quasi-newton#def-dfp-update",
    "vcods/vector-calculus-hessian#def-hessian"
   ],
   [
@@ -5135,6 +6271,22 @@
   [
    "vcods/optimization-quasi-newton#def-secant-condition",
    "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-quasi-newton#thm-dfp-positive-definite",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-quasi-newton#thm-dfp-positive-definite",
+   "lads/linear-algebra-quadratic-forms#def-quadratic-form"
+  ],
+  [
+   "vcods/optimization-quasi-newton#thm-dfp-positive-definite",
+   "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "vcods/optimization-quasi-newton#thm-dfp-positive-definite",
+   "mds/algebra-basics#def-square"
   ],
   [
    "vcods/optimization-quasi-newton#thm-dfp-positive-definite",
@@ -5213,8 +6365,12 @@
    "vcods/optimization-gradient-descent#def-gradient-descent"
   ],
   [
+   "vcods/optimization-step-length#def-velocity",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
    "vcods/optimization-step-length#thm-armijo-quadratic",
-   "mcs/proof-writing#def-iff"
+   "mcs/propositional-logic#def-iff"
   ],
   [
    "vcods/optimization-step-length#thm-armijo-quadratic",
@@ -5282,11 +6438,11 @@
   ],
   [
    "vcods/optimization-step-length#thm-gd-quadratic-error",
-   "mcs/proof-writing#def-inequality"
+   "mcs/divisibility#def-inequality"
   ],
   [
    "vcods/optimization-step-length#thm-gd-quadratic-error",
-   "mcs/proof-writing#def-proof-by-induction"
+   "mcs/induction#def-proof-by-induction"
   ],
   [
    "vcods/optimization-step-length#thm-gd-quadratic-error",
@@ -5358,6 +6514,42 @@
   ],
   [
    "vcods/optimization-step-length#thm-step-length-convergence",
+   "lads/linear-algebra-decompositions#def-eigenvalue"
+  ],
+  [
+   "vcods/optimization-step-length#thm-step-length-convergence",
+   "lads/linear-algebra-decompositions#def-eigenvector"
+  ],
+  [
+   "vcods/optimization-step-length#thm-step-length-convergence",
+   "lads/linear-algebra-definite-matrices#def-positive-definite"
+  ],
+  [
+   "vcods/optimization-step-length#thm-step-length-convergence",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "vcods/optimization-step-length#thm-step-length-convergence",
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
+  ],
+  [
+   "vcods/optimization-step-length#thm-step-length-convergence",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-step-length#thm-step-length-convergence",
+   "mcs/induction#def-proof-by-induction"
+  ],
+  [
+   "vcods/optimization-step-length#thm-step-length-convergence",
+   "mcs/propositional-logic#def-iff"
+  ],
+  [
+   "vcods/optimization-step-length#thm-step-length-convergence",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "vcods/optimization-step-length#thm-step-length-convergence",
    "vcods/optimization-gradient-descent#def-gradient-descent"
   ],
   [
@@ -5421,6 +6613,10 @@
    "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
   ],
   [
+   "vcods/vector-calculus-derivative-rules#def-residual",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
    "vcods/vector-calculus-derivative-rules#def-residual-sum-of-squares",
    "vcods/vector-calculus-derivative-rules#def-residual"
   ],
@@ -5461,6 +6657,10 @@
    "vcods/vector-calculus-derivative-rules#def-residual"
   ],
   [
+   "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative",
+   "lads/linear-algebra-vectors#def-vector-valued"
+  ],
+  [
    "vcods/vector-calculus-derivative-rules#thm-chain-vec",
    "vcods/vector-calculus-derivative-rules#def-vector-valued-derivative"
   ],
@@ -5474,7 +6674,7 @@
   ],
   [
    "vcods/vector-calculus-derivative-rules#thm-deriv-matrix-product-vector",
-   "lads/linear-algebra-matrix-multiplication#thm-transpose-product"
+   "lads/linear-algebra-transposes#thm-transpose-product"
   ],
   [
    "vcods/vector-calculus-derivative-rules#thm-deriv-matrix-product-vector",
@@ -5486,7 +6686,7 @@
   ],
   [
    "vcods/vector-calculus-derivative-rules#thm-quadratic-form",
-   "lads/linear-algebra-special-matrices#def-quadratic-form"
+   "lads/linear-algebra-quadratic-forms#def-quadratic-form"
   ],
   [
    "vcods/vector-calculus-derivative-rules#thm-row-deriv-tp-col-deriv",
@@ -5498,7 +6698,7 @@
   ],
   [
    "vcods/vector-calculus-gradients#def-contour-plot",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "vcods/vector-calculus-gradients#def-contour-plot",
@@ -5509,8 +6709,12 @@
    "vcods/vector-calculus-gradients#def-level-curve"
   ],
   [
+   "vcods/vector-calculus-gradients#def-direction",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
    "vcods/vector-calculus-gradients#def-level-curve",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "vcods/vector-calculus-gradients#def-level-curve",
@@ -5526,7 +6730,7 @@
   ],
   [
    "vcods/vector-calculus-gradients#def-level-set",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "vcods/vector-calculus-gradients#def-linear-approximation-vector",
@@ -5550,7 +6754,7 @@
   ],
   [
    "vcods/vector-calculus-gradients#thm-level-set-points",
-   "mcs/number-systems#def-real-numbers"
+   "mcs/sets#def-real-numbers"
   ],
   [
    "vcods/vector-calculus-gradients#thm-level-set-points",
@@ -5562,23 +6766,23 @@
   ],
   [
    "vcods/vector-calculus-gradients#thm-level-sets-linear",
+   "lads/linear-algebra-affine-maps#def-affine-offset"
+  ],
+  [
+   "vcods/vector-calculus-gradients#thm-level-sets-linear",
+   "lads/linear-algebra-affine-maps#def-hyperplane"
+  ],
+  [
+   "vcods/vector-calculus-gradients#thm-level-sets-linear",
+   "lads/linear-algebra-affine-maps#def-normal-vector"
+  ],
+  [
+   "vcods/vector-calculus-gradients#thm-level-sets-linear",
    "lads/linear-algebra-affine-subspaces#thm-hyperplane-subspace"
   ],
   [
    "vcods/vector-calculus-gradients#thm-level-sets-linear",
    "lads/linear-algebra-bases#def-dimension"
-  ],
-  [
-   "vcods/vector-calculus-gradients#thm-level-sets-linear",
-   "lads/linear-algebra-linear-maps#def-affine-offset"
-  ],
-  [
-   "vcods/vector-calculus-gradients#thm-level-sets-linear",
-   "lads/linear-algebra-linear-maps#def-hyperplane"
-  ],
-  [
-   "vcods/vector-calculus-gradients#thm-level-sets-linear",
-   "lads/linear-algebra-linear-maps#def-normal-vector"
   ],
   [
    "vcods/vector-calculus-gradients#thm-level-sets-linear",
@@ -5590,7 +6794,7 @@
   ],
   [
    "vcods/vector-calculus-gradients#thm-normal-vector-steepest",
-   "lads/linear-algebra-vectors#def-unit-vector"
+   "lads/linear-algebra-orthogonality#def-unit-vector"
   ],
   [
    "vcods/vector-calculus-gradients#thm-normal-vector-uphill",
@@ -5598,7 +6802,7 @@
   ],
   [
    "vcods/vector-calculus-hessian#def-ball",
-   "lads/linear-algebra-vectors#def-euclidean-norm"
+   "lads/linear-algebra-orthogonality#def-euclidean-norm"
   ],
   [
    "vcods/vector-calculus-hessian#def-ball",
@@ -5615,6 +6819,10 @@
   [
    "vcods/vector-calculus-hessian#def-continuous-on",
    "vcods/vector-calculus-hessian#def-continuous-several"
+  ],
+  [
+   "vcods/vector-calculus-hessian#def-continuous-several",
+   "mcs/functions#def-function"
   ],
   [
    "vcods/vector-calculus-hessian#def-hessian",
