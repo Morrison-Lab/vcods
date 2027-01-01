@@ -42,7 +42,7 @@
 
 {{< include /vcods/_subfiles/vector-calc/_exm-stationary-least-squares.qmd >}}
 
-{{< slidebreak >}}
+# Taylor expansions with a remainder {#sec-optimality-taylor}
 
 {{< include /vcods/_subfiles/vector-calc/_thm-taylor-1d.qmd >}}
 
@@ -60,7 +60,7 @@
 
 {{< include /vcods/_subfiles/vector-calc/_exm-taylor-mv.qmd >}}
 
-{{< slidebreak >}}
+# Second-order conditions {#sec-optimality-second-order}
 
 {{< include /vcods/_subfiles/vector-calc/_def-strict-local-minimizer.qmd >}}
 
@@ -102,7 +102,7 @@
 
 {{< include /vcods/_subfiles/vector-calc/_exm-second-order-inconclusive.qmd >}}
 
-{{< slidebreak >}}
+# Maximizers and saddle points {#sec-optimality-saddle-points}
 
 {{< include /vcods/_subfiles/vector-calc/_def-local-maximizer.qmd >}}
 

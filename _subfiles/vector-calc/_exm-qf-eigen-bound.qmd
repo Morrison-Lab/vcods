@@ -16,4 +16,8 @@ $$
 
 the bound holds with equality, since this $\vecf{h}$ is an eigenvector for $\eigval_{\min}$.
 
+@fig-qf-eigen-bound shows the same bound in every [direction](@vcods:def-direction).
+
+{{< include /vcods/_subfiles/vector-calc/_fig-qf-eigen-bound.qmd >}}
+
 :::

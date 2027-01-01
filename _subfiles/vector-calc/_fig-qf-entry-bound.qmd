@@ -1,0 +1,67 @@
+::: {#fig-qf-entry-bound}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: qf-entry-bound-fig-r
+#| code-fold: show
+#| fig-alt: >-
+#|   Line graph over the angle of a unit vector, from 0 to 360 degrees. The
+#|   blue wave starts at 0.1, dips to minus 0.1 at 45 and 225 degrees, and
+#|   peaks at 0.3 at 135 and 315 degrees. Dashed horizontal lines at 0.4 and
+#|   minus 0.4 stay clear of the wave.
+#| fig-height: 3.5
+#| fig-width: 5
+nb_degrees <- seq(0, 360, by = 1)
+nb_radians <- nb_degrees * pi / 180
+nb_double <- sin(2 * nb_radians)
+nb_wave <- tibble::tibble(
+  angle = nb_degrees,
+  value = 0.1 - 0.2 * nb_double
+)
+nb_bounds <- c(-0.4, 0.4)
+ggplot2::ggplot(nb_wave, ggplot2::aes(x = angle, y = value)) +
+  ggplot2::geom_hline(yintercept = nb_bounds, linetype = "dashed") +
+  ggplot2::geom_line(colour = "#0072B2") +
+  ggplot2::labs(
+    x = "Angle of the unit vector (degrees)",
+    y = "Value of the quadratic form"
+  )
+```
+
+### Python
+
+```{python}
+#| label: qf-entry-bound-fig-python
+#| code-fold: show
+#| fig-alt: >-
+#|   Line graph over the angle of a unit vector, from 0 to 360 degrees. The
+#|   blue wave starts at 0.1, dips to minus 0.1 at 45 and 225 degrees, and
+#|   peaks at 0.3 at 135 and 315 degrees. Dashed horizontal lines at 0.4 and
+#|   minus 0.4 stay clear of the wave.
+#| fig-height: 3.5
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+nb_degrees_ax = np.arange(0, 361)
+nb_radians_ax = np.radians(nb_degrees_ax)
+nb_wave_ax = 0.1 - 0.2 * np.sin(2 * nb_radians_ax)
+fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+ax.axhline(-0.4, linestyle="dashed", color="black")
+ax.axhline(0.4, linestyle="dashed", color="black")
+ax.plot(nb_degrees_ax, nb_wave_ax, color="#0072B2")
+ax.set_xlabel("Angle of the unit vector (degrees)")
+ax.set_ylabel("Value of the quadratic form")
+plt.show();
+```
+
+:::
+
+The [quadratic form](@lads:def-quadratic-form) of @exm-qf-entry-bound at every [vector](@lads:def-column-vector) of length $1$.
+The dashed lines are at $\pm 0.4$, the [bound](@mcs:def-bound) of @lem-qf-entry-bound.
+The curve stays between them.
+
+:::

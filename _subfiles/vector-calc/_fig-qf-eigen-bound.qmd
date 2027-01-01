@@ -1,0 +1,65 @@
+::: {#fig-qf-eigen-bound}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: qf-eigen-bound-fig-r
+#| code-fold: show
+#| fig-alt: >-
+#|   Line graph over the angle of a unit vector, from 0 to 360 degrees. The
+#|   blue wave starts at 2, peaks at 3 at 45 and 225 degrees, and dips to 1 at
+#|   135 and 315 degrees. A dashed horizontal line at 1 touches the wave only
+#|   at the two dips.
+#| fig-height: 3.5
+#| fig-width: 5
+eb_degrees <- seq(0, 360, by = 1)
+eb_radians <- eb_degrees * pi / 180
+eb_double <- sin(2 * eb_radians)
+eb_wave <- tibble::tibble(
+  angle = eb_degrees,
+  value = 2 + eb_double
+)
+ggplot2::ggplot(eb_wave, ggplot2::aes(x = angle, y = value)) +
+  ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
+  ggplot2::geom_line(colour = "#0072B2") +
+  ggplot2::labs(
+    x = "Angle of the unit vector (degrees)",
+    y = "Value of the quadratic form"
+  )
+```
+
+### Python
+
+```{python}
+#| label: qf-eigen-bound-fig-python
+#| code-fold: show
+#| fig-alt: >-
+#|   Line graph over the angle of a unit vector, from 0 to 360 degrees. The
+#|   blue wave starts at 2, peaks at 3 at 45 and 225 degrees, and dips to 1 at
+#|   135 and 315 degrees. A dashed horizontal line at 1 touches the wave only
+#|   at the two dips.
+#| fig-height: 3.5
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+eb_degrees_ax = np.arange(0, 361)
+eb_radians_ax = np.radians(eb_degrees_ax)
+fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+ax.axhline(1, linestyle="dashed", color="black")
+ax.plot(eb_degrees_ax, 2 + np.sin(2 * eb_radians_ax), color="#0072B2")
+ax.set_xlabel("Angle of the unit vector (degrees)")
+ax.set_ylabel("Value of the quadratic form")
+plt.show();
+```
+
+:::
+
+The [quadratic form](@lads:def-quadratic-form) of @exm-qf-eigen-bound at every [vector](@lads:def-column-vector) of length $1$.
+The dashed line is at the smallest [eigenvalue](@lads:def-eigenvalue), $1$.
+The curve touches it at $135$ and $315$ degrees,
+the two [directions](@vcods:def-direction) of the [eigenvectors](@lads:def-eigenvector) for that eigenvalue.
+
+:::
