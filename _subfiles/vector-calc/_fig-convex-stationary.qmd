@@ -66,10 +66,10 @@ plt.show();
 
 :::
 
-One slice through the stationary point of each function in @exm-convex-stationary.
-On the left is $x_1^2 + x_2^2 - 2 x_1$ with $x_2 = 0$,
-which is lowest at its stationary point.
-On the right is $x_1^2 - x_2^2$ with $x_1 = 0$,
-which is highest there.
+One slice through the [stationary point](#def-stationary-point) of each function in @exm-convex-stationary.
+On the left, the second coordinate is $0$,
+and the convex function is lowest at its stationary point.
+On the right, the first coordinate is $0$,
+and the other function is highest at its stationary point.
 
 :::

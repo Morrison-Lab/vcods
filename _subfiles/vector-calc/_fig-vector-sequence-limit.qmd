@@ -61,7 +61,7 @@ plt.show();
 
 :::
 
-The first seven iterates of @exm-vector-sequence-limit, from $\tp{(4, 2)}$ toward the limit $\vzero$, marked with a cross.
+The first seven [iterates](#def-iterate) of @exm-vector-sequence-limit, from $\tp{(4, 2)}$ toward the [limit](#def-vector-sequence-limit) $\vzero$, marked with a cross.
 Each iterate is half as far from $\vzero$ as the one before it.
 
 :::

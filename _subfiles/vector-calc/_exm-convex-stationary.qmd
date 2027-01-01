@@ -11,7 +11,7 @@
   $e^{2x_1 + x_2} - x_1$ is convex (@exm-convex-hessian)
   but has no stationary point, and so no local minimizer (@exm-first-order-condition).
 
-@fig-convex-stationary draws one slice of each of the first two functions.
+@fig-convex-stationary draws one slice of each of the first two [functions](@mcs:def-function).
 
 {{< include /vcods/_subfiles/vector-calc/_fig-convex-stationary.qmd >}}
 

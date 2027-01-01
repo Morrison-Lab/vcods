@@ -57,7 +57,6 @@ plt.show();
 
 :::
 
-The cars of @exm-stationary-least-squares and the line whose two coefficients make the gradient $\vzero$.
-No other line has a smaller sum of squared errors.
+The cars of @exm-stationary-least-squares and the line whose two coefficients make the [gradient](#def-vector-derivative) $\vzero$.
 
 :::

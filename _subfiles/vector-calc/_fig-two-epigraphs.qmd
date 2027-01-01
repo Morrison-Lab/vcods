@@ -94,9 +94,9 @@ plt.show();
 
 :::
 
-The two epigraphs of @exm-epigraph, shaded.
-The wedge on the left is convex.
-On the right, the dashed segment joins two points of the epigraph,
+The two [epigraphs](#def-epigraph) of @exm-epigraph, shaded.
+The wedge on the left is [convex](#def-convex-set).
+On the right, the dashed segment joins two [points](@lads:def-real-coordinate-space) of the epigraph,
 and its midpoint, the cross, is outside it.
 
 :::

@@ -24,7 +24,7 @@ $$
 moving the line $3 x_1 + 4 x_2 = b$ outward by a small step $\smallconst$ in $b$
 raises the minimum value by about $0.4\,\smallconst$.
 
-@fig-qp-sensitivity draws the minimum value and its tangent line at $b = 5$.
+@fig-qp-sensitivity draws the minimum value and its [tangent line](@mds:def-tangent-line) where the right side is $5$.
 
 {{< include /vcods/_subfiles/vector-calc/_fig-qp-sensitivity.qmd >}}
 

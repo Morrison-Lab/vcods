@@ -70,7 +70,8 @@ plt.show();
 
 :::
 
-The two functions of @exm-second-order-inconclusive have the same gradient and the same Hessian at $\vzero$, yet only the solid one has a minimum there.
+The two [functions](@mcs:def-function) of @exm-second-order-inconclusive have the same [gradient](#def-vector-derivative) and the same [Hessian](#def-hessian) at $\vzero$.
+Only the solid one has a [minimum](@mds:def-minimum) there.
 Each is drawn with the first coordinate held at $0$.
 
 :::

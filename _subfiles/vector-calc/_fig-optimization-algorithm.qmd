@@ -38,7 +38,7 @@ ggplot2::ggplot(oa_points, ggplot2::aes(x = x, y = y)) +
     color = "gray60"
   ) +
   ggplot2::geom_point(ggplot2::aes(color = returned), size = 3) +
-  ggplot2::geom_text(ggplot2::aes(label = value), vjust = -1) +
+  ggplot2::geom_text(ggplot2::aes(label = value), hjust = 1.4) +
   ggplot2::scale_color_manual(values = c("#0072B2", "#D55E00")) +
   ggplot2::coord_equal() +
   ggplot2::labs(
@@ -86,9 +86,10 @@ for oa_index in range(3):
     oa_text = ax.annotate(
         f"{oa_value_ax[oa_index]:g}",
         (oa_x_ax[oa_index], oa_y_ax[oa_index]),
-        xytext=(0, 7),
+        xytext=(-7, 0),
         textcoords="offset points",
-        ha="center",
+        ha="right",
+        va="center",
     )
 ax.set_aspect("equal")
 ax.set_xlabel("First coordinate, x1")
@@ -99,8 +100,8 @@ plt.show();
 
 :::
 
-Each feasible point of @exm-optimization-algorithm is labeled with its value.
-Each circle joins the points of the plane that share a value.
-The algorithm returns the point on the smallest circle.
+Each feasible [point](@lads:def-real-coordinate-space) of @exm-optimization-algorithm is labeled with its value.
+Each [circle](@lads:def-circle) joins the points of the plane that share a value.
+The [algorithm](@mcs:def-algorithm) returns the point on the smallest circle.
 
 :::

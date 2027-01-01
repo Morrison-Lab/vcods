@@ -66,7 +66,7 @@ plt.show();
 
 :::
 
-The minimum value in @exm-qp-sensitivity, as the line $3 x_1 + 4 x_2 = b$ moves outward.
-The tangent line at $b = 5$ has slope $0.4$, which is $-\lagmult^*$.
+The [minimum](@mds:def-minimum) value in @exm-qp-sensitivity, as the right side of the constraint changes.
+The [tangent line](@mds:def-tangent-line) at the point has [slope](@mds:def-slope) $0.4$, which is $-\lagmult^*$.
 
 :::

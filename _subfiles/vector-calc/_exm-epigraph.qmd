@@ -2,7 +2,7 @@
 #### Two epigraphs
 
 - The epigraph of $f(x) = \abs{x}$ is $\cb{(x, s) : \abs{x} \le s}$, a wedge.
-  It is the intersection of the half-planes $\cb{(x, s) : s - x \ge 0}$ and $\cb{(x, s) : s + x \ge 0}$.
+  It is where the half-planes $\cb{(x, s) : s - x \ge 0}$ and $\cb{(x, s) : s + x \ge 0}$ intersect.
   Each half-plane is convex: if $s_1 - x_1 \ge 0$ and $s_2 - x_2 \ge 0$, then
   $(t s_1 + (1 - t) s_2) - (t x_1 + (1 - t) x_2) = t (s_1 - x_1) + (1 - t)(s_2 - x_2) \ge 0$,
   and the same with $+$ for the other.
