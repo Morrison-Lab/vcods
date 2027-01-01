@@ -1,0 +1,36 @@
+<!-- check-literal-math-letters: ignore-file: f, g, x, h and r are the functions, the point, the step length and the ball radius that this page is stated in -->
+
+:::{#exm-partials-not-enough}
+#### Partial derivatives at a point where the function is not differentiable
+
+Let $g(\vzero) = 0$, and for every other $\vx \in \reals^2$ let
+
+$$
+g(\vx) = \frac{x_1 x_2}{x_1^2 + x_2^2}.
+$$ {#eq-partials-not-enough}
+
+Both [partial derivatives](#def-partial-derivative) at $\vzero$ are $0$,
+because $g$ is $0$ on both axes.
+
+On the diagonal, $g$ has the same value at every other [point](@lads:def-real-coordinate-space):
+
+$$
+\ba
+g(h, h)
+&= \frac{h^2}{h^2 + h^2}
+&& \text{(both coordinates are } h \text{)}
+\\
+&= \frac{1}{2}.
+&& \text{(} h \ne 0 \text{)}
+\ea
+$$ {#eq-partials-diagonal}
+
+So $g$ stays $1/2$ away from $g(\vzero) = 0$ however short the step is.
+So $g$ is not [continuous at](#def-continuous-several) $\vzero$.
+[A function is continuous where it is differentiable](#thm-differentiable-continuous), <!-- check-title-references: allow: the link text is the claim itself -->
+so $g$ is not [differentiable at](#def-differentiable-several) $\vzero$.
+@fig-partials-not-enough shows its [graph](@mcs:def-graph).
+
+{{< include /vcods/_subfiles/vector-calc/_fig-partials-not-enough.qmd >}}
+
+:::

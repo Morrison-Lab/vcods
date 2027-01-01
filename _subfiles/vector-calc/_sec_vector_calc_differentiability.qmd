@@ -1,0 +1,31 @@
+# Differentiable functions {#sec-differentiable-several}
+
+{{< include /vcods/_subfiles/vector-calc/_def-differentiable-several.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-differentiable-several.qmd >}}
+
+# Partial derivatives are not enough {#sec-partials-not-enough}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-differentiable-continuous.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-partials-not-enough.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-differentiable-directional.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-differentiable-directional.qmd >}}
+
+# Continuous partial derivatives are enough {#sec-continuous-partials}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-continuous-partials-differentiable.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-continuous-partials.qmd >}}

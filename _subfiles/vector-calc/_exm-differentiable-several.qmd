@@ -1,0 +1,36 @@
+<!-- check-literal-math-letters: ignore-file: f, g, x, h and r are the functions, the point, the step length and the ball radius that this page is stated in -->
+
+:::{#exm-differentiable-several}
+#### A quadratic function is differentiable everywhere
+
+Let $f(\vx) = x_1^2 + 2 x_2^2$.
+Its [gradient](#def-vector-derivative) is $\gradf{f}(\vx) = \tp{(2 x_1, 4 x_2)}$.
+Let $\delta_j$ denote [coordinate](@lads:def-coordinates) $j$ of the step $\stepvec$.
+The error of [its linear approximation](#def-linear-approximation-vector) is <!-- check-term-links: allow: "error" here is the gap between a function and its approximation, not the error of an iterate -->
+
+$$
+\ba
+&\phantom{{}={}} f(\vx + \stepvec) - \hat{f}_{\vx}(\stepvec)
+\\
+&= (x_1 + \delta_1)^2 + 2 (x_2 + \delta_2)^2
+\\
+&\quad - \paren{x_1^2 + 2 x_2^2 + 2 x_1 \delta_1 + 4 x_2 \delta_2}
+&& \text{(definitions)}
+\\
+&= \delta_1^2 + 2 \delta_2^2
+&& \text{(expand)}
+\\
+&\le 2 \norm{\stepvec}^2.
+&& \text{(} \delta_1^2 \le 2 \delta_1^2 \text{)}
+\ea
+$$ {#eq-differentiable-several-error}
+
+For any $\tolout > 0$, take $r = \tolout / 2$.
+For every step $\stepvec \in \ball{\vzero}{r}$,
+the left side of @eq-differentiable-several is at most $2 \norm{\stepvec} \norm{\stepvec} \le \tolout \norm{\stepvec}$.
+So $f$ is [differentiable at](#def-differentiable-several) every $\vx$.
+@fig-differentiable-several shows the case $\tolout = 1$.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-differentiable-several.qmd >}}
+
+:::

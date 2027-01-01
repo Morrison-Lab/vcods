@@ -1,0 +1,43 @@
+<!-- check-literal-math-letters: ignore-file: f, g, x, h and r are the functions, the point, the step length and the ball radius that this page is stated in -->
+
+:::{#thm-differentiable-directional}
+#### A differentiable function has a directional derivative along every direction
+
+Let $f : \reals^p \to \reals$ be [differentiable at](#def-differentiable-several) $\vx$.
+Then for every [unit vector](@lads:def-unit-vector) $\vu \in \reals^p$,
+the [directional derivative](#def-directional-derivative) of $f$ at $\vx$ along $\vu$ exists,
+and it is the [dot product](@lads:def-dot-product) of $\vu$ and the [gradient](#def-vector-derivative) $\gradf{f}(\vx)$:
+
+$$
+D_{\vu} f(\vx) = \dprod{\vu}{\gradf{f}(\vx)}
+$$ {#eq-differentiable-directional}
+
+:::
+
+::: proof
+
+Given a positive number $\tolout$,
+let $r$ be the radius that @def-differentiable-several gives for it.
+The step $\stepvec = h \vu$ has length $\abs{h}$.
+So for every $h \ne 0$ with $\abs{h} < r$,
+
+$$
+\ba
+&\phantom{{}={}} \abs{\frac{f(\vx + h \vu) - f(\vx)}{h} - \dprod{\vu}{\gradf{f}(\vx)}}
+\\
+&= \frac{\abs{f(\vx + h \vu) - \hat{f}_{\vx}(h \vu)}}{\abs{h}}
+&& \text{(join)}
+\\
+&\le \frac{\tolout \abs{h}}{\abs{h}}
+&& \text{(bound)}
+\\
+&= \tolout.
+&& \text{(} h \ne 0 \text{)}
+\ea
+$$ {#eq-differentiable-directional-bound}
+
+The [inequality](@mcs:def-inequality) is @eq-differentiable-several for the step $h \vu$.
+This [bound](@mcs:def-bound) holds for every positive number $\tolout$.
+So the [difference quotient](@mds:def-difference-quotient) [tends to](@mds:def-limit) $\dprod{\vu}{\gradf{f}(\vx)}$ as $h \to 0$.
+
+:::

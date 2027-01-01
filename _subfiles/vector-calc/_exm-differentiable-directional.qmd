@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: f, g, x, h and r are the functions, the point, the step length and the ball radius that this page is stated in -->
+
+:::{#exm-differentiable-directional}
+#### A function with partial derivatives and no directional derivative along the diagonal
+
+<!-- no-figure: the example takes one limit of a formula in one variable, and the formula grows without bound -->
+
+Take the function $g$ of @exm-partials-not-enough and the [unit vector](@lads:def-unit-vector) $\vu = \tp{(1, 1)} / \sqrt{2}$.
+At $\vzero$, the [difference quotient](@mds:def-difference-quotient) along $\vu$ is
+
+$$
+\frac{g(h \vu) - g(\vzero)}{h} = \frac{1/2}{h}
+$$ {#eq-no-directional-derivative}
+
+It grows without [bound](@mcs:def-bound) as $h \to 0$,
+so $g$ has no [directional derivative](#def-directional-derivative) along $\vu$ at $\vzero$.
+The [dot product](@lads:def-dot-product) $\dprod{\vu}{\gradf{g}(\vzero)}$ is $0$.
+So the formula in @thm-differentiable-directional needs its assumption.
+
+:::

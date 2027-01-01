@@ -1,0 +1,97 @@
+<!-- check-literal-math-letters: ignore-file: f, g, x, h and r are the functions, the point, the step length and the ball radius that this page is stated in -->
+
+::: {#fig-differentiable-several}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: differentiable-several-r
+#| fig-alt: >-
+#|   Three straight lines that start at the origin and rise with the
+#|   length of the step: slope 1 for steps along the first axis, 1.5
+#|   along the diagonal and 2 along the second axis. A dashed
+#|   horizontal line at height 1 meets the steepest line at length 0.5.
+#| fig-height: 4
+#| fig-width: 6
+length_ds <- c(0, 0.75)
+direction_ds <- c("first axis", "diagonal", "second axis")
+slope_ds <- c(1, 1.5, 2)
+slopes_ds <- tibble::tibble(
+  direction = direction_ds,
+  slope = slope_ds
+) |>
+  dplyr::mutate(
+    direction = factor(
+      direction,
+      levels = direction_ds
+    )
+  )
+lines_ds <- slopes_ds |>
+  tidyr::expand_grid(step_length = length_ds) |>
+  dplyr::mutate(ratio = slope * step_length) |>
+  labelled::set_variable_labels(
+    step_length = "length of the step",
+    ratio = "error divided by length",
+    direction = "step along the"
+  )
+colours_ds <- c("#0072B2", "#009E73", "#D55E00")
+lines_ds |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = step_length,
+    y = ratio,
+    colour = direction,
+    linetype = direction
+  ) +
+  ggplot2::geom_line(linewidth = 1) +
+  ggplot2::geom_hline(
+    yintercept = 1,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_vline(
+    xintercept = 0.5,
+    linetype = "dotted"
+  ) +
+  ggplot2::scale_colour_manual(values = colours_ds) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: differentiable-several-python
+#| fig-alt: >-
+#|   Three straight lines that start at the origin and rise with the
+#|   length of the step: slope 1 for steps along the first axis, 1.5
+#|   along the diagonal and 2 along the second axis. A dashed
+#|   horizontal line at height 1 meets the steepest line at length 0.5.
+import matplotlib.pyplot as plt
+import numpy as np
+
+length_ds = np.array([0, 0.75])
+styles_ds = [
+    ("first axis", 1, "#0072B2", "-"),
+    ("diagonal", 1.5, "#009E73", "--"),
+    ("second axis", 2, "#D55E00", "-."),
+]
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+for name, slope, colour, style in styles_ds:
+    ax.plot(
+        length_ds, slope * length_ds,
+        color=colour, linestyle=style, linewidth=2, label=name)
+ax.axhline(1, color="black", linestyle="--", linewidth=1)
+ax.axvline(0.5, color="black", linestyle=":", linewidth=1)
+ax.set_xlabel("length of the step")
+ax.set_ylabel("error divided by length")
+fig.legend(title="step along the", loc="outside lower center", ncols=3);
+plt.show()
+```
+
+:::
+
+The error of the [linear approximation](#def-linear-approximation-vector) of $f(\vx) = x_1^2 + 2 x_2^2$, divided by the length of the step, for steps along three [directions](#def-direction). <!-- check-term-links: allow: "error" here is the gap between a function and its approximation, not the error of an iterate -->
+For every step shorter than $r = 0.5$ (dotted line), the result is below $\tolout = 1$ (dashed line).
+
+:::
