@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: f is any convex function, c is the point, h is the step and t is the weight, the letters of the difference quotient -->
+
 :::{#thm-one-sided-derivative-convex}
 #### For a convex function, a nonpositive left-hand derivative and a nonnegative right-hand derivative give a global minimum
 
@@ -36,14 +38,17 @@ Suppose $h > 0$.
 Dividing @eq-one-sided-derivative-convex-chord by the positive number $th$ gives
 
 $$
-\frac{f(c + th) - f(c)}{th} \le \frac{f(c + h) - f(c)}{h}.
+\diffquot{f}{c}{th} \le \diffquot{f}{c}{h}.
 $$ {#eq-one-sided-derivative-convex-right-quotient}
 
-As $t \to 0^+$, the left side is the [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) at the step $th \to 0^+$,
-so its [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) is $f'_+(c)$, and
+The left side is the [difference quotient](@mds:def-difference-quotient) at the step $th$.
+The step is positive and [tends to](@mds:def-limit) $0$ as $t \to 0^+$.
+So the left side tends to $f'_+(c)$.
+The right side does not depend on $t$.
+A [limit](@mds:def-limit) keeps the [inequality](@mcs:def-inequality):
 
 $$
-f'_+(c) \le \frac{f(c + h) - f(c)}{h}.
+f'_+(c) \le \diffquot{f}{c}{h}.
 $$ {#eq-one-sided-derivative-convex-right-bound}
 
 Multiplying by $h > 0$ gives $f(c + h) - f(c) \ge h f'_+(c)$, <!-- check-term-links: allow: multiplying here is multiplication of real numbers, not a matrix-vector product -->
@@ -51,17 +56,18 @@ and $h f'_+(c) \ge 0$,
 so $f(c + h) - f(c) \ge 0$.
 
 Suppose $h < 0$.
-Dividing @eq-one-sided-derivative-convex-chord by the negative number $th$ reverses the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality):
+Dividing @eq-one-sided-derivative-convex-chord by the negative number $th$ reverses the [inequality](@mcs:def-inequality):
 
 $$
-\frac{f(c + th) - f(c)}{th} \ge \frac{f(c + h) - f(c)}{h}.
+\diffquot{f}{c}{th} \ge \diffquot{f}{c}{h}.
 $$ {#eq-one-sided-derivative-convex-left-quotient}
 
-As $t \to 0^+$, the step $th \to 0^-$,
-so the left side tends to $f'_-(c)$, and
+The step $th$ is now negative and tends to $0$ as $t \to 0^+$.
+So the left side tends to $f'_-(c)$.
+The limit keeps the inequality:
 
 $$
-f'_-(c) \ge \frac{f(c + h) - f(c)}{h}.
+f'_-(c) \ge \diffquot{f}{c}{h}.
 $$ {#eq-one-sided-derivative-convex-left-bound}
 
 Multiplying by $h < 0$ reverses the inequality again: <!-- check-term-links: allow: multiplying here is multiplication of real numbers, not a matrix-vector product -->
