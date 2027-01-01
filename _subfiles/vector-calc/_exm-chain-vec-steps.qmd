@@ -1,0 +1,41 @@
+<!-- check-literal-math-letters: ignore-file: x, y, z, f and g are the letters the vector chain rule is stated in, and h is the step of the partial-derivative definition -->
+
+:::{#exm-chain-vec-steps}
+#### One input moves both outputs, and each output moves $z$
+
+Take the [functions](@mcs:def-function) of @exm-chain-vec at $\vx = \tp{(1, 2)}$,
+where $\vy = \tp{(3, 2)}$ and $z = 11$.
+Move the first input from $1$ to $1 + h$ with $h = 1$:
+the outputs move to $\vec{g}(2, 2) = \tp{(4, 4)}$.
+So the first output [changes](@mds:def-signed-difference) by $d_1 = 1$ and the second by $d_2 = 2$.
+
+The proof of @thm-chain-vec changes one output at a time (@fig-chain-vec-steps):
+
+- **First output:** moving from $(3, 2)$ to $(4, 2)$ changes $z$ by $18 - 11 = 7$.
+  The [partial derivative](#def-partial-derivative) $\deriv{y_1} f = 2 y_1$ equals $7$ at the [point](@lads:def-real-coordinate-space) $\vecf{c}_1 = (3.5, 2)$,
+  and $d_1 \cdot 7 = 7$.
+- **Second output:** moving from $(4, 2)$ to $(4, 4)$ changes $z$ by $20 - 18 = 2$.
+  The partial derivative $\deriv{y_2} f = 1$ at every point, for instance at $\vecf{c}_2 = (4, 3)$,
+  and $d_2 \cdot 1 = 2$.
+
+The total change in $z$ is $7 + 2 = 9$.
+
+For any nonzero step $h$, the change in $z$ per unit of step is
+
+$$
+\begin{aligned}
+\frac{f(\vec{g}(1 + h, 2)) - f(\vec{g}(1, 2))}{h}
+&= \frac{(3 + h)^2 + 2(1 + h) - 11}{h} \\
+&= \frac{8h + h^2}{h} \\
+&= 8 + h,
+\end{aligned}
+$$ {#eq-chain-vec-steps-quotient}
+
+which is $9$ at $h = 1$ and goes to $8$ as $h \to 0$.
+The [vector](@lads:def-column-vector) chain rule gives the same value:
+@exm-chain-vec found $\deriv{x_1} z = 2x_1 + 3x_2$,
+which is $8$ at $\vx = \tp{(1, 2)}$.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-chain-vec-steps.qmd >}}
+
+:::

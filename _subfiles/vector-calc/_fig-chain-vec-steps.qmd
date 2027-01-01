@@ -1,0 +1,120 @@
+<!-- check-literal-math-letters: ignore-file: x, y, z, f and g are the letters the vector chain rule is stated in -->
+
+::: {#fig-chain-vec-steps}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: chain-vec-steps-fig-r
+#| fig-alt: >-
+#|   Path over curved gray level curves of z. It starts at the point 3, 2,
+#|   labelled z = 11, goes right to 4, 2, labelled z = 18, and then up to
+#|   4, 4, labelled z = 20. Open circles mark c1 at 3.5, 2 and c2 at 4, 3.
+#| fig-height: 4
+#| fig-width: 5
+ch_first <- seq(2.5, 4.5, by = 0.01)
+ch_levels <- c(11, 18, 20)
+ch_curves <- tidyr::expand_grid(first = ch_first, level = ch_levels) |>
+  dplyr::mutate(second = level - first^2) |>
+  dplyr::filter(second >= 1, second <= 5)
+ch_path <- tibble::tribble(
+  ~first, ~second, ~label,
+  3, 2, "z = 11",
+  4, 2, "z = 18",
+  4, 4, "z = 20"
+)
+ch_between <- tibble::tribble(
+  ~first, ~second, ~label,
+  3.5, 2, "c[1]",
+  4, 3, "c[2]"
+)
+ch_length <- grid::unit(0.12, "inches")
+ch_arrow <- grid::arrow(length = ch_length)
+ch_x <- expression("First output, " * y[1])
+ch_y <- expression("Second output, " * y[2])
+ch_curves |>
+  ggplot2::ggplot() +
+  ggplot2::aes(x = first, y = second) +
+  ggplot2::geom_line(
+    mapping = ggplot2::aes(group = level),
+    colour = "grey60"
+  ) +
+  ggplot2::geom_path(
+    data = ch_path,
+    colour = "#0072B2",
+    arrow = ch_arrow
+  ) +
+  ggplot2::geom_point(
+    data = ch_path,
+    colour = "#0072B2",
+    size = 2
+  ) +
+  ggplot2::geom_text(
+    data = ch_path,
+    mapping = ggplot2::aes(label = label),
+    hjust = -0.15,
+    vjust = 1.6
+  ) +
+  ggplot2::geom_point(
+    data = ch_between,
+    shape = 21,
+    fill = "white",
+    size = 3
+  ) +
+  ggplot2::geom_text(
+    data = ch_between,
+    mapping = ggplot2::aes(label = label),
+    parse = TRUE,
+    hjust = 1.8,
+    vjust = -0.6
+  ) +
+  ggplot2::labs(
+    x = ch_x,
+    y = ch_y
+  )
+```
+
+### Python
+
+```{python}
+#| label: chain-vec-steps-fig-python
+#| fig-alt: >-
+#|   Path over curved gray level curves of z. It starts at the point 3, 2,
+#|   labelled z = 11, goes right to 4, 2, labelled z = 18, and then up to
+#|   4, 4, labelled z = 20. Open circles mark c1 at 3.5, 2 and c2 at 4, 3.
+#| fig-height: 4
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+ch_first_ax = np.linspace(2.5, 4.5, 201)
+fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
+for ch_level in (11, 18, 20):
+    ax.plot(ch_first_ax, ch_level - ch_first_ax**2, color="0.6", linewidth=1)
+ch_arrow_style = {"arrowstyle": "->", "color": "#0072B2", "linewidth": 2}
+ax.annotate("", xy=(4, 2), xytext=(3, 2), arrowprops=ch_arrow_style)
+ax.annotate("", xy=(4, 4), xytext=(4, 2), arrowprops=ch_arrow_style)
+ax.plot([3, 4, 4], [2, 2, 4], "o", color="#0072B2")
+ax.plot([3.5, 4], [2, 3], "o", markerfacecolor="white", color="black")
+ax.text(3.05, 1.72, "z = 11")
+ax.text(4.05, 1.72, "z = 18")
+ax.text(4.05, 4.1, "z = 20")
+ax.text(3.35, 2.12, "$c_1$")
+ax.text(3.85, 3.1, "$c_2$")
+ax.set_xlim(2.5, 4.5)
+ax.set_ylim(1, 5)
+ax.set_xlabel("First output, $y_1$")
+ax.set_ylabel("Second output, $y_2$")
+plt.show();
+```
+
+:::
+
+The two steps of @exm-chain-vec-steps, drawn over [level curves](#def-level-curve) of $z = y_1^2 + y_2$ (gray).
+The blue path moves the first output and then the second.
+The open [circles](@lads:def-circle) are the [points](@lads:def-real-coordinate-space) $\vecf{c}_1$ and $\vecf{c}_2$.
+At each one, the [partial derivative](#def-partial-derivative) times the [change](@mds:def-signed-difference) in that output equals the change in $z$ over the step.
+
+:::
