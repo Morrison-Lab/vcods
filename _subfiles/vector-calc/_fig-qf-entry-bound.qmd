@@ -58,7 +58,7 @@ plt.show();
 
 :::
 
-The [quadratic form](@lads:def-quadratic-form) of @exm-qf-entry-bound at every [vector](@lads:def-column-vector) of length $1$.
+The curve shows the [quadratic form](@lads:def-quadratic-form) of @exm-qf-entry-bound at every [vector](@lads:def-column-vector) of length $1$.
 The dashed lines are at $\pm 0.4$, the [bound](@mcs:def-bound) of @lem-qf-entry-bound.
 The curve stays between them.
 

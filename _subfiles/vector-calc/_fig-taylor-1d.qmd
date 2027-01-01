@@ -74,7 +74,7 @@ plt.show();
 
 :::
 
-The [exponential function](@mds:def-exponential-function) and the first two terms of its Taylor expansion at $0$, for @exm-taylor-1d.
+The figure shows the [exponential function](@mds:def-exponential-function) and the first two terms of its Taylor expansion at $0$, for @exm-taylor-1d.
 The vertical segment at the input $1$ is the remainder term, about $0.718$ long.
 
 :::

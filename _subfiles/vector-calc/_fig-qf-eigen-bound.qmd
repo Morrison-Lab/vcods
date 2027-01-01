@@ -55,9 +55,9 @@ plt.show();
 
 :::
 
-The [quadratic form](@lads:def-quadratic-form) of @exm-qf-eigen-bound at every [vector](@lads:def-column-vector) of length $1$.
+The curve shows the [quadratic form](@lads:def-quadratic-form) of @exm-qf-eigen-bound at every [vector](@lads:def-column-vector) of length $1$.
 The dashed line is at the smallest [eigenvalue](@lads:def-eigenvalue), $1$.
 The curve touches it at $135$ and $315$ degrees,
-the two [directions](@vcods:def-direction) of the [eigenvectors](@lads:def-eigenvector) for that eigenvalue.
+the two opposite [directions](@vcods:def-direction) of the [eigenvectors](@lads:def-eigenvector) for that eigenvalue.
 
 :::

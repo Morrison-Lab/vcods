@@ -5,10 +5,10 @@ Take $\genfnf{\realvar} = \e{\realvar}$ on $[0, 1]$, so
 
 $$
 \begin{aligned}
-g' &= g'' \\
-&= g.
+\genfn' &= \genfn'' \\
+&= \genfn.
 \end{aligned}
-$$
+$$ {#eq-taylor-1d-derivatives}
 
 @thm-taylor-1d says $\euler = 1 + 1 + \tfrac{1}{2}\,\e{\midpt}$ for some $\midpt \in (0, 1)$.
 Solving,

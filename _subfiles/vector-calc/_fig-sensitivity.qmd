@@ -64,7 +64,8 @@ plt.show();
 
 :::
 
-The [minimum](@mds:def-minimum) value of the [problem](#def-minimization-problem) in @exm-sensitivity, as the right side of its constraint changes.
+The curve shows the [minimum](@mds:def-minimum) value of the [problem](#def-minimization-problem) in @exm-sensitivity,
+as the right side of its constraint changes.
 The [slope](@mds:def-slope) of the [tangent line](@mds:def-tangent-line) at the black dot is the [sensitivity](#def-sensitivity), $6$.
 The curve stays close to the line near the dot.
 
