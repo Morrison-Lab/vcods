@@ -1,6 +1,8 @@
 :::{#exm-taylor-mv}
 #### For a quadratic form the expansion is exact
 
+<!-- no-figure: the example shows that the expansion equals the function at every point, so a plot would draw one surface twice -->
+
 Let $f(\vx) = \qform{\matr{S}}{\vx}$ with $\matr{S}$ symmetric and constant.
 Its [gradient](vector-calculus-gradients.qmd#def-vector-derivative) is $\gradf{f}(\vx) = 2 \matr{S} \vx$
 ([quadratic form gradient](vector-calculus-derivative-rules.qmd#cor-quadratic-form-symmetric))

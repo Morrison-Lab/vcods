@@ -8,4 +8,8 @@ At $b = 3$ the sensitivity is $6$:
 moving $b$ from $3$ to $3.1$ raises the minimum value from $9$ to $9.61$,
 an increase of $0.61$, close to $6 \times 0.1 = 0.6$.
 
+@fig-sensitivity draws the minimum value and the line with that [slope](@mds:def-slope).
+
+{{< include /vcods/_subfiles/vector-calc/_fig-sensitivity.qmd >}}
+
 :::

@@ -1,0 +1,80 @@
+::: {#fig-taylor-1d}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: taylor-1d-fig-r
+#| fig-alt: >-
+#|   Line graph for x from 0 to 1. The blue curve, the exponential function,
+#|   rises from 1 to about 2.72. The vermilion dashed line, 1 plus x, touches
+#|   it at 0 and rises to 2. A black vertical segment at x of 1 joins the
+#|   line at 2 to the curve at about 2.72.
+#| fig-height: 3.5
+#| fig-width: 5
+t1_x <- seq(0, 1, length.out = 101)
+t1_curve <- exp(t1_x)
+t1_lines <- tibble::tibble(
+  x = c(t1_x, t1_x),
+  y = c(t1_curve, 1 + t1_x),
+  line = rep(c("Function", "First two terms"), each = 101)
+)
+t1_end <- exp(1)
+ggplot2::ggplot(
+  t1_lines,
+  ggplot2::aes(x = x, y = y, colour = line, linetype = line)
+) +
+  ggplot2::annotate(
+    "segment",
+    x = 1,
+    xend = 1,
+    y = 2,
+    yend = t1_end
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::scale_colour_manual(values = c("#D55E00", "#0072B2")) +
+  ggplot2::scale_linetype_manual(values = c("dashed", "solid")) +
+  ggplot2::labs(
+    x = "Input, x",
+    y = "Value",
+    colour = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: taylor-1d-fig-python
+#| fig-alt: >-
+#|   Line graph for x from 0 to 1. The blue curve, the exponential function,
+#|   rises from 1 to about 2.72. The vermilion dashed line, 1 plus x, touches
+#|   it at 0 and rises to 2. A black vertical segment at x of 1 joins the
+#|   line at 2 to the curve at about 2.72.
+#| fig-height: 3.5
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+t1_x_ax = np.linspace(0, 1, 101)
+t1_curve_ax = np.exp(t1_x_ax)
+t1_end_ax = np.exp(1)
+fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+ax.plot([1, 1], [2, t1_end_ax], color="black")
+ax.plot(t1_x_ax, 1 + t1_x_ax, "--", color="#D55E00",
+        label="First two terms")
+ax.plot(t1_x_ax, t1_curve_ax, color="#0072B2", label="Function")
+ax.set_xlabel("Input, x")
+ax.set_ylabel("Value")
+fig.legend(loc="outside lower center", ncols=2)
+plt.show();
+```
+
+:::
+
+The figure shows the [exponential function](@mds:def-exponential-function) and the first two terms of its Taylor expansion at $0$, for @exm-taylor-1d.
+The vertical segment at the input $1$ is the remainder term, about $0.718$ long.
+
+:::

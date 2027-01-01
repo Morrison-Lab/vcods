@@ -24,4 +24,8 @@ $$
 \end{aligned}
 $$
 
+@fig-qf-entry-bound shows the same [bound](@mcs:def-bound) in every [direction](@vcods:def-direction).
+
+{{< include /vcods/_subfiles/vector-calc/_fig-qf-entry-bound.qmd >}}
+
 :::

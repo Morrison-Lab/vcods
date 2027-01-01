@@ -1,0 +1,72 @@
+::: {#fig-sensitivity}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: sensitivity-fig-r
+#| fig-alt: >-
+#|   Line graph for b from 0 to 5. The blue curve, b squared, rises from 0 to
+#|   25. The vermilion dashed line touches it at the black point where b is 3
+#|   and the value is 9. The line crosses 0 at b of 1.5 and reaches 21 at b
+#|   of 5, below the curve.
+#| fig-height: 3.5
+#| fig-width: 5
+sn_b <- seq(0, 5, length.out = 101)
+sn_lines <- tibble::tibble(
+  b = c(sn_b, sn_b),
+  value = c(sn_b^2, 9 + 6 * (sn_b - 3)),
+  line = rep(c("Minimum value", "Tangent line"), each = 101)
+)
+ggplot2::ggplot(
+  sn_lines,
+  ggplot2::aes(x = b, y = value, colour = line, linetype = line)
+) +
+  ggplot2::geom_line() +
+  ggplot2::annotate("point", x = 3, y = 9, size = 3) +
+  ggplot2::scale_colour_manual(values = c("#0072B2", "#D55E00")) +
+  ggplot2::scale_linetype_manual(values = c("solid", "dashed")) +
+  ggplot2::labs(
+    x = "Right side of the constraint, b",
+    y = "Value",
+    colour = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: sensitivity-fig-python
+#| fig-alt: >-
+#|   Line graph for b from 0 to 5. The blue curve, b squared, rises from 0 to
+#|   25. The vermilion dashed line touches it at the black point where b is 3
+#|   and the value is 9. The line crosses 0 at b of 1.5 and reaches 21 at b
+#|   of 5, below the curve.
+#| fig-height: 3.5
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+sn_b_ax = np.linspace(0, 5, 101)
+fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+ax.plot(sn_b_ax, sn_b_ax**2, color="#0072B2", label="Minimum value")
+ax.plot(sn_b_ax, 9 + 6 * (sn_b_ax - 3), "--", color="#D55E00",
+        label="Tangent line")
+ax.plot(3, 9, "o", color="black")
+ax.set_xlabel("Right side of the constraint, b")
+ax.set_ylabel("Value")
+fig.legend(loc="outside lower center", ncols=2)
+plt.show();
+```
+
+:::
+
+The curve shows the [minimum](@mds:def-minimum) value of the [problem](#def-minimization-problem) in @exm-sensitivity,
+as the right side of its constraint changes.
+The [slope](@mds:def-slope) of the [tangent line](@mds:def-tangent-line) at the black dot is the [sensitivity](#def-sensitivity), $6$.
+The curve stays close to the line near the dot.
+
+:::
