@@ -45,7 +45,7 @@ The left side is the [difference quotient](@mds:def-difference-quotient) at the 
 The step is positive and [tends to](@mds:def-limit) $0$ as $t \to 0^+$.
 So the left side tends to $f'_+(c)$.
 The right side does not depend on $t$.
-A limit keeps the [inequality](@mcs:def-inequality):
+A [limit](@mds:def-limit) keeps the [inequality](@mcs:def-inequality):
 
 $$
 f'_+(c) \le \diffquot{f}{c}{h}.
