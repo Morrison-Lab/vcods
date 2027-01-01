@@ -24,7 +24,8 @@ The notes on this topic are split across these pages:
   [continuity in several variables](vector-calculus-hessian.qmd#def-continuous-several),
   and the [symmetry of the Hessian](vector-calculus-hessian.qmd#thm-hessian-symmetric).
 - The [Directional Derivatives](vector-calculus-directional-derivatives.qmd) page:
-  why a step along the gradient increases a function fastest.
+  why a step along the gradient increases a function fastest,
+  and the [vector field](vector-calculus-directional-derivatives.qmd#def-vector-field) of its gradients.
 
 A link to a section, theorem or definition on this page from before the split
 goes on to the page that now holds it.
