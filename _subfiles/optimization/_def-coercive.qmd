@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: K is a set, f and g are functions, c is a number and r is the radius of a ball, the letters that this page is stated in -->
+
+
+:::{#def-coercive}
+#### Coercive function
+
+A [function](@mcs:def-function) $f : \reals^p \to \reals$ is **coercive**
+if for every number $c$ there is a radius $r > 0$
+such that $f$ is above $c$ outside the [ball](#def-ball) $\ball{\vzero}{r}$
+[@wikipedia_coercive_function]:
+
+$$f(\vx) > c \text{ for every } \vx \in \reals^p \text{ with } \norm{\vx} \ge r$$ {#eq-coercive}
+
+<!-- wiktionary-link: wrong-sense: coercive -->
+
+:::

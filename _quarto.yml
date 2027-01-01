@@ -72,6 +72,7 @@ page-xrefs:
     pages:
       - optimization-critical-points.qmd
       - optimization-optimality.qmd
+      - optimization-existence.qmd
       - optimization-convex-sets.qmd
       - optimization-convexity.qmd
       - optimization-constrained.qmd

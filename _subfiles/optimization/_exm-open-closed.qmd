@@ -1,0 +1,27 @@
+<!-- check-literal-math-letters: ignore-file: K is a set, f and g are functions, c is a number and r is the radius of a ball, the letters that this page is stated in -->
+
+
+:::{#exm-open-closed}
+#### Two discs and a square
+
+@fig-open-closed shows three [sets](@mcs:def-set) in the plane:
+
+- The disc $\cb{\vx \in \reals^2 : \norm{\vx} < 1}$ is [open](#def-open-set).
+  Its [boundary points](#def-boundary-point) form the [circle](@lads:def-circle) around it,
+  and none of them is in the disc.
+- The disc $\cb{\vx \in \reals^2 : \norm{\vx} \le 1}$ is [closed](#def-closed-set).
+  Its boundary points are the same circle,
+  and all of them are in this disc.
+- The square $\cb{\vx \in \reals^2 : x_1 \in (0, 1] \text{ and } x_2 \in (0, 1]}$ is neither open nor closed.
+  It holds its right and top edges,
+  and not its left and bottom edges.
+
+All three are [bounded](#def-bounded-set),
+since each is a [subset](@mcs:def-subset) of $\ball{\vzero}{2}$.
+
+A [closed half-space](@lads:def-closed-half-space) such as $\cb{\vx \in \reals^2 : x_1 \ge 0}$ is a [closed set](#def-closed-set)
+that is not bounded.
+
+{{< include /vcods/_subfiles/optimization/_fig-open-closed.qmd >}}
+
+:::

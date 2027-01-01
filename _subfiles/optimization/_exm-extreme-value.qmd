@@ -1,0 +1,31 @@
+<!-- check-literal-math-letters: ignore-file: K is a set, f and g are functions, c is a number and r is the radius of a ball, the letters that this page is stated in -->
+
+
+:::{#exm-extreme-value}
+#### A product on a disc
+
+Let $f(\vx) = x_1 x_2$ on the disc $K = \cb{\vx \in \reals^2 : \norm{\vx} \le 1}$.
+The disc is [closed](#def-closed-set) and [bounded](#def-bounded-set),
+and $f$ is [continuous on](#def-continuous-on) it.
+So [a global minimizer exists](#thm-extreme-value). <!-- check-title-references: allow: the link text is the claim itself -->
+We can then find it by ruling out the other [points](@lads:def-real-coordinate-space):
+
+- A [minimizer](@mds:def-global-minimizer) at an [interior point](#def-interior-point) of $K$ would be [a stationary point](#thm-first-order-condition).
+  The [gradient](#def-vector-derivative) $\tp{(x_2, x_1)}$ is $\vzero$ only at the [zero vector](@lads:def-zero-vector).
+  The value there is $0$,
+  and the value at $(0.6, -0.6)$ is $-0.36$.
+- So a minimizer is a [boundary point](#def-boundary-point), with $x_1^2 + x_2^2 = 1$.
+  For such a point, $(x_1 + x_2)^2 = 1 + 2 x_1 x_2$.
+  A square is never negative.
+  So $x_1 x_2$ is at least $-1/2$.
+
+The value is $-1/2$ when $x_1 = -x_2$.
+Two points of the boundary [circle](@lads:def-circle) satisfy this equation:
+
+$$\vx^* = \pm \frac{1}{\sqrt{2}} (1, -1)$$ {#eq-product-minimizers}
+
+@fig-product-boundary shows the values of $f$ on the boundary.
+
+{{< include /vcods/_subfiles/optimization/_fig-product-boundary.qmd >}}
+
+:::

@@ -1,0 +1,102 @@
+<!-- check-literal-math-letters: ignore-file: K is a set, f and g are functions, c is a number and r is the radius of a ball, the letters that this page is stated in -->
+
+
+::: {#fig-coercive}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: coercive-r
+#| fig-alt: >-
+#|   Two curves over inputs from -3 to 8. The dashed one falls toward zero
+#|   and never turns up. The solid one, with the penalty, falls, reaches
+#|   its lowest point between 1 and 2, and then rises.
+#| fig-height: 4
+#| fig-width: 6
+inputs_co <- seq(
+  from = -3,
+  to = 8,
+  length.out = 221
+)
+curves_co <- tibble::tibble(input = inputs_co) |>
+  dplyr::mutate(
+    `without penalty` = log1p(exp(-input)),
+    `with penalty` = `without penalty` + 0.1 * input^2
+  ) |>
+  tidyr::pivot_longer(
+    cols = !input,
+    names_to = "version",
+    values_to = "height"
+  ) |>
+  labelled::set_variable_labels(
+    input = "input",
+    height = "value of the function"
+  )
+lowest_co <- curves_co |>
+  dplyr::filter(version == "with penalty") |>
+  dplyr::slice_min(height)
+colours_co <- c("#D55E00", "#0072B2")
+curves_co |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = input,
+    y = height,
+    colour = version
+  ) +
+  ggplot2::geom_line(
+    mapping = ggplot2::aes(linetype = version),
+    linewidth = 1
+  ) +
+  ggplot2::geom_point(
+    data = lowest_co,
+    size = 3,
+    show.legend = FALSE
+  ) +
+  ggplot2::scale_colour_manual(
+    name = NULL,
+    values = colours_co
+  ) +
+  ggplot2::scale_linetype_discrete(name = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: coercive-python
+#| fig-alt: >-
+#|   Two curves over inputs from -3 to 8. The dashed one falls toward zero
+#|   and never turns up. The solid one, with the penalty, falls, reaches
+#|   its lowest point between 1 and 2, and then rises.
+import matplotlib.pyplot as plt
+import numpy as np
+
+inputs_co = np.linspace(-3, 8, 221)
+decay_co = np.exp(-inputs_co)
+plain_co = np.log1p(decay_co)
+penalized_co = plain_co + 0.1 * inputs_co**2
+lowest_co = penalized_co.argmin()
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+ax.plot(
+    inputs_co, penalized_co,
+    color="#D55E00", linewidth=2, label="with penalty")
+ax.plot(
+    inputs_co, plain_co, color="#0072B2", linestyle="--",
+    linewidth=2, label="without penalty")
+ax.plot(
+    inputs_co[lowest_co], penalized_co[lowest_co],
+    color="#D55E00", marker="o", markersize=8)
+ax.set_xlabel("input")
+ax.set_ylabel("value of the function")
+fig.legend(loc="outside lower center", ncols=2);
+plt.show()
+```
+
+:::
+
+The [function](@mcs:def-function) $\logf{1 + \expf{-w}}$ falls forever, and adding $0.1 w^2$ makes it [coercive](#def-coercive).
+The dot marks the [minimum](@mds:def-minimum) of the sum.
+
+:::

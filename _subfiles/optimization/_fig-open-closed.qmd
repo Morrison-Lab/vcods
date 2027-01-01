@@ -1,0 +1,193 @@
+<!-- check-literal-math-letters: ignore-file: K is a set, f and g are functions, c is a number and r is the radius of a ball, the letters that this page is stated in -->
+
+
+::: {#fig-open-closed}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: open-closed-r
+#| fig-alt: >-
+#|   Three shaded sets in the plane. The open disc has a dashed edge, the
+#|   closed disc has a solid edge, and the square has solid right and top
+#|   edges and dashed left and bottom edges. In the closed disc, a small
+#|   circle around a point near the centre stays inside the disc, and a
+#|   small circle around a point on the edge lies partly outside.
+#| fig-height: 3
+#| fig-width: 7
+set_names <- c("open disc", "closed disc", "neither")
+angles <- seq(
+  from = 0,
+  to = 2 * pi,
+  length.out = 121
+)
+circle <- tibble::tibble(angle = angles) |>
+  dplyr::mutate(
+    first = cos(angle),
+    second = sin(angle)
+  )
+disc_names <- c("open disc", "closed disc")
+discs <- circle |>
+  tidyr::expand_grid(shape = disc_names)
+square <- tibble::tribble(
+  ~first, ~second,
+  0, 0,
+  1, 0,
+  1, 1,
+  0, 1
+) |>
+  dplyr::mutate(shape = "neither")
+areas <- discs |>
+  dplyr::bind_rows(square) |>
+  dplyr::mutate(
+    shape = factor(
+      shape,
+      levels = set_names
+    )
+  )
+square_edges <- tibble::tribble(
+  ~edge, ~side, ~first, ~second,
+  "in the set", "a", 1, 0,
+  "in the set", "a", 1, 1,
+  "in the set", "a", 0, 1,
+  "not in the set", "b", 0, 1,
+  "not in the set", "b", 0, 0,
+  "not in the set", "b", 1, 0
+) |>
+  dplyr::mutate(shape = "neither")
+edges <- discs |>
+  dplyr::mutate(
+    side = "a",
+    edge = dplyr::if_else(
+      condition = shape == "open disc",
+      true = "not in the set",
+      false = "in the set"
+    )
+  ) |>
+  dplyr::bind_rows(square_edges) |>
+  dplyr::mutate(
+    shape = factor(
+      shape,
+      levels = set_names
+    )
+  )
+marked <- tibble::tribble(
+  ~kind, ~at_first, ~at_second,
+  "interior point", -0.3, 0,
+  "boundary point", 1, 0
+) |>
+  dplyr::mutate(
+    shape = factor(
+      "closed disc",
+      levels = set_names
+    )
+  )
+small_balls <- marked |>
+  tidyr::expand_grid(circle) |>
+  dplyr::mutate(
+    first = at_first + 0.3 * first,
+    second = at_second + 0.3 * second
+  )
+kind_colours <- c("#D55E00", "#0072B2")
+areas |>
+  labelled::set_variable_labels(
+    first = "first coordinate",
+    second = "second coordinate"
+  ) |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = first,
+    y = second
+  ) +
+  ggplot2::geom_polygon(fill = "grey80") +
+  ggplot2::geom_path(
+    data = edges,
+    mapping = ggplot2::aes(
+      linetype = edge,
+      group = side
+    ),
+    linewidth = 0.8
+  ) +
+  ggplot2::geom_path(
+    data = small_balls,
+    mapping = ggplot2::aes(colour = kind)
+  ) +
+  ggplot2::geom_point(
+    data = marked,
+    mapping = ggplot2::aes(
+      x = at_first,
+      y = at_second,
+      colour = kind
+    ),
+    size = 2
+  ) +
+  ggplot2::facet_wrap("shape") +
+  ggplot2::coord_equal() +
+  ggplot2::scale_colour_manual(
+    name = NULL,
+    values = kind_colours
+  ) +
+  ggplot2::scale_linetype_discrete(name = NULL) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: open-closed-python
+#| fig-alt: >-
+#|   Three shaded sets in the plane. The open disc has a dashed edge, the
+#|   closed disc has a solid edge, and the square has solid right and top
+#|   edges and dashed left and bottom edges. In the closed disc, a small
+#|   circle around a point near the centre stays inside the disc, and a
+#|   small circle around a point on the edge lies partly outside.
+import matplotlib.pyplot as plt
+import numpy as np
+
+angles = np.linspace(0, 2 * np.pi, 121)
+across = np.cos(angles)
+up = np.sin(angles)
+marked = [
+    ("interior point", -0.3, "#0072B2"),
+    ("boundary point", 1, "#D55E00"),
+]
+fig, axes = plt.subplots(
+    1, 3, figsize=(7, 3.5), sharex=True, sharey=True,
+    layout="constrained")
+open_ax, closed_ax, neither_ax = axes
+open_ax.set_title("open disc")
+closed_ax.set_title("closed disc")
+neither_ax.set_title("neither")
+for ax in (open_ax, closed_ax):
+    ax.fill(across, up, color="0.8")
+neither_ax.fill([0, 1, 1, 0], [0, 0, 1, 1], color="0.8")
+open_ax.plot(across, up, color="black", linestyle="--")
+closed_ax.plot(across, up, color="black", label="edge in the set")
+neither_ax.plot([1, 1, 0], [0, 1, 1], color="black")
+neither_ax.plot(
+    [0, 0, 1], [1, 0, 0],
+    color="black", linestyle="--", label="edge not in the set")
+for name, centre, colour in marked:
+    closed_ax.plot(
+        centre + 0.3 * across, 0.3 * up, color=colour, linewidth=1)
+    closed_ax.plot(
+        centre, 0, color=colour, marker="o", linestyle="none", label=name)
+for ax in axes:
+    ax.set_aspect("equal")
+closed_ax.set_xlabel("first coordinate")
+open_ax.set_ylabel("second coordinate")
+fig.legend(loc="outside lower center", ncols=2);
+plt.show()
+```
+
+:::
+
+An [open](#def-open-set) disc, a [closed](#def-closed-set) disc, and a square that is neither.
+A solid edge is in the [set](@mcs:def-set),
+and a dashed edge is not.
+In the closed disc, a small [ball](#def-ball) around the [interior point](#def-interior-point) stays inside,
+and every ball around the [boundary point](#def-boundary-point) goes outside.
+
+:::

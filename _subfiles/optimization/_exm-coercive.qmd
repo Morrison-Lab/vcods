@@ -1,0 +1,25 @@
+<!-- check-literal-math-letters: ignore-file: K is a set, f and g are functions, c is a number and r is the radius of a ball, the letters that this page is stated in -->
+
+
+:::{#exm-coercive}
+#### A penalty that creates a minimum
+
+Let $f(w) = \logf{1 + \expf{-w}}$.
+Its values are above $0$ and fall toward $0$ as $w$ grows.
+So $f$ has no [minimum](@mds:def-minimum).
+It is not [coercive](#def-coercive).
+
+Now add a penalty on large inputs:
+
+$$g(w) = \logf{1 + \expf{-w}} + 0.1 w^2$$ {#eq-penalized-example}
+
+The [logarithm](@mds:def-logarithm) is positive.
+So $g(w) > 0.1 w^2$.
+For any number $c > 0$, $g(w) > c$ whenever $\abs{w} \ge \sqrt{10 c}$.
+So $g$ is coercive,
+and [it has a minimum](#thm-coercive-minimum).
+@fig-coercive shows both [functions](@mcs:def-function).
+
+{{< include /vcods/_subfiles/optimization/_fig-coercive.qmd >}}
+
+:::

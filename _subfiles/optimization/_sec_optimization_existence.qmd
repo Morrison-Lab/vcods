@@ -1,0 +1,62 @@
+The conditions on the [Optimality Conditions](#sec-optimality-first-order) page say what a [minimizer](@mds:def-global-minimizer) must look like, if there is one.
+This page gives conditions under which one exists.
+
+# Interior and boundary {#sec-interior-boundary}
+
+{{< include /vcods/_subfiles/optimization/_def-interior-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/_def-boundary-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/_def-open-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/_def-closed-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/_def-bounded-set.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/_exm-open-closed.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/_thm-sublevel-closed.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/_exm-sublevel-closed.qmd >}}
+
+# The extreme value theorem {#sec-extreme-value}
+
+{{< include /vcods/_subfiles/optimization/_thm-extreme-value.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/_exm-extreme-value.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/_exm-no-minimum.qmd >}}
+
+# Minima over the whole space {#sec-coercive}
+
+{{< include /vcods/_subfiles/optimization/_def-coercive.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/_exm-coercive-norm.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/_thm-coercive-minimum.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/optimization/_exm-coercive.qmd >}}

@@ -1,0 +1,34 @@
+<!-- check-literal-math-letters: ignore-file: K is a set, f and g are functions, c is a number and r is the radius of a ball, the letters that this page is stated in -->
+
+
+:::{#thm-sublevel-closed}
+#### A continuous function is at most c on a closed set
+
+Let the [function](@mcs:def-function) $f : \reals^p \to \reals$ be [continuous at](#def-continuous-several) every [point](@lads:def-real-coordinate-space),
+and let $c$ be a number.
+Then this [set](@mcs:def-set) is [closed](#def-closed-set):
+
+$$\cb{\vx \in \reals^p : f(\vx) \le c}$$ {#eq-sublevel-set}
+
+:::
+
+::: proof
+
+Let $\vx$ be a [point](@lads:def-real-coordinate-space) outside the [set](@mcs:def-set).
+Then $f(\vx) > c$.
+Take $\tolout = f(\vx) - c$ in [the definition of continuity](#def-continuous-several).
+It gives a [ball](#def-ball) $\ball{\vx}{r}$ whose points $\vy$ all satisfy
+
+$$
+\ba
+f(\vy) &> f(\vx) - \tolout
+\\
+&= c.
+\ea
+$$ {#eq-sublevel-ball}
+
+So this ball holds no point of the set,
+and $\vx$ is not a [boundary point](#def-boundary-point) of it.
+Every boundary point is therefore in the set.
+
+:::
