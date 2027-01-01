@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 08:51:28 (PST)
+Last modified: 2027-01-01 09:07:51 (PST)
 
 # 1 Row-vector derivatives and Jacobians
 
@@ -871,7 +871,7 @@ See Felippa [\[10\]](#ref-felippa_ifem_matrix_calculus), and Wikipedia contribut
 > $$\begin{aligned}
 > \frac{f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}(1 + h, 2)) - f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}}(1, 2))}{h}
 > &= \frac{(3 + h)^2 + 2(1 + h) - 11}{h}
-> && \text{(substitute } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{g}}\vphantom{g}} \text{ and } f \text{)}
+> && \text{(substitute)}
 > \\
 > &= \frac{8h + h^2}{h}
 > && \text{(expand)}
