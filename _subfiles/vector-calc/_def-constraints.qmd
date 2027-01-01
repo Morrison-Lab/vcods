@@ -1,0 +1,7 @@
+::: {#def-constraints}
+#### Constraints
+
+When the feasible set $F$ (@def-feasible-set) is the set of points that satisfy some equations or inequalities,
+those equations or inequalities are the **constraints**.
+
+:::

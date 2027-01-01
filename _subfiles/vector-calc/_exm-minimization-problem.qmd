@@ -1,0 +1,25 @@
+::: {#exm-minimization-problem}
+#### Minimizing over a line
+
+In the problem of minimizing $x_1^2 + x_2^2$ subject to $3 x_1 + 4 x_2 = 5$,
+the objective function is $f(\vx) = x_1^2 + x_2^2$,
+and the feasible set is the line of @exm-feasible-set.
+The feasible point $\tp{(1, 0.5)}$ has
+
+$$
+\begin{aligned}
+f(1, 0.5) &= 1 + 0.25 \\
+&= 1.25.
+\end{aligned}
+$$
+
+$\vzero$ minimizes $f$ over all of $\reals^2$, with $f(\vzero) = 0$,
+but it is not a minimizer over the feasible set, because it is not feasible.
+
+$\tp{(1, 0.5)}$ is not a minimizer over the feasible set either.
+In @fig-minimize-over-line, part of the line is inside the circle of points where $f$ is $1.25$,
+and $f$ is less than $1.25$ at those feasible points.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-minimize-over-line.qmd >}}
+
+:::

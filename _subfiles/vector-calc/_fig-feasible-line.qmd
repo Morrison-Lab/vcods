@@ -1,0 +1,82 @@
+::: {#fig-feasible-line}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: feasible-line-r
+#| fig-alt: >-
+#|   Plot over the plane of a blue straight line that falls from (-0.33, 1.5)
+#|   to (1.67, 0). A filled vermilion dot on the line at (1, 0.5) is labeled
+#|   feasible. An open vermilion dot at the origin, below and to the left of
+#|   the line, is labeled not feasible.
+#| fig-height: 4
+#| fig-width: 5
+fl_label_x1 <- "x1"
+fl_label_x2 <- "x2"
+fl_line_x1 <- c(-0.5, 2)
+fl_line_x2 <- (5 - 3 * fl_line_x1) / 4
+fl_line <- tibble::tibble(x1 = fl_line_x1, x2 = fl_line_x2)
+fl_points_x1 <- c(1, 0)
+fl_points_x2 <- c(0.5, 0)
+fl_points_name <- c("feasible", "not feasible")
+fl_points <- tibble::tibble(
+  x1 = fl_points_x1,
+  x2 = fl_points_x2,
+  name = fl_points_name
+)
+fl_shapes <- c(feasible = 16, `not feasible` = 1)
+ggplot2::ggplot() +
+  ggplot2::aes(x = x1, y = x2) +
+  ggplot2::geom_line(data = fl_line, colour = "#0072B2", linewidth = 1) +
+  ggplot2::geom_point(
+    data = fl_points, mapping = ggplot2::aes(shape = name),
+    colour = "#D55E00", size = 3, stroke = 1.2
+  ) +
+  ggplot2::geom_text(
+    data = fl_points, mapping = ggplot2::aes(label = name),
+    colour = "#A04000", hjust = 0, nudge_x = 0.1, nudge_y = 0.05
+  ) +
+  ggplot2::scale_shape_manual(values = fl_shapes, guide = "none") +
+  ggplot2::coord_fixed(xlim = c(-0.5, 2), ylim = c(-0.5, 2)) +
+  ggplot2::labs(x = fl_label_x1, y = fl_label_x2)
+```
+
+### Python
+
+```{python}
+#| label: feasible-line-python
+#| fig-alt: >-
+#|   Plot over the plane of a blue straight line that falls from (-0.33, 1.5)
+#|   to (1.67, 0). A filled vermilion dot on the line at (1, 0.5) is labeled
+#|   feasible. An open vermilion dot at the origin, below and to the left of
+#|   the line, is labeled not feasible.
+#| fig-height: 4
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+fl_x1 = np.array([-0.5, 2])
+fl_x2 = (5 - 3 * fl_x1) / 4
+fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
+ax.plot(fl_x1, fl_x2, color="#0072B2", linewidth=2)
+ax.plot(1, 0.5, "o", color="#D55E00", markersize=8)
+ax.plot(0, 0, "o", color="#D55E00", markersize=8,
+        markerfacecolor="none", markeredgewidth=2)
+ax.text(1.1, 0.55, "feasible", color="#A04000")
+ax.text(0.1, 0.05, "not feasible", color="#A04000")
+ax.set_xlim(-0.5, 2)
+ax.set_ylim(-0.5, 2)
+ax.set_aspect("equal")
+ax.set_xlabel("x1")
+ax.set_ylabel("x2")
+plt.show();
+```
+
+:::
+
+The blue line is the feasible set of the constraint $3 x_1 + 4 x_2 = 5$.
+The filled dot $\tp{(1, 0.5)}$ is on the line, and the open dot $\vzero$ is not.
+
+:::
