@@ -4,7 +4,7 @@
 - The epigraph of $f(x) = \abs{x}$ is $\cb{(x, s) : \abs{x} \le s}$, a wedge.
   <!-- check-ai-tells: allow: the intersection of two half-planes is the set operation -->
   It is the intersection of the half-planes $\cb{(x, s) : s - x \ge 0}$ and $\cb{(x, s) : s + x \ge 0}$.
-  Each [half-plane](#def-half-plane) is [convex](#def-convex-set) by the argument in @exm-convex-hull.
+  Each [half-plane](#def-half-plane) is [convex](#def-convex-set) by the reasoning in @exm-convex-hull.
   So the wedge is convex (@thm-convex-intersection), and $\abs{x}$ is convex by @thm-epigraph.
 - The epigraph of $g(x) = -x^2$ is not convex:
   $(-1, -1)$ and $(1, -1)$ are in it, since $g(\pm 1) = -1$,
