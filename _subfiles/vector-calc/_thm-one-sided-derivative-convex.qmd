@@ -56,7 +56,7 @@ and $h f'_+(c) \ge 0$,
 so $f(c + h) - f(c) \ge 0$.
 
 Suppose $h < 0$.
-Dividing @eq-one-sided-derivative-convex-chord by the negative number $th$ reverses the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality):
+Dividing @eq-one-sided-derivative-convex-chord by the negative number $th$ reverses the [inequality](@mcs:def-inequality):
 
 $$
 \diffquot{f}{c}{th} \ge \diffquot{f}{c}{h}.
