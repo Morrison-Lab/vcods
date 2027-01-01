@@ -1,0 +1,120 @@
+<!-- check-literal-math-letters: ignore-file: f, g and x are the function, the field and the point that this section is stated in -->
+
+<!-- no-3d: the arrows lie in the input plane, and a surface would tilt them -->
+
+::: {#fig-gradient-field}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: gradient-field-r
+#| fig-alt: >-
+#|   Three ellipses around the origin, wider than they are tall,
+#|   with an arrow at each point whose coordinates are whole numbers
+#|   from -2 to 2. Every arrow points away from the origin, at a
+#|   right angle to the ellipse through its start. They grow with
+#|   the distance from the origin, fastest in the vertical direction.
+#|   The origin itself has a dot and no arrow.
+#| fig-height: 5
+#| fig-width: 6
+axis_gf <- seq(-3, 3, by = 0.05)
+plane_gf <- tidyr::expand_grid(
+  first = axis_gf,
+  second = axis_gf
+) |>
+  dplyr::mutate(value = first^2 + 2 * second^2) |>
+  labelled::set_variable_labels(
+    first = "first coordinate",
+    second = "second coordinate"
+  )
+# One tenth of the gradient (2 first, 4 second) at each grid point.
+field_gf <- tidyr::expand_grid(
+  first = -2:2,
+  second = -2:2
+) |>
+  dplyr::mutate(
+    first_end = first + 0.1 * 2 * first,
+    second_end = second + 0.1 * 4 * second,
+    is_origin = first == 0 & second == 0
+  )
+arrows_gf <- dplyr::filter(field_gf, !is_origin)
+origin_gf <- dplyr::filter(field_gf, is_origin)
+head_length_gf <- grid::unit(0.08, "inches")
+head_gf <- ggplot2::arrow(length = head_length_gf)
+levels_gf <- c(1, 4, 9)
+plane_gf |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = first,
+    y = second
+  ) +
+  ggplot2::geom_contour(
+    ggplot2::aes(z = value),
+    breaks = levels_gf, # check-unexplained-choices: allow
+    colour = "grey50"
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      xend = first_end,
+      yend = second_end
+    ),
+    data = arrows_gf,
+    arrow = head_gf,
+    colour = "#009E73",
+    linewidth = 0.8
+  ) +
+  ggplot2::geom_point(
+    data = origin_gf,
+    colour = "#009E73"
+  ) +
+  ggplot2::coord_equal()
+```
+
+### Python
+
+```{python}
+#| label: gradient-field-python
+#| fig-alt: >-
+#|   Three ellipses around the origin, wider than they are tall,
+#|   with an arrow at each point whose coordinates are whole numbers
+#|   from -2 to 2. Every arrow points away from the origin, at a
+#|   right angle to the ellipse through its start. They grow with
+#|   the distance from the origin, fastest in the vertical direction.
+#|   The origin itself has a dot and no arrow.
+#| fig-height: 5
+#| fig-width: 6
+import matplotlib.pyplot as plt
+import numpy as np
+
+axis_gf = np.linspace(-3, 3, 121)
+first_gf, second_gf = np.meshgrid(axis_gf, axis_gf)
+value_gf = first_gf**2 + 2 * second_gf**2
+whole_gf = np.arange(-2, 3)
+start_first, start_second = np.meshgrid(whole_gf, whole_gf)
+fig, ax = plt.subplots(figsize=(6, 5), layout="constrained")
+ax.contour(
+    first_gf, second_gf, value_gf, levels=[1, 4, 9], colors="grey",
+)
+# One tenth of the gradient (2 first, 4 second) at each grid point.
+ax.quiver(
+    start_first, start_second, 2 * start_first, 4 * start_second,
+    angles="xy", scale_units="xy", scale=10, color="#009E73",
+)
+ax.plot(0, 0, marker="o", color="#009E73")
+ax.set_aspect("equal")
+ax.set_xlabel("first coordinate")
+ax.set_ylabel("second coordinate")
+plt.show()
+```
+
+:::
+
+The [gradient](#def-vector-derivative) of $f(\vx) = x_1^2 + 2 x_2^2$ at 25 [points](@lads:def-real-coordinate-space), over the [level curves](#def-level-curve) of $f$ for the levels 1, 4, and 9.
+Each arrow starts at its point.
+It is drawn at one tenth of its length,
+so that the arrows do not overlap.
+At the origin the gradient is zero (dot).
+
+:::
