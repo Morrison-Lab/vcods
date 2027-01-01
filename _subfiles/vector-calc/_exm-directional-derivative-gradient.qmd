@@ -23,8 +23,7 @@ D_{\vu} f(\vx)
 $$ {#eq-directional-derivative-dot}
 
 which agrees with the [limit](@mds:def-limit).
-For any other [direction](#def-direction) at $\vx$,
-one more [dot product](@lads:def-dot-product) with the same gradient is enough.
+Each other [direction](#def-direction) at $\vx$ needs only one more [dot product](@lads:def-dot-product) with the same gradient.
 
 @fig-directional-derivative-plane draws the two [vectors](@lads:def-column-vector) on the [level curves](#def-level-curve) of $f$.
 

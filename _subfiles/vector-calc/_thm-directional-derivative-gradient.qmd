@@ -24,10 +24,10 @@ The [limit](@mds:def-limit) in @eq-directional-derivative is the derivative of $
 $$
 \ba
 D_{\vu} f(\vx)
-&= \left. \derivf{}{h} f(\vec{g}(h)) \right|_{h = 0}
+&= \evalbar{\derivf{}{h} f(\vec{g}(h))}_{h = 0}
 && \text{(definition)}
 \\
-&= \left. \derivf{\vec{g}}{h} \gradf{f}(\vec{g}(h)) \right|_{h = 0}
+&= \evalbar{\derivf{\vec{g}}{h} \gradf{f}(\vec{g}(h))}_{h = 0}
 && \text{(chain rule)}
 \\
 &= \tprod{\vu}{\gradf{f}(\vx)}
