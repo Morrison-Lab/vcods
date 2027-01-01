@@ -21,7 +21,7 @@ The proof of @thm-chain-vec changes one output at a time (@fig-chain-vec-steps):
 The total change in $z$ is $7 + 2 = 9$.
 
 Now let the step be any nonzero number $h$.
-Dividing the change in $z$ by the step gives the quotient whose limit is the partial derivative:
+Dividing the change in $z$ by the step gives the [quotient](@mds:def-difference-quotient) whose [limit](@mds:def-limit) is the partial derivative:
 
 $$
 \ba
@@ -32,12 +32,12 @@ $$
 &= \frac{8h + h^2}{h}
 && \text{(expand the square and collect terms)}
 \\
-&= 8 + h,
+&= 8 + h.
 && \text{(divide by } h \text{)}
 \ea
 $$ {#eq-chain-vec-steps-quotient}
 
-which is $9$ at $h = 1$ and goes to $8$ as $h \to 0$.
+This quotient is $9$ for the step $h = 1$, and its limit is $8$.
 The [vector](@lads:def-column-vector) chain rule gives the same value:
 @exm-chain-vec found $\deriv{x_1} z = 2x_1 + 3x_2$,
 which is $8$ at $\vx = \tp{(1, 2)}$.
