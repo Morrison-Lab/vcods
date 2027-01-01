@@ -61,7 +61,8 @@ plt.show();
 
 :::
 
-The first seven [iterates](#def-iterate) of @exm-vector-sequence-limit, from $\tp{(4, 2)}$ toward the [limit](#def-vector-sequence-limit) $\vzero$, marked with a cross.
+The [points](@lads:def-real-coordinate-space) are the first seven [iterates](#def-iterate) of @exm-vector-sequence-limit.
+They start at $\tp{(4, 2)}$ and approach the [limit](#def-vector-sequence-limit) $\vzero$, marked with a cross.
 Each iterate is half as far from $\vzero$ as the one before it.
 
 :::

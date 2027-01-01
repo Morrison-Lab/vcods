@@ -57,6 +57,7 @@ plt.show();
 
 :::
 
-The cars of @exm-stationary-least-squares and the line whose two coefficients make the [gradient](#def-vector-derivative) $\vzero$.
+Each [point](@lads:def-real-coordinate-space) is a car of @exm-stationary-least-squares,
+and the line is the one whose two coefficients make the [gradient](#def-vector-derivative) $\vzero$.
 
 :::

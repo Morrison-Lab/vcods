@@ -66,7 +66,7 @@ plt.show();
 
 :::
 
-The [minimum](@mds:def-minimum) value in @exm-qp-sensitivity, as the right side of the constraint changes.
+The solid curve is the [minimum](@mds:def-minimum) value in @exm-qp-sensitivity, as the right side of the constraint changes.
 The marked [point](@lads:def-real-coordinate-space) is where the right side is $5$.
 The [tangent line](@mds:def-tangent-line) there has [slope](@mds:def-slope) $0.4$, which is $-\lagmult^*$.
 

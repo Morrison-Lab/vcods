@@ -66,7 +66,7 @@ plt.show();
 
 :::
 
-One slice through the [stationary point](#def-stationary-point) of each function in @exm-convex-stationary.
+Each panel is a slice through the [stationary point](#def-stationary-point) of one function in @exm-convex-stationary.
 On the left, the second coordinate is $0$,
 and the [convex function](@mds:def-convex-function) is lowest at its stationary point.
 On the right, the first coordinate is $0$,
