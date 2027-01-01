@@ -36,6 +36,10 @@ goes on to the page that now holds it.
   is a standard textbook on multivariable and vector calculus.
   It covers differentiation of functions of several variables, multiple integrals,
   line and surface integrals, and the theorems of Green, Gauss, and Stokes.
+- @deisenroth2020mml, Chapter 5,
+  covers the calculus that machine learning uses.
+  Its topics include [partial derivatives](#def-partial-derivative), [Jacobian matrices](#def-jacobian-matrix), and the [Hessian](#def-hessian). <!-- check-forward-crossrefs: allow: a reading list describes sources, not this page's content -->
+  Its authors keep [a free PDF](https://mml-book.github.io/book/mml-book.pdf) online.
 - @petersen2012matrix
   is a free desk reference that collects matrix identities.
   Its chapter on derivatives lists derivatives of vector and matrix expressions,

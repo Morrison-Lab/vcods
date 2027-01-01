@@ -71,6 +71,10 @@ The [dynamical systems](discrete-dynamical-systems.qmd#def-discrete-dynamical-sy
 
 - @boyd2004convex
   is the standard reference on convex optimization, covering convex sets, convex functions, convex optimization problems, duality, unconstrained minimization, and interior-point methods.
+- @deisenroth2020mml, Chapter 7,
+  is a short introduction with machine learning examples.
+  It covers [gradient descent](#def-gradient-descent), [Lagrange multipliers](#def-lagrange-multipliers), and [convex optimization problems](#def-convex-optimization-problem). <!-- check-forward-crossrefs: allow: a reading list describes sources, not this page's content -->
+  Its authors keep [a free PDF](https://mml-book.github.io/book/mml-book.pdf) online.
 - @nocedal2006numerical
   is a comprehensive reference on continuous numerical optimization, covering line search methods, trust-region methods, conjugate gradient methods, quasi-Newton methods, and nonlinear equations.
 - [Vector Calculus in Lean](https://adam.math.hhu.de/g/andrewpringle/lean-server-vector-calculus-game)
