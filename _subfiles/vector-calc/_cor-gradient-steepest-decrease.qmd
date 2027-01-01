@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: f, x, u, h and g are the function, the point, the direction, the step and the path that this section is stated in -->
+
+:::{#cor-gradient-steepest-decrease}
+#### The negative gradient points in the direction of steepest decrease
+
+Let $f$ and $\vx$ be as in @thm-gradient-steepest.
+The smallest [directional derivative](#def-directional-derivative) of $f$ at $\vx$
+is the one along the negative of the [gradient](#def-vector-derivative):
+
+$$
+\min_{\norm{\vu} = 1} D_{\vu} f(\vx) = -\norm{\gradf{f}(\vx)}
+$$ {#eq-gradient-steepest-decrease}
+
+:::
+
+::: proof
+The [gradient](#def-vector-derivative) of $-f$ is $-\gradf{f}$,
+and the [directional derivative](#def-directional-derivative) of $-f$ along $\vu$ is $-D_{\vu} f(\vx)$.
+The [theorem on steepest increase](#thm-gradient-steepest), applied to $-f$,
+says that $-D_{\vu} f(\vx)$ is largest, with value $\norm{\gradf{f}(\vx)}$,
+along $-\gradf{f}(\vx)$.
+There $D_{\vu} f(\vx)$ is smallest.
+:::

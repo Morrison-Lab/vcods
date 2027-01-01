@@ -1,0 +1,109 @@
+<!-- check-literal-math-letters: ignore-file: f, x, u, h and g are the function, the point, the direction, the step and the path that this section is stated in -->
+
+::: {#fig-gradient-steepest}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: gradient-steepest-r
+#| fig-alt: >-
+#|   Plot of the directional derivative against the angle of the
+#|   direction, from 0 to 360 degrees. A blue wave starts at 2,
+#|   rises to about 4.5 near 63 degrees, crosses 0 near 153 degrees,
+#|   falls to about minus 4.5 near 243 degrees, and crosses 0 again
+#|   near 333 degrees. A green dot marks the top,
+#|   and a vermilion triangle marks the bottom.
+#| fig-height: 3.5
+#| fig-width: 6
+along_gs <- atan2(
+  y = 4,
+  x = 2
+)
+marks_gs <- tibble::tribble(
+  ~direction, ~angle, ~rate,
+  "along the gradient", along_gs, sqrt(20),
+  "against the gradient", along_gs + pi, -sqrt(20)
+)
+waves_gs <- tibble::tibble(angle = pi * seq(0, 2, by = 0.01)) |>
+  dplyr::mutate(
+    rate = 2 * cos(angle) + 4 * sin(angle)
+  )
+waves_gs |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = angle * 180 / pi,
+    y = rate
+  ) +
+  ggplot2::geom_hline(
+    yintercept = 0,
+    colour = "grey40"
+  ) +
+  ggplot2::geom_line(
+    colour = "#0072B2",
+    linewidth = 1
+  ) +
+  ggplot2::geom_point(
+    ggplot2::aes(
+      colour = direction,
+      shape = direction
+    ),
+    data = marks_gs,
+    size = 3
+  ) +
+  ggplot2::scale_colour_manual(values = c("#D55E00", "#009E73")) +
+  ggplot2::scale_shape_manual(values = c(17, 16)) +
+  ggplot2::labs(
+    x = "angle of the direction (degrees)",
+    y = "directional derivative"
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: gradient-steepest-python
+#| fig-alt: >-
+#|   Plot of the directional derivative against the angle of the
+#|   direction, from 0 to 360 degrees. A blue wave starts at 2,
+#|   rises to about 4.5 near 63 degrees, crosses 0 near 153 degrees,
+#|   falls to about minus 4.5 near 243 degrees, and crosses 0 again
+#|   near 333 degrees. A green dot marks the top,
+#|   and a vermilion triangle marks the bottom.
+#| fig-height: 3.5
+#| fig-width: 6
+import matplotlib.pyplot as plt
+import numpy as np
+
+angle_gs = np.linspace(0, 360, 361)
+radians_gs = np.radians(angle_gs)
+rate_gs = 2 * np.cos(radians_gs) + 4 * np.sin(radians_gs)
+top_gs = np.degrees(np.arctan2(4, 2))
+size_gs = np.sqrt(20)
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.axhline(0, color="dimgrey")
+ax.plot(angle_gs, rate_gs, color="#0072B2", linewidth=2)
+ax.plot(
+    top_gs + 180, -size_gs, "^", color="#D55E00", markersize=8,
+    label="against the gradient",
+)
+ax.plot(
+    top_gs, size_gs, "o", color="#009E73", markersize=8,
+    label="along the gradient",
+)
+ax.set_xlabel("angle of the direction (degrees)")
+ax.set_ylabel("directional derivative")
+fig.legend(loc="outside lower center", ncol=2)
+plt.show()
+```
+
+:::
+
+The [directional derivatives](#def-directional-derivative) of @exm-gradient-steepest at one [point](@lads:def-real-coordinate-space),
+against the [angle](@lads:def-angle) of the direction.
+The largest is along the [gradient](#def-vector-derivative) (green dot),
+and the smallest is against it (vermilion triangle).
+
+:::

@@ -1,0 +1,39 @@
+<!-- check-literal-math-letters: ignore-file: f, x, u, h and g are the function, the point, the direction, the step and the path that this section is stated in -->
+
+:::{#thm-directional-derivative-gradient}
+#### A directional derivative is the dot product of the direction and the gradient
+
+Let $f : \reals^p \to \reals$ have continuous [partial derivatives](#def-partial-derivative).
+Then for every $\vx \in \reals^p$ and every [unit vector](@lads:def-unit-vector) $\vu \in \reals^p$,
+the [directional derivative](#def-directional-derivative) of $f$ at $\vx$ along $\vu$
+is the [dot product](@lads:def-dot-product) of $\vu$ and the [gradient](#def-vector-derivative) of $f$ at $\vx$:
+
+$$
+D_{\vu} f(\vx) = \dprod{\vu}{\gradf{f}(\vx)}
+$$ {#eq-directional-derivative-gradient}
+
+:::
+
+::: proof
+Let $\vec{g}(h) \eqdef \vx + h \vu$.
+Its output $j$ is $x_j + h u_j$,
+whose [derivative](@mds:def-derivative) is $u_j$,
+so $\derivf{\vec{g}}{h}$ is the [row vector](@lads:def-row-vector) $\tp{\vu}$.
+The [limit](@mds:def-limit) in @eq-directional-derivative is the derivative of $f(\vec{g}(h))$ at $h = 0$:
+
+$$
+\ba
+D_{\vu} f(\vx)
+&= \left. \derivf{}{h} f(\vec{g}(h)) \right|_{h = 0}
+&& \text{(definition)}
+\\
+&= \left. \derivf{\vec{g}}{h} \gradf{f}(\vec{g}(h)) \right|_{h = 0}
+&& \text{(chain rule)}
+\\
+&= \tprod{\vu}{\gradf{f}(\vx)}
+&& \text{(} \vec{g}(0) = \vx \text{)}
+\ea
+$$ {#eq-directional-derivative-chain}
+
+The second line uses the [vector chain rule](#thm-chain-vec).
+:::

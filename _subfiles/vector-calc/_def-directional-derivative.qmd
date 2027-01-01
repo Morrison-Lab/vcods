@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: f, x, u, h and g are the function, the point, the direction, the step and the path that this section is stated in -->
+
+:::{#def-directional-derivative}
+#### Directional derivative
+
+Let $f : \reals^p \to \reals$,
+let $\vx \in \reals^p$,
+and let $\vu \in \reals^p$ be a [unit vector](@lads:def-unit-vector).
+The **directional derivative** of $f$ at $\vx$ along $\vu$
+is the [limit](@mds:def-limit)
+[@wikipedia_directional_derivative]
+
+$$
+D_{\vu} f(\vx) \eqdef \lim_{h \to 0} \frac{f(\vx + h \vu) - f(\vx)}{h}
+$$ {#eq-directional-derivative}
+
+when it exists.
+It is the [derivative](@mds:def-derivative) at $0$ of the one-variable [function](@mcs:def-function) $h \mapsto f(\vx + h \vu)$,
+the rate at which $f$ changes as its input leaves $\vx$ in the [direction](#def-direction) $\vu$.
+
+:::

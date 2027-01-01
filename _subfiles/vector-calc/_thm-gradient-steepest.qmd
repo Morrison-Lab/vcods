@@ -1,0 +1,41 @@
+<!-- check-literal-math-letters: ignore-file: f, x, u, h and g are the function, the point, the direction, the step and the path that this section is stated in -->
+
+:::{#thm-gradient-steepest}
+#### The gradient points in the direction of steepest increase
+
+Let $f : \reals^p \to \reals$ have continuous [partial derivatives](#def-partial-derivative),
+and let $\vx \in \reals^p$ be a [point](@lads:def-real-coordinate-space) with $\gradf{f}(\vx) \ne \vzero$.
+Among the [directional derivatives](#def-directional-derivative) of $f$ at $\vx$,
+the largest is the one along the [gradient](#def-vector-derivative),
+and it equals the [length](@lads:def-norm) of the gradient:
+
+$$
+\max_{\norm{\vu} = 1} D_{\vu} f(\vx) = \norm{\gradf{f}(\vx)}
+$$ {#eq-gradient-steepest}
+
+The [maximum](@mds:def-maximum) is attained only at $\vu = \gradf{f}(\vx) / \norm{\gradf{f}(\vx)}$.
+
+:::
+
+::: proof
+Let $\vu$ be a [unit vector](@lads:def-unit-vector).
+Then
+
+$$
+\ba
+D_{\vu} f(\vx)
+&= \dprod{\vu}{\gradf{f}(\vx)}
+&& \text{(@eq-directional-derivative-gradient)}
+\\
+&\le \norm{\vu} \norm{\gradf{f}(\vx)}
+&& \text{(Cauchy-Schwarz)}
+\\
+&= \norm{\gradf{f}(\vx)}
+&& \text{(} \norm{\vu} = 1 \text{)}
+\ea
+$$ {#eq-gradient-steepest-bound}
+
+The second line is the [Cauchy-Schwarz inequality](@lads:thm-cauchy-schwarz).
+It is an equality only when $\vu = \alpha \gradf{f}(\vx)$ for some $\alpha > 0$,
+and then $\norm{\vu} = 1$ gives $\alpha = 1 / \norm{\gradf{f}(\vx)}$.
+:::
