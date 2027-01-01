@@ -1,0 +1,82 @@
+<!-- check-literal-math-letters: ignore-file: K is a set, f and g are functions, c is a number and r is the radius of a ball, the letters that this page is stated in -->
+
+
+::: {#fig-product-boundary}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: product-boundary-r
+#| fig-alt: >-
+#|   A wave over angles from 0 to 360 degrees. It starts at zero, rises to
+#|   0.5, and falls to -0.5, twice. Dots mark the two lowest points, at 135
+#|   and 315 degrees.
+#| fig-height: 3.5
+#| fig-width: 6
+degrees_pb <- seq(
+  from = 0,
+  to = 360,
+  by = 3
+)
+around <- tibble::tibble(degrees = degrees_pb) |>
+  dplyr::mutate(
+    radians = degrees * pi / 180,
+    height = cos(radians) * sin(radians)
+  ) |>
+  labelled::set_variable_labels(
+    degrees = "angle of the point on the circle (degrees)",
+    height = "value of the function"
+  )
+minimizer_degrees <- c(135, 315)
+lowest_pb <- around |>
+  dplyr::filter(degrees %in% minimizer_degrees)
+around |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = degrees,
+    y = height
+  ) +
+  ggplot2::geom_line(
+    colour = "#0072B2",
+    linewidth = 1
+  ) +
+  ggplot2::geom_point(
+    data = lowest_pb,
+    colour = "#D55E00",
+    size = 3
+  )
+```
+
+### Python
+
+```{python}
+#| label: product-boundary-python
+#| fig-alt: >-
+#|   A wave over angles from 0 to 360 degrees. It starts at zero, rises to
+#|   0.5, and falls to -0.5, twice. Dots mark the two lowest points, at 135
+#|   and 315 degrees.
+import matplotlib.pyplot as plt
+import numpy as np
+
+degrees_pb = np.arange(0, 361, 3)
+radians_pb = np.radians(degrees_pb)
+height_pb = np.cos(radians_pb) * np.sin(radians_pb)
+lowest_pb = np.isin(degrees_pb, [135, 315])
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.plot(degrees_pb, height_pb, color="#0072B2", linewidth=2)
+ax.plot(
+    degrees_pb[lowest_pb], height_pb[lowest_pb],
+    color="#D55E00", marker="o", markersize=8, linestyle="none")
+ax.set_xlabel("angle of the point on the circle (degrees)")
+ax.set_ylabel("value of the function");
+plt.show()
+```
+
+:::
+
+The [function](@mcs:def-function) $f(\vx) = x_1 x_2$ on the [circle](@lads:def-circle) of radius $1$ around the origin.
+The dots mark its two [global minimizers](@mds:def-global-minimizer) over the disc.
+
+:::

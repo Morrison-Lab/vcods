@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: K is a set, f and g are functions, c is a number and r is the radius of a ball, the letters that this page is stated in -->
+
+
+:::{#exm-no-minimum}
+#### Each condition is needed
+
+@fig-no-minimum shows three [functions](@mcs:def-function) without a [minimum](@mds:def-minimum).
+Each breaks one condition of @thm-extreme-value:
+
+- **The set is not [closed](#def-closed-set).**
+  On $(0, 1]$, $f(x) = x$ takes values as near $0$ as we like,
+  and never $0$.
+- **The set is not [bounded](#def-bounded-set).**
+  On $[0, \infty)$, $f(x) = \expf{-x}$ falls toward $0$ and never reaches it.
+- **The function is not [continuous on](#def-continuous-on) the set.**
+  On $[0, 1]$, let $f(x) = x$ for $x > 0$ and $f(0) = 1$.
+  The values again come near $0$ and never reach it.
+
+{{< include /vcods/_subfiles/optimization/_fig-no-minimum.qmd >}}
+
+:::

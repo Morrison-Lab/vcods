@@ -75,6 +75,7 @@ website:
           - text: "Conditions for a minimum"
           - href: optimization-critical-points.qmd
           - href: optimization-optimality.qmd
+          - href: optimization-existence.qmd
           - text: "---"
           - text: "Convexity and constraints"
           - href: optimization-convex-sets.qmd
@@ -134,6 +135,7 @@ website:
             contents:
               - optimization-critical-points.qmd
               - optimization-optimality.qmd
+              - optimization-existence.qmd
           - section: "2.2. Convexity and constraints"
             contents:
               - optimization-convex-sets.qmd

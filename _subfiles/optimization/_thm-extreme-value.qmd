@@ -1,0 +1,68 @@
+<!-- check-literal-math-letters: ignore-file: K is a set, f and g are functions, c is a number and r is the radius of a ball, the letters that this page is stated in -->
+
+
+:::{#thm-extreme-value}
+#### Extreme value theorem: a continuous function on a closed and bounded set has a minimum
+
+Let $K$ be a [closed](#def-closed-set) and [bounded set](#def-bounded-set) of [points](@lads:def-real-coordinate-space) of $\reals^p$
+that is not [empty](@mcs:def-empty-set).
+Let the [function](@mcs:def-function) $f : \reals^p \to \reals$ be [continuous on](#def-continuous-on) $K$.
+Then $f$ has a [global minimizer](@mds:def-global-minimizer) $\vx^*$ over $K$:
+
+$$f(\vx^*) \le f(\vy) \text{ for every } \vy \in K$$ {#eq-extreme-value}
+
+The same result for $-f$ gives a [maximum](@mds:def-maximum)
+[@wikipedia_extreme_value_theorem; @wiktionary_extreme_value_theorem].
+
+:::
+
+::: proof
+
+Say that a part $A$ of $K$ *reaches as low as* a part $B$
+if for every $\vy \in B$ there is a $\vz \in A$ with $f(\vz) \le f(\vy)$.
+
+**Halving.**
+Split a part of $K$ into two pieces.
+At least one piece reaches as low as the other.
+Otherwise, each piece would hold a [point](@lads:def-real-coordinate-space)
+whose value is below every value on the other piece.
+Each of those two values would then be below the other.
+No pair of numbers has that property.
+The piece that reaches as low as the other also reaches as low as the whole part.
+
+**Shrinking boxes.**
+Since $K$ is [bounded](#def-bounded-set), a box holds it.
+Cut the box in half at the middle of its longest side,
+and keep a half whose piece of $K$ reaches as low as the other piece.
+Then cut the kept half in the same way, and so on.
+Each piece reaches as low as the piece before it.
+So every kept box holds a piece that reaches as low as $K$,
+so no piece is [empty](@mcs:def-empty-set).
+
+**The point they shrink to.**
+Look at one [coordinate](@lads:def-coordinates).
+The left ends of the boxes never decrease,
+and no left end is above any right end.
+By [the completeness of the real numbers](@mds:thm-completeness), the left ends have a [supremum](@mds:def-supremum).
+It lies between the two ends of every box.
+Let $\vx^*$ be the point with these suprema as its coordinates.
+It is in every box.
+The sides of the boxes shrink to $0$,
+so every [ball](#def-ball) around $\vx^*$ contains one of the boxes.
+
+**The point is in $K$.**
+Every ball around $\vx^*$ contains a box,
+and so a point of $K$.
+If $\vx^*$ were outside $K$, it would be a [boundary point](#def-boundary-point) of $K$.
+A [closed set](#def-closed-set) holds its boundary points.
+So $\vx^*$ is in $K$.
+
+**The point is a [minimizer](@mds:def-global-minimizer).**
+Suppose that some $\vy \in K$ had $f(\vy) < f(\vx^*)$.
+Since $f$ is [continuous at](#def-continuous-several) $\vx^*$,
+some ball around $\vx^*$ would hold no $\vz \in K$ with $f(\vz) \le f(\vy)$.
+That ball contains a box,
+and the piece of $K$ in the box reaches as low as $K$.
+So some $\vz \in K$ in the ball has $f(\vz) \le f(\vy)$, a [contradiction](@mcs:def-contradiction).
+
+:::

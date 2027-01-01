@@ -21,6 +21,8 @@ goes on to the page that now holds it.
 - The [Optimality Conditions in Several Variables](optimization-optimality.qmd) page:
   Fermat's theorem, stationary points, Taylor approximations, <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
   the first- and second-order conditions, and saddle points. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
+- The [When a Minimum Exists](optimization-existence.qmd) page:
+  [closed](#def-closed-set) and [bounded sets](#def-bounded-set), the [extreme value theorem](#thm-extreme-value), and [coercive functions](#def-coercive). <!-- check-forward-crossrefs: allow: an overview that lists what each later page holds -->
 
 ## Convexity and constraints
 
@@ -70,7 +72,10 @@ The [dynamical systems](discrete-dynamical-systems.qmd#def-discrete-dynamical-sy
 # Further reading {#sec-additional-resources}
 
 - @boyd2004convex
-  is the standard reference on convex optimization, covering convex sets, convex functions, convex optimization problems, duality, unconstrained minimization, and interior-point methods.
+  is the standard reference on [convex optimization](#def-convex-optimization-problem), covering <!-- check-forward-crossrefs: allow: a reading list describes sources, not this page's content -->
+  [convex sets](#def-convex-set), [convex functions](@mds:def-convex-function), [convex optimization problems](#def-convex-optimization-problem), <!-- check-forward-crossrefs: allow: a reading list describes sources, not this page's content -->
+  duality, unconstrained minimization,
+  and interior-point methods. <!-- check-term-links: allow: "interior-point" names a family of algorithms here --> <!-- check-forward-crossrefs: allow: a family of algorithms, not the interior points defined later -->
 - @deisenroth2020mml, Chapter 7,
   is a short introduction with machine learning examples.
   It covers [gradient descent](#def-gradient-descent), [Lagrange multipliers](#def-lagrange-multipliers), and [convex optimization problems](#def-convex-optimization-problem). <!-- check-forward-crossrefs: allow: a reading list describes sources, not this page's content -->

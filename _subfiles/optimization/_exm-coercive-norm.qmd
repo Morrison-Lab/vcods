@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: K is a set, f and g are functions, c is a number and r is the radius of a ball, the letters that this page is stated in -->
+
+
+:::{#exm-coercive-norm}
+#### A squared norm grows in every direction
+
+<!-- no-figure: two one-line checks of the definition, with no data or model to plot -->
+
+The [function](@mcs:def-function) $f(\vx) = \normsq{\vx}$ is [coercive](#def-coercive).
+For a number $c > 0$, take any $r > \sqrt{c}$.
+Then $f(\vx) > c$ whenever $\norm{\vx} \ge r$.
+
+On $\reals^2$, the function $g(\vx) = x_1^2$ is not coercive.
+It is $0$ at every $\vx = (0, x_2)$,
+however large $\norm{\vx}$ is.
+
+:::

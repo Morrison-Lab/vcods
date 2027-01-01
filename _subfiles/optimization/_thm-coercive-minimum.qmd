@@ -1,0 +1,46 @@
+<!-- check-literal-math-letters: ignore-file: K is a set, f and g are functions, c is a number and r is the radius of a ball, the letters that this page is stated in -->
+
+
+:::{#thm-coercive-minimum}
+#### A continuous and coercive function has a minimum
+
+Let the [function](@mcs:def-function) $f : \reals^p \to \reals$ be [coercive](#def-coercive)
+and [continuous at](#def-continuous-several) every [point](@lads:def-real-coordinate-space).
+Then $f$ has a [global minimizer](@mds:def-global-minimizer) $\vx^*$ over $\reals^p$:
+
+$$f(\vx^*) \le f(\vy) \text{ for every } \vy \in \reals^p$$ {#eq-coercive-minimum}
+
+:::
+
+::: proof
+
+Let $c = f(\vzero)$,
+and let $K = \cb{\vx \in \reals^p : f(\vx) \le c}$.
+
+- $K$ holds the [zero vector](@lads:def-zero-vector).
+- $K$ is [closed](#def-closed-set),
+  because [f is continuous](#thm-sublevel-closed).
+- $K$ is [bounded](#def-bounded-set).
+  Since $f$ is [coercive](#def-coercive),
+  there is a radius $r$ with $f(\vx) > c$ for every $\vx$ outside $\ball{\vzero}{r}$.
+  So $K$ lies in that [ball](#def-ball).
+
+So [$f$ has a global minimizer](#thm-extreme-value) $\vx^*$ over $K$.
+For a [point](@lads:def-real-coordinate-space) $\vy$ outside $K$:
+
+$$
+\ba
+f(\vx^*) &\le f(\vzero)
+&& (\vzero \in K)
+\\
+&= c
+&& \text{(definition of } c \text{)}
+\\
+&< f(\vy)
+&& (\vy \notin K)
+\ea
+$$ {#eq-coercive-outside}
+
+So $\vx^*$ is a global minimizer over all of $\reals^p$.
+
+:::

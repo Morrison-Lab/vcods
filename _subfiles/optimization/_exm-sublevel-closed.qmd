@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: K is a set, f and g are functions, c is a number and r is the radius of a ball, the letters that this page is stated in -->
+
+
+:::{#exm-sublevel-closed}
+#### A disc and a half-space
+
+<!-- no-figure: each set is the one that its inequality states, and there are no data or model to plot -->
+
+Both [functions](@mcs:def-function) below are [continuous on](#def-continuous-on) $\reals^2$:
+
+- $f(\vx) = \norm{\vx}$ and $c = 1$ give the disc $\cb{\vx \in \reals^2 : \norm{\vx} \le 1}$.
+- $f(\vx) = -x_1$ and $c = 0$ give the [half-space](@lads:def-closed-half-space) $\cb{\vx \in \reals^2 : x_1 \ge 0}$.
+
+So both [sets](@mcs:def-set) are [closed](#def-closed-set).
+
+:::
