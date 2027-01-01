@@ -13,8 +13,8 @@
 #| fig-alt: >-
 #|   Three ellipses around the origin, wider than they are tall,
 #|   with an arrow at each point whose coordinates are whole numbers
-#|   from -2 to 2. Every arrow points away from the origin and
-#|   crosses the ellipses at a right angle. The arrows grow with
+#|   from -2 to 2. Every arrow points away from the origin, at a
+#|   right angle to the ellipse through its start. They grow with
 #|   the distance from the origin, fastest in the vertical direction.
 #|   The origin itself has a dot and no arrow.
 #| fig-height: 5
@@ -79,8 +79,8 @@ plane_gf |>
 #| fig-alt: >-
 #|   Three ellipses around the origin, wider than they are tall,
 #|   with an arrow at each point whose coordinates are whole numbers
-#|   from -2 to 2. Every arrow points away from the origin and
-#|   crosses the ellipses at a right angle. The arrows grow with
+#|   from -2 to 2. Every arrow points away from the origin, at a
+#|   right angle to the ellipse through its start. They grow with
 #|   the distance from the origin, fastest in the vertical direction.
 #|   The origin itself has a dot and no arrow.
 #| fig-height: 5
