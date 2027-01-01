@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: F is the feasible set, which has no macro, and f is the objective function, the letter that the whole page uses -->
+
 ::: {#def-minimizer-over-feasible-set}
 #### Minimizer over a feasible set
 

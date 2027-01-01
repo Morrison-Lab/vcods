@@ -4,7 +4,8 @@
 Let $f : \reals^p \to \reals$ and let $F \subseteq \reals^p$ be a feasible set (@def-feasible-set).
 In the problem of minimizing $f$ over $F$,
 $f$ is the **objective function** (or **objective**).
-Sources: [@wikipedia_mathematical_optimization; @wiktionary_objective_function].
+Sources: [@wikipedia_mathematical_optimization;
+@wiktionary_objective_function].
 <!-- wiktionary-link: wrong-sense: objective -->
 <!-- def-prose-ok: the term names the role that a given function has in the problem -->
 
