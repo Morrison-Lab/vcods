@@ -2,7 +2,7 @@
 
 
 :::{#thm-sublevel-closed}
-#### A continuous function is at most c on a closed set
+#### Continuity makes the set where f is at most c closed
 
 Let the [function](@mcs:def-function) $f : \reals^p \to \reals$ be [continuous at](#def-continuous-several) every [point](@lads:def-real-coordinate-space),
 and let $c$ be a number.

@@ -24,9 +24,9 @@ if for every $\vy \in B$ there is a $\vz \in A$ with $f(\vz) \le f(\vy)$.
 **Halving.**
 Split a part of $K$ into two pieces.
 At least one piece reaches as low as the other.
-Suppose that the first does not.
-Then some $\vy$ in the second has $f(\vy) < f(\vz)$ for every $\vz$ in the first.
-So the second reaches as low as the first.
+Otherwise, each piece would hold a point
+whose value is below every value on the other piece.
+Of those two values, each would be below the other, which is impossible.
 The piece that reaches as low as the other also reaches as low as the whole part.
 
 **Shrinking boxes.**
@@ -59,9 +59,9 @@ So $\vx^*$ is in $K$.
 **The point is a [minimizer](@mds:def-global-minimizer).**
 Suppose that some $\vy \in K$ had $f(\vy) < f(\vx^*)$.
 Since $f$ is [continuous at](#def-continuous-several) $\vx^*$,
-some ball around $\vx^*$ would hold only points $\vz$ with $f(\vz) > f(\vy)$.
+some ball around $\vx^*$ would hold no $\vz \in K$ with $f(\vz) \le f(\vy)$.
 That ball contains a box,
 and the piece of $K$ in the box reaches as low as $K$.
-So some $\vz$ in the ball has $f(\vz) \le f(\vy)$, a [contradiction](@mcs:def-contradiction).
+So some $\vz \in K$ in the ball has $f(\vz) \le f(\vy)$, a [contradiction](@mcs:def-contradiction).
 
 :::

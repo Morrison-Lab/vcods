@@ -90,6 +90,9 @@ Mirrors [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Ke
 - **Submodules**: `latex-macros/` is the only git submodule (see `.gitmodules`). Run `git submodule update --init --recursive` after cloning.
 - **Spell check**: words go in `inst/WORDLIST` (see `.github/workflows/check-spelling.yaml`). Update the wordlist instead of disabling the check.
   `typos` does not stand in for it: before pushing a README change, run `Rscript -e 'spelling::spell_check_files(c("README.md", "README.Rmd"), ignore = readLines("inst/WORDLIST"))'` (it flagged a possessive that `typos` passed, 2026-11-20).
+  That check reads only `DESCRIPTION`, `man/`, `vignettes/`, and the Markdown files at the root.
+  `check-typos.yml` covers the pages: it flags known misspellings on the lines a pull request adds.
+  A word that it misreads goes in `_typos.toml`.
 - **Link check**: tuned in `lychee.toml`; prefer fixing broken links over adding exceptions.
 - **Other CI checks**: `check-quarto-website.yml` runs gha's standard suite, which also verifies bibliography DOIs and flags non-standard characters.
   Fix the flagged source rather than relaxing the check.

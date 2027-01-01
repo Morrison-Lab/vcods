@@ -5,7 +5,7 @@
 #### Interior point
 
 Let $K$ be a [set](@mcs:def-set) of [points](@lads:def-real-coordinate-space) of $\reals^p$.
-A point $\vx$ is an **interior point** of $K$
+A point $\vx$ of $\reals^p$ is an **interior point** of $K$
 if some [ball](#def-ball) around $\vx$ is a [subset](@mcs:def-subset) of $K$
 [@wikipedia_interior_topology; @wiktionary_interior_point]:
 
