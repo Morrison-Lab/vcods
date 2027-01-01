@@ -130,4 +130,8 @@ So the solution is a stationary point (@def-stationary-point),
 and the zero vector is not.
 The library fits above agree with the solution of that equation.
 
+@fig-stationary-least-squares draws the line with these coefficients over the data.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-stationary-least-squares.qmd >}}
+
 :::

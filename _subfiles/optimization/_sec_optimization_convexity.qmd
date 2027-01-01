@@ -82,6 +82,10 @@
 
 {{< include /vcods/_subfiles/vector-calc/_cor-convex-stationary.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-convex-stationary.qmd >}}
+
 # One-sided derivatives {#sec-one-sided-derivatives}
 
 {{< include /vcods/_subfiles/vector-calc/_thm-one-sided-derivative-convex.qmd >}}

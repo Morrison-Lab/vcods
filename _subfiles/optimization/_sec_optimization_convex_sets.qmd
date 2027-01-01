@@ -88,3 +88,7 @@
 
 {{< include /vcods/_subfiles/vector-calc/_thm-epigraph.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-epigraph.qmd >}}
+

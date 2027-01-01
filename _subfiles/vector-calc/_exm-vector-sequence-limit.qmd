@@ -19,4 +19,8 @@ $$
 
 which converges to $0$, so the iterates converge to $\vzero$.
 
+@fig-vector-sequence-limit shows the iterates closing in on $\vzero$.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-vector-sequence-limit.qmd >}}
+
 :::

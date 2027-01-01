@@ -1,0 +1,111 @@
+::: {#fig-optimization-algorithm}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: optimization-algorithm-fig-r
+#| code-fold: show
+#| fig-alt: >-
+#|   Three labeled points in the plane with circles centered at the origin
+#|   through each of them. The vermilion point (1, 0.5), labeled 1.25, is on
+#|   the smallest circle. The blue points (-1, 2), labeled 5, and (3, -1),
+#|   labeled 10, are on larger circles.
+#| fig-height: 3.5
+#| fig-width: 5
+oa_x <- c(1, 3, -1)
+oa_y <- c(0.5, -1, 2)
+oa_points <- tibble::tibble(
+  x = oa_x,
+  y = oa_y,
+  value = oa_x^2 + oa_y^2,
+  returned = c("Returned", "Not returned", "Not returned")
+)
+oa_angle <- seq(0, 2 * pi, length.out = 181)
+oa_circles <- tidyr::expand_grid(
+  value = oa_points$value,
+  angle = oa_angle
+) |>
+  dplyr::mutate(
+    x = sqrt(value) * cos(angle),
+    y = sqrt(value) * sin(angle)
+  )
+ggplot2::ggplot(oa_points, ggplot2::aes(x = x, y = y)) +
+  ggplot2::geom_path(
+    data = oa_circles,
+    ggplot2::aes(group = value),
+    color = "gray60"
+  ) +
+  ggplot2::geom_point(ggplot2::aes(color = returned), size = 3) +
+  ggplot2::geom_text(
+    ggplot2::aes(label = value),
+    hjust = 1,
+    nudge_x = -0.25
+  ) +
+  ggplot2::scale_color_manual(values = c("#0072B2", "#D55E00")) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(
+    x = "First coordinate, x1",
+    y = "Second coordinate, x2",
+    color = NULL
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: optimization-algorithm-fig-python
+#| code-fold: show
+#| fig-alt: >-
+#|   Three labeled points in the plane with circles centered at the origin
+#|   through each of them. The vermilion point (1, 0.5), labeled 1.25, is on
+#|   the smallest circle. The blue points (-1, 2), labeled 5, and (3, -1),
+#|   labeled 10, are on larger circles.
+#| fig-height: 3.5
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+oa_x_ax = np.array([1, 3, -1])
+oa_y_ax = np.array([0.5, -1, 2])
+oa_value_ax = oa_x_ax**2 + oa_y_ax**2
+oa_radius_ax = np.sqrt(oa_value_ax)
+oa_angle_ax = np.linspace(0, 2 * np.pi, 181)
+oa_cos_ax = np.cos(oa_angle_ax)
+oa_sin_ax = np.sin(oa_angle_ax)
+fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+for oa_radius in oa_radius_ax:
+    oa_line = ax.plot(
+        oa_radius * oa_cos_ax,
+        oa_radius * oa_sin_ax,
+        color="0.6",
+    )
+oa_other = ax.plot(oa_x_ax[1:], oa_y_ax[1:], "o", color="#0072B2",
+                   label="Not returned")
+oa_best = ax.plot(oa_x_ax[:1], oa_y_ax[:1], "o", color="#D55E00",
+                  label="Returned")
+for oa_index in range(3):
+    oa_text = ax.annotate(
+        f"{oa_value_ax[oa_index]:g}",
+        (oa_x_ax[oa_index], oa_y_ax[oa_index]),
+        xytext=(-7, 0),
+        textcoords="offset points",
+        ha="right",
+        va="center",
+    )
+ax.set_aspect("equal")
+ax.set_xlabel("First coordinate, x1")
+ax.set_ylabel("Second coordinate, x2")
+fig.legend(loc="outside lower center", ncols=2)
+plt.show();
+```
+
+:::
+
+Each feasible [point](@lads:def-real-coordinate-space) of @exm-optimization-algorithm is labeled with its value.
+Each [circle](@lads:def-circle) joins the points of the plane that share a value.
+The [algorithm](@mcs:def-algorithm) returns the point on the smallest circle.
+
+:::

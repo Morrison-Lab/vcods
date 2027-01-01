@@ -1,0 +1,75 @@
+::: {#fig-convex-stationary}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: convex-stationary-fig-r
+#| code-fold: show
+#| fig-alt: >-
+#|   Two panels, each with a curve and a black point where the slope is 0.
+#|   Left: a parabola that opens upward, with its lowest point at input 1 and
+#|   value minus 1. Right: a parabola that opens downward, with its highest
+#|   point at input 0 and value 0.
+#| fig-height: 3.5
+#| fig-width: 6
+cs_t <- seq(-2, 2, length.out = 101)
+cs_names <- c("Convex function", "Non-convex function")
+cs_curves <- tibble::tibble(
+  input = c(cs_t + 1, cs_t),
+  value = c(cs_t^2 - 1, -cs_t^2),
+  panel = rep(cs_names, each = 101)
+)
+cs_points <- tibble::tibble(
+  input = c(1, 0),
+  value = c(-1, 0),
+  panel = cs_names
+)
+ggplot2::ggplot(cs_curves, ggplot2::aes(x = input, y = value)) +
+  ggplot2::geom_line(color = "#0072B2") +
+  ggplot2::geom_point(data = cs_points, size = 3) +
+  ggplot2::facet_wrap("panel", scales = "free_x") +
+  ggplot2::labs(x = "Input that varies", y = "Value")
+```
+
+### Python
+
+```{python}
+#| label: convex-stationary-fig-python
+#| code-fold: show
+#| fig-alt: >-
+#|   Two panels, each with a curve and a black point where the slope is 0.
+#|   Left: a parabola that opens upward, with its lowest point at input 1 and
+#|   value minus 1. Right: a parabola that opens downward, with its highest
+#|   point at input 0 and value 0.
+#| fig-height: 3.5
+#| fig-width: 6
+import matplotlib.pyplot as plt
+import numpy as np
+
+cs_t_ax = np.linspace(-2, 2, 101)
+fig, (ax_convex, ax_saddle) = plt.subplots(
+    1, 2, figsize=(6, 3.5), sharey=True, layout="constrained"
+)
+cs_line = ax_convex.plot(cs_t_ax + 1, cs_t_ax**2 - 1, color="#0072B2")
+cs_line = ax_convex.plot(1, -1, "o", color="black")
+ax_convex.set_title("Convex function");
+ax_convex.set_xlabel("Input that varies")
+ax_convex.set_ylabel("Value")
+cs_line = ax_saddle.plot(cs_t_ax, -(cs_t_ax**2), color="#0072B2")
+cs_line = ax_saddle.plot(0, 0, "o", color="black")
+ax_saddle.set_title("Non-convex function");
+ax_saddle.set_xlabel("Input that varies")
+plt.show();
+```
+
+:::
+
+Each panel is a slice through the [stationary point](#def-stationary-point) of one function in @exm-convex-stationary.
+On the left, the second coordinate is $0$,
+and the [convex function](@mds:def-convex-function) is lowest at its stationary point.
+On the right, the first coordinate is $0$,
+and the other function is highest at its stationary point.
+
+:::

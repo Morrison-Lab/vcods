@@ -1,0 +1,68 @@
+::: {#fig-vector-sequence-limit}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: vector-sequence-limit-fig-r
+#| code-fold: show
+#| fig-alt: >-
+#|   Scatter plot of seven points on a dashed line through the origin. They
+#|   start at (4, 2), then (2, 1) and (1, 0.5), and each is half as far from
+#|   the origin as the one before. A vermilion cross marks the origin.
+#| fig-height: 3.5
+#| fig-width: 5
+vl_scale <- 0.5^(0:6)
+vl_iterates <- tibble::tibble(
+  x = 4 * vl_scale,
+  y = 2 * vl_scale
+)
+ggplot2::ggplot(vl_iterates, ggplot2::aes(x = x, y = y)) +
+  ggplot2::geom_line(linetype = "dashed", color = "gray60") +
+  ggplot2::geom_point(color = "#0072B2", size = 2) +
+  ggplot2::annotate(
+    "point",
+    x = 0,
+    y = 0,
+    color = "#D55E00",
+    shape = 4,
+    size = 3
+  ) +
+  ggplot2::coord_equal() +
+  ggplot2::labs(x = "First coordinate, x1", y = "Second coordinate, x2")
+```
+
+### Python
+
+```{python}
+#| label: vector-sequence-limit-fig-python
+#| code-fold: show
+#| fig-alt: >-
+#|   Scatter plot of seven points on a dashed line through the origin. They
+#|   start at (4, 2), then (2, 1) and (1, 0.5), and each is half as far from
+#|   the origin as the one before. A vermilion cross marks the origin.
+#| fig-height: 3.5
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+vl_power_ax = np.linspace(0, 6, 7)
+vl_scale_ax = 0.5**vl_power_ax
+fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+ax.plot(4 * vl_scale_ax, 2 * vl_scale_ax, "--", color="0.6")
+ax.plot(4 * vl_scale_ax, 2 * vl_scale_ax, "o", color="#0072B2")
+ax.plot(0, 0, "x", color="#D55E00", markersize=9)
+ax.set_aspect("equal")
+ax.set_xlabel("First coordinate, x1")
+ax.set_ylabel("Second coordinate, x2")
+plt.show();
+```
+
+:::
+
+The [points](@lads:def-real-coordinate-space) are the first seven [iterates](#def-iterate) of @exm-vector-sequence-limit.
+They start at $\tp{(4, 2)}$ and approach the [limit](#def-vector-sequence-limit) $\vzero$, marked with a cross.
+Each iterate is half as far from $\vzero$ as the one before it.
+
+:::

@@ -1,0 +1,73 @@
+::: {#fig-qp-sensitivity}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: qp-sensitivity-fig-r
+#| code-fold: show
+#| fig-alt: >-
+#|   Line graph for b from 0 to 10. The blue curve, b squared over 25, rises
+#|   from 0 to 4. The vermilion dashed line touches it at the black point
+#|   where b is 5 and the value is 1. The line crosses 0 at b of 2.5 and
+#|   reaches 3 at b of 10, below the curve.
+#| fig-height: 3.5
+#| fig-width: 5
+qs_b <- seq(0, 10, length.out = 101)
+qs_lines <- tibble::tibble(
+  b = c(qs_b, qs_b),
+  value = c(qs_b^2 / 25, 1 + 0.4 * (qs_b - 5)),
+  line = rep(c("Minimum value", "Tangent line"), each = 101)
+)
+ggplot2::ggplot(
+  qs_lines,
+  ggplot2::aes(x = b, y = value, color = line, linetype = line)
+) +
+  ggplot2::geom_line() +
+  ggplot2::annotate("point", x = 5, y = 1, size = 3) +
+  ggplot2::scale_color_manual(values = c("#0072B2", "#D55E00")) +
+  ggplot2::scale_linetype_manual(values = c("solid", "dashed")) +
+  ggplot2::labs(
+    x = "Right side of the constraint, b",
+    y = "Value",
+    color = NULL,
+    linetype = NULL
+  ) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: qp-sensitivity-fig-python
+#| code-fold: show
+#| fig-alt: >-
+#|   Line graph for b from 0 to 10. The blue curve, b squared over 25, rises
+#|   from 0 to 4. The vermilion dashed line touches it at the black point
+#|   where b is 5 and the value is 1. The line crosses 0 at b of 2.5 and
+#|   reaches 3 at b of 10, below the curve.
+#| fig-height: 3.5
+#| fig-width: 5
+import matplotlib.pyplot as plt
+import numpy as np
+
+qs_b_ax = np.linspace(0, 10, 101)
+fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+ax.plot(qs_b_ax, qs_b_ax**2 / 25, color="#0072B2", label="Minimum value")
+ax.plot(qs_b_ax, 1 + 0.4 * (qs_b_ax - 5), "--", color="#D55E00",
+        label="Tangent line")
+ax.plot(5, 1, "o", color="black")
+ax.set_xlabel("Right side of the constraint, b")
+ax.set_ylabel("Value")
+fig.legend(loc="outside lower center", ncols=2)
+plt.show();
+```
+
+:::
+
+The solid curve is the [minimum](@mds:def-minimum) value in @exm-qp-sensitivity, as the right side of the constraint changes.
+The marked [point](@lads:def-real-coordinate-space) is where the right side is $5$.
+The [tangent line](@mds:def-tangent-line) there has [slope](@mds:def-slope) $0.4$, which is $-\lagmult^*$.
+
+:::

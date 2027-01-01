@@ -4,6 +4,10 @@
 
 {{< include /vcods/_subfiles/vector-calc/_def-secant-condition.qmd >}}
 
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-secant-condition.qmd >}}
+
 # Quasi-Newton steps {#sec-quasi-newton-steps}
 
 {{< include /vcods/_subfiles/vector-calc/_def-quasi-newton-method.qmd >}}
