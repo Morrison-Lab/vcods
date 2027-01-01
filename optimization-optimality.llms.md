@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:07:38 (PST)
+Last modified: 2027-01-01 11:35:10 (PST)
 
 # 1 Optimality conditions in several variables
 
@@ -32,7 +32,8 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 >
 > *Proof*. Take $\delta> 0$ as in the definition of a local minimizer, shrunk if needed so that $(c - \delta, c + \delta)$ lies inside the interval; then $g(c) \le g(c + h)$ whenever $\mathopen{}\left|h\right|\mathclose{} < \delta$. For $0 < h < \delta$, the difference quotient is
 >
-> $$\frac{g(c + h) - g(c)}{h} \ge 0,$$
+> $${\frac{g\mathopen{}\left(c + h\right)\mathclose{} - g\mathopen{}\left(c\right)\mathclose{}}{h}} \ge 0,
+> \tag{1}$$
 >
 > because its numerator is at least $0$ and its denominator is positive. As $h \to 0$ from the right, these quotients tend to $g'(c)$ (the two-sided [limit exists](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit), so the [one-sided limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-one-sided-limit) equals it), and a limit of numbers that are all at least $0$ is at least $0$; so $g'(c) \ge 0$. For $-\delta< h < 0$, the numerator is still at least $0$ but the denominator is negative, so the quotient is at most $0$, and in the same way, with $h \to 0$ from the left, $g'(c) \le 0$. Together, $g'(c) = 0$.
 
@@ -73,7 +74,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > Let $f$ be a scalar-valued function of a $p\times 1$ [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$. A [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ at which the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) of $f$ exists and equals the [zero vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-zero-vector) is a **stationary point** of $f$ [\[3\]](#ref-wiktionary_stationary_point). In symbols, $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ is a stationary point of $f$ when
 >
 > $$\left.{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{p\times 1}.
-> \tag{1}$$
+> \tag{2}$$
 
 > **NOTE:**
 >
@@ -293,7 +294,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > \left.{\frac{\partial}{\partial {x_{i}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*} &= {g_{i}}'(0) \\
 > &= 0.
 > \end{aligned}
-> \tag{2}$$
+> \tag{3}$$
 >
 > The equation $g_{i}'(0) = 0$ holds for every $i$, so every entry of the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$ is $0$.
 
@@ -484,7 +485,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > g' &= g'' \\
 > &= g.
 > \end{aligned}
-> \tag{3}$$
+> \tag{4}$$
 >
 > [Theorem 3](#thm-taylor-1d) says $\text{e}= 1 + 1 + \tfrac{1}{2}\,\text{e}^{\tau}$ for some $\tau\in (0, 1)$. Solving,
 >
@@ -496,7 +497,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > &= 1.43656,
 > && \text{(multiply)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{5}$$
 >
 > so $\tau= \log 1.43656 \approx 0.362$, where $\log$ is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log). This $\tau$ is in $(0, 1)$.
 >
@@ -576,7 +577,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > = {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right)\mathclose{}}
 > + {\mathopen{}\left(\left.{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}
 > + \frac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top}\,{\mathbf{H}_{f}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}+ \tau\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right)\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}.
-> \tag{5}$$
+> \tag{6}$$
 
 > **NOTE:**
 >
@@ -590,12 +591,12 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > &= \sum_{j=1}^p{h_{j}}\,\left.{\frac{\partial}{\partial {x_{j}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}+ t\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}.
 > && \text{(matrix product)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{7}$$
 >
 > The second step writes out the [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult). $g'$ is [continuous](vector-calculus-hessian.llms.md#def-continuous-several): $t \mapsto \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}$ is continuous, since $\mathopen{}\left\lVert(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}) - (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})\right\rVert\mathclose{} = \mathopen{}\left|s - t\right|\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right\rVert\mathclose{}$, each $\frac{\partial}{\partial x_j} f$ is continuous by assumption, and compositions, sums and constant multiples of continuous functions are continuous. Each $\frac{\partial}{\partial x_j} f$ has continuous partial derivatives, the second partial derivatives of $f$, so the same chain-rule computation applies to it:
 >
 > $$\frac{\partial}{\partial t} \mathopen{}\left[\left.{\frac{\partial}{\partial {x_{j}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}+ t\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}\right]\mathclose{} = \sum_{i=1}^p{h_{i}}\,\left.{\frac{\partial}{\partial {x_{i}}} \mathopen{}\left(\frac{\partial}{\partial {x_{j}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right)\mathclose{}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}+ t\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}.
-> \tag{7}$$
+> \tag{8}$$
 >
 > So
 >
@@ -610,7 +611,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top}\,\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}.
 > && \text{(matrix product)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{9}$$
 >
 > The last step is again the [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult). Now apply [Theorem 3](#thm-taylor-1d) to $g$ on $[0, 1]$: there is a $\tau\in (0, 1)$ with
 >
@@ -631,7 +632,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > &= {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right)\mathclose{}} + {\mathopen{}\left(\left.{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}+ \frac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top}\,{\mathbf{H}_{f}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}+ \tau\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right)\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}.
 > && \text{(a } 1 \times 1 \text{ matrix equals its transpose)}
 > \end{aligned}
-> \tag{9}$$
+> \tag{10}$$
 
 > **NOTE:**
 >
@@ -918,7 +919,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > &> 0.
 > && \text{(} \lambda> 0 \text{ and } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
 > \end{aligned}
-> \tag{10}$$
+> \tag{11}$$
 >
 > So $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*) < f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ whenever $0 < \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{} < \delta$ (take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$).
 

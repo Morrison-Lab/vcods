@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 11:07:38 (PST)
+Last modified: 2027-01-01 11:35:10 (PST)
 
 > **NOTE:**
 >
@@ -982,24 +982,24 @@ Last modified: 2027-01-01 11:07:38 (PST)
 >
 > Suppose $h > 0$. Dividing [Equation 15](#eq-one-sided-derivative-convex-chord) by the positive number $th$ gives
 >
-> $$\frac{f(c + th) - f(c)}{th} \le \frac{f(c + h) - f(c)}{h}.
+> $${\frac{f\mathopen{}\left(c + th\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{th}} \le {\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}}.
 > \tag{16}$$
 >
-> As $t \to 0^+$, the left side is the [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) at the step $th \to 0^+$, so its [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) is $f'_+(c)$, and
+> The left side is the [difference quotient](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient) at the step $th$. The step is positive and [tends to](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) $0$ as $t \to 0^+$. So the left side tends to $f'_+(c)$. The right side does not depend on $t$. A [limit](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit) keeps the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality):
 >
-> $$f'_+(c) \le \frac{f(c + h) - f(c)}{h}.
+> $$f'_+(c) \le {\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}}.
 > \tag{17}$$
 >
 > Multiplying by $h > 0$ gives $f(c + h) - f(c) \ge h f'_+(c)$, and $h f'_+(c) \ge 0$, so $f(c + h) - f(c) \ge 0$.
 >
-> Suppose $h < 0$. Dividing [Equation 15](#eq-one-sided-derivative-convex-chord) by the negative number $th$ reverses the [inequality](https://morrison-lab.github.io/mcs/proof-writing.html#def-inequality):
+> Suppose $h < 0$. Dividing [Equation 15](#eq-one-sided-derivative-convex-chord) by the negative number $th$ reverses the [inequality](https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality):
 >
-> $$\frac{f(c + th) - f(c)}{th} \ge \frac{f(c + h) - f(c)}{h}.
+> $${\frac{f\mathopen{}\left(c + th\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{th}} \ge {\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}}.
 > \tag{18}$$
 >
-> As $t \to 0^+$, the step $th \to 0^-$, so the left side tends to $f'_-(c)$, and
+> The step $th$ is now negative and tends to $0$ as $t \to 0^+$. So the left side tends to $f'_-(c)$. The limit keeps the inequality:
 >
-> $$f'_-(c) \ge \frac{f(c + h) - f(c)}{h}.
+> $$f'_-(c) \ge {\frac{f\mathopen{}\left(c + h\right)\mathclose{} - f\mathopen{}\left(c\right)\mathclose{}}{h}}.
 > \tag{19}$$
 >
 > Multiplying by $h < 0$ reverses the inequality again: $f(c + h) - f(c) \ge h f'_-(c)$, which is at least $0$, because $h < 0$ and $f'_-(c) \le 0$.
