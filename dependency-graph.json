@@ -61,6 +61,10 @@
     {
      "page": "optimization-optimality",
      "title": "Optimality Conditions in Several Variables"
+    },
+    {
+     "page": "optimization-existence",
+     "title": "When a Minimum Exists"
     }
    ]
   },
@@ -709,6 +713,16 @@
    "url": "https://morrison-lab.github.io/mcs/chapters/divisibility.html#def-inequality"
   },
   {
+   "id": "mcs/equivalence-negation#def-contradiction",
+   "site": "mcs",
+   "page": "equivalence-negation",
+   "div": "def-contradiction",
+   "kind": "def",
+   "title": "Contradiction",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/equivalence-negation.html#def-contradiction"
+  },
+  {
    "id": "mcs/expressions-algorithms#def-algorithm",
    "site": "mcs",
    "page": "expressions-algorithms",
@@ -879,6 +893,16 @@
    "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-element"
   },
   {
+   "id": "mcs/sets#def-empty-set",
+   "site": "mcs",
+   "page": "sets",
+   "div": "def-empty-set",
+   "kind": "def",
+   "title": "Empty set",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/sets.html#def-empty-set"
+  },
+  {
    "id": "mcs/sets#def-integers",
    "site": "mcs",
    "page": "sets",
@@ -937,6 +961,16 @@
    "title": "Open interval",
    "external": true,
    "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-open-interval"
+  },
+  {
+   "id": "mcs/subsets#def-subset",
+   "site": "mcs",
+   "page": "subsets",
+   "div": "def-subset",
+   "kind": "def",
+   "title": "Subset",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mcs/chapters/subsets.html#def-subset"
   },
   {
    "id": "mds/algebra-basics#def-absolute-value",
@@ -1087,6 +1121,26 @@
    "title": "Strictly convex function",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-strictly-convex"
+  },
+  {
+   "id": "mds/algebra-convexity#def-supremum",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "def-supremum",
+   "kind": "def",
+   "title": "Supremum, least upper bound",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#def-supremum"
+  },
+  {
+   "id": "mds/algebra-convexity#thm-completeness",
+   "site": "mds",
+   "page": "algebra-convexity",
+   "div": "thm-completeness",
+   "kind": "thm",
+   "title": "Completeness of the real numbers",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-convexity.html#thm-completeness"
   },
   {
    "id": "mds/algebra-exponentials#def-contour-line",
@@ -2177,6 +2231,96 @@
    "title": "Second derivative test",
    "external": false,
    "position": 3
+  },
+  {
+   "id": "vcods/optimization-existence#def-boundary-point",
+   "site": "vcods",
+   "page": "optimization-existence",
+   "div": "def-boundary-point",
+   "kind": "def",
+   "title": "Boundary point",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/optimization-existence#def-bounded-set",
+   "site": "vcods",
+   "page": "optimization-existence",
+   "div": "def-bounded-set",
+   "kind": "def",
+   "title": "Bounded set",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/optimization-existence#def-closed-set",
+   "site": "vcods",
+   "page": "optimization-existence",
+   "div": "def-closed-set",
+   "kind": "def",
+   "title": "Closed set",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/optimization-existence#def-coercive",
+   "site": "vcods",
+   "page": "optimization-existence",
+   "div": "def-coercive",
+   "kind": "def",
+   "title": "Coercive function",
+   "external": false,
+   "position": 7
+  },
+  {
+   "id": "vcods/optimization-existence#def-interior-point",
+   "site": "vcods",
+   "page": "optimization-existence",
+   "div": "def-interior-point",
+   "kind": "def",
+   "title": "Interior point",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/optimization-existence#def-open-set",
+   "site": "vcods",
+   "page": "optimization-existence",
+   "div": "def-open-set",
+   "kind": "def",
+   "title": "Open set",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/optimization-existence#thm-coercive-minimum",
+   "site": "vcods",
+   "page": "optimization-existence",
+   "div": "thm-coercive-minimum",
+   "kind": "thm",
+   "title": "A continuous and coercive function has a minimum",
+   "external": false,
+   "position": 8
+  },
+  {
+   "id": "vcods/optimization-existence#thm-extreme-value",
+   "site": "vcods",
+   "page": "optimization-existence",
+   "div": "thm-extreme-value",
+   "kind": "thm",
+   "title": "Extreme value theorem: a continuous function on a closed and bounded set has a minimum",
+   "external": false,
+   "position": 6
+  },
+  {
+   "id": "vcods/optimization-existence#thm-sublevel-closed",
+   "site": "vcods",
+   "page": "optimization-existence",
+   "div": "thm-sublevel-closed",
+   "kind": "thm",
+   "title": "Continuity makes the set where f is at most c closed",
+   "external": false,
+   "position": 5
   },
   {
    "id": "vcods/optimization-gauss-newton#def-gauss-newton-step",
@@ -5231,6 +5375,218 @@
   [
    "vcods/optimization-critical-points#thm-second-derivative-test",
    "vcods/optimization-critical-points#def-flat-point"
+  ],
+  [
+   "vcods/optimization-existence#def-boundary-point",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-existence#def-boundary-point",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/optimization-existence#def-boundary-point",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/optimization-existence#def-bounded-set",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-existence#def-bounded-set",
+   "lads/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "vcods/optimization-existence#def-bounded-set",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/optimization-existence#def-bounded-set",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "vcods/optimization-existence#def-bounded-set",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/optimization-existence#def-closed-set",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-existence#def-closed-set",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/optimization-existence#def-closed-set",
+   "vcods/optimization-existence#def-boundary-point"
+  ],
+  [
+   "vcods/optimization-existence#def-coercive",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-existence#def-coercive",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/optimization-existence#def-interior-point",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-existence#def-interior-point",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/optimization-existence#def-interior-point",
+   "mcs/subsets#def-subset"
+  ],
+  [
+   "vcods/optimization-existence#def-interior-point",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/optimization-existence#def-open-set",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-existence#def-open-set",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/optimization-existence#def-open-set",
+   "vcods/optimization-existence#def-interior-point"
+  ],
+  [
+   "vcods/optimization-existence#thm-coercive-minimum",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-existence#thm-coercive-minimum",
+   "lads/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "vcods/optimization-existence#thm-coercive-minimum",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-existence#thm-coercive-minimum",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "vcods/optimization-existence#thm-coercive-minimum",
+   "vcods/optimization-existence#def-bounded-set"
+  ],
+  [
+   "vcods/optimization-existence#thm-coercive-minimum",
+   "vcods/optimization-existence#def-closed-set"
+  ],
+  [
+   "vcods/optimization-existence#thm-coercive-minimum",
+   "vcods/optimization-existence#def-coercive"
+  ],
+  [
+   "vcods/optimization-existence#thm-coercive-minimum",
+   "vcods/optimization-existence#thm-extreme-value"
+  ],
+  [
+   "vcods/optimization-existence#thm-coercive-minimum",
+   "vcods/optimization-existence#thm-sublevel-closed"
+  ],
+  [
+   "vcods/optimization-existence#thm-coercive-minimum",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/optimization-existence#thm-coercive-minimum",
+   "vcods/vector-calculus-hessian#def-continuous-several"
+  ],
+  [
+   "vcods/optimization-existence#thm-extreme-value",
+   "lads/linear-algebra-bases#def-coordinates"
+  ],
+  [
+   "vcods/optimization-existence#thm-extreme-value",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-existence#thm-extreme-value",
+   "mcs/equivalence-negation#def-contradiction"
+  ],
+  [
+   "vcods/optimization-existence#thm-extreme-value",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-existence#thm-extreme-value",
+   "mcs/sets#def-empty-set"
+  ],
+  [
+   "vcods/optimization-existence#thm-extreme-value",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "vcods/optimization-existence#thm-extreme-value",
+   "mds/algebra-basics#def-maximum"
+  ],
+  [
+   "vcods/optimization-existence#thm-extreme-value",
+   "mds/algebra-convexity#def-supremum"
+  ],
+  [
+   "vcods/optimization-existence#thm-extreme-value",
+   "mds/algebra-convexity#thm-completeness"
+  ],
+  [
+   "vcods/optimization-existence#thm-extreme-value",
+   "vcods/optimization-existence#def-boundary-point"
+  ],
+  [
+   "vcods/optimization-existence#thm-extreme-value",
+   "vcods/optimization-existence#def-bounded-set"
+  ],
+  [
+   "vcods/optimization-existence#thm-extreme-value",
+   "vcods/optimization-existence#def-closed-set"
+  ],
+  [
+   "vcods/optimization-existence#thm-extreme-value",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/optimization-existence#thm-extreme-value",
+   "vcods/vector-calculus-hessian#def-continuous-on"
+  ],
+  [
+   "vcods/optimization-existence#thm-extreme-value",
+   "vcods/vector-calculus-hessian#def-continuous-several"
+  ],
+  [
+   "vcods/optimization-existence#thm-sublevel-closed",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-existence#thm-sublevel-closed",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-existence#thm-sublevel-closed",
+   "mcs/sets#def-set"
+  ],
+  [
+   "vcods/optimization-existence#thm-sublevel-closed",
+   "vcods/optimization-existence#def-boundary-point"
+  ],
+  [
+   "vcods/optimization-existence#thm-sublevel-closed",
+   "vcods/optimization-existence#def-closed-set"
+  ],
+  [
+   "vcods/optimization-existence#thm-sublevel-closed",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/optimization-existence#thm-sublevel-closed",
+   "vcods/vector-calculus-hessian#def-continuous-several"
   ],
   [
    "vcods/optimization-gauss-newton#def-gauss-newton-step",

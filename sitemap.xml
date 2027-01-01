@@ -2,98 +2,102 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://morrison-lab.github.io/vcods/chaos.html</loc>
-    <lastmod>2027-01-01T22:21:12.907Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.230Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/dependency-tree.html</loc>
-    <lastmod>2027-01-01T22:21:12.907Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.230Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/differential-equations.html</loc>
-    <lastmod>2027-01-01T22:21:12.907Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.230Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/discrete-dynamical-systems.html</loc>
-    <lastmod>2027-01-01T22:21:12.908Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.230Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/index.html</loc>
-    <lastmod>2027-01-01T22:21:12.908Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.230Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/optimization-constrained.html</loc>
-    <lastmod>2027-01-01T22:21:12.908Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.231Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/optimization-convex-sets.html</loc>
-    <lastmod>2027-01-01T22:21:12.908Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.231Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/optimization-convexity.html</loc>
-    <lastmod>2027-01-01T22:21:12.908Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.231Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/optimization-critical-points.html</loc>
-    <lastmod>2027-01-01T22:21:12.908Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.231Z</lastmod>
+  </url>
+  <url>
+    <loc>https://morrison-lab.github.io/vcods/optimization-existence.html</loc>
+    <lastmod>2027-01-01T22:56:24.231Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/optimization-gauss-newton.html</loc>
-    <lastmod>2027-01-01T22:21:12.908Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.231Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/optimization-gradient-descent.html</loc>
-    <lastmod>2027-01-01T22:21:12.908Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.231Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/optimization-hard-surfaces.html</loc>
-    <lastmod>2027-01-01T22:21:12.908Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.231Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/optimization-newton-safeguards.html</loc>
-    <lastmod>2027-01-01T22:21:12.908Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.231Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/optimization-newton.html</loc>
-    <lastmod>2027-01-01T22:21:12.908Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.231Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/optimization-optimality.html</loc>
-    <lastmod>2027-01-01T22:21:12.908Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.231Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/optimization-quasi-newton.html</loc>
-    <lastmod>2027-01-01T22:21:12.908Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.231Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/optimization-step-length.html</loc>
-    <lastmod>2027-01-01T22:21:12.908Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.231Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/optimization.html</loc>
-    <lastmod>2027-01-01T22:21:12.908Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.231Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.html</loc>
-    <lastmod>2027-01-01T22:21:12.911Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.234Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/vector-calculus-differentiability.html</loc>
-    <lastmod>2027-01-01T22:21:12.911Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.234Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/vector-calculus-directional-derivatives.html</loc>
-    <lastmod>2027-01-01T22:21:12.911Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.234Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/vector-calculus-gradients.html</loc>
-    <lastmod>2027-01-01T22:21:12.911Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.234Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/vector-calculus-hessian.html</loc>
-    <lastmod>2027-01-01T22:21:12.911Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.234Z</lastmod>
   </url>
   <url>
     <loc>https://morrison-lab.github.io/vcods/vector-calculus.html</loc>
-    <lastmod>2027-01-01T22:21:12.911Z</lastmod>
+    <lastmod>2027-01-01T22:56:24.234Z</lastmod>
   </url>
 </urlset>

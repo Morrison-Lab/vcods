@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 14:21:12 (PST)
+Last modified: 2027-01-01 14:56:24 (PST)
 
 # 1 Topics by page
 
@@ -14,6 +14,7 @@ The optimization notes are split across several pages, in four groups. Related p
 
 - The [Critical Points and Optimization](optimization-critical-points.llms.md) page: flat points, critical points, the second derivative test, and inflection points.
 - The [Optimality Conditions in Several Variables](optimization-optimality.llms.md) page: Fermat’s theorem, stationary points, Taylor approximations, the first- and second-order conditions, and saddle points.
+- The [When a Minimum Exists](optimization-existence.llms.md) page: [closed](optimization-existence.llms.md#def-closed-set) and [bounded sets](optimization-existence.llms.md#def-bounded-set), the [extreme value theorem](optimization-existence.llms.md#thm-extreme-value), and [coercive functions](optimization-existence.llms.md#def-coercive).
 
 ## 1.2 Convexity and constraints
 
@@ -44,7 +45,7 @@ The optimization notes are split across several pages, in four groups. Related p
 
 # 2 Further reading
 
-- Boyd and Vandenberghe [\[1\]](#ref-boyd2004convex) is the standard reference on convex optimization, covering convex sets, convex functions, convex optimization problems, duality, unconstrained minimization, and interior-point methods.
+- Boyd and Vandenberghe [\[1\]](#ref-boyd2004convex) is the standard reference on [convex optimization](optimization-convexity.llms.md#def-convex-optimization-problem), covering [convex sets](optimization-convex-sets.llms.md#def-convex-set), [convex functions](https://morrison-lab.github.io/mds/algebra-convexity.html#def-convex-function), [convex optimization problems](optimization-convexity.llms.md#def-convex-optimization-problem), duality, unconstrained minimization, and interior-point methods.
 - Deisenroth et al. [\[2\]](#ref-deisenroth2020mml), Chapter 7, is a short introduction with machine learning examples. It covers [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent), [Lagrange multipliers](optimization-constrained.llms.md#def-lagrange-multipliers), and [convex optimization problems](optimization-convexity.llms.md#def-convex-optimization-problem). Its authors keep [a free PDF](https://mml-book.github.io/book/mml-book.pdf) online.
 - Nocedal and Wright [\[3\]](#ref-nocedal2006numerical) is a comprehensive reference on continuous numerical optimization, covering line search methods, trust-region methods, conjugate gradient methods, quasi-Newton methods, and nonlinear equations.
 - [Vector Calculus in Lean](https://adam.math.hhu.de/g/andrewpringle/lean-server-vector-calculus-game) is a free browser game in which you prove results in [Lean](https://lean-lang.org/), a programming language that checks proofs. Its Optimization Arena world proves facts about [critical points](optimization-critical-points.llms.md#def-critical-point), second variation, [saddle points](optimization-optimality.llms.md#def-saddle-point), and [Lagrange multipliers](optimization-constrained.llms.md#def-lagrange-multipliers). See the [Vector Calculus further reading](https://morrison-lab.github.io/mds/calculus.html#sec-additional-resources) for its other worlds.
