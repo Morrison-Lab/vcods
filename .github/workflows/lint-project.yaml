@@ -19,6 +19,12 @@ jobs:
         with:
           persist-credentials: false
 
+      # `vcods` is a symlink to this folder itself. lint_dir() follows it into
+      # about 40 nested copies of the repository and reads each file again.
+      # Nothing under the symlink is distinct content, and this job renders no page.
+      - name: Remove the vcods symlink to this folder before linting
+        run: rm -f vcods
+
       - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a  # v2.14.1
         with:
           use-public-rspm: true
