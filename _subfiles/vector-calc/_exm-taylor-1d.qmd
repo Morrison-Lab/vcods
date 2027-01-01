@@ -1,7 +1,7 @@
 :::{#exm-taylor-1d}
-#### The remainder point for $\e{x}$
+#### The remainder point for $\e{\realvar}$
 
-Take $g(x) = \e{x}$ on $[0, 1]$, so
+Take $\genfnf{\realvar} = \e{\realvar}$ on $[0, 1]$, so
 
 $$
 \begin{aligned}
@@ -15,11 +15,14 @@ Solving,
 
 $$
 \begin{aligned}
-\e{\midpt} &= 2 (\euler - 2) \\
-&\approx 2 \times 0.71828 \\
+\e{\midpt} &= 2 (\euler - 2)
+&& \text{(subtract $2$, then double)} \\
+&\approx 2 \times 0.71828
+&& \text{(five decimals of $\euler - 2$)} \\
 &= 1.43656,
+&& \text{(multiply)}
 \end{aligned}
-$$
+$$ {#eq-taylor-1d-remainder}
 
 so $\midpt = \log 1.43656 \approx 0.362$,
 where $\log$ is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log).
