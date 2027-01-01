@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:31:22 (PST)
+Last modified: 2027-01-01 03:55:40 (PST)
 
 # 1 Optimality conditions in several variables
 
@@ -21,6 +21,8 @@ Last modified: 2027-01-01 00:31:22 (PST)
 > - Newton’s method and gradient descent
 
 A local minimizer of a differentiable function on an open interval is a flat point ([Definition 1 in Critical Points and Optimization](optimization-critical-points.llms.md#def-flat-point)), and, at a flat point, a positive [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) guarantees a [strict local minimum](optimization-optimality.llms.md#def-strict-local-minimizer). This section extends both facts to a function $f$ of a $p\times 1$ [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$: the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) $\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}$ takes the place of the first [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative), and a $p\times p$ [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) of [second partial derivatives](vector-calculus-hessian.llms.md#def-second-partial-derivative) takes the place of the second. Both facts are proved in this section, for every $p\ge 1$. We denote the gradient evaluated at a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}$ by $\left.{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}$, with an evaluation bar.
+
+# 2 First-order conditions
 
 > **NOTE:**
 >
@@ -413,6 +415,8 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 >
 > The solution is an intercept of 39.9 miles per gallon and a slope of -0.158 miles per gallon per unit of horsepower. The largest entry of the gradient there is 6.7e-11, zero up to rounding error, against 1,737,438 at the zero vector. So the solution is a stationary point ([Definition 1](#def-stationary-point)), and the zero vector is not. The library fits above agree with the solution of that equation.
 
+# 3 Taylor expansions with a remainder
+
 > **NOTE:**
 >
 > **Theorem 3 (Taylor’s theorem with a second-order remainder)** Let $a$ and $b$ be [real numbers](https://morrison-lab.github.io/mcs/number-systems.html#def-real-numbers) with $a$ less than $b$ ($a < b$), and let $g$ be a [real-valued function](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued) on $[a, b]$ whose [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $g'$ is [continuous on](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval) $[a, b]$ and whose [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $g''$ exists at every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of $(a, b)$. Then there is a $\tau\in (a, b)$ with [\[4\]](#ref-wikipedia_taylors_theorem)
@@ -425,22 +429,95 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 
 > **NOTE:**
 >
-> **Example 5 (The remainder point for** $e^x$) Take $g(x) = e^x$ on $[0, 1]$, so
+> **Example 5 (The remainder point for** $\text{e}^{x}$) Take ${g\mathopen{}\left(x\right)\mathclose{}} = \text{e}^{x}$ on $[0, 1]$, so
 >
 > $$\begin{aligned}
 > g' &= g'' \\
 > &= g.
-> \end{aligned}$$
+> \end{aligned}
+> \tag{3}$$
 >
-> [Theorem 3](#thm-taylor-1d) says $e = 1 + 1 + \tfrac{1}{2}\,e^{\tau}$ for some $\tau\in (0, 1)$. Solving,
+> [Theorem 3](#thm-taylor-1d) says $\text{e}= 1 + 1 + \tfrac{1}{2}\,\text{e}^{\tau}$ for some $\tau\in (0, 1)$. Solving,
 >
 > $$\begin{aligned}
-> e^{\tau} &= 2 (e - 2) \\
-> &\approx 2 \times 0.71828 \\
+> \text{e}^{\tau} &= 2 (\text{e}- 2)
+> && \text{(subtract $2$, then double)} \\
+> &\approx 2 \times 0.71828
+> && \text{(five decimals of $\text{e}- 2$)} \\
 > &= 1.43656,
-> \end{aligned}$$
+> && \text{(multiply)}
+> \end{aligned}
+> \tag{4}$$
 >
 > so $\tau= \log 1.43656 \approx 0.362$, where $\log$ is the [natural logarithm](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-natural-log). This $\tau$ is in $(0, 1)$.
+>
+> [Figure 3](#fig-taylor-1d) draws the remainder term $\tfrac{1}{2}\,\text{e}^{\tau}$ as the gap between the curve and its first two terms.
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > t1_x <- seq(0, 1, length.out = 101)
+> > t1_curve <- exp(t1_x)
+> > t1_lines <- tibble::tibble(
+> >   x = c(t1_x, t1_x),
+> >   y = c(t1_curve, 1 + t1_x),
+> >   line = rep(c("Function", "First two terms"), each = 101)
+> > )
+> > t1_end <- exp(1)
+> > ggplot2::ggplot(
+> >   t1_lines,
+> >   ggplot2::aes(x = x, y = y, colour = line, linetype = line)
+> > ) +
+> >   ggplot2::annotate(
+> >     "segment",
+> >     x = 1,
+> >     xend = 1,
+> >     y = 2,
+> >     yend = t1_end
+> >   ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::scale_colour_manual(values = c("#D55E00", "#0072B2")) +
+> >   ggplot2::scale_linetype_manual(values = c("dashed", "solid")) +
+> >   ggplot2::labs(
+> >     x = "Input, x",
+> >     y = "Value",
+> >     colour = NULL,
+> >     linetype = NULL
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > t1_x_ax = np.linspace(0, 1, 101)
+> > t1_curve_ax = np.exp(t1_x_ax)
+> > t1_end_ax = np.exp(1)
+> > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+> > ax.plot([1, 1], [2, t1_end_ax], color="black")
+> > ax.plot(t1_x_ax, 1 + t1_x_ax, "--", color="#D55E00",
+> >         label="First two terms")
+> > ax.plot(t1_x_ax, t1_curve_ax, color="#0072B2", label="Function")
+> > ax.set_xlabel("Input, x")
+> > ax.set_ylabel("Value")
+> > fig.legend(loc="outside lower center", ncols=2)
+> > plt.show();
+> > ```
+> >
+> > ## R
+> >
+> > [![Line graph for x from 0 to 1. The blue curve, the exponential function, rises from 1 to about 2.72. The vermilion dashed line, 1 plus x, touches it at 0 and rises to 2. A black vertical segment at x of 1 joins the line at 2 to the curve at about 2.72.](optimization-optimality_files/figure-html/taylor-1d-fig-r-1.png)](optimization-optimality_files/figure-html/taylor-1d-fig-r-1.png "Figure 3: The figure shows the exponential function and the first two terms of its Taylor expansion at 0, for Example 5. The vertical segment at the input 1 is the remainder term, about 0.718 long.")
+> >
+> > ## Python
+> >
+> > [![Line graph for x from 0 to 1. The blue curve, the exponential function, rises from 1 to about 2.72. The vermilion dashed line, 1 plus x, touches it at 0 and rises to 2. A black vertical segment at x of 1 joins the line at 2 to the curve at about 2.72.](optimization-optimality_files/figure-html/taylor-1d-fig-python-1.png)](optimization-optimality_files/figure-html/taylor-1d-fig-python-1.png "Figure 3: The figure shows the exponential function and the first two terms of its Taylor expansion at 0, for Example 5. The vertical segment at the input 1 is the remainder term, about 0.718 long.")
+> >
+> > Figure 3: The figure shows the [exponential function](https://morrison-lab.github.io/mds/algebra-exponentials.html#def-exponential-function) and the first two terms of its Taylor expansion at $0$, for [Example 5](#exm-taylor-1d). The vertical segment at the input $1$ is the remainder term, about $0.718$ long.
 
 > **NOTE:**
 >
@@ -450,7 +527,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > = {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right)\mathclose{}}
 > + {\mathopen{}\left(\left.{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}
 > + \frac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top}\,{\mathbf{H}_{f}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}+ \tau\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right)\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}.
-> \tag{3}$$
+> \tag{5}$$
 
 > **NOTE:**
 >
@@ -464,12 +541,12 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > &= \sum_{j=1}^p{h_{j}}\,\left.{\frac{\partial}{\partial {x_{j}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}+ t\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}.
 > && \text{(matrix product)}
 > \end{aligned}
-> \tag{4}$$
+> \tag{6}$$
 >
 > The second step writes out the [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult). $g'$ is [continuous](vector-calculus-hessian.llms.md#def-continuous-several): $t \mapsto \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}$ is continuous, since $\mathopen{}\left\lVert(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + s \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}) - (\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})\right\rVert\mathclose{} = \mathopen{}\left|s - t\right|\mathclose{}\,\mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right\rVert\mathclose{}$, each $\frac{\partial}{\partial x_j} f$ is continuous by assumption, and compositions, sums and constant multiples of continuous functions are continuous. Each $\frac{\partial}{\partial x_j} f$ has continuous partial derivatives, the second partial derivatives of $f$, so the same chain-rule computation applies to it:
 >
 > $$\frac{\partial}{\partial t} \mathopen{}\left[\left.{\frac{\partial}{\partial {x_{j}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}+ t\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}\right]\mathclose{} = \sum_{i=1}^p{h_{i}}\,\left.{\frac{\partial}{\partial {x_{i}}} \mathopen{}\left(\frac{\partial}{\partial {x_{j}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}\right)\mathclose{}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}+ t\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}.
-> \tag{5}$$
+> \tag{7}$$
 >
 > So
 >
@@ -484,7 +561,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top}\,\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + t \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}.
 > && \text{(matrix product)}
 > \end{aligned}
-> \tag{6}$$
+> \tag{8}$$
 >
 > The last step is again the [matrix product](https://morrison-lab.github.io/lads/linear-algebra-matrix-multiplication.html#def-matrix-mult). Now apply [Theorem 3](#thm-taylor-1d) to $g$ on $[0, 1]$: there is a $\tau\in (0, 1)$ with
 >
@@ -505,11 +582,13 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > &= {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}\right)\mathclose{}} + {\mathopen{}\left(\left.{\frac{\partial}{\partial \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}} {f\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\right)\mathclose{}}}\right|_{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}= \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}\right)\mathclose{}}^{\top} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}+ \frac{1}{2}\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top}\,{\mathbf{H}_{f}\mathopen{}\left(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}+ \tau\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}\right)\mathclose{}}\,\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}.
 > && \text{(a } 1 \times 1 \text{ matrix equals its transpose)}
 > \end{aligned}
-> \tag{7}$$
+> \tag{9}$$
 
 > **NOTE:**
 >
-> **Example 6 (For a quadratic form the expansion is exact)** Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with $\mathbf{S}$ symmetric and constant. Its [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) is $\nabla f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ ([quadratic form gradient](vector-calculus-derivative-rules.llms.md#cor-quadratic-form-symmetric)) and its [Hessian](vector-calculus-hessian.llms.md#def-hessian) is $2 \mathbf{S}$ at every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) ([quadratic form Hessian](vector-calculus-hessian.llms.md#thm-hessian-quadratic)), so whatever $\tau$ is, [Theorem 4](#thm-taylor-mv) reads
+> **Example 6 (For a quadratic form the expansion is exact)**  
+>
+> Let $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ with $\mathbf{S}$ symmetric and constant. Its [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) is $\nabla f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = 2 \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ ([quadratic form gradient](vector-calculus-derivative-rules.llms.md#cor-quadratic-form-symmetric)) and its [Hessian](vector-calculus-hessian.llms.md#def-hessian) is $2 \mathbf{S}$ at every [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) ([quadratic form Hessian](vector-calculus-hessian.llms.md#thm-hessian-quadratic)), so whatever $\tau$ is, [Theorem 4](#thm-taylor-mv) reads
 >
 > $$\begin{aligned}
 > f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}})
@@ -534,6 +613,8 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > &= {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} + 2\,{\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} + {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}.
 > && \text{(} {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}} = {({\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}})}^{\top} \text{, which equals } {\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{z}}\vphantom{z}}}^{\top} \mathbf{S} \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} \text{)}
 > \end{aligned}$$
+
+# 4 Second-order conditions
 
 > **NOTE:**
 >
@@ -599,6 +680,55 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > \end{aligned}$$
 >
 > the bound holds with equality, since this $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}}$ is an eigenvector for $\lambda_{\min}$.
+>
+> [Figure 4](#fig-qf-eigen-bound) shows the same bound in every [direction](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-direction).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > eb_degrees <- seq(0, 360, by = 1)
+> > eb_radians <- eb_degrees * pi / 180
+> > eb_double <- sin(2 * eb_radians)
+> > eb_wave <- tibble::tibble(
+> >   angle = eb_degrees,
+> >   value = 2 + eb_double
+> > )
+> > ggplot2::ggplot(eb_wave, ggplot2::aes(x = angle, y = value)) +
+> >   ggplot2::geom_hline(yintercept = 1, linetype = "dashed") +
+> >   ggplot2::geom_line(colour = "#0072B2") +
+> >   ggplot2::labs(
+> >     x = "Angle of the unit vector (degrees)",
+> >     y = "Value of the quadratic form"
+> >   )
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > eb_degrees_ax = np.arange(0, 361)
+> > eb_radians_ax = np.radians(eb_degrees_ax)
+> > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+> > ax.axhline(1, linestyle="dashed", color="black")
+> > ax.plot(eb_degrees_ax, 2 + np.sin(2 * eb_radians_ax), color="#0072B2")
+> > ax.set_xlabel("Angle of the unit vector (degrees)")
+> > ax.set_ylabel("Value of the quadratic form")
+> > plt.show();
+> > ```
+> >
+> > ## R
+> >
+> > [![Line graph over the angle of a unit vector, from 0 to 360 degrees. The blue wave starts at 2, peaks at 3 at 45 and 225 degrees, and dips to 1 at 135 and 315 degrees. A dashed horizontal line at 1 touches the wave only at the two dips.](optimization-optimality_files/figure-html/qf-eigen-bound-fig-r-3.png)](optimization-optimality_files/figure-html/qf-eigen-bound-fig-r-3.png "Figure 4: The curve shows the quadratic form of Example 8 at every vector of length 1. The dashed line is at the smallest eigenvalue, 1. The curve touches it at 135 and 315 degrees, the two opposite directions of the eigenvectors for that eigenvalue.")
+> >
+> > ## Python
+> >
+> > [![Line graph over the angle of a unit vector, from 0 to 360 degrees. The blue wave starts at 2, peaks at 3 at 45 and 225 degrees, and dips to 1 at 135 and 315 degrees. A dashed horizontal line at 1 touches the wave only at the two dips.](optimization-optimality_files/figure-html/qf-eigen-bound-fig-python-1.png)](optimization-optimality_files/figure-html/qf-eigen-bound-fig-python-1.png "Figure 4: The curve shows the quadratic form of Example 8 at every vector of length 1. The dashed line is at the smallest eigenvalue, 1. The curve touches it at 135 and 315 degrees, the two opposite directions of the eigenvectors for that eigenvalue.")
+> >
+> > Figure 4: The curve shows the [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) of [Example 8](#exm-qf-eigen-bound) at every [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of length $1$. The dashed line is at the smallest [eigenvalue](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvalue), $1$. The curve touches it at $135$ and $315$ degrees, the two opposite [directions](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-direction) of the [eigenvectors](https://morrison-lab.github.io/lads/linear-algebra-decompositions.html#def-eigenvector) for that eigenvalue.
 
 > **NOTE:**
 >
@@ -650,6 +780,58 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > &\le 2 \cdot 0.2 \cdot 2 \\
 > &= 0.8.
 > \end{aligned}$$
+>
+> [Figure 5](#fig-qf-entry-bound) shows the same [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) in every [direction](https://morrison-lab.github.io/vcods/vector-calculus-gradients.html#def-direction).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > nb_degrees <- seq(0, 360, by = 1)
+> > nb_radians <- nb_degrees * pi / 180
+> > nb_double <- sin(2 * nb_radians)
+> > nb_wave <- tibble::tibble(
+> >   angle = nb_degrees,
+> >   value = 0.1 - 0.2 * nb_double
+> > )
+> > nb_bounds <- c(-0.4, 0.4)
+> > ggplot2::ggplot(nb_wave, ggplot2::aes(x = angle, y = value)) +
+> >   ggplot2::geom_hline(yintercept = nb_bounds, linetype = "dashed") +
+> >   ggplot2::geom_line(colour = "#0072B2") +
+> >   ggplot2::labs(
+> >     x = "Angle of the unit vector (degrees)",
+> >     y = "Value of the quadratic form"
+> >   )
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > nb_degrees_ax = np.arange(0, 361)
+> > nb_radians_ax = np.radians(nb_degrees_ax)
+> > nb_wave_ax = 0.1 - 0.2 * np.sin(2 * nb_radians_ax)
+> > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+> > ax.axhline(-0.4, linestyle="dashed", color="black")
+> > ax.axhline(0.4, linestyle="dashed", color="black")
+> > ax.plot(nb_degrees_ax, nb_wave_ax, color="#0072B2")
+> > ax.set_xlabel("Angle of the unit vector (degrees)")
+> > ax.set_ylabel("Value of the quadratic form")
+> > plt.show();
+> > ```
+> >
+> > ## R
+> >
+> > [![Line graph over the angle of a unit vector, from 0 to 360 degrees. The blue wave starts at 0.1, dips to minus 0.1 at 45 and 225 degrees, and peaks at 0.3 at 135 and 315 degrees. Dashed horizontal lines at 0.4 and minus 0.4 stay clear of the wave.](optimization-optimality_files/figure-html/qf-entry-bound-fig-r-3.png)](optimization-optimality_files/figure-html/qf-entry-bound-fig-r-3.png "Figure 5: The curve shows the quadratic form of Example 9 at every vector of length 1. The dashed lines are at \pm 0.4, the bound of Lemma 2. The curve stays between them.")
+> >
+> > ## Python
+> >
+> > [![Line graph over the angle of a unit vector, from 0 to 360 degrees. The blue wave starts at 0.1, dips to minus 0.1 at 45 and 225 degrees, and peaks at 0.3 at 135 and 315 degrees. Dashed horizontal lines at 0.4 and minus 0.4 stay clear of the wave.](optimization-optimality_files/figure-html/qf-entry-bound-fig-python-1.png)](optimization-optimality_files/figure-html/qf-entry-bound-fig-python-1.png "Figure 5: The curve shows the quadratic form of Example 9 at every vector of length 1. The dashed lines are at \pm 0.4, the bound of Lemma 2. The curve stays between them.")
+> >
+> > Figure 5: The curve shows the [quadratic form](https://morrison-lab.github.io/lads/linear-algebra-quadratic-forms.html#def-quadratic-form) of [Example 9](#exm-qf-entry-bound) at every [vector](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-column-vector) of length $1$. The dashed lines are at $\pm 0.4$, the [bound](https://morrison-lab.github.io/mcs/chapters/subsets.html#def-bound) of [Lemma 2](#lem-qf-entry-bound). The curve stays between them.
 
 > **NOTE:**
 >
@@ -687,7 +869,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > &> 0.
 > && \text{(} \lambda> 0 \text{ and } \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} \ne \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\text{)}
 > \end{aligned}
-> \tag{8}$$
+> \tag{10}$$
 >
 > So $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*) < f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ whenever $0 < \mathopen{}\left\lVert\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*\right\rVert\mathclose{} < \delta$ (take $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{h}}\vphantom{h}} = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}- \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}^*$).
 
@@ -771,13 +953,13 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 >
 > ## R
 >
-> [![Two contour plots side by side. In the left plot, titled positive definite Hessian, the level curves of x squared plus y squared minus 2x are circles around the point (1, 0), marked by a blue circle, which is the lowest point. In the right plot, titled indefinite Hessian, the level curves of x squared minus y squared are hyperbolas that cross at the origin, marked by a vermilion triangle. Values rise to the left and right of the origin and fall above and below it.](optimization-optimality_files/figure-html/second-order-condition-r-1.png)](optimization-optimality_files/figure-html/second-order-condition-r-1.png "Figure 3: Level curves of the two functions in Example 10. At the stationary point {(1, 0)}^{\top} of x_1^2 + x_2^2 - 2 x_1 (blue circle), the Hessian is positive definite. The level curves close around a strict local minimizer. At the stationary point \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} of x_1^2 - x_2^2 (vermilion triangle), the Hessian is not positive definite. Along the first coordinate axis, x_1^2 - x_2^2 rises, and along the second it falls. So \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} is not a local minimizer.")
+> [![Two contour plots side by side. In the left plot, titled positive definite Hessian, the level curves of x squared plus y squared minus 2x are circles around the point (1, 0), marked by a blue circle, which is the lowest point. In the right plot, titled indefinite Hessian, the level curves of x squared minus y squared are hyperbolas that cross at the origin, marked by a vermilion triangle. Values rise to the left and right of the origin and fall above and below it.](optimization-optimality_files/figure-html/second-order-condition-r-3.png)](optimization-optimality_files/figure-html/second-order-condition-r-3.png "Figure 6: Level curves of the two functions in Example 10. At the stationary point {(1, 0)}^{\top} of x_1^2 + x_2^2 - 2 x_1 (blue circle), the Hessian is positive definite. The level curves close around a strict local minimizer. At the stationary point \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} of x_1^2 - x_2^2 (vermilion triangle), the Hessian is not positive definite. Along the first coordinate axis, x_1^2 - x_2^2 rises, and along the second it falls. So \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} is not a local minimizer.")
 >
 > ## Python
 >
-> [![Two contour plots side by side. In the left plot, titled positive definite Hessian, the level curves of x squared plus y squared minus 2x are circles around the point (1, 0), marked by a blue circle, which is the lowest point. In the right plot, titled indefinite Hessian, the level curves of x squared minus y squared are hyperbolas that cross at the origin, marked by a vermilion triangle. Values rise to the left and right of the origin and fall above and below it.](optimization-optimality_files/figure-html/second-order-condition-python-1.png)](optimization-optimality_files/figure-html/second-order-condition-python-1.png "Figure 3: Level curves of the two functions in Example 10. At the stationary point {(1, 0)}^{\top} of x_1^2 + x_2^2 - 2 x_1 (blue circle), the Hessian is positive definite. The level curves close around a strict local minimizer. At the stationary point \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} of x_1^2 - x_2^2 (vermilion triangle), the Hessian is not positive definite. Along the first coordinate axis, x_1^2 - x_2^2 rises, and along the second it falls. So \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} is not a local minimizer.")
+> [![Two contour plots side by side. In the left plot, titled positive definite Hessian, the level curves of x squared plus y squared minus 2x are circles around the point (1, 0), marked by a blue circle, which is the lowest point. In the right plot, titled indefinite Hessian, the level curves of x squared minus y squared are hyperbolas that cross at the origin, marked by a vermilion triangle. Values rise to the left and right of the origin and fall above and below it.](optimization-optimality_files/figure-html/second-order-condition-python-1.png)](optimization-optimality_files/figure-html/second-order-condition-python-1.png "Figure 6: Level curves of the two functions in Example 10. At the stationary point {(1, 0)}^{\top} of x_1^2 + x_2^2 - 2 x_1 (blue circle), the Hessian is positive definite. The level curves close around a strict local minimizer. At the stationary point \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} of x_1^2 - x_2^2 (vermilion triangle), the Hessian is not positive definite. Along the first coordinate axis, x_1^2 - x_2^2 rises, and along the second it falls. So \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}} is not a local minimizer.")
 >
-> Figure 3: [Level curves](vector-calculus-gradients.llms.md#def-level-set) of the two [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 10](#exm-second-order-condition). At the [stationary point](#def-stationary-point) ${(1, 0)}^{\top}$ of $x_1^2 + x_2^2 - 2 x_1$ (blue circle), the [Hessian](vector-calculus-hessian.llms.md#def-hessian) is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). The level curves close around a [strict local minimizer](#def-strict-local-minimizer). At the stationary point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of $x_1^2 - x_2^2$ (vermilion triangle), the Hessian is not positive definite. Along the first coordinate axis, $x_1^2 - x_2^2$ rises, and along the second it falls. So $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is not a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer).
+> Figure 6: [Level curves](vector-calculus-gradients.llms.md#def-level-set) of the two [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 10](#exm-second-order-condition). At the [stationary point](#def-stationary-point) ${(1, 0)}^{\top}$ of $x_1^2 + x_2^2 - 2 x_1$ (blue circle), the [Hessian](vector-calculus-hessian.llms.md#def-hessian) is [positive definite](https://morrison-lab.github.io/lads/linear-algebra-definite-matrices.html#def-positive-definite). The level curves close around a [strict local minimizer](#def-strict-local-minimizer). At the stationary point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ of $x_1^2 - x_2^2$ (vermilion triangle), the Hessian is not positive definite. Along the first coordinate axis, $x_1^2 - x_2^2$ rises, and along the second it falls. So $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ is not a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer).
 
 > **NOTE:**
 >
@@ -974,7 +1156,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 >
 > ## Python
 >
-> Figure 4: The [graphs](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the two [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 10](#exm-second-order-condition), the surfaces whose [level curves](vector-calculus-gradients.llms.md#def-level-set) are in [Figure 3](#fig-second-order-condition). The surface of $x_1^2 + x_2^2 - 2 x_1$ is a bowl, and its [stationary point](#def-stationary-point) ${(1, 0)}^{\top}$ (circle) is the bottom, a [strict local minimizer](#def-strict-local-minimizer). The surface of $x_1^2 - x_2^2$ is a saddle: it rises along the first coordinate axis and falls along the second, so the stationary point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ (diamond) is not a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer).
+> Figure 7: The [graphs](https://morrison-lab.github.io/mcs/functions.html#def-graph) of the two [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) in [Example 10](#exm-second-order-condition), the surfaces whose [level curves](vector-calculus-gradients.llms.md#def-level-set) are in [Figure 6](#fig-second-order-condition). The surface of $x_1^2 + x_2^2 - 2 x_1$ is a bowl, and its [stationary point](#def-stationary-point) ${(1, 0)}^{\top}$ (circle) is the bottom, a [strict local minimizer](#def-strict-local-minimizer). The surface of $x_1^2 - x_2^2$ is a saddle: it rises along the first coordinate axis and falls along the second, so the stationary point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}$ (diamond) is not a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer).
 
 > **NOTE:**
 >
@@ -994,6 +1176,8 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > \end{aligned}$$
 >
 > for $t \ne 0$.
+
+# 5 Maximizers and saddle points
 
 > **NOTE:**
 >
@@ -1053,7 +1237,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > && \text{(substitute)}
 > \end{aligned}$$
 >
-> So every ball around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}$ contains a point with a larger value of $f$ and a point with a smaller one. Hence $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}$ is neither a local minimizer nor a local maximizer, and it is a saddle point. [Figure 5](#fig-saddle-point) shows the surface: the curve $t \mapsto f(t, 0)$ rises from the origin along the $x_1$ axis, and the curve $t \mapsto f(0, t)$ falls from the origin along the $x_2$ axis.
+> So every ball around $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}$ contains a point with a larger value of $f$ and a point with a smaller one. Hence $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}_{2 \times 1}$ is neither a local minimizer nor a local maximizer, and it is a saddle point. [Figure 8](#fig-saddle-point) shows the surface: the curve $t \mapsto f(t, 0)$ rises from the origin along the $x_1$ axis, and the curve $t \mapsto f(0, t)$ falls from the origin along the $x_2$ axis.
 >
 > > **NOTE:**
 > >
@@ -1188,7 +1372,7 @@ A local minimizer of a differentiable function on an open interval is a flat poi
 > >
 > > ## Python
 > >
-> > Figure 5: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 - x_2^2$. Along the $x_1$ axis (solid curve) the surface rises away from the origin, and along the $x_2$ axis (dashed curve) it falls away, so the origin is neither the lowest nor the highest point nearby.
+> > Figure 8: The [graph](https://morrison-lab.github.io/mcs/functions.html#def-graph) of $f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}) = x_1^2 - x_2^2$. Along the $x_1$ axis (solid curve) the surface rises away from the origin, and along the $x_2$ axis (dashed curve) it falls away, so the origin is neither the lowest nor the highest point nearby.
 
 # Definitions on this page
 

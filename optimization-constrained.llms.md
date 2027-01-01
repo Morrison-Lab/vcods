@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 00:31:22 (PST)
+Last modified: 2027-01-01 03:55:40 (PST)
 
 # 1 Constrained minimization problems
 
@@ -935,6 +935,64 @@ Here the [objective](#def-objective-function) is a quadratic $f(\mathord{\smash[
 > **NOTE:**
 >
 > **Example 10 (The sensitivity of a one-point problem)** Minimize $x^2$ subject to $x = b$, for a number $b$. The feasible set ([Definition 1](#def-feasible-set)) is $\mathopen{}\left\{b\right\}\mathclose{}$, so the minimum value is $f^*(b) = b^2$, and its sensitivity to $b$ is $\frac{d }{d b} f^*(b) = 2b$. At $b = 3$ the sensitivity is $6$: moving $b$ from $3$ to $3.1$ raises the minimum value from $9$ to $9.61$, an increase of $0.61$, close to $6 \times 0.1 = 0.6$.
+>
+> [Figure 8](#fig-sensitivity) draws the minimum value and the line with that [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope).
+>
+> > **NOTE:**
+> >
+> > Show code
+> >
+> > ``` downlit
+> > sn_b <- seq(0, 5, length.out = 101)
+> > sn_lines <- tibble::tibble(
+> >   b = c(sn_b, sn_b),
+> >   value = c(sn_b^2, 9 + 6 * (sn_b - 3)),
+> >   line = rep(c("Minimum value", "Tangent line"), each = 101)
+> > )
+> > ggplot2::ggplot(
+> >   sn_lines,
+> >   ggplot2::aes(x = b, y = value, colour = line, linetype = line)
+> > ) +
+> >   ggplot2::geom_line() +
+> >   ggplot2::annotate("point", x = 3, y = 9, size = 3) +
+> >   ggplot2::scale_colour_manual(values = c("#0072B2", "#D55E00")) +
+> >   ggplot2::scale_linetype_manual(values = c("solid", "dashed")) +
+> >   ggplot2::labs(
+> >     x = "Right side of the constraint, b",
+> >     y = "Value",
+> >     colour = NULL,
+> >     linetype = NULL
+> >   ) +
+> >   ggplot2::theme(legend.position = "bottom")
+> > ```
+> >
+> > Show code
+> >
+> > ``` python
+> > import matplotlib.pyplot as plt
+> > import numpy as np
+> >
+> > sn_b_ax = np.linspace(0, 5, 101)
+> > fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+> > ax.plot(sn_b_ax, sn_b_ax**2, color="#0072B2", label="Minimum value")
+> > ax.plot(sn_b_ax, 9 + 6 * (sn_b_ax - 3), "--", color="#D55E00",
+> >         label="Tangent line")
+> > ax.plot(3, 9, "o", color="black")
+> > ax.set_xlabel("Right side of the constraint, b")
+> > ax.set_ylabel("Value")
+> > fig.legend(loc="outside lower center", ncols=2)
+> > plt.show();
+> > ```
+> >
+> > ## R
+> >
+> > [![Line graph for b from 0 to 5. The blue curve, b squared, rises from 0 to 25. The vermilion dashed line touches it at the black point where b is 3 and the value is 9. The line crosses 0 at b of 1.5 and reaches 21 at b of 5, below the curve.](optimization-constrained_files/figure-html/sensitivity-fig-r-3.png)](optimization-constrained_files/figure-html/sensitivity-fig-r-3.png "Figure 8: The curve shows the minimum value of the problem in Example 10, as the right side of its constraint changes. The slope of the tangent line at the black dot is the sensitivity, 6. The curve stays close to the line near the dot.")
+> >
+> > ## Python
+> >
+> > [![Line graph for b from 0 to 5. The blue curve, b squared, rises from 0 to 25. The vermilion dashed line touches it at the black point where b is 3 and the value is 9. The line crosses 0 at b of 1.5 and reaches 21 at b of 5, below the curve.](optimization-constrained_files/figure-html/sensitivity-fig-python-1.png)](optimization-constrained_files/figure-html/sensitivity-fig-python-1.png "Figure 8: The curve shows the minimum value of the problem in Example 10, as the right side of its constraint changes. The slope of the tangent line at the black dot is the sensitivity, 6. The curve stays close to the line near the dot.")
+> >
+> > Figure 8: The curve shows the [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) value of the [problem](#def-minimization-problem) in [Example 10](#exm-sensitivity), as the right side of its constraint changes. The [slope](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-slope) of the [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at the black dot is the [sensitivity](#def-sensitivity), $6$. The curve stays close to the line near the dot.
 
 > **NOTE:**
 >
