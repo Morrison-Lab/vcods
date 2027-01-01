@@ -3,7 +3,8 @@
 
 With the single constraint $3 x_1 + 4 x_2 = 5$,
 the feasible set is the line $\cb{\vx \in \reals^2 : 3 x_1 + 4 x_2 = 5}$.
-$\tp{(1, 0.5)}$ is feasible, since
+$\tp{(1, 0.5)}$ is feasible,
+since
 
 $$
 \begin{aligned}
@@ -12,7 +13,8 @@ $$
 \end{aligned}
 $$
 
-$\vzero$ is not feasible, since $3 \cd 0 + 4 \cd 0 = 0 \ne 5$.
+$\vzero$ is not feasible,
+since $3 \cd 0 + 4 \cd 0 = 0 \ne 5$.
 
 @fig-feasible-line shows the two [points](@lads:def-real-coordinate-space) and the line.
 

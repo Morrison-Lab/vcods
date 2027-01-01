@@ -66,8 +66,8 @@ ax.plot(0, 0, "o", color="#D55E00", markersize=8,
         markerfacecolor="none", markeredgewidth=2)
 ax.text(1.1, 0.55, "feasible", color="#A04000")
 ax.text(0.1, 0.05, "not feasible", color="#A04000")
-ax.set_xlim(-0.5, 2)
-ax.set_ylim(-0.5, 2)
+ax.set_xlim(-0.5, 2);
+ax.set_ylim(-0.5, 2);
 ax.set_aspect("equal")
 ax.set_xlabel("First coordinate, x1")
 ax.set_ylabel("Second coordinate, x2")
@@ -77,6 +77,7 @@ plt.show();
 :::
 
 The blue line is the [feasible set](#def-feasible-set) of @exm-feasible-set.
-The filled dot $\tp{(1, 0.5)}$ is on the line, and the open dot $\vzero$ is not.
+The filled dot $\tp{(1, 0.5)}$ is on the line,
+and the open dot $\vzero$ is not.
 
 :::
