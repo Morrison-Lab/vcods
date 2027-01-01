@@ -1,0 +1,148 @@
+<!-- check-literal-math-letters: ignore-file: f, g, x, h and r are the functions, the point, the step length and the ball radius that this page is stated in -->
+
+::: {#fig-partials-not-enough}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: partials-not-enough-r
+#| echo: !expr knitr::is_html_output()
+#| eval: !expr knitr::is_html_output()
+#| fig-alt: >-
+#|   Surface plot of x1 x2 / (x1^2 + x2^2) over a disc around the
+#|   origin. The surface is flat along each ray from the origin, and its
+#|   height depends on the ray: 0 along both axes, one half along the
+#|   diagonal and minus one half along the other diagonal. All the
+#|   heights meet above the origin.
+radius_surf <- c(0.02, 1)
+angle_surf <- seq(0, 2 * pi, length.out = 121)
+cosine_surf <- cos(angle_surf)
+sine_surf <- sin(angle_surf)
+first_surf <- outer(cosine_surf, radius_surf)
+second_surf <- outer(sine_surf, radius_surf)
+# The height depends on the ray alone, so both radii share it.
+height_ray_surf <- cosine_surf * sine_surf
+same_surf <- c(1, 1)
+height_surf <- outer(height_ray_surf, same_surf)
+rays_surf <- tibble::tribble(
+  ~ray, ~x1, ~x2, ~x3,
+  "first axis", -1, 0, 0,
+  "first axis", 1, 0, 0,
+  "second axis", 0, -1, 0,
+  "second axis", 0, 1, 0,
+  "diagonal", -0.71, -0.71, 0.5,
+  "diagonal", 0.71, 0.71, 0.5
+)
+colours_surf <- c("#D55E00", "#000000", "#000000")
+stops_surf <- c(0, 1)
+ends_surf <- c("#CCE0F0", "#0072B2")
+blue_surf <- list(stops_surf, ends_surf)
+eye_surf <- list(
+  x = 2.3,
+  y = -0.9,
+  z = 1.4
+)
+center_surf <- list(
+  x = 0,
+  y = 0,
+  z = -0.15
+)
+camera_surf <- list(
+  eye = eye_surf,
+  center = center_surf
+)
+xtitle_surf <- list(text = "first coordinate, x1")
+ytitle_surf <- list(text = "second coordinate, x2")
+ztitle_surf <- list(text = "function value, g(x)")
+xaxis_surf <- list(title = xtitle_surf)
+yaxis_surf <- list(title = ytitle_surf)
+zaxis_surf <- list(title = ztitle_surf)
+scene_surf <- list(
+  aspectmode = "cube",
+  xaxis = xaxis_surf,
+  yaxis = yaxis_surf,
+  zaxis = zaxis_surf,
+  camera = camera_surf
+)
+stroke_surf <- list(width = 7)
+plotly::plot_ly(colors = colours_surf) |>
+  plotly::add_surface(
+    x = first_surf,
+    y = second_surf,
+    z = height_surf,
+    colorscale = blue_surf,
+    showscale = FALSE,
+    opacity = 0.8
+  ) |>
+  plotly::add_trace(
+    data = rays_surf,
+    x = ~x1,
+    y = ~x2,
+    z = ~x3,
+    color = ~ray,
+    type = "scatter3d",
+    mode = "lines",
+    line = stroke_surf
+  ) |>
+  plotly::layout(scene = scene_surf)
+```
+
+```{r}
+#| echo: false
+#| eval: !expr isFALSE(knitr::is_html_output())
+#| results: asis
+cat(
+  "*(This 3D surface is interactive; see the HTML or slide version",
+  "of this page to view it.)*"
+)
+```
+
+### Python
+
+```{python}
+#| label: partials-not-enough-python
+#| fig-alt: >-
+#|   Surface plot of x1 x2 / (x1^2 + x2^2) over a disc around the
+#|   origin. The surface is flat along each ray from the origin, and its
+#|   height depends on the ray: 0 along both axes, one half along the
+#|   diagonal and minus one half along the other diagonal. All the
+#|   heights meet above the origin.
+import matplotlib.pyplot as plt
+import numpy as np
+
+radius_surf = np.array([0.02, 1])
+angle_surf = np.linspace(0, 2 * np.pi, 121)
+radii_surf, angles_surf = np.meshgrid(radius_surf, angle_surf)
+first_surf = radii_surf * np.cos(angles_surf)
+second_surf = radii_surf * np.sin(angles_surf)
+height_surf = np.cos(angles_surf) * np.sin(angles_surf)
+fig = plt.figure(figsize=(6, 5))
+ax = fig.add_subplot(projection="3d")
+ax.plot_surface(
+    first_surf, second_surf, height_surf,
+    color="#0072B2", alpha=0.5, rcount=121, ccount=2)
+ax.plot([-1, 1], [0, 0], [0, 0], color="black", linewidth=3)
+ax.plot([0, 0], [-1, 1], [0, 0], color="black", linewidth=3)
+ax.plot(
+    [-0.71, 0.71], [-0.71, 0.71], [0.5, 0.5],
+    color="#D55E00", linewidth=3)
+ax.view_init(elev=28, azim=-50)
+ax.set_xlabel("first coordinate, x1")
+ax.set_ylabel("second coordinate, x2")
+ax.set_zlabel("function value, g(x)")
+ax.set_xticks([-1, 0, 1])
+ax.set_yticks([-1, 0, 1])
+ax.set_box_aspect(None, zoom=0.85)
+plt.show()
+```
+
+:::
+
+The [graph](@mcs:def-graph) of the function $g$ in @eq-partials-not-enough.
+Its height is $0$ along both axes (black) and $1/2$ along the diagonal (orange).
+So the heights near the origin do not come close to one number.
+<!-- static-version: the Python tab draws a static version in every format -->
+
+:::

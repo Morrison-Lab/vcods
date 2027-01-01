@@ -1,0 +1,78 @@
+<!-- check-literal-math-letters: ignore-file: f, g, x, h and r are the functions, the point, the step length and the ball radius that this page is stated in -->
+
+:::{#thm-continuous-partials-differentiable}
+#### Continuous partial derivatives make a function differentiable
+
+Let $f : \reals^p \to \reals$ have [partial derivatives](#def-partial-derivative) at every [point](@lads:def-real-coordinate-space).
+Let all $p$ of them be [continuous at](#def-continuous-several) $\vx$.
+Then $f$ is [differentiable at](#def-differentiable-several) $\vx$:
+for every positive number $\tolout$ there is a positive radius $r$ such that
+
+$$
+\abs{f(\vx + \stepvec) - \hat{f}_{\vx}(\stepvec)} \le \tolout \norm{\stepvec}
+$$ {#eq-continuous-partials-differentiable}
+
+for every step $\stepvec \in \ball{\vzero}{r}$.
+
+:::
+
+::: proof
+
+Move from $\vx$ to $\vx + \stepvec$ one [coordinate](@lads:def-coordinates) at a time.
+For $j = 0, \ldots, p$, let $\vu_j$ denote the [point](@lads:def-real-coordinate-space) at which the first $j$ coordinates have moved:
+
+$$
+\vu_j \eqdef \tp{(x_1 + \delta_1, \ldots, x_j + \delta_j, x_{j+1}, \ldots, x_p)}
+$$ {#eq-continuous-partials-corners}
+
+The path starts at $\vu_0 = \vx$ and ends at $\vu_p = \vx + \stepvec$.
+Only coordinate $j$ [changes](@mds:def-signed-difference) between $\vu_{j-1}$ and $\vu_j$.
+So the mean value theorem [@wikipedia_mean_value_theorem] gives a point $\vecf{c}_j$ on the segment between them with <!-- check-term-links: allow: mean is part of the name of the mean value theorem, not a population or sample mean -->
+
+$$
+f(\vu_j) - f(\vu_{j-1}) = \delta_j \, \deriv{x_j} f(\vecf{c}_j)
+$$ {#eq-continuous-partials-one-step}
+
+Add the $p$ steps, and subtract the [linear approximation](#def-linear-approximation-vector):
+
+$$
+\ba
+&\phantom{{}={}} f(\vx + \stepvec) - \hat{f}_{\vx}(\stepvec)
+\\
+&= \sumtof{j}{p}{f(\vu_j) - f(\vu_{j-1})} - \dprod{\gradf{f}(\vx)}{\stepvec}
+&& \text{(add)}
+\\
+&= \sumto{j}{p} \delta_j \paren{\deriv{x_j} f(\vecf{c}_j) - \deriv{x_j} f(\vx)}
+&& \text{(steps)}
+\ea
+$$ {#eq-continuous-partials-error}
+
+The last line uses @eq-continuous-partials-one-step for every step.
+
+Now let $\tolout > 0$.
+The $p$ [partial derivatives](#def-partial-derivative) are [continuous at](#def-continuous-several) $\vx$.
+So there is a radius $r > 0$ such that, for every $j$ and every $\vy \in \ball{\vx}{r}$,
+
+$$
+\deriv{x_j} f(\vy) \in \ball{\deriv{x_j} f(\vx)}{\tolout / p}
+$$ {#eq-continuous-partials-close}
+
+Let $\stepvec \in \ball{\vzero}{r}$.
+Each coordinate of $\vecf{c}_j - \vx$ lies between $0$ and the same coordinate of $\stepvec$.
+So $\vecf{c}_j$ is at least as close to $\vx$ as $\vx + \stepvec$ is.
+It lies in $\ball{\vx}{r}$ too.
+Take [absolute values](@mds:def-absolute-value) in @eq-continuous-partials-error:
+
+$$
+\ba
+&\phantom{{}={}} \abs{f(\vx + \stepvec) - \hat{f}_{\vx}(\stepvec)}
+\\
+&\le \sumto{j}{p} \abs{\delta_j} \frac{\tolout}{p}
+&& \text{(triangle inequality)}
+\\
+&\le \tolout \norm{\stepvec}.
+&& \text{(} \abs{\delta_j} \le \norm{\stepvec} \text{)}
+\ea
+$$ {#eq-continuous-partials-bound}
+
+:::

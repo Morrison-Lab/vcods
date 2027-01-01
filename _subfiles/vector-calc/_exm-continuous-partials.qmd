@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: f, g, x, h and r are the functions, the point, the step length and the ball radius that this page is stated in -->
+
+:::{#exm-continuous-partials}
+#### The counterexample is differentiable at every other point
+
+<!-- no-figure: the example checks the formula of one partial derivative, and the graph of the function comes with the definition of g -->
+
+Take the function $g$ of @exm-partials-not-enough.
+For $\vx \ne \vzero$, the [quotient](@mds:def-quotient) rule gives
+
+$$
+\deriv{x_1} g(\vx) = \frac{x_2 \paren{x_2^2 - x_1^2}}{\paren{x_1^2 + x_2^2}^2}
+$$ {#eq-counterexample-partial}
+
+The other [partial derivative](#def-partial-derivative) has the same form, with $x_1$ and $x_2$ swapped.
+Both are [continuous at](#def-continuous-several) every $\vx \ne \vzero$.
+So $g$ is [differentiable at](#def-differentiable-several) every [point](@lads:def-real-coordinate-space) except $\vzero$.
+
+At $\vzero$, @thm-continuous-partials-differentiable does not apply.
+On the second axis, $\deriv{x_1} g(0, x_2) = 1 / x_2$,
+which grows without [bound](@mcs:def-bound) as $x_2 \to 0$.
+
+:::

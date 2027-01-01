@@ -1,0 +1,46 @@
+<!-- check-literal-math-letters: ignore-file: f, g, x, h and r are the functions, the point, the step length and the ball radius that this page is stated in -->
+
+:::{#thm-differentiable-continuous}
+#### A function is continuous where it is differentiable
+
+Let $f : \reals^p \to \reals$ be [differentiable at](#def-differentiable-several) $\vx$.
+Then $f$ is [continuous at](#def-continuous-several) $\vx$:
+for every positive number $\tolout$ there is a positive radius $r$ such that
+
+$$
+f(\vx + \stepvec) \in \ball{f(\vx)}{\tolout}
+$$ {#eq-differentiable-continuous}
+
+for every step $\stepvec \in \ball{\vzero}{r}$.
+
+:::
+
+::: proof
+
+Use @eq-differentiable-several with $1$ in place of $\tolout$.
+It gives a radius $r_1 > 0$ such that, for every step $\stepvec \in \ball{\vzero}{r_1}$,
+
+$$
+\ba
+&\phantom{{}={}} \abs{f(\vx + \stepvec) - f(\vx)}
+\\
+&\le \abs{f(\vx + \stepvec) - \hat{f}_{\vx}(\stepvec)} + \abs{\dprod{\gradf{f}(\vx)}{\stepvec}}
+&& \text{(split)}
+\\
+&\le \norm{\stepvec} + \norm{\gradf{f}(\vx)} \norm{\stepvec}
+&& \text{(bound)}
+\\
+&= \paren{1 + \norm{\gradf{f}(\vx)}} \norm{\stepvec}.
+&& \text{(collect)}
+\ea
+$$ {#eq-differentiable-continuous-bound}
+
+The split is the [triangle inequality](@lads:thm-triangle-inequality).
+The [bound](@mcs:def-bound) on the second term is the [Cauchy-Schwarz inequality](@lads:thm-cauchy-schwarz).
+
+Given $\tolout > 0$,
+let $r$ be the smaller of $r_1$ and $\tolout / \paren{1 + \norm{\gradf{f}(\vx)}}$.
+Then the last line is less than $\tolout$
+for every step $\stepvec \in \ball{\vzero}{r}$.
+
+:::
