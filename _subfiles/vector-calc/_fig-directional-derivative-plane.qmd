@@ -1,0 +1,119 @@
+<!-- check-literal-math-letters: ignore-file: f, x, u, h and g are the function, the point, the direction, the step and the path that this section is stated in -->
+
+<!-- no-3d: the figure compares two directions in the input plane, and a surface would tilt them -->
+
+::: {#fig-directional-derivative-plane}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: directional-derivative-plane-r
+#| fig-alt: >-
+#|   Plot of the second coordinate against the first, with four
+#|   ellipses around the origin. Two arrows start at the point (1, 1),
+#|   which lies on the ellipse of level 3. A green arrow
+#|   points up and to the right, across the ellipse at a right angle,
+#|   to (1.89, 2.79). A shorter blue arrow points to (1.6, 1.8),
+#|   a little to the right of the green one.
+#| fig-height: 4.5
+#| fig-width: 6
+axis_dp <- seq(-3, 3, by = 0.05)
+plane_dp <- tidyr::expand_grid(
+  first = axis_dp,
+  second = axis_dp
+) |>
+  dplyr::mutate(value = first^2 + 2 * second^2) |>
+  labelled::set_variable_labels(
+    first = "first coordinate",
+    second = "second coordinate"
+  )
+arrows_dp <- tibble::tribble(
+  ~vector, ~first_end, ~second_end,
+  "gradient, scaled to length 2", 1 + 2 / sqrt(5), 1 + 4 / sqrt(5),
+  "unit vector u", 1.6, 1.8
+)
+head_length_dp <- grid::unit(0.1, "inches")
+head_dp <- ggplot2::arrow(length = head_length_dp)
+arrow_colours_dp <- c("#009E73", "#0072B2")
+levels_dp <- c(1, 3, 6, 9)
+plane_dp |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = first,
+    y = second
+  ) +
+  ggplot2::geom_contour(
+    ggplot2::aes(z = value),
+    breaks = levels_dp, # check-unexplained-choices: allow
+    colour = "grey50"
+  ) +
+  ggplot2::geom_segment(
+    ggplot2::aes(
+      x = 1,
+      y = 1,
+      xend = first_end,
+      yend = second_end,
+      colour = vector
+    ),
+    data = arrows_dp,
+    arrow = head_dp,
+    linewidth = 1
+  ) +
+  ggplot2::scale_colour_manual(values = arrow_colours_dp) +
+  ggplot2::coord_equal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: directional-derivative-plane-python
+#| fig-alt: >-
+#|   Plot of the second coordinate against the first, with four
+#|   ellipses around the origin. Two arrows start at the point (1, 1),
+#|   which lies on the ellipse of level 3. A green arrow
+#|   points up and to the right, across the ellipse at a right angle,
+#|   to (1.89, 2.79). A shorter blue arrow points to (1.6, 1.8),
+#|   a little to the right of the green one.
+#| fig-height: 4.5
+#| fig-width: 6
+import matplotlib.pyplot as plt
+import numpy as np
+
+axis_dp = np.linspace(-3, 3, 121)
+first_dp, second_dp = np.meshgrid(axis_dp, axis_dp)
+value_dp = first_dp**2 + 2 * second_dp**2
+long_dp = 2 / np.sqrt(20)
+fig, ax = plt.subplots(figsize=(6, 4.5), layout="constrained")
+ax.contour(
+    first_dp, second_dp, value_dp, levels=[1, 3, 6, 9], colors="grey",
+)
+ax.quiver(
+    1, 1, 2 * long_dp, 4 * long_dp, angles="xy", scale_units="xy",
+    scale=1, color="#009E73", label="gradient, scaled to length 2",
+)
+ax.quiver(
+    1, 1, 0.6, 0.8, angles="xy", scale_units="xy",
+    scale=1, color="#0072B2", label="unit vector u",
+)
+ax.set_aspect("equal")
+ax.set_xlabel("first coordinate")
+ax.set_ylabel("second coordinate")
+fig.legend(loc="outside lower center", ncol=2)
+plt.show()
+```
+
+:::
+
+The gray curves are the [level curves](#def-level-curve) of $f(\vx) = x_1^2 + 2 x_2^2$ for the levels 1, 3, 6, and 9.
+These levels were chosen so that one of the curves passes through $\vx = \tp{(1, 1)}$.
+Both arrows start at $\vx$.
+The green arrow is along the [gradient](#def-vector-derivative) $\gradf{f}(\vx) = \tp{(2, 4)}$,
+and the blue arrow is $\vu = \tp{(0.6, 0.8)}$.
+They have nearly the same [direction](#def-direction),
+so the [directional derivative](#def-directional-derivative) along $\vu$ is close to the length of the gradient.
+The directional derivative is $4.4$, and the length is $\sqrt{20} \approx 4.47$.
+
+:::

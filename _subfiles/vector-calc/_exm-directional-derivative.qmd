@@ -1,0 +1,28 @@
+<!-- check-literal-math-letters: ignore-file: f, x, u, h and g are the function, the point, the direction, the step and the path that this section is stated in -->
+
+:::{#exm-directional-derivative}
+#### A directional derivative of $x_1^2 + 2 x_2^2$
+
+Let $f(\vx) = x_1^2 + 2 x_2^2$.
+Start at $\vx = \tp{(1, 1)}$, where $f(\vx) = 3$,
+and move along the [unit vector](@lads:def-unit-vector) $\vu = \tp{(0.6, 0.8)}$.
+Substitute $\vx + h \vu$ for $\vx$ and expand:
+
+$$
+\ba
+f(\vx + h \vu)
+&= (1 + 0.6h)^2 + 2 (1 + 0.8h)^2
+\\
+&= 3 + 4.4h + 1.64h^2
+\ea
+$$ {#eq-directional-derivative-slice}
+
+Subtract $f(\vx) = 3$ and divide by $h \ne 0$.
+The [difference quotient](@mds:def-difference-quotient) is $4.4 + 1.64h$,
+which [tends to](@mds:def-limit) $4.4$ as $h \to 0$.
+So the [directional derivative](#def-directional-derivative) is $D_{\vu} f(\vx) = 4.4$,
+the [slope](@mds:def-slope) of the dashed line in @fig-directional-derivative.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-directional-derivative.qmd >}}
+
+:::

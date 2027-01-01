@@ -1,0 +1,27 @@
+# The rate of change along a direction {#sec-directional-derivatives}
+
+{{< include /vcods/_subfiles/vector-calc/_def-directional-derivative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-directional-derivative.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-directional-derivative-gradient.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-directional-derivative-gradient.qmd >}}
+
+# The steepest direction {#sec-steepest-direction}
+
+{{< include /vcods/_subfiles/vector-calc/_thm-gradient-steepest.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_cor-gradient-steepest-decrease.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-gradient-steepest.qmd >}}

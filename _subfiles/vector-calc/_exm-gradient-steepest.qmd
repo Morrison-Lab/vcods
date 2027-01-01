@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: f, x, u, h and g are the function, the point, the direction, the step and the path that this section is stated in -->
+
+:::{#exm-gradient-steepest}
+#### Every directional derivative at one point
+
+Take the $f(\vx) = x_1^2 + 2 x_2^2$ of @exm-directional-derivative at $\vx = \tp{(1, 1)}$,
+where $\gradf{f}(\vx) = \tp{(2, 4)}$.
+A [unit vector](@lads:def-unit-vector) at [angle](@lads:def-angle) $\theta$ from the $x_1$ axis is $\vu = \tp{(\cos \theta, \sin \theta)}$,
+so the [directional derivative](#def-directional-derivative) along it is
+
+$$
+D_{\vu} f(\vx) = 2 \cos \theta + 4 \sin \theta
+$$ {#eq-gradient-steepest-angle}
+
+@fig-gradient-steepest draws it for every angle:
+
+- Along the [gradient](#def-vector-derivative), at about $63^\circ$, it is largest: $\norm{\tp{(2, 4)}} = \sqrt{20} \approx 4.47$.
+- Against the gradient, at about $243^\circ$, it is smallest: $-\sqrt{20}$.
+- At a right angle to the gradient, at about $153^\circ$ and $333^\circ$, it is $0$.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-gradient-steepest.qmd >}}
+
+:::

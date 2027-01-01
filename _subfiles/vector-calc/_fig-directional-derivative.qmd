@@ -1,0 +1,83 @@
+<!-- check-literal-math-letters: ignore-file: f, x, u, h and g are the function, the point, the direction, the step and the path that this section is stated in -->
+
+::: {#fig-directional-derivative}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: directional-derivative-r
+#| fig-alt: >-
+#|   Plot of the function value against the step, from minus 1 to 1.
+#|   A blue parabola rises from about 0.2 at step minus 1
+#|   to about 9 at step 1. A dashed black line with slope 4.4
+#|   touches the parabola at a dot, at step 0 and value 3.
+#| fig-height: 3.5
+#| fig-width: 6
+step_dd <- seq(-1, 1, by = 0.02)
+slice_dd <- tibble::tibble(
+  step = step_dd,
+  value = (1 + 0.6 * step)^2 + 2 * (1 + 0.8 * step)^2
+) |>
+  labelled::set_variable_labels(
+    step = "step, h",
+    value = "function value"
+  )
+start_dd <- tibble::tibble(
+  step = 0,
+  value = 3
+)
+slice_dd |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = step,
+    y = value
+  ) +
+  ggplot2::geom_line(
+    colour = "#0072B2",
+    linewidth = 1
+  ) +
+  ggplot2::geom_abline(
+    slope = 4.4,
+    intercept = 3,
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(
+    data = start_dd,
+    size = 3
+  )
+```
+
+### Python
+
+```{python}
+#| label: directional-derivative-python
+#| fig-alt: >-
+#|   Plot of the function value against the step, from minus 1 to 1.
+#|   A blue parabola rises from about 0.2 at step minus 1
+#|   to about 9 at step 1. A dashed black line with slope 4.4
+#|   touches the parabola at a dot, at step 0 and value 3.
+#| fig-height: 3.5
+#| fig-width: 6
+import matplotlib.pyplot as plt
+import numpy as np
+
+step_dd = np.linspace(-1, 1, 101)
+value_dd = (1 + 0.6 * step_dd)**2 + 2 * (1 + 0.8 * step_dd)**2
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.plot(step_dd, value_dd, color="#0072B2", linewidth=2)
+ax.plot(step_dd, 3 + 4.4 * step_dd, "--", color="black")
+ax.plot(0, 3, "o", color="black", markersize=8)
+ax.set_xlabel("step, h")
+ax.set_ylabel("function value")
+plt.show()
+```
+
+:::
+
+The values $f(\vx + h \vu)$ of @exm-directional-derivative (blue curve) against the step $h$.
+The dashed line touches the curve at $h = 0$ (dot),
+and its [slope](@mds:def-slope) is the [directional derivative](#def-directional-derivative) $4.4$.
+
+:::

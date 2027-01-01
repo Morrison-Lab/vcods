@@ -1,0 +1,32 @@
+<!-- check-literal-math-letters: ignore-file: f, x, u, h and g are the function, the point, the direction, the step and the path that this section is stated in -->
+
+:::{#exm-directional-derivative-gradient}
+#### The same directional derivative from the gradient
+
+The [gradient](#def-vector-derivative) of the $f(\vx) = x_1^2 + 2 x_2^2$ of @exm-directional-derivative
+is $\gradf{f}(\vx) = \tp{(2 x_1, 4 x_2)}$,
+which is $\tp{(2, 4)}$ at $\vx = \tp{(1, 1)}$.
+For $\vu = \tp{(0.6, 0.8)}$,
+
+$$
+\ba
+D_{\vu} f(\vx)
+&= \dprod{\vu}{\gradf{f}(\vx)}
+&& \text{(theorem)}
+\\
+&= 0.6 \cd 2 + 0.8 \cd 4
+&& \text{(substitute)}
+\\
+&= 4.4
+&& \text{(add)}
+\ea
+$$ {#eq-directional-derivative-dot}
+
+which agrees with the [limit](@mds:def-limit).
+Each other [direction](#def-direction) at $\vx$ needs only one more [dot product](@lads:def-dot-product) with the same gradient.
+
+@fig-directional-derivative-plane draws the two [vectors](@lads:def-column-vector) on the [level curves](#def-level-curve) of $f$.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-directional-derivative-plane.qmd >}}
+
+:::
