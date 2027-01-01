@@ -31,6 +31,10 @@
     {
      "page": "vector-calculus-hessian",
      "title": "Second Partial Derivatives and the Hessian"
+    },
+    {
+     "page": "vector-calculus-directional-derivatives",
+     "title": "Directional Derivatives"
     }
    ]
   },
@@ -351,6 +355,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-diagonalization.html#thm-eigen-shift-power"
   },
   {
+   "id": "lads/linear-algebra-inner-products#def-norm",
+   "site": "lads",
+   "page": "linear-algebra-inner-products",
+   "div": "def-norm",
+   "kind": "def",
+   "title": "Norm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-inner-products.html#def-norm"
+  },
+  {
    "id": "lads/linear-algebra-inner-products#thm-cauchy-schwarz",
    "site": "lads",
    "page": "linear-algebra-inner-products",
@@ -619,6 +633,16 @@
    "title": "Real-valued function, scalar-valued function",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-vector-valued"
+  },
+  {
+   "id": "lads/linear-algebra-vectors#def-transpose",
+   "site": "lads",
+   "page": "linear-algebra-vectors",
+   "div": "def-transpose",
+   "kind": "def",
+   "title": "Transpose",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-transpose"
   },
   {
    "id": "lads/linear-algebra-vectors#def-vector-valued",
@@ -961,6 +985,16 @@
    "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-power"
   },
   {
+   "id": "mds/algebra-basics#def-signed-difference",
+   "site": "mds",
+   "page": "algebra-basics",
+   "div": "def-signed-difference",
+   "kind": "def",
+   "title": "Signed difference",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference"
+  },
+  {
    "id": "mds/algebra-basics#def-square",
    "site": "mds",
    "page": "algebra-basics",
@@ -1229,6 +1263,16 @@
    "title": "Derivative (rate of change)",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative"
+  },
+  {
+   "id": "mds/calculus-derivatives#def-difference-quotient",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "def-difference-quotient",
+   "kind": "def",
+   "title": "Difference quotient (average rate of change)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#def-difference-quotient"
   },
   {
    "id": "mds/calculus-derivatives#def-differentiable",
@@ -3169,6 +3213,46 @@
    "title": "Row and column derivatives are transposes",
    "external": false,
    "position": 1
+  },
+  {
+   "id": "vcods/vector-calculus-directional-derivatives#cor-gradient-steepest-decrease",
+   "site": "vcods",
+   "page": "vector-calculus-directional-derivatives",
+   "div": "cor-gradient-steepest-decrease",
+   "kind": "cor",
+   "title": "The negative gradient points in the direction of steepest decrease",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/vector-calculus-directional-derivatives#def-directional-derivative",
+   "site": "vcods",
+   "page": "vector-calculus-directional-derivatives",
+   "div": "def-directional-derivative",
+   "kind": "def",
+   "title": "Directional derivative",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/vector-calculus-directional-derivatives#thm-directional-derivative-gradient",
+   "site": "vcods",
+   "page": "vector-calculus-directional-derivatives",
+   "div": "thm-directional-derivative-gradient",
+   "kind": "thm",
+   "title": "A directional derivative is the dot product of the direction and the gradient",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/vector-calculus-directional-derivatives#thm-gradient-steepest",
+   "site": "vcods",
+   "page": "vector-calculus-directional-derivatives",
+   "div": "thm-gradient-steepest",
+   "kind": "thm",
+   "title": "The gradient points in the direction of steepest increase",
+   "external": false,
+   "position": 2
   },
   {
    "id": "vcods/vector-calculus-gradients#def-contour-plot",
@@ -6695,6 +6779,126 @@
   [
    "vcods/vector-calculus-derivative-rules#thm-row-deriv-tp-col-deriv",
    "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#cor-gradient-steepest-decrease",
+   "vcods/vector-calculus-directional-derivatives#def-directional-derivative"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#cor-gradient-steepest-decrease",
+   "vcods/vector-calculus-directional-derivatives#thm-gradient-steepest"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#cor-gradient-steepest-decrease",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#def-directional-derivative",
+   "lads/linear-algebra-orthogonality#def-unit-vector"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#def-directional-derivative",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#def-directional-derivative",
+   "mds/algebra-basics#def-signed-difference"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#def-directional-derivative",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#def-directional-derivative",
+   "mds/calculus-derivatives#def-difference-quotient"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#def-directional-derivative",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#def-directional-derivative",
+   "vcods/vector-calculus-gradients#def-direction"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-directional-derivative-gradient",
+   "lads/linear-algebra-orthogonality#def-unit-vector"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-directional-derivative-gradient",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-directional-derivative-gradient",
+   "lads/linear-algebra-vectors#def-transpose"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-directional-derivative-gradient",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-directional-derivative-gradient",
+   "mds/calculus-derivatives#def-limit"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-directional-derivative-gradient",
+   "vcods/vector-calculus-derivative-rules#thm-chain-vec"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-directional-derivative-gradient",
+   "vcods/vector-calculus-directional-derivatives#def-directional-derivative"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-directional-derivative-gradient",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-directional-derivative-gradient",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-directional-derivative-gradient",
+   "vcods/vector-calculus-hessian#def-continuous-several"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-gradient-steepest",
+   "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-gradient-steepest",
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-gradient-steepest",
+   "lads/linear-algebra-orthogonality#def-unit-vector"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-gradient-steepest",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-gradient-steepest",
+   "lads/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-gradient-steepest",
+   "mds/algebra-basics#def-maximum"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-gradient-steepest",
+   "vcods/vector-calculus-directional-derivatives#def-directional-derivative"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-gradient-steepest",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-gradient-steepest",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/vector-calculus-directional-derivatives#thm-gradient-steepest",
+   "vcods/vector-calculus-hessian#def-continuous-several"
   ],
   [
    "vcods/vector-calculus-gradients#def-contour-plot",
