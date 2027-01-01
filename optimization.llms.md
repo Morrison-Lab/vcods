@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 12:53:29 (PST)
+Last modified: 2027-01-01 13:20:26 (PST)
 
 # 1 Topics by page
 
@@ -45,7 +45,8 @@ The optimization notes are split across several pages, in four groups. Related p
 # 2 Further reading
 
 - Boyd and Vandenberghe [\[1\]](#ref-boyd2004convex) is the standard reference on convex optimization, covering convex sets, convex functions, convex optimization problems, duality, unconstrained minimization, and interior-point methods.
-- Nocedal and Wright [\[2\]](#ref-nocedal2006numerical) is a comprehensive reference on continuous numerical optimization, covering line search methods, trust-region methods, conjugate gradient methods, quasi-Newton methods, and nonlinear equations.
+- Deisenroth et al. [\[2\]](#ref-deisenroth2020mml), Chapter 7, is a short introduction with machine learning examples. It covers [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent), [Lagrange multipliers](optimization-constrained.llms.md#def-lagrange-multipliers), and [convex optimization problems](optimization-convexity.llms.md#def-convex-optimization-problem). Its authors keep [a free PDF](https://mml-book.github.io/book/mml-book.pdf) online.
+- Nocedal and Wright [\[3\]](#ref-nocedal2006numerical) is a comprehensive reference on continuous numerical optimization, covering line search methods, trust-region methods, conjugate gradient methods, quasi-Newton methods, and nonlinear equations.
 - [Vector Calculus in Lean](https://adam.math.hhu.de/g/andrewpringle/lean-server-vector-calculus-game) is a free browser game in which you prove results in [Lean](https://lean-lang.org/), a programming language that checks proofs. Its Optimization Arena world proves facts about [critical points](optimization-critical-points.llms.md#def-critical-point), second variation, [saddle points](optimization-optimality.llms.md#def-saddle-point), and [Lagrange multipliers](optimization-constrained.llms.md#def-lagrange-multipliers). See the [Vector Calculus further reading](https://morrison-lab.github.io/mds/calculus.html#sec-additional-resources) for its other worlds.
 - [M/CS 335, Linear Optimization](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164321) at Western Washington University covers optimizing [linear functions](https://morrison-lab.github.io/mds/algebra-polynomials.html#def-linear-function) under linear [constraints](optimization-constrained.llms.md#def-constraints), including linear programming and duality.
 - [M/CS 375, Numerical Computation](https://catalog.wwu.edu/preview_course_nopop.php?catoid=23&coid=164322) at Western Washington University covers computer arithmetic, solving nonlinear equations, optimization in a single variable, [matrix](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix) factorization, and [iterative methods](optimization-newton.llms.md#def-iterative-method) for matrices.
@@ -63,6 +64,10 @@ The optimization notes are split across several pages, in four groups. Related p
 S. Boyd and L. Vandenberghe, *Convex optimization*. Cambridge University Press, 2004. doi: [10.1017/CBO9780511804441](https://doi.org/10.1017/CBO9780511804441).
 
 \[2\]
+
+M. P. Deisenroth, A. A. Faisal, and C. S. Ong, *Mathematics for machine learning*. Cambridge University Press, 2020. doi: [10.1017/9781108679930](https://doi.org/10.1017/9781108679930).
+
+\[3\]
 
 J. Nocedal and S. J. Wright, *Numerical optimization*, 2nd ed. in Springer series in operations research and financial engineering. Springer, 2006. doi: [10.1007/978-0-387-40065-5](https://doi.org/10.1007/978-0-387-40065-5).
 

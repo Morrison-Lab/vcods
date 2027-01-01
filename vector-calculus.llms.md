@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 12:53:29 (PST)
+Last modified: 2027-01-01 13:20:26 (PST)
 
 # 1 Pages on this topic
 
@@ -21,11 +21,13 @@ A link to a section, theorem or definition on this page from before the split go
 
 - Marsden and Tromba [\[1\]](#ref-marsden2013vector) is a standard textbook on multivariable and vector calculus. It covers differentiation of functions of several variables, multiple integrals, line and surface integrals, and the theorems of Green, Gauss, and Stokes.
 
-- Petersen and Pedersen [\[2\]](#ref-petersen2012matrix) is a free desk reference that collects matrix identities. Its chapter on derivatives lists derivatives of vector and matrix expressions, such as the linear forms and [quadratic forms](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form) on the [Jacobians and Derivative Rules](vector-calculus-derivative-rules.llms.md) page.
+- Deisenroth et al. [\[2\]](#ref-deisenroth2020mml), Chapter 5, covers the calculus that machine learning uses. Its topics include [partial derivatives](vector-calculus-gradients.llms.md#def-partial-derivative), [Jacobian matrices](vector-calculus-derivative-rules.llms.md#def-jacobian-matrix), and the [Hessian](vector-calculus-hessian.llms.md#def-hessian). Its authors keep [a free PDF](https://mml-book.github.io/book/mml-book.pdf) online.
 
-- Miller [\[3\]](#ref-problifesavercalc) The [partial derivative](vector-calculus-gradients.llms.md#def-partial-derivative) review exercises and worked solutions on the [Partial Derivatives and Gradients](vector-calculus-gradients.llms.md) page are adapted from this supplemental review chapter.
+- Petersen and Pedersen [\[3\]](#ref-petersen2012matrix) is a free desk reference that collects matrix identities. Its chapter on derivatives lists derivatives of vector and matrix expressions, such as the linear forms and [quadratic forms](https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-quadratic-form) on the [Jacobians and Derivative Rules](vector-calculus-derivative-rules.llms.md) page.
 
-- Wikipedia contributors [\[4\]](#ref-wp:gradient) — the gradient
+- Miller [\[4\]](#ref-problifesavercalc) The [partial derivative](vector-calculus-gradients.llms.md#def-partial-derivative) review exercises and worked solutions on the [Partial Derivatives and Gradients](vector-calculus-gradients.llms.md) page are adapted from this supplemental review chapter.
+
+- Wikipedia contributors [\[5\]](#ref-wp:gradient) — the gradient
 
 See also the [Linear Algebra and Vector Calculus further reading](https://morrison-lab.github.io/lads/linear-algebra.html#sec-additional-resources).
 
@@ -45,13 +47,17 @@ J. E. Marsden and A. Tromba, *Vector calculus*, 6th ed. Macmillan Learning, 2013
 
 \[2\]
 
-K. B. Petersen and M. S. Pedersen, “The matrix cookbook,” Technical University of Denmark, Nov. 2012. Available: <https://www2.imm.dtu.dk/pubdb/edoc/imm3274.pdf>
+M. P. Deisenroth, A. A. Faisal, and C. S. Ong, *Mathematics for machine learning*. Cambridge University Press, 2020. doi: [10.1017/9781108679930](https://doi.org/10.1017/9781108679930).
 
 \[3\]
 
-S. J. Miller, *The probability lifesaver: Calculus review problems*. 2016. Available: <https://web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/index.htm#:~:text=http%3A//web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/supplementalchap_calcreview.pdf>
+K. B. Petersen and M. S. Pedersen, “The matrix cookbook,” Technical University of Denmark, Nov. 2012. Available: <https://www2.imm.dtu.dk/pubdb/edoc/imm3274.pdf>
 
 \[4\]
+
+S. J. Miller, *The probability lifesaver: Calculus review problems*. 2016. Available: <https://web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/index.htm#:~:text=http%3A//web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/supplementalchap_calcreview.pdf>
+
+\[5\]
 
 Wikipedia contributors, “Gradient — Wikipedia, the free encyclopedia.” Available: <https://en.wikipedia.org/wiki/Gradient>
 
