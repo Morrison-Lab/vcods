@@ -111,7 +111,7 @@ plt.show()
 
 :::
 
-The [gradient](#def-vector-derivative) of $f(\vx) = x_1^2 + 2 x_2^2$ at 25 points, over the [level curves](#def-level-curve) of $f$ for the levels 1, 4, and 9.
+The [gradient](#def-vector-derivative) of $f(\vx) = x_1^2 + 2 x_2^2$ at 25 [points](@lads:def-real-coordinate-space), over the [level curves](#def-level-curve) of $f$ for the levels 1, 4, and 9.
 Each arrow starts at its point.
 It is drawn at one tenth of its length, so that the arrows do not overlap.
 At the origin the gradient is zero (dot).

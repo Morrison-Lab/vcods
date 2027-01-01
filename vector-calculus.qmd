@@ -25,7 +25,7 @@ The notes on this topic are split across these pages:
   and the [symmetry of the Hessian](vector-calculus-hessian.qmd#thm-hessian-symmetric).
 - The [Directional Derivatives](vector-calculus-directional-derivatives.qmd) page:
   why a step along the gradient increases a function fastest,
-  and the [vector field](vector-calculus-directional-derivatives.qmd#def-vector-field) of its gradients.
+  and the [vector field](#def-vector-field) of its gradients. <!-- check-forward-crossrefs: allow: an overview that lists what each later page holds -->
 
 A link to a section, theorem or definition on this page from before the split
 goes on to the page that now holds it.
@@ -62,7 +62,7 @@ further reading](https://morrison-lab.github.io/lads/linear-algebra.html#sec-add
   and optimization,
   including [Lagrange multipliers](optimization-constrained.qmd#def-lagrange-multipliers)
   and [gradient descent](optimization-gradient-descent.qmd).
-  Calculus IV covers vector fields,
+  Calculus IV covers [vector fields](#def-vector-field), <!-- check-forward-crossrefs: allow: a course description, not this page's content -->
   line integrals,
   surface integrals,
   and the theorems of Green, Gauss, and Stokes.

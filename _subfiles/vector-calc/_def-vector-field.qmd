@@ -7,5 +7,6 @@ Let $D \subseteq \reals^p$.
 A **vector field** on $D$ is a [function](@mcs:def-function) $\vec{g} : D \to \reals^p$
 [@wikipedia_vector_field; @wiktionary_vector_field].
 It gives each [point](@lads:def-real-coordinate-space) $\vx \in D$ one [vector](@lads:def-column-vector) $\vec{g}(\vx)$ with $p$ entries.
+<!-- def-prose-ok: a vector field is a kind of function, and its domain and codomain in the sentence are its whole mathematical form -->
 
 :::
