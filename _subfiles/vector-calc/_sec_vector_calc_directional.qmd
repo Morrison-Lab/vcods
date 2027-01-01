@@ -25,3 +25,11 @@
 {{< slidebreak >}}
 
 {{< include /vcods/_subfiles/vector-calc/_exm-gradient-steepest.qmd >}}
+
+# The gradient at every point {#sec-vector-fields}
+
+{{< include /vcods/_subfiles/vector-calc/_def-vector-field.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include /vcods/_subfiles/vector-calc/_exm-gradient-field.qmd >}}

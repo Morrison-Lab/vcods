@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: f, g and x are the function, the field and the point that this section is stated in -->
+
+::: {#exm-gradient-field}
+
+#### The gradient field of $x_1^2 + 2 x_2^2$
+
+Let $f(\vx) = x_1^2 + 2 x_2^2$.
+Its [gradient](#def-vector-derivative)
+
+$$\gradf{f}(\vx) = \tp{(2 x_1, 4 x_2)}$$ {#eq-gradient-field}
+
+is a [vector field](#def-vector-field) on $\reals^2$:
+it gives each [point](@lads:def-real-coordinate-space) of the plane its own [vector](@lads:def-column-vector).
+In @fig-gradient-field, every arrow crosses the [level curve](#def-level-curve) through its start at a right angle.
+The arrows are longest where $f$ is steepest, far from the origin.
+
+{{< include /vcods/_subfiles/vector-calc/_fig-gradient-field.qmd >}}
+
+:::
