@@ -7,8 +7,8 @@
 ```{r}
 #| label: feasible-line-r
 #| fig-alt: >-
-#|   Plot over the plane of a blue straight line that falls from (-0.33, 1.5)
-#|   to (1.67, 0). A filled vermilion dot on the line at (1, 0.5) is labeled
+#|   Plot over the plane of a blue straight line that falls from upper left
+#|   to lower right. A filled vermilion dot on the line at (1, 0.5) is labeled
 #|   feasible. An open vermilion dot at the origin, below and to the left of
 #|   the line, is labeled not feasible.
 #| fig-height: 4
@@ -48,8 +48,8 @@ ggplot2::ggplot() +
 ```{python}
 #| label: feasible-line-python
 #| fig-alt: >-
-#|   Plot over the plane of a blue straight line that falls from (-0.33, 1.5)
-#|   to (1.67, 0). A filled vermilion dot on the line at (1, 0.5) is labeled
+#|   Plot over the plane of a blue straight line that falls from upper left
+#|   to lower right. A filled vermilion dot on the line at (1, 0.5) is labeled
 #|   feasible. An open vermilion dot at the origin, below and to the left of
 #|   the line, is labeled not feasible.
 #| fig-height: 4
