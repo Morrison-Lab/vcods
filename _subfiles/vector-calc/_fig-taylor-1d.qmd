@@ -6,7 +6,6 @@
 
 ```{r}
 #| label: taylor-1d-fig-r
-#| code-fold: show
 #| fig-alt: >-
 #|   Line graph for x from 0 to 1. The blue curve, the exponential function,
 #|   rises from 1 to about 2.72. The vermilion dashed line, 1 plus x, touches
@@ -26,7 +25,13 @@ ggplot2::ggplot(
   t1_lines,
   ggplot2::aes(x = x, y = y, colour = line, linetype = line)
 ) +
-  ggplot2::annotate("segment", x = 1, xend = 1, y = 2, yend = t1_end) +
+  ggplot2::annotate(
+    "segment",
+    x = 1,
+    xend = 1,
+    y = 2,
+    yend = t1_end
+  ) +
   ggplot2::geom_line() +
   ggplot2::scale_colour_manual(values = c("#D55E00", "#0072B2")) +
   ggplot2::scale_linetype_manual(values = c("dashed", "solid")) +
@@ -43,7 +48,6 @@ ggplot2::ggplot(
 
 ```{python}
 #| label: taylor-1d-fig-python
-#| code-fold: show
 #| fig-alt: >-
 #|   Line graph for x from 0 to 1. The blue curve, the exponential function,
 #|   rises from 1 to about 2.72. The vermilion dashed line, 1 plus x, touches

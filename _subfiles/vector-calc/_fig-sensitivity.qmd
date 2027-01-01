@@ -6,7 +6,6 @@
 
 ```{r}
 #| label: sensitivity-fig-r
-#| code-fold: show
 #| fig-alt: >-
 #|   Line graph for b from 0 to 5. The blue curve, b squared, rises from 0 to
 #|   25. The vermilion dashed line touches it at the black point where b is 3
@@ -41,7 +40,6 @@ ggplot2::ggplot(
 
 ```{python}
 #| label: sensitivity-fig-python
-#| code-fold: show
 #| fig-alt: >-
 #|   Line graph for b from 0 to 5. The blue curve, b squared, rises from 0 to
 #|   25. The vermilion dashed line touches it at the black point where b is 3

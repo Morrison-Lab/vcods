@@ -6,7 +6,6 @@
 
 ```{r}
 #| label: qf-eigen-bound-fig-r
-#| code-fold: show
 #| fig-alt: >-
 #|   Line graph over the angle of a unit vector, from 0 to 360 degrees. The
 #|   blue wave starts at 2, peaks at 3 at 45 and 225 degrees, and dips to 1 at
@@ -34,7 +33,6 @@ ggplot2::ggplot(eb_wave, ggplot2::aes(x = angle, y = value)) +
 
 ```{python}
 #| label: qf-eigen-bound-fig-python
-#| code-fold: show
 #| fig-alt: >-
 #|   Line graph over the angle of a unit vector, from 0 to 360 degrees. The
 #|   blue wave starts at 2, peaks at 3 at 45 and 225 degrees, and dips to 1 at
