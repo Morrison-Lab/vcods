@@ -27,7 +27,7 @@ $$
 \ba
 \frac{f(\vec{g}(1 + h, 2)) - f(\vec{g}(1, 2))}{h}
 &= \frac{(3 + h)^2 + 2(1 + h) - 11}{h}
-&& \text{(substitute } \vec{g} \text{ and } f \text{)}
+&& \text{(substitute)}
 \\
 &= \frac{8h + h^2}{h}
 && \text{(expand)}
