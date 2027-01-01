@@ -24,9 +24,10 @@ if for every $\vy \in B$ there is a $\vz \in A$ with $f(\vz) \le f(\vy)$.
 **Halving.**
 Split a part of $K$ into two pieces.
 At least one piece reaches as low as the other.
-Otherwise, each piece would hold a point
+Otherwise, each piece would hold a [point](@lads:def-real-coordinate-space)
 whose value is below every value on the other piece.
-Of those two values, each would be below the other, which is impossible.
+Each of those two values would then be below the other.
+No pair of numbers has that property.
 The piece that reaches as low as the other also reaches as low as the whole part.
 
 **Shrinking boxes.**
@@ -38,7 +39,7 @@ Each piece reaches as low as the piece before it.
 So every kept box holds a piece that reaches as low as $K$,
 so no piece is [empty](@mcs:def-empty-set).
 
-**The [point](@lads:def-real-coordinate-space) they shrink to.**
+**The point they shrink to.**
 Look at one [coordinate](@lads:def-coordinates).
 The left ends of the boxes never decrease,
 and no left end is above any right end.
