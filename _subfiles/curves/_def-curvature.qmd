@@ -11,7 +11,7 @@ $$
 \kappa(t) \eqdef \frac{\norm{\vecf{T}'(t)}}{\norm{\vecf{r}'(t)}}
 $$ {#eq-curvature}
 
-The bottom is [how fast the arc length grows](#eq-arc-length-rate).
+The [denominator](@mds:def-denominator) is [the rate at which the arc length grows](#eq-arc-length-rate).
 So the curvature tells how fast the [direction](#def-direction) turns per unit of [arc length](#def-arc-length),
 not per unit of $t$.
 

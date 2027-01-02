@@ -4,7 +4,7 @@
 #### The first two derivatives of a curve in the plane give its curvature
 
 Let $\vecf{r}(t) = \tp{(r_1(t), r_2(t))}$ be a [parametric curve](#def-parametric-curve) whose entries have [second derivatives](@mds:def-second-derivative) at $t$.
-Let $\vecf{r}'(t)$ not be the [zero vector](@lads:def-zero-vector).
+Suppose that $\vecf{r}'(t)$ is not the [zero vector](@lads:def-zero-vector).
 Then [the curvature](#def-curvature) is the [absolute value](@mds:def-absolute-value) of a [difference](@mds:def-signed-difference) of two products,
 divided by the cube of the [norm](@lads:def-norm) of $\vecf{r}'(t)$:
 

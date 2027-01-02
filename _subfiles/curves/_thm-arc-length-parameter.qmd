@@ -40,7 +40,7 @@ $$
 s(h(u_1)) - s(h(u_0)) = s(\highend) - s(\lowend).
 $$ {#eq-arc-length-total}
 
-The last term is zero,
+$s(\lowend)$ is zero,
 and $s(\highend)$ is the arc length of $\vecf{r}(t)$.
 
 :::
