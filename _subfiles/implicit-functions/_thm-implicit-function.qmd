@@ -1,0 +1,46 @@
+<!-- check-literal-math-letters: ignore-file: g is a function, J is its Jacobian matrix, and a and b are the two parts of the point that the theorem works near -->
+
+::: {#thm-implicit-function}
+#### Implicit function theorem: an equation defines some of its variables as functions of the others
+
+Let $g(\vx, \vz)$ have $q$ entries with [continuous](#def-continuous-several) [partial derivatives](#def-partial-derivative),
+where $\vx$ has $p$ entries and $\vz$ has $q$.
+Let $\matr{J}_{\vx}$ and $\matr{J}_{\vz}$ be its [Jacobian matrices](#def-jacobian-matrix) in $\vx$ and in $\vz$.
+Let $g(\vecf{a}, \vecf{b}) = \vzero$.
+Let $\matr{J}_{\vz}(\vecf{a}, \vecf{b})$ be an [invertible matrix](@lads:def-invertible-matrix).
+Then for every $\vx$ near $\vecf{a}$,
+exactly one $\vz$ near $\vecf{b}$ has $g(\vx, \vz) = \vzero$
+[@wikipedia_implicit_function_theorem].
+Each entry of this $\vz$ is [differentiable at](#def-differentiable-several) $\vecf{a}$ as a function of $\vx$:
+
+$$\evalbar{\derivf{\vz}{\tp{\vx}}}_{\vx = \vecf{a}} = -\invn{\matr{J}_{\vz}} \matr{J}_{\vx}$$ {#eq-implicit-jacobian} <!-- check-macro-expansions: allow --> <!-- a derivative fraction, not an outer product -->
+
+Both [matrices](@lads:def-matrix) on the right are taken at $(\vecf{a}, \vecf{b})$.
+
+:::
+
+::: proof
+
+Let $G(\vx, \vz) = \paren{\vx, g(\vx, \vz)}$.
+It keeps $\vx$ and replaces $\vz$ by the value of $g$.
+Its [Jacobian matrix](#def-jacobian-matrix) turns a step $(\vu, \vv)$ into $(\vu, \matr{J}_{\vx}\vu + \matr{J}_{\vz}\vv)$.
+If that result is $\vzero$,
+then $\vu = \vzero$ and $\matr{J}_{\vz}\vv = \vzero$.
+The [matrix](@lads:def-matrix) $\matr{J}_{\vz}$ is [invertible](@lads:def-invertible-matrix),
+so $\vv = \vzero$ too. <!-- inline-ok -->
+So [the Jacobian matrix of $G$ is invertible](@lads:thm-invertible-rank).
+
+[So $G$ can be undone](#thm-inverse-function) near $G(\vecf{a}, \vecf{b}) = (\vecf{a}, \vzero)$.
+For $\vx$ near $\vecf{a}$, exactly one [point](@lads:def-real-coordinate-space) near $(\vecf{a}, \vecf{b})$ has the value $(\vx, \vzero)$.
+Its first part is $\vx$,
+and its second part is the $\vz$ that solves $g(\vx, \vz) = \vzero$.
+That $\vz$ is [differentiable](#def-differentiable-several), again by @thm-inverse-function.
+A step $\vu$ in $\vx$ comes with the step $\vv$ that keeps the value of $g$ at zero:
+
+$$
+\matr{J}_{\vx}\vu + \matr{J}_{\vz}\vv = \vzero
+$$ {#eq-implicit-step}
+
+Solving for $\vv$ gives $-\invn{\matr{J}_{\vz}} \matr{J}_{\vx}\vu$.
+
+:::

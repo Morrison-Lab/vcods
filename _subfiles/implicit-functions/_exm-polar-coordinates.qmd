@@ -1,0 +1,26 @@
+<!-- check-literal-math-letters: ignore-file: g is a function, J is its Jacobian matrix, and r is a radius -->
+
+::: {#exm-polar-coordinates}
+#### Polar coordinates
+
+A [point](@lads:def-real-coordinate-space) of the plane at distance $r$ from the origin and at [angle](@lads:def-angle) $\theta$ has the [coordinates](@lads:def-coordinates)
+
+$$
+g(r, \theta) = \sbmat{r\, \cosf{\theta} \\ r\, \sinf{\theta}}.
+$$ {#eq-polar}
+
+The [Jacobian matrix](#def-jacobian-matrix) is
+
+$$
+\matr{J}(r, \theta) = \sbmat{\cosf{\theta} & -r\, \sinf{\theta} \\ \sinf{\theta} & r\, \cosf{\theta}}.
+$$ {#eq-polar-jacobian}
+
+Its [determinant](@lads:def-determinant) is $r$.
+So [the matrix is invertible](@lads:thm-det-invertible) everywhere except at the origin.
+@fig-polar-coordinates shows a grid around $r = 2$ and its image.
+No two points of the small grid land on the same point.
+At the origin, every angle gives the same point.
+
+{{< include /vcods/_subfiles/implicit-functions/_fig-polar-coordinates.qmd >}}
+
+:::

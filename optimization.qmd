@@ -23,6 +23,8 @@ goes on to the page that now holds it.
   the first- and second-order conditions, and saddle points. <!-- check-term-links: allow: a summary of the linked page, which defines these terms -->
 - The [When a Minimum Exists](optimization-existence.qmd) page:
   [closed](#def-closed-set) and [bounded sets](#def-bounded-set), the [extreme value theorem](#thm-extreme-value), and [coercive functions](#def-coercive). <!-- check-forward-crossrefs: allow: an overview that lists what each later page holds -->
+- The [Inverse and Implicit Functions](optimization-implicit-functions.qmd) page:
+  the [inverse function theorem](#thm-inverse-function) and the [implicit function theorem](#thm-implicit-function). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 
 ## Convexity and constraints
 

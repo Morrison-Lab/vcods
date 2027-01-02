@@ -1,0 +1,65 @@
+<!-- check-literal-math-letters: ignore-file: g is a function, J is its Jacobian matrix, a is the point that the page works near, b is the value there, m is a number that bounds distances from below, and r is a radius -->
+
+::: {#thm-inverse-function}
+#### Inverse function theorem: a function with an invertible Jacobian matrix can be undone nearby
+
+Let $g : \reals^p \to \reals^p$ have [continuous](#def-continuous-several) [partial derivatives](#def-partial-derivative).
+Let its [Jacobian matrix](#def-jacobian-matrix) $\matr{J}(\vecf{a})$ be an [invertible matrix](@lads:def-invertible-matrix),
+and let $\vecf{b} = g(\vecf{a})$.
+Then there are a [closed ball](#def-closed-ball) $B$ around $\vecf{a}$ and a [ball](#def-ball) $C$ around $\vecf{b}$ such that,
+for every $\vy$ in $C$,
+exactly one $\vx$ in $B$ has $g(\vx) = \vy$
+[@wikipedia_inverse_function_theorem].
+Each entry of this $\vx$ is [differentiable at](#def-differentiable-several) $\vecf{b}$ as a function of $\vy$,
+and their Jacobian matrix there is the [inverse](@lads:def-matrix-inverse) of $\matr{J}(\vecf{a})$:
+
+$$\evalbar{\derivf{\vx}{\tp{\vy}}}_{\vy = \vecf{b}} = \inv{\matr{J}(\vecf{a})}$$ {#eq-inverse-jacobian} <!-- check-macro-expansions: allow --> <!-- a derivative fraction, not an outer product -->
+
+:::
+
+::: proof
+
+Let $B$ be the [closed ball](#def-closed-ball) of @lem-inverse-distances,
+let $r$ be its radius,
+and let $m$ be the number in that lemma.
+Let $C$ be the [ball](#def-ball) of radius $\frac{mr}{2}$ around $\vecf{b}$.
+
+**At most one.**
+If two [points](@lads:def-real-coordinate-space) of $B$ have the same value $\vy$,
+then @eq-inverse-distances says that their distance is $0$.
+
+**At least one.**
+Let $\vy$ be in $C$.
+The [function](@mcs:def-function) $f(\vx) = \normsq{g(\vx) - \vy}$ is [continuous](#def-continuous-several).
+So [it has a minimizer on the closed ball](#thm-extreme-value).
+At the center, $f(\vecf{a}) < \sqf{\frac{mr}{2}}$.
+At a [boundary point](#def-boundary-point) of $B$,
+$g(\vx)$ is at least $mr$ away from $\vecf{b}$.
+So it is more than $\frac{mr}{2}$ away from $\vy$.
+So the [minimizer](@mds:def-global-minimizer) is not a boundary point,
+and [the gradient of $f$ is zero there](#thm-first-order-condition):
+
+$$
+2\, \tp{\matr{J}(\vx)} \paren{g(\vx) - \vy} = \vzero
+$$ {#eq-inverse-gradient}
+
+The [matrix](@lads:def-matrix) $\matr{J}(\vx)$ is [invertible](@lads:def-invertible-matrix),
+and [so is its transpose](@lads:thm-det-transpose).
+So $g(\vx) = \vy$. <!-- inline-ok -->
+
+**The [derivative](#def-jacobian-matrix).**
+[Each entry of $g$ is differentiable](#thm-continuous-partials-differentiable).
+So
+
+$$
+\vy - \vecf{b} = \matr{J}(\vecf{a})(\vx - \vecf{a}) + \ve,
+$$ {#eq-inverse-linear}
+
+where $\norm{\ve}$ is at most any chosen [fraction](@mds:def-fraction) of $\norm{\vx - \vecf{a}}$
+once $\vx$ is very close to $\vecf{a}$.
+By @eq-inverse-distances, $\norm{\vx - \vecf{a}}$ is at most $\frac{1}{m} \norm{\vy - \vecf{b}}$.
+Solving for $\vx - \vecf{a}$ gives $\inv{\matr{J}(\vecf{a})}(\vy - \vecf{b})$ minus $\inv{\matr{J}(\vecf{a})}\ve$.
+The second part is also at most any chosen fraction of $\norm{\vy - \vecf{b}}$
+once $\vy$ is very close to $\vecf{b}$.
+
+:::

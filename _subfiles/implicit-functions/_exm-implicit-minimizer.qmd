@@ -1,0 +1,31 @@
+<!-- check-literal-math-letters: ignore-file: t is a setting of a minimization problem -->
+
+::: {#exm-implicit-minimizer}
+#### A minimizer that moves with a setting of the problem
+
+Let $f(z) = \frac{z^4}{4} + \frac{z^2}{2} - t z$,
+where $t$ is a setting that we choose.
+The [minimizer](@mds:def-global-minimizer) is where the [derivative](@mds:def-derivative) is zero:
+
+$$
+z^3 + z - t = 0
+$$ {#eq-implicit-stationary}
+
+No short [formula](@mcs:def-closed-form-expression) gives $z$ from $t$.
+The left side has [partial derivative](#def-partial-derivative) $3z^2 + 1$ in $z$ and $-1$ in $t$.
+The first is never zero.
+So [the equation defines $z$ as a function of $t$](#thm-implicit-function), with [derivative](@mds:def-derivative)
+
+$$
+\dif{z}{t} = \frac{1}{3z^2 + 1}.
+$$ {#eq-implicit-minimizer}
+
+At $t = 2$ the minimizer is $z = 1$.
+The derivative there is $\frac{1}{4}$.
+So at $t = 2.4$ the minimizer is near $1.1$.
+The exact value is about $1.093$.
+@fig-implicit-minimizer shows the minimizer for other values of $t$.
+
+{{< include /vcods/_subfiles/implicit-functions/_fig-implicit-minimizer.qmd >}}
+
+:::

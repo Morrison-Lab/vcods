@@ -1,0 +1,48 @@
+---
+title: "Inverse and Implicit Functions"
+format:
+  html: default
+  revealjs:
+    output-file: optimization-implicit-functions-slides.html
+  pdf:
+    output-file: optimization-implicit-functions-handout.pdf
+  docx:
+    output-file: optimization-implicit-functions.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- c("numpy", "matplotlib")
+reticulate::py_require(py_packages)
+```
+
+# Functions that can be undone near a point {#sec-inverse-function}
+
+{{< include vcods/_subfiles/implicit-functions/_lem-inverse-distances.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/implicit-functions/_exm-polar-coordinates.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/implicit-functions/_thm-inverse-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/implicit-functions/_exm-inverse-function.qmd >}}
+
+# Equations that define a function {#sec-implicit-function}
+
+{{< include vcods/_subfiles/implicit-functions/_thm-implicit-function.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/implicit-functions/_exm-implicit-minimizer.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

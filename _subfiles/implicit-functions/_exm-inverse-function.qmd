@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: J is its Jacobian matrix and r is a radius -->
+
+::: {#exm-inverse-function}
+#### The distance and angle of a nearby point
+
+At $r = 2$ and $\theta = 0$, the [Jacobian matrix](#def-jacobian-matrix) in @eq-polar-jacobian and its [inverse](@lads:def-matrix-inverse) are
+
+$$
+\matr{J} = \sbmat{1 & 0 \\ 0 & 2},
+\quad
+\invn{\matr{J}} = \sbmat{1 & 0 \\ 0 & 0.5}.
+$$ {#eq-polar-inverse}
+
+The [point](@lads:def-real-coordinate-space) there is $(2, 0)$.
+Move it up by $0.1$, to $(2, 0.1)$.
+[The inverse](#thm-inverse-function) says that the distance from the origin stays about the same
+and that the [angle](@lads:def-angle) grows by about $0.05$.
+The exact distance is $\sqrt{4.01} \approx 2.0025$.
+The exact angle is about $0.04996$.
+
+<!-- no-figure: the example checks the change at one point -->
+
+:::
