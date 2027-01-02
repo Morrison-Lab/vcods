@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 18:55:11 (PST)
+Last modified: 2027-01-01 20:03:40 (PST)
 
 # 1 Differentiable functions
 
@@ -352,7 +352,7 @@ Last modified: 2027-01-01 18:55:11 (PST)
 > $$\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \stackrel{\text{def}}{=}{(x_1 + \delta_1, \ldots, x_j + \delta_j, x_{j+1}, \ldots, x_p)}^{\top}
 > \tag{11}$$
 >
-> The path starts at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_0 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and ends at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_p = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}$. Only coordinate $j$ [changes](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j$. So the mean value theorem [\[3\]](#ref-wikipedia_mean_value_theorem) gives a point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j$ on the segment between them with
+> The path starts at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_0 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$ and ends at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_p = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\delta}}\vphantom{\delta}}$. Only coordinate $j$ [changes](https://morrison-lab.github.io/mds/algebra-basics.html#def-signed-difference) between $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j$. So the [mean value theorem](https://morrison-lab.github.io/mds/calculus-mean-value-theorem.html#thm-mean-value) gives a point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j$ on the segment between them with
 >
 > $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j) - f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1}) = \delta_j \, \frac{\partial}{\partial x_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j)
 > \tag{12}$$
@@ -418,7 +418,3 @@ Wikipedia contributors, “Differentiable function — Wikipedia, the free encyc
 \[2\]
 
 Wiktionary contributors, “Differentiable — Wiktionary, the free dictionary.” 2027. Available: <https://en.wiktionary.org/wiki/differentiable>
-
-\[3\]
-
-Wikipedia contributors, “Mean value theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Mean_value_theorem>

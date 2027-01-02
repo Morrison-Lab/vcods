@@ -469,6 +469,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-row"
   },
   {
+   "id": "lads/linear-algebra-matrices#def-matrix-transpose",
+   "site": "lads",
+   "page": "linear-algebra-matrices",
+   "div": "def-matrix-transpose",
+   "kind": "def",
+   "title": "Matrix transpose",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-transpose"
+  },
+  {
    "id": "lads/linear-algebra-matrices#def-square-matrix",
    "site": "lads",
    "page": "linear-algebra-matrices",
@@ -1517,6 +1527,26 @@
    "title": "Continuous on a closed interval",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval"
+  },
+  {
+   "id": "mds/calculus-mean-value-theorem#lem-rolle",
+   "site": "mds",
+   "page": "calculus-mean-value-theorem",
+   "div": "lem-rolle",
+   "kind": "lem",
+   "title": "Rolle\u2019s theorem: the derivative is zero somewhere between two equal values",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-mean-value-theorem.html#lem-rolle"
+  },
+  {
+   "id": "mds/calculus-mean-value-theorem#thm-mean-value",
+   "site": "mds",
+   "page": "calculus-mean-value-theorem",
+   "div": "thm-mean-value",
+   "kind": "thm",
+   "title": "Mean value theorem: somewhere the derivative equals the average rate of change",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-mean-value-theorem.html#thm-mean-value"
   },
   {
    "id": "mds/measures-integrals#def-integral",
@@ -6462,6 +6492,10 @@
   ],
   [
    "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "mds/calculus-mean-value-theorem#thm-mean-value"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
    "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
   ],
   [
@@ -7195,6 +7229,10 @@
   [
    "vcods/optimization-optimality#thm-taylor-1d",
    "mds/calculus-integration#def-continuous-on-interval"
+  ],
+  [
+   "vcods/optimization-optimality#thm-taylor-1d",
+   "mds/calculus-mean-value-theorem#lem-rolle"
   ],
   [
    "vcods/optimization-optimality#thm-taylor-mv",
@@ -7958,6 +7996,10 @@
   ],
   [
    "vcods/vector-calculus-differentiability#thm-continuous-partials-differentiable",
+   "mds/calculus-mean-value-theorem#thm-mean-value"
+  ],
+  [
+   "vcods/vector-calculus-differentiability#thm-continuous-partials-differentiable",
    "vcods/vector-calculus-differentiability#def-differentiable-several"
   ],
   [
@@ -8366,7 +8408,23 @@
   ],
   [
    "vcods/vector-calculus-hessian#thm-hessian-symmetric",
+   "lads/linear-algebra-bases#def-coordinates"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-hessian-symmetric",
+   "lads/linear-algebra-matrices#def-matrix-transpose"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-hessian-symmetric",
    "lads/linear-algebra-special-matrices#def-symmetric-matrix"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-hessian-symmetric",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-hessian-symmetric",
+   "mds/calculus-mean-value-theorem#thm-mean-value"
   ],
   [
    "vcods/vector-calculus-hessian#thm-hessian-symmetric",
@@ -8379,6 +8437,10 @@
   [
    "vcods/vector-calculus-hessian#thm-hessian-symmetric",
    "vcods/vector-calculus-hessian#def-hessian"
+  ],
+  [
+   "vcods/vector-calculus-hessian#thm-hessian-symmetric",
+   "vcods/vector-calculus-hessian#def-second-partial-derivative"
   ]
  ],
  "cycles": [],

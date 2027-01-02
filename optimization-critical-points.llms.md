@@ -4,9 +4,9 @@ Code
 
 Published
 
-Last modified: 2027-01-01 18:55:11 (PST)
+Last modified: 2027-01-01 20:03:40 (PST)
 
-# 1 Critical points and optimization
+# 1 Flat points
 
 > **NOTE:**
 >
@@ -179,6 +179,8 @@ Last modified: 2027-01-01 18:55:11 (PST)
 > so halving the step quarters that difference.
 >
 > A step of [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) with [step length](optimization-gradient-descent.llms.md#def-gradient-descent) $s$ changes $w$ by $\varepsilon= -s f'(w)$. The linear approximation predicts the change $-s\,f'(w)^2$ in $f$, and the difference between $f(w + \varepsilon)$ and its linear approximation is $\varepsilon^2 = s^2 f'(w)^2$. The actual change in $f$ is therefore $-s\,f'(w)^2\,(1 - s)$. This change is negative exactly when $0 < s < 1$, for $f'(w) \ne 0$, so $f$ decreases only for those steps. For this $f$, the difference is smaller than the predicted decrease only when $s < 1$: the step must be short enough.
+
+# 2 Critical points of a function
 
 > **NOTE:**
 >
@@ -435,6 +437,8 @@ Last modified: 2027-01-01 18:55:11 (PST)
 >
 > Figure 4: A cost $c$ of one variable $x$, with a red [tangent line](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-tangent-line) at three [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space). Where the cost falls, its [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{d c}{d x}$ is negative; where it rises, the derivative is positive; and at the [local minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer) (black point) it is zero. The derivative is also zero at the [local maximum](optimization-optimality.llms.md#def-local-maximizer) and at the lower [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) on the right, so a zero derivative does not by itself mark the smallest cost.
 
+# 3 The second derivative test
+
 > **NOTE:**
 >
 > **Theorem 2 (Second derivative test)** Let $c$ be a [flat point](#def-flat-point) of $f$, where the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $f''(c)$ is defined.
@@ -538,6 +542,8 @@ Last modified: 2027-01-01 18:55:11 (PST)
 > >
 > > Figure 5: This figure shows the [functions](https://morrison-lab.github.io/mcs/functions.html#def-function) $x^4$, $-x^4$ and $x^3$ of [Example 5](#exm-second-derivative-test-zero). All three have a [flat point](#def-flat-point) at $x = 0$ (circles) where the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) is $0$: a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer), a [local maximizer](optimization-optimality.llms.md#def-local-maximizer), and neither.
 
+# 4 Inflection points
+
 > **NOTE:**
 >
 > **Definition 3 (Inflection point)** An **inflection point** of a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) $f$ is a point $c$ such that, on some [open interval](https://morrison-lab.github.io/mcs/sets.html#def-open-interval) around $c$, the [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $f''$ is positive on one side of $c$ and negative on the other.
@@ -609,6 +615,8 @@ Last modified: 2027-01-01 18:55:11 (PST)
 > >
 > > Figure 6: The [second derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-second-derivative) $6x$ of $f(x) = x^3$ in [Example 6](#exm-inflection-point) changes sign at $0$, from negative to positive. So the curve $f$ changes from bending downward to bending upward at the [inflection point](#def-inflection-point) $0$.
 
+# 5 The first derivative test
+
 > **NOTE:**
 >
 > **Theorem 3 (First derivative test: a function is smallest at a point where it stops falling and starts rising)** Let $f$ be a [function](https://morrison-lab.github.io/mcs/functions.html#def-function) that is [continuous on a closed interval](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval) $[a, b]$, let $c$ be a [point](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) strictly inside that [interval](https://morrison-lab.github.io/mcs/sets.html#def-interval), $c \in (a, b)$, and let $f$ be [differentiable at](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable) every point of $(a, b)$ except at most [finitely many](https://morrison-lab.github.io/mcs/functions.html#def-finite-set). If the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $f'$ is nonpositive to the left of $c$ and nonnegative to the right of $c$, wherever $f'$ [exists](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-limit), then $f(c)$ is the smallest value of $f$ on $[a, b]$:
@@ -623,7 +631,7 @@ Last modified: 2027-01-01 18:55:11 (PST)
 
 > **NOTE:**
 >
-> *Proof*. Take $x$ in $(c, b]$. List the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of $(c, x)$ where $f$ is not [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable), and add $c$ and $x$, to get $c = t_0 < t_1 < \cdots < t_k = x$. On each piece $[t_{i - 1}, t_i]$, $f$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), and [differentiable on](https://morrison-lab.github.io/mds/calculus-integration.html#def-differentiable-on) $(t_{i - 1}, t_i)$, so the mean value [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem) [\[3\]](#ref-wikipedia_mean_value_theorem) gives a point $\xi_i$ in $(t_{i - 1}, t_i)$ with
+> *Proof*. Take $x$ in $(c, b]$. List the [points](https://morrison-lab.github.io/lads/linear-algebra-vectors.html#def-real-coordinate-space) of $(c, x)$ where $f$ is not [differentiable](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-differentiable), and add $c$ and $x$, to get $c = t_0 < t_1 < \cdots < t_k = x$. On each piece $[t_{i - 1}, t_i]$, $f$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), and [differentiable on](https://morrison-lab.github.io/mds/calculus-integration.html#def-differentiable-on) $(t_{i - 1}, t_i)$, so the [mean value theorem](https://morrison-lab.github.io/mds/calculus-mean-value-theorem.html#thm-mean-value) gives a point $\xi_i$ in $(t_{i - 1}, t_i)$ with
 >
 > $$f(t_i) - f(t_{i - 1}) = f'(\xi_i) \mathopen{}\left(t_i - t_{i - 1}\right)\mathclose{}.
 > \tag{2}$$
@@ -650,6 +658,8 @@ Last modified: 2027-01-01 18:55:11 (PST)
 > **NOTE:**
 >
 > *Remark 3* (The first derivative test needs the signs on both sides). $h(x) = x^3$ has the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $h'(x) = 3x^2 \ge 0$ on both sides of $0$. For $x < 0$, $h'(x) > 0$, so $h'$ is not nonpositive to the left of $0$, and the condition of the [first derivative test](#thm-first-derivative-test) fails there. $0$ is not a [local minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer) of $h$, since $h(x) < 0 = h(0)$ for every $x < 0$ ([Example 5](#exm-second-derivative-test-zero)).
+
+# 6 Tests with one-sided derivatives
 
 > **NOTE:**
 >
@@ -911,9 +921,11 @@ Last modified: 2027-01-01 18:55:11 (PST)
 > >
 > > Figure 8: The total absolute error $f(w)$ of [Exercise 8](#exr-sum-abs-one-sided), with its [minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-minimum) $f(2) = 3$ marked.
 
+# 7 Review exercises
+
 > **NOTE:**
 >
-> **Exercise 10 (Maximizing a gamma-family kernel)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.10.
+> **Exercise 10 (Maximizing a gamma-family kernel)** Adapted from Miller [\[3\]](#ref-problifesavercalc), Question 1.1.10.
 >
 > The [gamma density](https://en.wikipedia.org/wiki/Gamma_distribution) with shape $a > 0$ has the [kernel](https://morrison-lab.github.io/pds/random-variables.html#def-kernel) $x^{a-1} e^{-x}$ on $[0, \infty)$. [A kernel has the same mode as its density](https://morrison-lab.github.io/pds/random-variables.html#thm-kernel-same-mode), so maximizing the kernel finds the [mode](https://morrison-lab.github.io/pds/random-variables.html#def-mode) of the gamma density without computing the [normalizing constant](https://morrison-lab.github.io/pds/random-variables.html#def-normalizing-constant).
 >
@@ -953,7 +965,7 @@ Last modified: 2027-01-01 18:55:11 (PST)
 
 > **NOTE:**
 >
-> **Exercise 11 (Classifying critical points with the second derivative test)** Adapted from Miller [\[4\]](#ref-problifesavercalc), Question 1.1.11.
+> **Exercise 11 (Classifying critical points with the second derivative test)** Adapted from Miller [\[3\]](#ref-problifesavercalc), Question 1.1.11.
 >
 > An [optimization algorithm](optimization-constrained.llms.md#def-optimization-algorithm) such as [Newton’s method](optimization-newton.llms.md#def-newton-method) or [gradient descent](optimization-gradient-descent.llms.md#def-gradient-descent) can stop at a [critical point](#def-critical-point), which may be a [local maximum](optimization-optimality.llms.md#def-local-maximizer), a [local minimum](https://morrison-lab.github.io/mds/algebra-basics.html#def-local-minimizer), or neither. The [second derivative test](#thm-second-derivative-test) tells these apart.
 >
@@ -1014,9 +1026,5 @@ Wikipedia contributors, “Stationary point — Wikipedia, the free encyclopedia
 Wikipedia contributors, “Derivative test — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Derivative_test>
 
 \[3\]
-
-Wikipedia contributors, “Mean value theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Mean_value_theorem>
-
-\[4\]
 
 S. J. Miller, *The probability lifesaver: Calculus review problems*. 2016. Available: <https://web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/index.htm#:~:text=http%3A//web.williams.edu/Mathematics/sjmiller/public_html/probabilitylifesaver/supplementalchap_calcreview.pdf>

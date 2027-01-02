@@ -354,7 +354,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 18:55:15 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 20:03:38 (PST)</p>
 </section><section id="sec-vector-derivative-rules" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Row-vector derivatives and Jacobians</h2>
 
@@ -1089,7 +1089,7 @@ d_j \stackrel{\text{def}}{=}g_j(x_1, \ldots, x_i + h, \ldots, x_p) - g_j(x_1, \l
 \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j \stackrel{\text{def}}{=}{(y_1 + d_1, \ldots, y_j + d_j, y_{j+1}, \ldots, y_q)}^{\top},
 \qquad j = 0, \ldots, q.
 \tag{9}\]</span></span></p>
-<p>The path starts at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_0 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> and ends at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_q = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\)</span>. Only <a href="https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates" class="cross-site-xref">coordinate</a> <span class="math inline">\(j\)</span> changes between <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\)</span>. As a function of that one coordinate, <span class="math inline">\(f\)</span> has the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(\frac{\partial}{\partial y_j} f\)</span>, so the mean value theorem <span class="citation" data-cites="wikipedia_mean_value_theorem"><a href="#/references" role="doc-biblioref" onclick="">[9]</a></span> gives a point <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j\)</span> on the segment from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\)</span> with <!-- check-term-links: allow: mean is part of the name of the mean value theorem, not a population or sample mean --></p>
+<p>The path starts at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_0 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}\)</span> and ends at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_q = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}\)</span>. Only <a href="https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates" class="cross-site-xref">coordinate</a> <span class="math inline">\(j\)</span> changes between <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1}\)</span> and <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\)</span>. As a function of that one coordinate, <span class="math inline">\(f\)</span> has the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> <span class="math inline">\(\frac{\partial}{\partial y_j} f\)</span>, so the <a href="https://morrison-lab.github.io/mds/calculus-mean-value-theorem.html#thm-mean-value" class="cross-site-xref">mean value theorem</a> gives a point <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j\)</span> on the segment from <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1}\)</span> to <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j\)</span> with</p>
 <p><span id="eq-chain-vec-one-step"><span class="math display">\[
 f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j) - f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1}) = d_j \, \frac{\partial}{\partial y_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j).
 \tag{10}\]</span></span></p>
@@ -1176,7 +1176,7 @@ z &amp;= (x_1 + x_2)^2 + x_1 x_2 \\
 \]</span></span></p>
 <p>so <span class="math inline">\(\frac{\partial}{\partial x_1} z = 2x_1 + 3x_2\)</span> and <span class="math inline">\(\frac{\partial}{\partial x_2} z = 3x_1 + 2x_2\)</span>. The product in the other order, a <span class="math inline">\(2 \times 1\)</span> matrix times a <span class="math inline">\(2 \times 2\)</span> matrix, is not defined. The total derivative is the transpose, the row vector <span class="math inline">\((2x_1 + 3x_2,\ 3x_1 + 2x_2)\)</span>.</p>
 </div>
-<aside class="notes"><p>See <span class="citation" data-cites="felippa_ifem_matrix_calculus">Felippa <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>, and <span class="citation" data-cites="wp:gradient">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span>, section “Relationship with Frechet derivative”.</p>
+<aside class="notes"><p>See <span class="citation" data-cites="felippa_ifem_matrix_calculus">Felippa <a href="#/references" role="doc-biblioref" onclick="">[9]</a></span>, and <span class="citation" data-cites="wp:gradient">Wikipedia contributors <a href="#/references" role="doc-biblioref" onclick="">[10]</a></span>, section “Relationship with Frechet derivative”.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1408,7 +1408,7 @@ z &amp;= f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{\va
 <p><strong>Further reading</strong></p>
 </div>
 <div class="callout-content">
-<p><span class="citation" data-cites="thomas_chainrule">Thomas <a href="#/references" role="doc-biblioref" onclick="">[12]</a></span> reviews the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> as a <a href="https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-linear-map" class="cross-site-xref">linear map</a> and then states the chain rule for <a href="#/def-jacobian-matrix">Jacobian matrices</a>. It also uses the chain rule to find the <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> in <a href="#/exm-chain-qf-residuals" class="quarto-xref">Example&nbsp;20</a>.</p>
+<p><span class="citation" data-cites="thomas_chainrule">Thomas <a href="#/references" role="doc-biblioref" onclick="">[11]</a></span> reviews the <a href="https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative" class="cross-site-xref">derivative</a> as a <a href="https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-linear-map" class="cross-site-xref">linear map</a> and then states the chain rule for <a href="#/def-jacobian-matrix">Jacobian matrices</a>. It also uses the chain rule to find the <a href="./vector-calculus-gradients.html#def-vector-derivative">gradient</a> in <a href="#/exm-chain-qf-residuals" class="quarto-xref">Example&nbsp;20</a>.</p>
 </div>
 </div>
 </div>
@@ -1678,23 +1678,18 @@ f(\mathbf{X}) &amp;= \operatorname{tr}(\mathbf{X}) \\
 <div class="csl-right-inline">Wikipedia contributors, <span>“Residual sum of squares — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Residual_sum_of_squares">https://en.wikipedia.org/wiki/Residual_sum_of_squares</a>
 </div>
 </div>
-<div id="ref-wikipedia_mean_value_theorem" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[9] </div>
-<div class="csl-right-inline">Wikipedia contributors, <span>“Mean value theorem — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> 2026. Available: <a href="https://en.wikipedia.org/wiki/Mean_value_theorem">https://en.wikipedia.org/wiki/Mean_value_theorem</a>
-</div>
-</div>
 <div id="ref-felippa_ifem_matrix_calculus" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[10] </div>
+<div class="csl-left-margin">[9] </div>
 <div class="csl-right-inline">C. A. Felippa, <span>“Matrix calculus.”</span> Appendix F of Introduction to Finite Element Methods, course notes, University of Colorado Boulder. Accessed: Oct. 06, 2026. [Online]. Available: <a href="https://quickfem.com/wp-content/uploads/IFEM.AppF_.pdf">https://quickfem.com/wp-content/uploads/IFEM.AppF_.pdf</a>
 </div>
 </div>
 <div id="ref-wp:gradient" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[11] </div>
+<div class="csl-left-margin">[10] </div>
 <div class="csl-right-inline">Wikipedia contributors, <span>“Gradient — <span>Wikipedia</span><span>,</span> the free encyclopedia.”</span> Available: <a href="https://en.wikipedia.org/wiki/Gradient">https://en.wikipedia.org/wiki/Gradient</a>
 </div>
 </div>
 <div id="ref-thomas_chainrule" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[12] </div>
+<div class="csl-left-margin">[11] </div>
 <div class="csl-right-inline">G. Thomas, <span>“A note on the multivariable chain rule.”</span> Course note, Stanford University. Available: <a href="https://ai.stanford.edu/~gwthomas/notes/multivariable-chain-rule">https://ai.stanford.edu/~gwthomas/notes/multivariable-chain-rule</a>
 </div>
 </div>

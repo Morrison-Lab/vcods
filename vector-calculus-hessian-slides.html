@@ -354,7 +354,7 @@
 <div class="quarto-title-authors">
 </div>
 
-  <p class="date">Last modified: 2027-01-01 18:55:15 (PST)</p>
+  <p class="date">Last modified: 2027-01-01 20:03:38 (PST)</p>
 </section><section id="sec-balls" class="slide level2" data-number="1"><h2>
 <span class="header-section-number">1</span> Open and closed balls</h2>
 
@@ -814,11 +814,38 @@ f(h, 0) &amp;= \frac{h \cdot 0}{h^2 + 0} \\
 <p>which is more than <span class="math inline">\(\varepsilon= \tfrac{1}{4}\)</span>.</p>
 <p>The partial derivatives only look along the two coordinate axes, where <span class="math inline">\(f\)</span> is <span class="math inline">\(0\)</span>; along the line <span class="math inline">\(x_1 = x_2\)</span>, <span class="math inline">\(f\)</span> is <span class="math inline">\(\tfrac{1}{2}\)</span> everywhere except at <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{0}}\vphantom{0}}\)</span>. So partial derivatives existing at a point says little about how <span class="math inline">\(f\)</span> behaves near it.</p>
 </div>
-</section><section class="slide level2"><div id="thm-hessian-symmetric" class="theorem">
+</section><section class="slide level2"><!-- check-literal-math-letters: ignore-file: i, j, q, s, t, u and h are the local names of the proof, and f and x are the names of the statement --><div id="thm-hessian-symmetric" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3 (Symmetry of the Hessian)</strong></span> If the second partial derivatives of <span class="math inline">\(f\)</span> exist and are continuous (<a href="#/def-continuous-several" class="quarto-xref">Definition&nbsp;7</a>) on an open ball around <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span> (<a href="#/def-ball" class="quarto-xref">Definition&nbsp;1</a>), then <span class="math inline">\(\frac{\partial}{\partial x_i} \mathopen{}\left(\frac{\partial}{\partial x_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{} = \frac{\partial}{\partial x_j} \mathopen{}\left(\frac{\partial}{\partial x_i} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}\)</span> for all <span class="math inline">\(i, j\)</span> <span class="citation" data-cites="wikipedia_symmetry_of_second_derivatives"><a href="#/references" role="doc-biblioref" onclick="">[3]</a></span>, so <span class="math inline">\(\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> (<a href="#/def-hessian" class="quarto-xref">Definition&nbsp;6</a>) is symmetric (<a href="https://morrison-lab.github.io/lads/linear-algebra-special-matrices.html#def-symmetric-matrix">symmetric matrix</a>).</p>
 </div>
 <div class="proof">
-<p><span class="proof-title"><em>Proof</em>. </span>The proof applies the one-variable mean value theorem twice, which these notes do not develop; see <span class="citation" data-cites="rudin1976principles"><a href="#/references" role="doc-biblioref" onclick="">[4]</a>, Theorem 9.41</span>, which is stated for two variables: apply it to <span class="math inline">\(f\)</span> as a function of <span class="math inline">\(x_i\)</span> and <span class="math inline">\(x_j\)</span>, with the other coordinates held fixed.</p>
+<p><span class="proof-title"><em>Proof</em>. </span>Compare the values of <span class="math inline">\(f\)</span> at the four corners of a small square <span class="citation" data-cites="rudin1976principles">as in <a href="#/references" role="doc-biblioref" onclick="">[4, Theorems 9.40 and 9.41]</a></span>.</p>
+<p>When <span class="math inline">\(i = j\)</span>, there is nothing to prove. Otherwise, hold every other <a href="https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates" class="cross-site-xref">coordinate</a> fixed. Let <span class="math inline">\(q(s, t)\)</span> be the value of <span class="math inline">\(f\)</span> when <span class="math inline">\(s\)</span> is added to <span class="math inline">\(x_i\)</span> and <span class="math inline">\(t\)</span> is added to <span class="math inline">\(x_j\)</span>. Take <span class="math inline">\(h &gt; 0\)</span> small enough that the square with <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span> in <span class="math inline">\([0, h]\)</span> stays in the <a href="#/def-ball">ball</a>. Let</p>
+<p><span id="eq-hessian-symmetric-corners"><span class="math display">\[
+D(h) = q(h, h) - q(h, 0) - q(0, h) + q(0, 0).
+\tag{5}\]</span></span></p>
+<p>Let <span class="math inline">\(u(s) = q(s, h) - q(s, 0)\)</span>. Then <span class="math inline">\(D(h)\)</span> is <span class="math inline">\(u(h) - u(0)\)</span>. The <a href="https://morrison-lab.github.io/mds/calculus-mean-value-theorem.html#thm-mean-value" class="cross-site-xref">mean value theorem</a> gives a number <span class="math inline">\(s_1\)</span> strictly between <span class="math inline">\(0\)</span> and <span class="math inline">\(h\)</span>, with <span class="math inline">\(D(h) = h\, u'(s_1)\)</span>. The <a href="#/def-second-partial-derivative">second partial derivatives</a> exist on the <a href="#/def-ball">ball</a>, so the same theorem applies to <span class="math inline">\(\frac{\partial}{\partial s} q(s_1, t)\)</span> as a <a href="https://morrison-lab.github.io/mcs/chapters/functions.html#def-function" class="cross-site-xref">function</a> of <span class="math inline">\(t\)</span>. It gives a number <span class="math inline">\(t_1\)</span> strictly between <span class="math inline">\(0\)</span> and <span class="math inline">\(h\)</span>:</p>
+<p><span id="eq-hessian-symmetric-first-order"><span class="math display">\[
+\begin{aligned}
+D(h)
+&amp;= h\, u'(s_1)
+&amp;&amp; \text{(mean value theorem in } s \text{)}
+\\
+&amp;= h \mathopen{}\left(\frac{\partial}{\partial s} q(s_1, h) - \frac{\partial}{\partial s} q(s_1, 0)\right)\mathclose{}
+&amp;&amp; \text{(definition of } u \text{)}
+\\
+&amp;= h^2\, \frac{\partial}{\partial t} \mathopen{}\left(\frac{\partial}{\partial s} q(s_1, t_1)\right)\mathclose{}
+&amp;&amp; \text{(mean value theorem in } t \text{)}
+\end{aligned}
+\tag{6}\]</span></span></p>
+<p><a href="#/eq-hessian-symmetric-corners">The four corners</a> stay the same when <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span> trade places. So there are also numbers <span class="math inline">\(s_2\)</span> and <span class="math inline">\(t_2\)</span> strictly between <span class="math inline">\(0\)</span> and <span class="math inline">\(h\)</span> with</p>
+<p><span id="eq-hessian-symmetric-second-order"><span class="math display">\[
+D(h) = h^2\, \frac{\partial}{\partial s} \mathopen{}\left(\frac{\partial}{\partial t} q(s_2, t_2)\right)\mathclose{}.
+\tag{7}\]</span></span></p>
+<p>Divide both by <span class="math inline">\(h^2\)</span>, and let <span class="math inline">\(h\)</span> go to zero. The four numbers go to zero too. The <a href="#/def-second-partial-derivative">second partial derivatives</a> are <a href="#/def-continuous-several">continuous at</a> <span class="math inline">\(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}\)</span>, so the two sides go to their values there:</p>
+<p><span id="eq-hessian-symmetric-equal"><span class="math display">\[
+\frac{\partial}{\partial x_j} \mathopen{}\left(\frac{\partial}{\partial x_i} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{} = \frac{\partial}{\partial x_i} \mathopen{}\left(\frac{\partial}{\partial x_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}
+\tag{8}\]</span></span></p>
+<p>This equation is the claim, and it says that <span class="math inline">\(\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> equals its <a href="https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-transpose" class="cross-site-xref">transpose</a>.</p>
 </div>
 </section><section class="slide level2"><div id="exm-hessian-symmetric" class="theorem example">
 <p><span class="theorem-title"><strong>Example 9 (Mixed partial derivatives agree)</strong></span> In <a href="#/exm-hessian" class="quarto-xref">Example&nbsp;3</a>, the <span class="math inline">\((1, 2)\)</span> and <span class="math inline">\((2, 1)\)</span> entries of <span class="math inline">\(\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\)</span> are both <span class="math inline">\(2 e^{2x_1 + x_2}\)</span>.</p>

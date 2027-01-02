@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 18:55:11 (PST)
+Last modified: 2027-01-01 20:03:40 (PST)
 
 # 1 Row-vector derivatives and Jacobians
 
@@ -760,7 +760,7 @@ Last modified: 2027-01-01 18:55:11 (PST)
 > \qquad j = 0, \ldots, q.
 > \tag{9}$$
 >
-> The path starts at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_0 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and ends at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_q = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$. Only [coordinate](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates) $j$ changes between $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j$. As a function of that one coordinate, $f$ has the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{\partial}{\partial y_j} f$, so the mean value theorem [\[9\]](#ref-wikipedia_mean_value_theorem) gives a point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j$ on the segment from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j$ with
+> The path starts at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_0 = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}$ and ends at $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_q = \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{y}}\vphantom{y}}+ \mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{d}}\vphantom{d}}$. Only [coordinate](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates) $j$ changes between $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1}$ and $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j$. As a function of that one coordinate, $f$ has the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) $\frac{\partial}{\partial y_j} f$, so the [mean value theorem](https://morrison-lab.github.io/mds/calculus-mean-value-theorem.html#thm-mean-value) gives a point $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j$ on the segment from $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1}$ to $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j$ with
 >
 > $$f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_j) - f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{u}}\vphantom{u}}_{j-1}) = d_j \, \frac{\partial}{\partial y_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{c}}\vphantom{c}}_j).
 > \tag{10}$$
@@ -853,7 +853,7 @@ Last modified: 2027-01-01 18:55:11 (PST)
 >
 > so $\frac{\partial}{\partial x_1} z = 2x_1 + 3x_2$ and $\frac{\partial}{\partial x_2} z = 3x_1 + 2x_2$. The product in the other order, a $2 \times 1$ matrix times a $2 \times 2$ matrix, is not defined. The total derivative is the transpose, the row vector $(2x_1 + 3x_2,\ 3x_1 + 2x_2)$.
 
-See Felippa [\[10\]](#ref-felippa_ifem_matrix_calculus), and Wikipedia contributors [\[11\]](#ref-wp:gradient), section “Relationship with Frechet derivative”.
+See Felippa [\[9\]](#ref-felippa_ifem_matrix_calculus), and Wikipedia contributors [\[10\]](#ref-wp:gradient), section “Relationship with Frechet derivative”.
 
 > **NOTE:**
 >
@@ -1048,7 +1048,7 @@ See Felippa [\[10\]](#ref-felippa_ifem_matrix_calculus), and Wikipedia contribut
 
 > **TIP:**
 >
-> Thomas [\[12\]](#ref-thomas_chainrule) reviews the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) as a [linear map](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-linear-map) and then states the chain rule for [Jacobian matrices](#def-jacobian-matrix). It also uses the chain rule to find the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) in [Example 20](#exm-chain-qf-residuals).
+> Thomas [\[11\]](#ref-thomas_chainrule) reviews the [derivative](https://morrison-lab.github.io/mds/calculus-derivatives.html#def-derivative) as a [linear map](https://morrison-lab.github.io/lads/linear-algebra-linear-maps.html#def-linear-map) and then states the chain rule for [Jacobian matrices](#def-jacobian-matrix). It also uses the chain rule to find the [gradient](vector-calculus-gradients.llms.md#def-vector-derivative) in [Example 20](#exm-chain-qf-residuals).
 
 > **NOTE:**
 >
@@ -1229,16 +1229,12 @@ Wikipedia contributors, “Residual sum of squares — Wikipedia, the free encyc
 
 \[9\]
 
-Wikipedia contributors, “Mean value theorem — Wikipedia, the free encyclopedia.” 2026. Available: <https://en.wikipedia.org/wiki/Mean_value_theorem>
+C. A. Felippa, “Matrix calculus.” Appendix F of Introduction to Finite Element Methods, course notes, University of Colorado Boulder. Accessed: Oct. 06, 2026. \[Online\]. Available: <https://quickfem.com/wp-content/uploads/IFEM.AppF_.pdf>
 
 \[10\]
 
-C. A. Felippa, “Matrix calculus.” Appendix F of Introduction to Finite Element Methods, course notes, University of Colorado Boulder. Accessed: Oct. 06, 2026. \[Online\]. Available: <https://quickfem.com/wp-content/uploads/IFEM.AppF_.pdf>
-
-\[11\]
-
 Wikipedia contributors, “Gradient — Wikipedia, the free encyclopedia.” Available: <https://en.wikipedia.org/wiki/Gradient>
 
-\[12\]
+\[11\]
 
 G. Thomas, “A note on the multivariable chain rule.” Course note, Stanford University. Available: <https://ai.stanford.edu/~gwthomas/notes/multivariable-chain-rule>

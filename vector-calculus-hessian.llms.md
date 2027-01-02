@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 18:55:11 (PST)
+Last modified: 2027-01-01 20:03:40 (PST)
 
 # 1 Open and closed balls
 
@@ -455,7 +455,39 @@ Last modified: 2027-01-01 18:55:11 (PST)
 
 > **NOTE:**
 >
-> *Proof*. The proof applies the one-variable mean value theorem twice, which these notes do not develop; see [\[4\]](#ref-rudin1976principles), Theorem 9.41, which is stated for two variables: apply it to $f$ as a function of $x_i$ and $x_j$, with the other coordinates held fixed.
+> *Proof*. Compare the values of $f$ at the four corners of a small square as in [\[4, Theorems 9.40 and 9.41\]](#ref-rudin1976principles).
+>
+> When $i = j$, there is nothing to prove. Otherwise, hold every other [coordinate](https://morrison-lab.github.io/lads/linear-algebra-bases.html#def-coordinates) fixed. Let $q(s, t)$ be the value of $f$ when $s$ is added to $x_i$ and $t$ is added to $x_j$. Take $h > 0$ small enough that the square with $s$ and $t$ in $[0, h]$ stays in the [ball](#def-ball). Let
+>
+> $$D(h) = q(h, h) - q(h, 0) - q(0, h) + q(0, 0).
+> \tag{5}$$
+>
+> Let $u(s) = q(s, h) - q(s, 0)$. Then $D(h)$ is $u(h) - u(0)$. The [mean value theorem](https://morrison-lab.github.io/mds/calculus-mean-value-theorem.html#thm-mean-value) gives a number $s_1$ strictly between $0$ and $h$, with $D(h) = h\, u'(s_1)$. The [second partial derivatives](#def-second-partial-derivative) exist on the [ball](#def-ball), so the same theorem applies to $\frac{\partial}{\partial s} q(s_1, t)$ as a [function](https://morrison-lab.github.io/mcs/chapters/functions.html#def-function) of $t$. It gives a number $t_1$ strictly between $0$ and $h$:
+>
+> $$\begin{aligned}
+> D(h)
+> &= h\, u'(s_1)
+> && \text{(mean value theorem in } s \text{)}
+> \\
+> &= h \mathopen{}\left(\frac{\partial}{\partial s} q(s_1, h) - \frac{\partial}{\partial s} q(s_1, 0)\right)\mathclose{}
+> && \text{(definition of } u \text{)}
+> \\
+> &= h^2\, \frac{\partial}{\partial t} \mathopen{}\left(\frac{\partial}{\partial s} q(s_1, t_1)\right)\mathclose{}
+> && \text{(mean value theorem in } t \text{)}
+> \end{aligned}
+> \tag{6}$$
+>
+> [The four corners](#eq-hessian-symmetric-corners) stay the same when $s$ and $t$ trade places. So there are also numbers $s_2$ and $t_2$ strictly between $0$ and $h$ with
+>
+> $$D(h) = h^2\, \frac{\partial}{\partial s} \mathopen{}\left(\frac{\partial}{\partial t} q(s_2, t_2)\right)\mathclose{}.
+> \tag{7}$$
+>
+> Divide both by $h^2$, and let $h$ go to zero. The four numbers go to zero too. The [second partial derivatives](#def-second-partial-derivative) are [continuous at](#def-continuous-several) $\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}}$, so the two sides go to their values there:
+>
+> $$\frac{\partial}{\partial x_j} \mathopen{}\left(\frac{\partial}{\partial x_i} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{} = \frac{\partial}{\partial x_i} \mathopen{}\left(\frac{\partial}{\partial x_j} f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})\right)\mathclose{}
+> \tag{8}$$
+>
+> This equation is the claim, and it says that $\mathbf{H}_f(\mathord{\smash[b]{\underset{\raise.3ex\hbox{$\scriptstyle\sim$}}{x}}\vphantom{x}})$ equals its [transpose](https://morrison-lab.github.io/lads/linear-algebra-matrices.html#def-matrix-transpose).
 
 > **NOTE:**
 >
