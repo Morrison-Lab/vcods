@@ -1,0 +1,67 @@
+<!-- check-literal-math-letters: ignore-file: g is the map that is applied again and again, f is the distance that a step covers, and x and y are its states, the letters of the Discrete Dynamical Systems page -->
+
+::: {#thm-contraction-fixed-point}
+#### A contraction mapping has exactly one fixed point, and every orbit converges to it
+
+Let $g : \reals^p \to \reals^p$ be a [contraction mapping](#def-contraction-mapping) with factor $\convrate$.
+Then $g$ has exactly one [fixed point](#def-fixed-point) $\vx^*$.
+Every [orbit](#def-orbit) [converges](#def-vector-sequence-limit) to it,
+and the distance to it is multiplied by at most $\convrate$ at every step
+[@wikipedia_banach_fixed_point]:
+
+$$
+\norm{\iterpoint{\vx}{\tidx} - \vx^*} \le \convrate^{\tidx} \norm{\iterpoint{\vx}{0} - \vx^*}
+$$ {#eq-contraction-orbit}
+
+:::
+
+::: proof
+
+**At most one [fixed point](#def-fixed-point).**
+Let $\vx^*$ and $\vy^*$ both be fixed points.
+Applying $g$ leaves both where they are.
+So @eq-contraction-mapping says that
+
+$$
+\norm{\vx^* - \vy^*} \le \convrate \norm{\vx^* - \vy^*}.
+$$ {#eq-contraction-unique}
+
+Since $\convrate < 1$,
+this distance is $0$.
+
+**At least one fixed point.**
+Let $f(\vx) = \norm{g(\vx) - \vx}$,
+the distance that one step covers.
+
+- $f$ is [continuous](#def-continuous-several).
+  By the [triangle inequality](@lads:thm-triangle-inequality),
+  $f(\vx)$ and $f(\vy)$ differ by at most $\norm{g(\vx) - g(\vy)} + \norm{\vx - \vy}$.
+  This sum is at most $(1 + \convrate) \norm{\vx - \vy}$.
+- $f$ is [coercive](#def-coercive).
+  By the same inequality,
+  $f(\vx)$ is at least $\norm{\vx} - \norm{g(\vx)}$.
+  Also, $\norm{g(\vx)}$ is at most $\norm{g(\vzero)} + \convrate \norm{\vx}$.
+  So $f(\vx)$ is at least $(1 - \convrate) \norm{\vx} - \norm{g(\vzero)}$,
+  which grows [without bound](@mds:def-diverges-to-infinity) as $\norm{\vx}$ grows.
+
+So [$f$ has a global minimizer](#thm-coercive-minimum) $\vx^*$.
+The step that starts at $g(\vx^*)$ covers at most $\convrate$ times the distance of the step that starts at $\vx^*$:
+
+$$
+f\paren{g(\vx^*)} \le \convrate f(\vx^*)
+$$ {#eq-contraction-shorter-step}
+
+But no step is shorter than the one that starts at the [minimizer](@mds:def-global-minimizer).
+So $f(\vx^*)$ is at most $\convrate$ times itself.
+Since $\convrate < 1$,
+this distance is $0$.
+So $\vx^*$ is a fixed point.
+
+**Every [orbit](#def-orbit) [converges](#def-vector-sequence-limit).**
+Applying $g$ leaves $\vx^*$ where it is.
+So @eq-contraction-mapping says that each step multiplies the distance to $\vx^*$ by at most $\convrate$.
+By [induction](@mcs:def-proof-by-induction),
+$\tidx$ steps multiply it by at most $\convrate^{\tidx}$.
+These [powers](@mds:def-power) go to zero.
+
+:::

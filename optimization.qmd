@@ -66,6 +66,8 @@ The [dynamical systems](discrete-dynamical-systems.qmd#def-discrete-dynamical-sy
   following a solution step by step, and testing whether it settles.
 - The [Discrete Dynamical Systems](discrete-dynamical-systems.qmd) page:
   what happens when one function is applied again and again, as gradient descent does. <!-- check-forward-crossrefs: allow: a summary of the linked page, which defines the term -->
+- The [Contraction Mappings](contraction-mappings.qmd) page:
+  a result that says when repeating a step leads to the same place from every start.
 - The [Chaos](chaos.qmd) page:
   rules without randomness whose results nobody can predict far ahead.
 

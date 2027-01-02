@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: g is the map that is applied again and again, f is the distance that a step covers, and x and y are its states, the letters of the Discrete Dynamical Systems page -->
+
+::: {#def-contraction-mapping}
+#### Contraction mapping
+
+Let $g : \reals^p \to \reals^p$ be a [function](@mcs:def-function),
+and let $\convrate$ be a number with $0 \le \convrate$ and $\convrate < 1$.
+If $g$ multiplies every distance between two [points](@lads:def-real-coordinate-space) by at most $\convrate$,
+then $g$ is a **contraction mapping** with factor $\convrate$
+[@wikipedia_contraction_mapping]:
+
+$$
+\norm{g(\vx) - g(\vy)} \le \convrate \norm{\vx - \vy}
+\quad \text{for every } \vx, \vy \in \reals^p
+$$ {#eq-contraction-mapping}
+
+<!-- wiktionary-link: allow: Wiktionary has no entry for this term -->
+
+:::

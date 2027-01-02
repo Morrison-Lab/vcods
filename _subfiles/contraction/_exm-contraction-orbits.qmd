@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: g is the map that is applied again and again, f is the distance that a step covers, and x and y are its states, the letters of the Discrete Dynamical Systems page -->
+
+::: {#exm-contraction-orbits}
+#### The temperatures at which two rooms settle
+
+The two rooms of @exm-contraction-rooms have one [fixed point](#def-fixed-point),
+which solves $\vx = \matr{A}\vx + \vecf{b}$:
+
+$$
+\vx^* = \begin{bmatrix} 15.625 \\ 19.375 \end{bmatrix}
+$$ {#eq-rooms-fixed-point}
+
+[The rooms settle at these temperatures from every start](#thm-contraction-fixed-point).
+@fig-contraction-orbits follows three starts.
+No distance is above the [bound](@mcs:def-bound) $0.8^{\tidx}$ times the distance at the start.
+Starting from $25$ and $10$ degrees,
+the rooms settle much faster than the bound says.
+Their [difference](@mds:def-signed-difference) from $\vx^*$ has opposite signs in the two rooms,
+and most of it evens out in the first hour.
+
+{{< include /vcods/_subfiles/contraction/_fig-contraction-orbits.qmd >}}
+
+:::

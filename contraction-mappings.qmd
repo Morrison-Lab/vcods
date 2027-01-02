@@ -1,0 +1,52 @@
+---
+title: "Contraction Mappings"
+format:
+  html: default
+  revealjs:
+    output-file: contraction-mappings-slides.html
+  pdf:
+    output-file: contraction-mappings-handout.pdf
+  docx:
+    output-file: contraction-mappings.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- c("numpy", "matplotlib")
+reticulate::py_require(py_packages)
+```
+
+# Functions that shrink every distance {#sec-contraction}
+
+{{< include vcods/_subfiles/contraction/_def-contraction-mapping.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/contraction/_exm-contraction-rooms.qmd >}}
+
+# Exactly one fixed point {#sec-contraction-fixed-point}
+
+{{< include vcods/_subfiles/contraction/_thm-contraction-fixed-point.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/contraction/_exm-contraction-orbits.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/contraction/_exm-contraction-factor-one.qmd >}}
+
+# Error after the last step {#sec-contraction-stopping}
+
+{{< include vcods/_subfiles/contraction/_cor-contraction-stopping.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/contraction/_exm-contraction-stopping.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
