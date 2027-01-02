@@ -7,14 +7,14 @@ Let $g : \reals^p \to \reals^p$ have [continuous](#def-continuous-several) [part
 and let $\matr{J}(\vx)$ be its [Jacobian matrix](#def-jacobian-matrix) at $\vx$.
 Let $\matr{J}(\vecf{a})$ be an [invertible matrix](@lads:def-invertible-matrix).
 Then some [closed ball](#def-closed-ball) around $\vecf{a}$ and some positive number $m$ have this property:
-for every two [points](@lads:def-real-coordinate-space) of the ball,
+for every two [points](@lads:def-real-coordinate-space) of the [ball](#def-ball),
 the distance between their values is at least $m$ times the distance between the points,
 
 $$
 \norm{g(\vx) - g(\vy)} \ge m \norm{\vx - \vy}.
 $$ {#eq-inverse-distances}
 
-Also, $\matr{J}(\vx)$ is [invertible](@lads:def-invertible-matrix) at every point $\vx$ of the [ball](#def-ball).
+Also, $\matr{J}(\vx)$ is [invertible](@lads:def-invertible-matrix) at every point $\vx$ of the ball.
 
 :::
 
