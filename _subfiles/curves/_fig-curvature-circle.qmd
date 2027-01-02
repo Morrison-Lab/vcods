@@ -1,0 +1,85 @@
+::: {#fig-curvature-circle}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: curvature-circle-r
+#| code-fold: true
+#| fig-width: 5
+#| fig-height: 5
+#| fig-alt: >-
+#|   Three circles, one inside the other, that all touch at the origin,
+#|   their lowest point. The smallest has curvature 2, the middle one 1,
+#|   and the largest 0.5. Near the origin the largest is the flattest.
+turns <- seq(
+  from = 0,
+  to = 2 * pi,
+  length.out = 201
+)
+turn_rows <- tibble::tibble(turn = turns)
+circle_rows <- tibble::tribble(
+  ~radius, ~curvature,
+  0.5, "2",
+  1, "1",
+  2, "0.5"
+) |>
+  dplyr::cross_join(turn_rows) |>
+  dplyr::mutate(
+    first = radius * cos(turn),
+    second = radius * (1 + sin(turn))
+  ) |>
+  labelled::set_variable_labels(
+    first = "First entry",
+    second = "Second entry",
+    curvature = "Curvature"
+  )
+circle_rows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = first,
+    y = second,
+    colour = curvature,
+    linetype = curvature
+  ) +
+  ggplot2::geom_path() +
+  ggplot2::coord_equal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: curvature-circle-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Three circles, one inside the other, that all touch at the origin,
+#|   their lowest point. The smallest has curvature 2, the middle one 1,
+#|   and the largest 0.5. Near the origin the largest is the flattest.
+import matplotlib.pyplot as plt
+import numpy as np
+
+turns = np.linspace(0, 2 * np.pi, 201)
+across = np.cos(turns)
+up = 1 + np.sin(turns)
+styles = {"0.5": "-", "1": "--", "2": ":"}
+
+fig, ax = plt.subplots(figsize=(5, 5), layout="constrained")
+for curvature, style in styles.items():
+    radius = 1 / float(curvature)
+    name = f"Curvature {curvature}"
+    ax.plot(radius * across, radius * up, linestyle=style, label=name)
+ax.set_aspect("equal")
+ax.set_xlabel("First entry")
+ax.set_ylabel("Second entry")
+fig.legend(loc="outside lower center", ncols=3)
+plt.show()
+```
+
+:::
+
+Three [circles](@lads:def-circle) that touch at their lowest [point](@lads:def-real-coordinate-space).
+Each [curvature](#def-curvature) is the [reciprocal](@mcs:def-reciprocal) of the radius.
+
+:::

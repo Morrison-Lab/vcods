@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: r is a parametric curve, t is the number that a parametric curve takes, and T is its unit tangent vector -->
+
+::: {#def-curvature}
+#### Curvature of a curve
+
+Let the [unit tangent vector](#def-unit-tangent-vector) $\vecf{T}(t)$ of a [parametric curve](#def-parametric-curve) $\vecf{r}(t)$ have a [derivative](@mds:def-derivative) $\vecf{T}'(t)$.
+The **curvature** at $t$ is the [norm](@lads:def-norm) of that derivative divided by the norm of $\vecf{r}'(t)$
+[@wikipedia_curvature; @wiktionary_curvature]:
+
+$$
+\kappa(t) \eqdef \frac{\norm{\vecf{T}'(t)}}{\norm{\vecf{r}'(t)}}
+$$ {#eq-curvature}
+
+The bottom is [how fast the arc length grows](#eq-arc-length-rate).
+So the curvature tells how fast the [direction](#def-direction) turns per unit of [arc length](#def-arc-length),
+not per unit of $t$.
+
+:::

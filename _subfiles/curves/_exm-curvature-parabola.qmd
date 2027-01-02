@@ -1,0 +1,23 @@
+<!-- check-literal-math-letters: ignore-file: r is a parametric curve and t is the number that a parametric curve takes -->
+
+::: {#exm-curvature-parabola}
+#### A parabola bends most at its lowest point
+
+Let $\vecf{r}(t) = \tp{(t, t^2)}$.
+This curve is a [parabola](@mds:def-parabola).
+Its [derivative](@mds:def-derivative) is $\tp{(1, 2t)}$,
+and its [second derivative](@mds:def-second-derivative) is $\tp{(0, 2)}$.
+[The curvature](#thm-curvature-plane) is
+
+$$
+\kappa(t) = \frac{2}{\paren{1 + 4t^2}^{3/2}}.
+$$ {#eq-curvature-parabola}
+
+At $t = 0$ it is $2$,
+[the curvature of a circle of radius $\frac{1}{2}$](#exm-curvature-circle).
+At $t = 1$ it is only about $0.18$.
+@fig-curvature-parabola shows that the circle stays close to the parabola near the lowest [point](@lads:def-real-coordinate-space).
+
+{{< include /vcods/_subfiles/curves/_fig-curvature-parabola.qmd >}}
+
+:::

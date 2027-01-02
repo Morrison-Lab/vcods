@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: r is a parametric curve, t is the number that a parametric curve takes, and T is its unit tangent vector -->
+
+::: {#def-unit-tangent-vector}
+#### Unit tangent vector
+
+<!-- wiktionary-link: allow: Wiktionary has no entry for this term -->
+
+Let $\vecf{r}(t)$ be a [parametric curve](#def-parametric-curve) whose [derivative](@mds:def-derivative) $\vecf{r}'(t)$ is not the [zero vector](@lads:def-zero-vector).
+Its **unit tangent vector** at $t$ is the derivative divided by its [norm](@lads:def-norm) [@wikipedia_tangent_vector]:
+
+$$
+\vecf{T}(t) \eqdef \frac{1}{\norm{\vecf{r}'(t)}}\, \vecf{r}'(t)
+$$ {#eq-unit-tangent-vector}
+
+It is a [unit vector](@lads:def-unit-vector) that gives the [direction](#def-direction) of the curve.
+
+:::

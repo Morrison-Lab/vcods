@@ -28,6 +28,10 @@ The notes on this topic are split across these pages:
   and the [vector field](#def-vector-field) of its gradients. <!-- check-forward-crossrefs: allow: an overview that lists what each later page holds -->
 - The [Differentiability in Several Variables](vector-calculus-differentiability.qmd) page:
   when the [linear approximation](#def-linear-approximation-vector) is [close enough](#def-differentiable-several) for the gradient to give every directional derivative. <!-- check-forward-crossrefs: allow: an overview that lists what each later page holds -->
+- The [Length and Curvature of a Curve](vector-calculus-curves.qmd) page:
+  [arc length](#def-arc-length), <!-- check-forward-crossrefs: allow: an overview that lists what each later page holds -->
+  the [unit tangent vector](#def-unit-tangent-vector), <!-- check-forward-crossrefs: allow: an overview that lists what each later page holds -->
+  and [curvature](#def-curvature). <!-- check-forward-crossrefs: allow: an overview that lists what each later page holds -->
 
 A link to a section, theorem or definition on this page from before the split
 goes on to the page that now holds it.

@@ -1,0 +1,120 @@
+<!-- check-literal-math-letters: ignore-file: t is the number that a parametric curve takes -->
+
+::: {#fig-parametric-curve}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: parametric-curve-r
+#| code-fold: true
+#| fig-width: 5
+#| fig-height: 5
+#| fig-alt: >-
+#|   A circle of radius 1 with six dots labeled 0 to 5, in order
+#|   counterclockwise from the right end. A blue arrow starts at each
+#|   dot, points along the circle, and leads toward the next dot.
+turns <- seq(
+  from = 0,
+  to = 2 * pi,
+  length.out = 201
+)
+circle_rows <- tibble::tibble(turn = turns) |>
+  dplyr::mutate(
+    first = cos(turn),
+    second = sin(turn)
+  ) |>
+  labelled::set_variable_labels(
+    first = "First entry",
+    second = "Second entry"
+  )
+marked_rows <- tibble::tibble(turn = 0:5) |>
+  dplyr::mutate(
+    first = cos(turn),
+    second = sin(turn),
+    first_end = first - 0.5 * second,
+    second_end = second + 0.5 * first,
+    name = turn
+  )
+head_length <- ggplot2::unit(
+  x = 0.1,
+  units = "inches"
+)
+arrow_head <- ggplot2::arrow(length = head_length)
+circle_rows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = first,
+    y = second
+  ) +
+  ggplot2::geom_path() +
+  ggplot2::geom_segment(
+    data = marked_rows,
+    mapping = ggplot2::aes(
+      xend = first_end,
+      yend = second_end
+    ),
+    colour = "#0072B2",
+    arrow = arrow_head
+  ) +
+  ggplot2::geom_point(data = marked_rows) +
+  ggplot2::geom_text(
+    data = marked_rows,
+    mapping = ggplot2::aes(
+      x = 0.85 * first,
+      y = 0.85 * second,
+      label = name
+    )
+  ) +
+  ggplot2::coord_equal()
+```
+
+### Python
+
+```{python}
+#| label: parametric-curve-python
+#| code-fold: true
+#| fig-alt: >-
+#|   A circle of radius 1 with six dots labeled 0 to 5, in order
+#|   counterclockwise from the right end. A blue arrow starts at each
+#|   dot, points along the circle, and leads toward the next dot.
+import matplotlib.pyplot as plt
+import numpy as np
+
+turns = np.linspace(0, 2 * np.pi, 201)
+marks = np.arange(6)
+first = np.cos(marks)
+second = np.sin(marks)
+
+fig, ax = plt.subplots(figsize=(5, 5), layout="constrained")
+across = np.cos(turns)
+up = np.sin(turns)
+ax.plot(across, up, color="black")
+ax.quiver(
+    first,
+    second,
+    -second / 2,
+    first / 2,
+    color="#0072B2",
+    angles="xy",
+    scale_units="xy",
+    scale=1,
+)
+ax.plot(first, second, "ko")
+for mark in marks:
+    ax.text(0.8 * first[mark], 0.8 * second[mark], f"{mark}")
+ax.margins(0.2)
+ax.set_aspect("equal")
+ax.set_xlabel("First entry")
+ax.set_ylabel("Second entry")
+plt.show()
+```
+
+:::
+
+The [parametric curve](#def-parametric-curve) $\tp{(\cosf{t}, \sinf{t})}$ with dots at $t = 0, 1, \ldots, 5$.
+Each arrow is half as long as the [derivative](@mds:def-derivative) at its dot,
+because full arrows would overlap.
+
+:::

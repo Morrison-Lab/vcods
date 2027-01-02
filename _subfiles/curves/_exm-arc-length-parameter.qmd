@@ -1,0 +1,20 @@
+<!-- check-literal-math-letters: ignore-file: r is a parametric curve, t is the number that a parametric curve takes, and u is another number that traces the same curve -->
+
+::: {#exm-arc-length-parameter}
+#### The same circle at twice the speed
+<!-- no-figure: both curves trace the same circle, so their pictures are the same -->
+
+[One turn around the circle](#exm-parametric-curve) has a [derivative](@mds:def-derivative) of [norm](@lads:def-norm) $1$.
+Its [arc length](#def-arc-length) is the [integral](@mds:def-integral) of $1$ from $0$ to $2\pi$.
+That integral is $2\pi$.
+
+Put $t = 2u$ with $u$ from $0$ to $\pi$.
+The curve is now $\tp{(\cosf{2u}, \sinf{2u})}$,
+and its derivative has norm $2$.
+[The arc length stays the same](#thm-arc-length-parameter):
+
+$$
+\int_0^{\pi} 2 \,\diffl u = 2\pi
+$$ {#eq-arc-length-twice}
+
+:::
