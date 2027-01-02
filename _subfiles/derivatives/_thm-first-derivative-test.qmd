@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: f is the function, x is its argument, and c, k, t, i and xi are the local names of the proof -->
+
 :::{#thm-first-derivative-test}
 #### First derivative test: a function is smallest at a point where it stops falling and starts rising
 
@@ -30,7 +32,7 @@ and add $c$ and $x$,
 to get $c = t_0 < t_1 < \cdots < t_k = x$.
 On each piece $[t_{i - 1}, t_i]$,
 $f$ is [continuous](https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous), and [differentiable on](https://morrison-lab.github.io/mds/calculus-integration.html#def-differentiable-on) $(t_{i - 1}, t_i)$,
-so the mean value [theorem](https://morrison-lab.github.io/mcs/proof-writing.html#def-theorem) [@wikipedia_mean_value_theorem] gives a point $\xi_i$ in $(t_{i - 1}, t_i)$ with <!-- check-term-links: allow: mean is part of the name of the mean value theorem, not a population or sample mean -->
+so the [mean value theorem](@mds:thm-mean-value) gives a point $\xi_i$ in $(t_{i - 1}, t_i)$ with
 
 
 $$

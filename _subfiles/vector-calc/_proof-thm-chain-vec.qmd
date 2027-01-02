@@ -24,7 +24,7 @@ $$ {#eq-chain-vec-corners}
 The path starts at $\vecf{u}_0 = \vy$ and ends at $\vecf{u}_q = \vy + \vecf{d}$.
 Only [coordinate](@lads:def-coordinates) $j$ changes between $\vecf{u}_{j-1}$ and $\vecf{u}_j$.
 As a function of that one coordinate, $f$ has the [derivative](@mds:def-derivative) $\deriv{y_j} f$,
-so the mean value theorem [@wikipedia_mean_value_theorem] gives a point $\vecf{c}_j$ on the segment from $\vecf{u}_{j-1}$ to $\vecf{u}_j$ with <!-- check-term-links: allow: mean is part of the name of the mean value theorem, not a population or sample mean -->
+so the [mean value theorem](@mds:thm-mean-value) gives a point $\vecf{c}_j$ on the segment from $\vecf{u}_{j-1}$ to $\vecf{u}_j$ with
 
 $$
 f(\vecf{u}_j) - f(\vecf{u}_{j-1}) = d_j \, \deriv{y_j} f(\vecf{c}_j).

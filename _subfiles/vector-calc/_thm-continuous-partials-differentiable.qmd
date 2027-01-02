@@ -27,7 +27,7 @@ $$ {#eq-continuous-partials-corners}
 
 The path starts at $\vu_0 = \vx$ and ends at $\vu_p = \vx + \stepvec$.
 Only coordinate $j$ [changes](@mds:def-signed-difference) between $\vu_{j-1}$ and $\vu_j$.
-So the mean value theorem [@wikipedia_mean_value_theorem] gives a point $\vecf{c}_j$ on the segment between them with <!-- check-term-links: allow: mean is part of the name of the mean value theorem, not a population or sample mean -->
+So the [mean value theorem](@mds:thm-mean-value) gives a point $\vecf{c}_j$ on the segment between them with
 
 $$
 f(\vu_j) - f(\vu_{j-1}) = \delta_j \, \deriv{x_j} f(\vecf{c}_j)

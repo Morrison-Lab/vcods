@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: i, j, q, s, t, u and h are the local names of the proof, and f and x are the names of the statement -->
+
 :::{#thm-hessian-symmetric}
 #### Symmetry of the Hessian
 
@@ -12,10 +14,62 @@ so $\matr{H}_f(\vx)$ (@def-hessian) is symmetric
 
 ::: proof
 
-The proof applies the one-variable mean value theorem twice,
-which these notes do not develop;
-see [@rudin1976principles, Theorem 9.41],
-which is stated for two variables:
-apply it to $f$ as a function of $x_i$ and $x_j$, with the other coordinates held fixed.
+Compare the values of $f$ at the four corners of a small square
+[as in @rudin1976principles, {Theorems 9.40 and 9.41}].
+
+When $i = j$,
+there is nothing to prove.
+Otherwise, hold every other [coordinate](@lads:def-coordinates) fixed.
+Let $q(s, t)$ be the value of $f$
+when $s$ is added to $x_i$ and $t$ is added to $x_j$.
+Take $h > 0$ small enough that the square with $s$ and $t$ in $[0, h]$ stays in the [ball](#def-ball).
+Let
+
+$$
+D(h) = q(h, h) - q(h, 0) - q(0, h) + q(0, 0).
+$$ {#eq-hessian-symmetric-corners}
+
+Let $u(s) = q(s, h) - q(s, 0)$.
+Then $D(h)$ is $u(h) - u(0)$.
+The [mean value theorem](@mds:thm-mean-value) gives a number $s_1$ strictly between $0$ and $h$,
+with $D(h) = h\, u'(s_1)$.
+The [second partial derivatives](#def-second-partial-derivative) exist on the [ball](#def-ball),
+so the same theorem applies to $\deriv{s} q(s_1, t)$ as a [function](@mcs:def-function) of $t$.
+It gives a number $t_1$ strictly between $0$ and $h$:
+
+$$
+\ba
+D(h)
+&= h\, u'(s_1)
+&& \text{(mean value theorem in } s \text{)}
+\\
+&= h \paren{\deriv{s} q(s_1, h) - \deriv{s} q(s_1, 0)}
+&& \text{(definition of } u \text{)}
+\\
+&= h^2\, \deriv{t} \paren{\deriv{s} q(s_1, t_1)}
+&& \text{(mean value theorem in } t \text{)}
+\ea
+$$ {#eq-hessian-symmetric-first-order}
+
+[The four corners](#eq-hessian-symmetric-corners) stay the same
+when $s$ and $t$ trade places.
+So there are also numbers $s_2$ and $t_2$ strictly between $0$ and $h$ with
+
+$$
+D(h) = h^2\, \deriv{s} \paren{\deriv{t} q(s_2, t_2)}.
+$$ {#eq-hessian-symmetric-second-order}
+
+Divide both by $h^2$,
+and let $h$ go to zero.
+The four numbers go to zero too.
+The [second partial derivatives](#def-second-partial-derivative) are [continuous at](#def-continuous-several) $\vx$,
+so the two sides go to their values there:
+
+$$
+\deriv{x_j} \paren{\deriv{x_i} f(\vx)} = \deriv{x_i} \paren{\deriv{x_j} f(\vx)}
+$$ {#eq-hessian-symmetric-equal}
+
+This equation is the claim,
+and it says that $\matr{H}_f(\vx)$ equals its [transpose](@lads:def-matrix-transpose).
 
 :::
