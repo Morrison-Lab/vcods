@@ -3,7 +3,7 @@
 #### The normal vector is directed toward larger values
 
 Let $\modmemf{\vx} = \dprod{\vcoef}{\vx} + \intcoef$ with [normal vector](@lads:def-normal-vector) $\vcoef \neq \vzero$.
-By @thm-normal-vector-uphill, a step along $\vcoef$ increases $\modmem$,
+[A step along $\vcoef$ increases $\modmem$](#thm-normal-vector-uphill),
 so the step lands in a [level set](#def-level-set) with a larger value.
 Among [unit vectors](@lads:def-unit-vector),
 [the direction of $\vcoef$ gives the largest change](#thm-normal-vector-steepest).
