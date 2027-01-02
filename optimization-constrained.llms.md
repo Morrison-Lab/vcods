@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 17:53:37 (PST)
+Last modified: 2027-01-01 18:26:44 (PST)
 
 # 1 Constrained minimization problems
 

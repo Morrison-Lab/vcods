@@ -14,6 +14,7 @@
 - [Convex Sets and Functions](https://morrison-lab.github.io/vcods/optimization-convex-sets.llms.md)
 - [Convexity Tests in Several Variables](https://morrison-lab.github.io/vcods/optimization-convexity.llms.md)
 - [Critical Points and Optimization](https://morrison-lab.github.io/vcods/optimization-critical-points.llms.md)
+- [Minimization under a Curved Constraint](https://morrison-lab.github.io/vcods/optimization-curved-constraints.llms.md)
 - [When a Minimum Exists](https://morrison-lab.github.io/vcods/optimization-existence.llms.md)
 - [Nonlinear Least Squares](https://morrison-lab.github.io/vcods/optimization-gauss-newton.llms.md)
 - [Gradient Descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.llms.md)

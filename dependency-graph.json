@@ -86,6 +86,10 @@
     {
      "page": "optimization-constrained",
      "title": "Quadratic Minimization under Linear Constraints"
+    },
+    {
+     "page": "optimization-curved-constraints",
+     "title": "Minimization under a Curved Constraint"
     }
    ]
   },
@@ -2299,6 +2303,16 @@
    "title": "Second derivative test",
    "external": false,
    "position": 3
+  },
+  {
+   "id": "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "site": "vcods",
+   "page": "optimization-curved-constraints",
+   "div": "thm-lagrange-condition",
+   "kind": "thm",
+   "title": "Lagrange multiplier theorem: one gradient is a multiple of the other at a minimizer over a constraint",
+   "external": false,
+   "position": 0
   },
   {
    "id": "vcods/optimization-existence#def-boundary-point",
@@ -5549,6 +5563,74 @@
   [
    "vcods/optimization-critical-points#thm-second-derivative-test",
    "vcods/optimization-critical-points#def-flat-point"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "lads/linear-algebra-orthogonality#def-orthogonal-vectors"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "lads/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "mds/algebra-basics#def-signed-difference"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "mds/algebra-sums#def-fraction"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "vcods/optimization-constrained#def-constraints"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "vcods/optimization-constrained#def-feasible-set"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "vcods/optimization-constrained#def-lagrange-multipliers"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "vcods/optimization-constrained#def-minimizer-over-feasible-set"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "vcods/optimization-constrained#def-objective-function"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "vcods/optimization-implicit-functions#thm-implicit-function"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "vcods/vector-calculus-differentiability#def-differentiable-several"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "vcods/vector-calculus-gradients#def-vector-derivative"
+  ],
+  [
+   "vcods/optimization-curved-constraints#thm-lagrange-condition",
+   "vcods/vector-calculus-hessian#def-continuous-several"
   ],
   [
    "vcods/optimization-existence#def-boundary-point",

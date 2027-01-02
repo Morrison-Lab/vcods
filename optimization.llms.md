@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 17:53:37 (PST)
+Last modified: 2027-01-01 18:26:44 (PST)
 
 # 1 Topics by page
 
@@ -22,6 +22,7 @@ The optimization notes are split across several pages, in four groups. Related p
 - The [Convex Sets and Functions](optimization-convex-sets.llms.md) page: convex sets and functions, convex hulls, and epigraphs.
 - The [Convexity Tests in Several Variables](optimization-convexity.llms.md) page: tangent planes and the first-order and Hessian characterizations of convexity.
 - [Quadratic Minimization under Linear Constraints](optimization-constrained.llms.md): minimization problems, optimization algorithms, the Lagrangian, and the sensitivity of the minimum to the constraints.
+- The [Minimization under a Curved Constraint](optimization-curved-constraints.llms.md) page: the [Lagrange multiplier condition](optimization-curved-constraints.llms.md#thm-lagrange-condition).
 
 ## 1.3 Newton’s method and gradient descent
 
