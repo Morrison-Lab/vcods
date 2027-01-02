@@ -15,7 +15,7 @@ so $\matr{H}_f(\vx)$ (@def-hessian) is symmetric
 ::: proof
 
 Compare the values of $f$ at the four corners of a small square
-[as in @rudin1976principles, {Theorem 9.40}].
+[as in @rudin1976principles, {Theorems 9.40 and 9.41}].
 
 When $i = j$,
 there is nothing to prove.
@@ -32,7 +32,10 @@ $$ {#eq-hessian-symmetric-corners}
 Let $u(s) = q(s, h) - q(s, 0)$.
 Then $D(h)$ is $u(h) - u(0)$.
 The [mean value theorem](@mds:thm-mean-value) gives a number $s_1$ strictly between $0$ and $h$,
-and the same theorem in $t$ gives a number $t_1$ strictly between $0$ and $h$:
+with $D(h) = h\, u'(s_1)$.
+The [second partial derivatives](#def-second-partial-derivative) exist on the [ball](#def-ball),
+so the same theorem applies to $\deriv{s} q(s_1, t)$ as a [function](@mcs:def-function) of $t$.
+It gives a number $t_1$ strictly between $0$ and $h$:
 
 $$
 \ba
@@ -65,5 +68,8 @@ so the two sides go to their values there:
 $$
 \deriv{x_j} \paren{\deriv{x_i} f(\vx)} = \deriv{x_i} \paren{\deriv{x_j} f(\vx)}
 $$ {#eq-hessian-symmetric-equal}
+
+This equation is the claim,
+and it says that $\matr{H}_f(\vx)$ equals its [transpose](@lads:def-matrix-transpose).
 
 :::

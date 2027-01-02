@@ -46,5 +46,6 @@ $$ {#eq-taylor-1d-gap-derivative}
 
 Since $b - \midpt$ is not zero,
 $K$ is $\frac{1}{2}\, g''(\midpt)$.
+With this value, [the equation that defines $K$](#eq-taylor-1d-constant) is the one that the theorem states.
 
 :::
