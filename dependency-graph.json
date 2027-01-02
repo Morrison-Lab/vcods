@@ -39,6 +39,10 @@
     {
      "page": "vector-calculus-differentiability",
      "title": "Differentiability in Several Variables"
+    },
+    {
+     "page": "vector-calculus-curves",
+     "title": "Length and Curvature of a Curve"
     }
    ]
   },
@@ -1465,6 +1469,36 @@
    "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-chain-rule"
   },
   {
+   "id": "mds/calculus-derivatives#thm-product-rule",
+   "site": "mds",
+   "page": "calculus-derivatives",
+   "div": "thm-product-rule",
+   "kind": "thm",
+   "title": "Product rule",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-derivatives.html#thm-product-rule"
+  },
+  {
+   "id": "mds/calculus-ftc#thm-ftc-part1",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "thm-ftc-part1",
+   "kind": "thm",
+   "title": "Fundamental Theorem of Calculus, Part 1 (derivative of an integral)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part1"
+  },
+  {
+   "id": "mds/calculus-ftc#thm-ftc-part2",
+   "site": "mds",
+   "page": "calculus-ftc",
+   "div": "thm-ftc-part2",
+   "kind": "thm",
+   "title": "Fundamental Theorem of Calculus, Part 2 (evaluation theorem)",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/calculus-ftc.html#thm-ftc-part2"
+  },
+  {
    "id": "mds/calculus-integration#def-continuous",
    "site": "mds",
    "page": "calculus-integration",
@@ -1483,6 +1517,16 @@
    "title": "Continuous on a closed interval",
    "external": true,
    "url": "https://morrison-lab.github.io/mds/calculus-integration.html#def-continuous-on-interval"
+  },
+  {
+   "id": "mds/measures-integrals#def-integral",
+   "site": "mds",
+   "page": "measures-integrals",
+   "div": "def-integral",
+   "kind": "def",
+   "title": "Integral of a real-valued function",
+   "external": true,
+   "url": "https://morrison-lab.github.io/mds/measures-integrals.html#def-integral"
   },
   {
    "id": "vcods/chaos#def-chaotic-function",
@@ -3233,6 +3277,66 @@
    "title": "Gradient descent on a quadratic converges from every start exactly when the step length is below two over the largest eigenvalue",
    "external": false,
    "position": 7
+  },
+  {
+   "id": "vcods/vector-calculus-curves#def-arc-length",
+   "site": "vcods",
+   "page": "vector-calculus-curves",
+   "div": "def-arc-length",
+   "kind": "def",
+   "title": "Arc length",
+   "external": false,
+   "position": 1
+  },
+  {
+   "id": "vcods/vector-calculus-curves#def-curvature",
+   "site": "vcods",
+   "page": "vector-calculus-curves",
+   "div": "def-curvature",
+   "kind": "def",
+   "title": "Curvature of a curve",
+   "external": false,
+   "position": 4
+  },
+  {
+   "id": "vcods/vector-calculus-curves#def-parametric-curve",
+   "site": "vcods",
+   "page": "vector-calculus-curves",
+   "div": "def-parametric-curve",
+   "kind": "def",
+   "title": "Parametric curve",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/vector-calculus-curves#def-unit-tangent-vector",
+   "site": "vcods",
+   "page": "vector-calculus-curves",
+   "div": "def-unit-tangent-vector",
+   "kind": "def",
+   "title": "Unit tangent vector",
+   "external": false,
+   "position": 3
+  },
+  {
+   "id": "vcods/vector-calculus-curves#thm-arc-length-parameter",
+   "site": "vcods",
+   "page": "vector-calculus-curves",
+   "div": "thm-arc-length-parameter",
+   "kind": "thm",
+   "title": "Arc length does not depend on how fast a curve is traced",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/vector-calculus-curves#thm-curvature-plane",
+   "site": "vcods",
+   "page": "vector-calculus-curves",
+   "div": "thm-curvature-plane",
+   "kind": "thm",
+   "title": "The first two derivatives of a curve in the plane give its curvature",
+   "external": false,
+   "position": 5
   },
   {
    "id": "vcods/vector-calculus-derivative-rules#cor-chain-qf",
@@ -7499,6 +7603,198 @@
   [
    "vcods/optimization-step-length#thm-step-length-convergence",
    "vcods/optimization-step-length#thm-gd-quadratic-error"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-arc-length",
+   "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-arc-length",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-arc-length",
+   "mds/measures-integrals#def-integral"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-arc-length",
+   "vcods/vector-calculus-curves#def-parametric-curve"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-curvature",
+   "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-curvature",
+   "mds/algebra-sums#def-denominator"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-curvature",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-curvature",
+   "vcods/vector-calculus-curves#def-arc-length"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-curvature",
+   "vcods/vector-calculus-curves#def-parametric-curve"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-curvature",
+   "vcods/vector-calculus-curves#def-unit-tangent-vector"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-curvature",
+   "vcods/vector-calculus-gradients#def-direction"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-parametric-curve",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-parametric-curve",
+   "lads/linear-algebra-vectors#def-vector-valued"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-parametric-curve",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-parametric-curve",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-parametric-curve",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-unit-tangent-vector",
+   "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-unit-tangent-vector",
+   "lads/linear-algebra-orthogonality#def-unit-vector"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-unit-tangent-vector",
+   "lads/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-unit-tangent-vector",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-unit-tangent-vector",
+   "vcods/vector-calculus-curves#def-parametric-curve"
+  ],
+  [
+   "vcods/vector-calculus-curves#def-unit-tangent-vector",
+   "vcods/vector-calculus-gradients#def-direction"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-arc-length-parameter",
+   "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-arc-length-parameter",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-arc-length-parameter",
+   "mcs/subsets#def-interval"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-arc-length-parameter",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-arc-length-parameter",
+   "mds/calculus-derivatives#thm-chain-rule"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-arc-length-parameter",
+   "mds/calculus-ftc#thm-ftc-part1"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-arc-length-parameter",
+   "mds/calculus-ftc#thm-ftc-part2"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-arc-length-parameter",
+   "mds/calculus-integration#def-continuous"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-arc-length-parameter",
+   "vcods/vector-calculus-curves#def-arc-length"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-arc-length-parameter",
+   "vcods/vector-calculus-curves#def-parametric-curve"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-curvature-plane",
+   "lads/linear-algebra-inner-products#def-norm"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-curvature-plane",
+   "lads/linear-algebra-orthogonality#def-orthogonal-vectors"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-curvature-plane",
+   "lads/linear-algebra-orthogonality#def-unit-vector"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-curvature-plane",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-curvature-plane",
+   "lads/linear-algebra-vectors#def-dot-product"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-curvature-plane",
+   "lads/linear-algebra-vectors#def-zero-vector"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-curvature-plane",
+   "mcs/functions#def-argument"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-curvature-plane",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-curvature-plane",
+   "mds/algebra-basics#def-signed-difference"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-curvature-plane",
+   "mds/calculus-derivatives#def-derivative"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-curvature-plane",
+   "mds/calculus-derivatives#def-second-derivative"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-curvature-plane",
+   "mds/calculus-derivatives#thm-product-rule"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-curvature-plane",
+   "vcods/vector-calculus-curves#def-curvature"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-curvature-plane",
+   "vcods/vector-calculus-curves#def-parametric-curve"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-curvature-plane",
+   "vcods/vector-calculus-curves#def-unit-tangent-vector"
+  ],
+  [
+   "vcods/vector-calculus-curves#thm-curvature-plane",
+   "vcods/vector-calculus-gradients#def-direction"
   ],
   [
    "vcods/vector-calculus-derivative-rules#cor-chain-qf",

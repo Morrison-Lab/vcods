@@ -26,6 +26,7 @@
 - [Quasi-Newton Methods](https://morrison-lab.github.io/vcods/optimization-quasi-newton.llms.md)
 - [Step Length and Momentum](https://morrison-lab.github.io/vcods/optimization-step-length.llms.md)
 - [Optimization](https://morrison-lab.github.io/vcods/optimization.llms.md)
+- [Length and Curvature of a Curve](https://morrison-lab.github.io/vcods/vector-calculus-curves.llms.md)
 - [Jacobians and Derivative Rules](https://morrison-lab.github.io/vcods/vector-calculus-derivative-rules.llms.md)
 - [Differentiability in Several Variables](https://morrison-lab.github.io/vcods/vector-calculus-differentiability.llms.md)
 - [Directional Derivatives](https://morrison-lab.github.io/vcods/vector-calculus-directional-derivatives.llms.md)

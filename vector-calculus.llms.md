@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 18:26:44 (PST)
+Last modified: 2027-01-01 18:55:11 (PST)
 
 # 1 Pages on this topic
 
@@ -15,6 +15,7 @@ The notes on this topic are split across these pages:
 - The [Second Partial Derivatives and the Hessian](vector-calculus-hessian.llms.md) page: [Hessian matrices](vector-calculus-hessian.llms.md#def-hessian), [continuity in several variables](vector-calculus-hessian.llms.md#def-continuous-several), and the [symmetry of the Hessian](vector-calculus-hessian.llms.md#thm-hessian-symmetric).
 - The [Directional Derivatives](vector-calculus-directional-derivatives.llms.md) page: why a step along the gradient increases a function fastest, and the [vector field](vector-calculus-directional-derivatives.llms.md#def-vector-field) of its gradients.
 - The [Differentiability in Several Variables](vector-calculus-differentiability.llms.md) page: when the [linear approximation](vector-calculus-gradients.llms.md#def-linear-approximation-vector) is [close enough](vector-calculus-differentiability.llms.md#def-differentiable-several) for the gradient to give every directional derivative.
+- The [Length and Curvature of a Curve](vector-calculus-curves.llms.md) page: [arc length](vector-calculus-curves.llms.md#def-arc-length), the [unit tangent vector](vector-calculus-curves.llms.md#def-unit-tangent-vector), and [curvature](vector-calculus-curves.llms.md#def-curvature).
 
 A link to a section, theorem or definition on this page from before the split goes on to the page that now holds it.
 
