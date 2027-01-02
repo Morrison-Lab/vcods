@@ -17,9 +17,11 @@ so $\matr{H}_f(\vx)$ (@def-hessian) is symmetric
 Compare the values of $f$ at the four corners of a small square
 [as in @rudin1976principles, {Theorem 9.40}].
 
-When $i = j$, there is nothing to prove.
+When $i = j$,
+there is nothing to prove.
 Otherwise, hold every other [coordinate](@lads:def-coordinates) fixed.
-Let $q(s, t)$ be the value of $f$ when $s$ is added to $x_i$ and $t$ is added to $x_j$.
+Let $q(s, t)$ be the value of $f$
+when $s$ is added to $x_i$ and $t$ is added to $x_j$.
 Take $h > 0$ small enough that the square with $s$ and $t$ in $[0, h]$ stays in the [ball](#def-ball).
 Let
 
@@ -46,7 +48,8 @@ D(h)
 \ea
 $$ {#eq-hessian-symmetric-first-order}
 
-[The four corners](#eq-hessian-symmetric-corners) stay the same when $s$ and $t$ trade places.
+[The four corners](#eq-hessian-symmetric-corners) stay the same
+when $s$ and $t$ trade places.
 So there are also numbers $s_2$ and $t_2$ strictly between $0$ and $h$ with
 
 $$
