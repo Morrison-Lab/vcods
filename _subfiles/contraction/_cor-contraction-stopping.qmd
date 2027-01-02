@@ -3,7 +3,8 @@
 ::: {#cor-contraction-stopping}
 #### The distance left is at most a multiple of the last step
 
-Let $g$ be a [contraction mapping](#def-contraction-mapping) with factor $\convrate$ and [fixed point](#def-fixed-point) $\vx^*$.
+Let $g$ be a [contraction mapping](#def-contraction-mapping) with factor $\convrate$.
+@thm-contraction-fixed-point gives it exactly one [fixed point](#def-fixed-point), $\vx^*$.
 The distance from a state to the fixed point is at most $\frac{\convrate}{1 - \convrate}$ times the length of the step that led there:
 
 $$
