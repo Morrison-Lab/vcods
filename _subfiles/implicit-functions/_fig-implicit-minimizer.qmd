@@ -1,0 +1,86 @@
+<!-- check-literal-math-letters: ignore-file: g is a function, J is its Jacobian matrix, a is the point that the page works near and b its value, m and M are numbers that bound distances, D is the gap to a linear function, r is a radius, and t is a setting of a minimization problem -->
+
+::: {#fig-implicit-minimizer}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: implicit-minimizer-r
+#| code-fold: true
+#| fig-width: 6
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   A rising curve of the minimizer against the setting t from 0 to 5.
+#|   It starts at 0, passes through a dot at t = 2 and z = 1, and bends
+#|   down. A dashed straight line touches the curve at the dot and lies
+#|   above it on both sides.
+minimizers <- seq(
+  from = 0,
+  to = 1.52,
+  by = 0.01
+)
+solution_rows <- tibble::tibble(minimizer = minimizers) |>
+  dplyr::mutate(
+    setting = minimizer^3 + minimizer,
+    tangent = 1 + (setting - 2) / 4
+  ) |>
+  labelled::set_variable_labels(
+    setting = "Setting, t",
+    minimizer = "Minimizer, z",
+    tangent = "Minimizer, z"
+  )
+touching_point <- tibble::tibble(
+  setting = 2,
+  minimizer = 1
+)
+solution_rows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = setting,
+    y = minimizer
+  ) +
+  ggplot2::geom_line(colour = "#0072B2") +
+  ggplot2::geom_line(
+    mapping = ggplot2::aes(y = tangent),
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_point(
+    data = touching_point,
+    size = 2
+  )
+```
+
+### Python
+
+```{python}
+#| label: implicit-minimizer-python
+#| code-fold: true
+#| fig-alt: >-
+#|   A rising curve of the minimizer against the setting t from 0 to 5.
+#|   It starts at 0, passes through a dot at t = 2 and z = 1, and bends
+#|   down. A dashed straight line touches the curve at the dot and lies
+#|   above it on both sides.
+import matplotlib.pyplot as plt
+import numpy as np
+
+minimizers = np.linspace(0, 1.52, 153)
+settings = minimizers**3 + minimizers
+tangent = 1 + (settings - 2) / 4
+
+fig, ax = plt.subplots(figsize=(6, 3.5), layout="constrained")
+ax.plot(settings, minimizers, color="#0072B2")
+ax.plot(settings, tangent, color="black", linestyle="--")
+ax.plot(2, 1, "ko")
+ax.set_xlabel("Setting, t")
+ax.set_ylabel("Minimizer, z")
+plt.show()
+```
+
+:::
+
+The [minimizer](@mds:def-global-minimizer) of $\frac{z^4}{4} + \frac{z^2}{2} - t z$ for each setting $t$ (solid).
+The dashed [line](@lads:def-hyperplane) has the [slope](@mds:def-slope) $\frac{1}{4}$ that [the theorem](#thm-implicit-function) gives at $t = 2$.
+
+:::

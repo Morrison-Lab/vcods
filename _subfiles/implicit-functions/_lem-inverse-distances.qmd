@@ -1,0 +1,61 @@
+<!-- check-literal-math-letters: ignore-file: g is a function, J is its Jacobian matrix, a is the point that the page works near and b its value, m and M are numbers that bound distances, D is the gap to a linear function, r is a radius, and t is a setting of a minimization problem -->
+
+::: {#lem-inverse-distances}
+#### A function with an invertible Jacobian matrix keeps nearby points apart
+
+Let $g : \reals^p \to \reals^p$ have [continuous](#def-continuous-several) [partial derivatives](#def-partial-derivative),
+and let $\matr{J}(\vx)$ be its [Jacobian matrix](#def-jacobian-matrix) at $\vx$.
+Let $\matr{J}(\vecf{a})$ be an [invertible matrix](@lads:def-invertible-matrix).
+Then some [closed ball](#def-closed-ball) around $\vecf{a}$ has this property:
+for a positive number $m$, no two of its [points](@lads:def-real-coordinate-space) get closer than $m$ times their distance,
+
+$$
+\norm{g(\vx) - g(\vy)} \ge m \norm{\vx - \vy}.
+$$ {#eq-inverse-distances}
+
+Also, $\matr{J}(\vx)$ is [invertible](@lads:def-invertible-matrix) at every point $\vx$ of the [ball](#def-ball).
+
+:::
+
+::: proof
+
+**The choice of $m$.**
+The [Cauchy-Schwarz inequality](@lads:thm-cauchy-schwarz) for each [row](@lads:def-matrix-row) of a [matrix](@lads:def-matrix) $\matr{A}$ shows that
+
+$$
+\norm{\matr{A}\vv} \le \normF{\matr{A}} \norm{\vv},
+$$ {#eq-frobenius-bound}
+
+where $\normF{\matr{A}}$ is the [Frobenius norm](@lads:def-frobenius-norm).
+Use this [bound](@mcs:def-bound) with $\matr{A} = \inv{\matr{J}(\vecf{a})}$ and the [vector](@lads:def-column-vector) $\matr{J}(\vecf{a})\vv$.
+It shows that $\norm{\matr{J}(\vecf{a})\vv}$ is at least $2m \norm{\vv}$,
+where $\frac{1}{2m} = \normF{\inv{\matr{J}(\vecf{a})}}$.
+The [partial derivatives](#def-partial-derivative) are [continuous](#def-continuous-several).
+So some [closed ball](#def-closed-ball) around $\vecf{a}$ is so small that each of them differs from its value at $\vecf{a}$ by at most $\frac{m}{p}$.
+
+**Distances.**
+Let $D(\vx) = g(\vx) - \matr{J}(\vecf{a})\vx$.
+Take two [points](@lads:def-real-coordinate-space) $\vx$ and $\vy$ of the [ball](#def-ball).
+The mean value theorem along the segment between them [@wikipedia_mean_value_theorem] applies to each entry of $D$. <!-- check-term-links: allow: "mean" is part of the name of a theorem -->
+So $D(\vx) - D(\vy) = \matr{M}(\vx - \vy)$ for a matrix $\matr{M}$ with no entry above $\frac{m}{p}$ in [absolute value](@mds:def-absolute-value).
+It has $p^2$ entries,
+so its Frobenius norm is at most $m$.
+The [triangle inequality](@lads:thm-triangle-inequality) gives
+
+$$
+\ba
+&\norm{g(\vx) - g(\vy)}
+\\
+&\quad \ge \norm{\matr{J}(\vecf{a})(\vx - \vy)} - \norm{D(\vx) - D(\vy)}
+\\
+&\quad \ge 2m \norm{\vx - \vy} - m \norm{\vx - \vy}.
+\ea
+$$ {#eq-inverse-distances-proof}
+
+**The [Jacobian matrix](#def-jacobian-matrix).**
+In the same way,
+$\norm{\matr{J}(\vx)\vv}$ is at least $2m \norm{\vv} - m \norm{\vv}$ at every point of the ball.
+So $\matr{J}(\vx)\vv = \vzero$ only for $\vv = \vzero$,
+and [$\matr{J}(\vx)$ is invertible](@lads:thm-invertible-rank).
+
+:::

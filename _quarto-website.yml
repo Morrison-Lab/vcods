@@ -76,6 +76,7 @@ website:
           - href: optimization-critical-points.qmd
           - href: optimization-optimality.qmd
           - href: optimization-existence.qmd
+          - href: optimization-implicit-functions.qmd
           - text: "---"
           - text: "Convexity and constraints"
           - href: optimization-convex-sets.qmd
@@ -137,6 +138,7 @@ website:
               - optimization-critical-points.qmd
               - optimization-optimality.qmd
               - optimization-existence.qmd
+              - optimization-implicit-functions.qmd
           - section: "2.2. Convexity and constraints"
             contents:
               - optimization-convex-sets.qmd
