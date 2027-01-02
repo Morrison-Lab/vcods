@@ -67,6 +67,7 @@ page-xrefs:
       - vector-calculus-hessian.qmd
       - vector-calculus-directional-derivatives.qmd
       - vector-calculus-differentiability.qmd
+      - vector-calculus-curves.qmd
   # optimization.qmd was split into the pages below.
   - index: optimization.qmd
     pages:

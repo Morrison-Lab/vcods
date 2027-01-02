@@ -1,0 +1,16 @@
+<!-- check-literal-math-letters: ignore-file: r is a parametric curve, t is the number that a parametric curve takes, and p counts the entries of a vector -->
+
+::: {#def-parametric-curve}
+#### Parametric curve
+
+A **parametric curve** is a [vector-valued function](@lads:def-vector-valued) of a number $t$ in an [interval](@mcs:def-interval),
+whose entries have [continuous](@mds:def-continuous) [derivatives](@mds:def-derivative)
+[@wikipedia_parametric_equation; @wiktionary_curve]:
+
+$$
+\vecf{r}(t) \eqdef \tp{(r_1(t), \ldots, r_p(t))}
+$$ {#eq-parametric-curve}
+
+Its derivative $\vecf{r}'(t)$ is the [vector](@lads:def-column-vector) of the derivatives of its entries.
+
+:::

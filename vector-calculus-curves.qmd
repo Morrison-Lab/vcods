@@ -1,0 +1,72 @@
+---
+title: "Length and Curvature of a Curve"
+format:
+  html: default
+  revealjs:
+    output-file: vector-calculus-curves-slides.html
+  pdf:
+    output-file: vector-calculus-curves-handout.pdf
+  docx:
+    output-file: vector-calculus-curves.docx
+---
+
+{{< include latex-macros/macros.qmd >}}
+
+```{r}
+#| include: false
+py_packages <- c("numpy", "matplotlib")
+reticulate::py_require(py_packages)
+```
+
+# Parametric curves {#sec-parametric-curves}
+
+{{< include vcods/_subfiles/curves/_def-parametric-curve.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/curves/_exm-parametric-curve.qmd >}}
+
+# Arc length {#sec-arc-length}
+
+{{< include vcods/_subfiles/curves/_def-arc-length.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/curves/_exm-arc-length.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/curves/_thm-arc-length-parameter.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/curves/_exm-arc-length-parameter.qmd >}}
+
+# Unit tangent vectors {#sec-unit-tangent-vectors}
+
+{{< include vcods/_subfiles/curves/_def-unit-tangent-vector.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/curves/_exm-unit-tangent-vector.qmd >}}
+
+# Curvature {#sec-curvature}
+
+{{< include vcods/_subfiles/curves/_def-curvature.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/curves/_exm-curvature-circle.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/curves/_thm-curvature-plane.qmd >}}
+
+{{< slidebreak >}}
+
+{{< include vcods/_subfiles/curves/_exm-curvature-parabola.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

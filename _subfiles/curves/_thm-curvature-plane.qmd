@@ -1,0 +1,62 @@
+<!-- check-literal-math-letters: ignore-file: r is a parametric curve, t is the number that a parametric curve takes, T is its unit tangent vector, v is the norm of a derivative, c is the multiple of one vector that gives another, and N is a vector orthogonal to the unit tangent vector -->
+
+::: {#thm-curvature-plane}
+#### The first two derivatives of a curve in the plane give its curvature
+
+Let $\vecf{r}(t) = \tp{(r_1(t), r_2(t))}$ be a [parametric curve](#def-parametric-curve) whose entries have [second derivatives](@mds:def-second-derivative) at $t$.
+Suppose that $\vecf{r}'(t)$ is not the [zero vector](@lads:def-zero-vector).
+Then [the curvature](#def-curvature) is the [absolute value](@mds:def-absolute-value) of a [difference](@mds:def-signed-difference) of two products,
+divided by the cube of the [norm](@lads:def-norm) of $\vecf{r}'(t)$:
+
+$$
+\kappa(t) = \frac{\abs{r_1'(t)\, r_2''(t) - r_2'(t)\, r_1''(t)}}{\norm{\vecf{r}'(t)}^3}
+$$ {#eq-curvature-plane}
+
+:::
+
+::: proof
+
+Leave out the [argument](@mcs:def-argument) $t$,
+and let $v = \norm{\vecf{r}'}$.
+Then $\vecf{r}' = v \vecf{T}$.
+The [product rule](@mds:thm-product-rule) for each entry gives
+
+$$
+\vecf{r}'' = v' \vecf{T} + v \vecf{T}'.
+$$ {#eq-curvature-second-derivative}
+
+**The [direction](#def-direction) of $\vecf{T}'$.**
+The [unit tangent vector](#def-unit-tangent-vector) has $\tprod{\vecf{T}}{\vecf{T}} = 1$ at every $t$.
+The [derivative](@mds:def-derivative) of the left side is $2 \tprod{\vecf{T}}{\vecf{T}'}$,
+so that [dot product](@lads:def-dot-product) is zero.
+Let $\vecf{T} = \tp{(T_1, T_2)}$.
+One [unit vector](@lads:def-unit-vector) [orthogonal](@lads:def-orthogonal-vectors) to it is
+
+$$
+\vecf{N} = \tp{(-T_2, T_1)}.
+$$ {#eq-curvature-normal}
+
+In the plane, every [vector](@lads:def-column-vector) orthogonal to $\vecf{T}$ is a multiple of $\vecf{N}$.
+So $\vecf{T}' = c \vecf{N}$ for some number $c$,
+and $\abs{c} = \norm{\vecf{T}'}$.
+
+**The [difference](@mds:def-signed-difference) of products.**
+Since $r_1' = v T_1$ and $r_2' = v T_2$,
+the difference is $v$ times the dot product of $\vecf{N}$ and $\vecf{r}''$:
+
+$$
+\ba
+r_1' r_2'' - r_2' r_1''
+&= v \tprod{\vecf{N}}{\vecf{r}''}
+\\
+&= v^2 c
+\ea
+$$ {#eq-curvature-cross}
+
+The second step puts in @eq-curvature-second-derivative.
+There, the term with $\vecf{T}$ drops out,
+because $\vecf{N}$ is orthogonal to $\vecf{T}$.
+So the right side of @eq-curvature-plane is $\norm{\vecf{T}'}$ divided by $v$,
+which is the [curvature](#def-curvature).
+
+:::

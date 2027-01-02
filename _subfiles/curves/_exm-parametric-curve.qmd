@@ -1,0 +1,19 @@
+<!-- check-literal-math-letters: ignore-file: r is a parametric curve and t is the number that a parametric curve takes -->
+
+::: {#exm-parametric-curve}
+#### One turn around a circle
+
+Let $\vecf{r}(t) = \tp{(\cosf{t}, \sinf{t})}$ for $t$ from $0$ to $2\pi$.
+This [parametric curve](#def-parametric-curve) goes once around the [circle](@lads:def-circle) of radius $1$.
+Its [derivative](@mds:def-derivative) $\vecf{r}'(t)$ is
+
+$$
+\vecf{r}'(t) = \tp{(-\sinf{t}, \cosf{t})}.
+$$ {#eq-circle-derivative}
+
+@fig-parametric-curve shows the derivative at six [points](@lads:def-real-coordinate-space).
+Each arrow follows the circle.
+
+{{< include /vcods/_subfiles/curves/_fig-parametric-curve.qmd >}}
+
+:::

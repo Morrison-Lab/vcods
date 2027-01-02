@@ -1,0 +1,25 @@
+<!-- check-literal-math-letters: ignore-file: r is a parametric curve and t is the number that a parametric curve takes -->
+
+::: {#exm-arc-length}
+#### A curve with an exact arc length
+
+Let $\vecf{r}(t) = \tp{(t^2, t^3)}$ for $t$ from $0$ to $1$.
+The [norm](@lads:def-norm) of its [derivative](@mds:def-derivative) $\tp{(2t, 3t^2)}$ is $t \sqrt{4 + 9t^2}$.
+So [the arc length](#def-arc-length) is
+
+$$
+\ba
+\int_0^1 t \sqrt{4 + 9t^2} \,\diffl t
+&= \evalbar{\frac{1}{27} \paren{4 + 9t^2}^{3/2}}_{t = 0}^{t = 1}
+\\
+&= \frac{13\sqrt{13} - 8}{27}.
+\ea
+$$ {#eq-arc-length-example}
+
+This number is about $1.440$.
+@fig-arc-length shows a check.
+Two [line segments](@mds:def-line-segment) that join three [points](@lads:def-real-coordinate-space) of the curve are about $1.432$ long in total.
+
+{{< include /vcods/_subfiles/curves/_fig-arc-length.qmd >}}
+
+:::

@@ -1,0 +1,17 @@
+<!-- check-literal-math-letters: ignore-file: r is a parametric curve, t is the number that a parametric curve takes, and L is an arc length -->
+
+::: {#def-arc-length}
+#### Arc length
+
+The **arc length** of a [parametric curve](#def-parametric-curve) $\vecf{r}(t)$ with $t$ in $[\lowend, \highend]$
+is the [integral](@mds:def-integral) of the [norm](@lads:def-norm) of its [derivative](@mds:def-derivative) $\vecf{r}'(t)$
+[@wikipedia_arc_length; @wiktionary_arc_length]:
+
+$$
+L \eqdef \int_{\lowend}^{\highend} \norm{\vecf{r}'(t)} \,\diffl t
+$$ {#eq-arc-length}
+
+If $t$ is time,
+then the norm of the derivative is the speed.
+
+:::

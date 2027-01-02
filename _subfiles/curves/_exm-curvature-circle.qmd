@@ -1,0 +1,27 @@
+<!-- check-literal-math-letters: ignore-file: r is a parametric curve, t is the number that a parametric curve takes, T is its unit tangent vector, and a is the radius of a circle -->
+
+::: {#exm-curvature-circle}
+#### A small circle bends more than a large one
+
+Let $a > 0$,
+and let $\vecf{r}(t) = a\, \tp{(\cosf{t}, \sinf{t})}$.
+This curve is a [circle](@lads:def-circle) of radius $a$.
+Its [derivative](@mds:def-derivative) $a\, \tp{(-\sinf{t}, \cosf{t})}$ has [norm](@lads:def-norm) $a$.
+So [the unit tangent vector](#def-unit-tangent-vector) is
+
+$$
+\vecf{T}(t) = \tp{(-\sinf{t}, \cosf{t})}.
+$$ {#eq-circle-tangent}
+
+The norm of its derivative $\vecf{T}'(t)$ is $1$.
+[The curvature](#def-curvature) is the [reciprocal](@mcs:def-reciprocal) of the radius at every $t$:
+
+$$
+\kappa(t) = \frac{1}{a}
+$$ {#eq-curvature-circle}
+
+@fig-curvature-circle shows three circles that touch at one [point](@lads:def-real-coordinate-space).
+
+{{< include /vcods/_subfiles/curves/_fig-curvature-circle.qmd >}}
+
+:::

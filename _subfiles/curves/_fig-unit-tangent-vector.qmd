@@ -1,0 +1,103 @@
+<!-- check-literal-math-letters: ignore-file: t is the number that a parametric curve takes -->
+
+::: {#fig-unit-tangent-vector}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: unit-tangent-vector-r
+#| code-fold: true
+#| fig-width: 5
+#| fig-height: 4
+#| fig-alt: >-
+#|   A parabola with dots at (-1, 1), (0, 0) and (1, 1). Arrows of equal
+#|   length start at the dots and touch the curve there. The left arrow
+#|   points down and right, the middle one right, and the right one up
+#|   and right.
+times <- seq(
+  from = -1.25,
+  to = 1.25,
+  by = 0.01
+)
+parabola_rows <- tibble::tibble(first = times) |>
+  dplyr::mutate(second = first^2) |>
+  labelled::set_variable_labels(
+    first = "First entry",
+    second = "Second entry"
+  )
+tangent_rows <- tibble::tibble(first = -1:1) |>
+  dplyr::mutate(
+    second = first^2,
+    size = sqrt(1 + 4 * second),
+    first_end = first + 1 / size,
+    second_end = second + 2 * first / size
+  )
+head_length <- ggplot2::unit(
+  x = 0.1,
+  units = "inches"
+)
+arrow_head <- ggplot2::arrow(length = head_length)
+parabola_rows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = first,
+    y = second
+  ) +
+  ggplot2::geom_path() +
+  ggplot2::geom_segment(
+    data = tangent_rows,
+    mapping = ggplot2::aes(
+      xend = first_end,
+      yend = second_end
+    ),
+    colour = "#0072B2",
+    arrow = arrow_head
+  ) +
+  ggplot2::geom_point(data = tangent_rows) +
+  ggplot2::coord_equal()
+```
+
+### Python
+
+```{python}
+#| label: unit-tangent-vector-python
+#| code-fold: true
+#| fig-alt: >-
+#|   A parabola with dots at (-1, 1), (0, 0) and (1, 1). Arrows of equal
+#|   length start at the dots and touch the curve there. The left arrow
+#|   points down and right, the middle one right, and the right one up
+#|   and right.
+import matplotlib.pyplot as plt
+import numpy as np
+
+times = np.linspace(-1.25, 1.25, 251)
+marks = np.array([-1, 0, 1])
+size = np.sqrt(1 + 4 * marks**2)
+
+fig, ax = plt.subplots(figsize=(5, 4), layout="constrained")
+ax.plot(times, times**2, color="black")
+ax.quiver(
+    marks,
+    marks**2,
+    1 / size,
+    2 * marks / size,
+    color="#0072B2",
+    angles="xy",
+    scale_units="xy",
+    scale=1,
+)
+ax.plot(marks, marks**2, "ko")
+ax.margins(0.25)
+ax.set_aspect("equal")
+ax.set_xlabel("First entry")
+ax.set_ylabel("Second entry")
+plt.show()
+```
+
+:::
+
+The [parabola](@mds:def-parabola) $\tp{(t, t^2)}$ and its [unit tangent vector](#def-unit-tangent-vector) at $t = -1, 0, 1$.
+
+:::

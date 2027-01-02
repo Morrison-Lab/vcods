@@ -1,0 +1,46 @@
+<!-- check-literal-math-letters: ignore-file: r is a parametric curve, t is the number that a parametric curve takes, h is a function that changes one such number into the other, u is another number that traces the same curve, and s is a distance along a curve -->
+
+::: {#thm-arc-length-parameter}
+#### Arc length does not depend on how fast a curve is traced
+
+Let $\vecf{r}(t)$ be a [parametric curve](#def-parametric-curve) with $t$ in $[\lowend, \highend]$.
+Let $h$ be a [function](@mcs:def-function) from an [interval](@mcs:def-interval) $[u_0, u_1]$ to $[\lowend, \highend]$.
+Let its [derivative](@mds:def-derivative) $h'(u)$ be [continuous](@mds:def-continuous) and never negative.
+Let $h(u_0) = \lowend$ and $h(u_1) = \highend$.
+Then the curve $\vecf{r}(h(u))$ has the same [arc length](#def-arc-length) as $\vecf{r}(t)$:
+
+$$
+\int_{u_0}^{u_1} \norm{\frac{\diffl}{\diffl u} \vecf{r}(h(u))} \,\diffl u
+= \int_{\lowend}^{\highend} \norm{\vecf{r}'(t)} \,\diffl t
+$$ {#eq-arc-length-parameter}
+
+:::
+
+::: proof
+
+Let $s(t)$ be the [arc length](#def-arc-length) from $\lowend$ to $t$.
+[The derivative of this integral is the function inside it](@mds:thm-ftc-part1):
+
+$$
+s'(t) = \norm{\vecf{r}'(t)}.
+$$ {#eq-arc-length-rate}
+
+The [chain rule](@mds:thm-chain-rule) for each entry of $\vecf{r}(h(u))$ gives the [derivative](@mds:def-derivative) $h'(u)\, \vecf{r}'(h(u))$.
+Since $h'(u)$ is not negative,
+the [norm](@lads:def-norm) of this derivative is
+
+$$
+h'(u) \norm{\vecf{r}'(h(u))} = h'(u)\, s'(h(u)).
+$$ {#eq-arc-length-chain}
+
+The right side is the derivative of $s(h(u))$, by the chain rule again.
+So [its integral](@mds:thm-ftc-part2) from $u_0$ to $u_1$ is
+
+$$
+s(h(u_1)) - s(h(u_0)) = s(\highend) - s(\lowend).
+$$ {#eq-arc-length-total}
+
+$s(\lowend)$ is zero,
+and $s(\highend)$ is the arc length of $\vecf{r}(t)$.
+
+:::

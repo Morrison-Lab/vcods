@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: r is a parametric curve, t is the number that a parametric curve takes, and T is its unit tangent vector -->
+
+::: {#exm-unit-tangent-vector}
+#### Directions along a parabola
+
+Let $\vecf{r}(t) = \tp{(t, t^2)}$.
+This curve is a [parabola](@mds:def-parabola).
+Its [derivative](@mds:def-derivative) is $\tp{(1, 2t)}$.
+So [the unit tangent vector](#def-unit-tangent-vector) is
+
+$$
+\vecf{T}(t) = \frac{1}{\sqrt{1 + 4t^2}}\, \tp{(1, 2t)}.
+$$ {#eq-parabola-tangent}
+
+At $t = 0$ it is $\tp{(1, 0)}$.
+At $t = 1$ it is about $\tp{(0.45, 0.89)}$.
+@fig-unit-tangent-vector shows it at three [points](@lads:def-real-coordinate-space).
+
+{{< include /vcods/_subfiles/curves/_fig-unit-tangent-vector.qmd >}}
+
+:::
