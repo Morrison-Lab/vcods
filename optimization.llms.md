@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 14:56:24 (PST)
+Last modified: 2027-01-01 17:21:06 (PST)
 
 # 1 Topics by page
 
@@ -41,6 +41,7 @@ The optimization notes are split across several pages, in four groups. Related p
 
 - The [Differential Equations and Stability](differential-equations.llms.md) page: following a solution step by step, and testing whether it settles.
 - The [Discrete Dynamical Systems](discrete-dynamical-systems.llms.md) page: what happens when one function is applied again and again, as gradient descent does.
+- The [Contraction Mappings](contraction-mappings.llms.md) page: a result that says when repeating a step leads to the same place from every start.
 - The [Chaos](chaos.llms.md) page: rules without randomness whose results nobody can predict far ahead.
 
 # 2 Further reading

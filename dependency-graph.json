@@ -135,6 +135,10 @@
      "title": "Discrete Dynamical Systems"
     },
     {
+     "page": "contraction-mappings",
+     "title": "Contraction Mappings"
+    },
+    {
      "page": "chaos",
      "title": "Chaos"
     }
@@ -1521,6 +1525,36 @@
    "title": "A logistic map with growth parameter 4 is chaotic",
    "external": false,
    "position": 4
+  },
+  {
+   "id": "vcods/contraction-mappings#cor-contraction-stopping",
+   "site": "vcods",
+   "page": "contraction-mappings",
+   "div": "cor-contraction-stopping",
+   "kind": "cor",
+   "title": "The distance left is at most a multiple of the last step",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/contraction-mappings#def-contraction-mapping",
+   "site": "vcods",
+   "page": "contraction-mappings",
+   "div": "def-contraction-mapping",
+   "kind": "def",
+   "title": "Contraction mapping",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/contraction-mappings#thm-contraction-fixed-point",
+   "site": "vcods",
+   "page": "contraction-mappings",
+   "div": "thm-contraction-fixed-point",
+   "kind": "thm",
+   "title": "A contraction mapping has exactly one fixed point, and every orbit converges to it",
+   "external": false,
+   "position": 1
   },
   {
    "id": "vcods/differential-equations#cor-gradient-flow-stability",
@@ -3907,6 +3941,82 @@
   [
    "vcods/chaos#thm-logistic-map-chaotic",
    "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/contraction-mappings#cor-contraction-stopping",
+   "lads/linear-algebra-inner-products#thm-triangle-inequality"
+  ],
+  [
+   "vcods/contraction-mappings#cor-contraction-stopping",
+   "mcs/subsets#def-bound"
+  ],
+  [
+   "vcods/contraction-mappings#cor-contraction-stopping",
+   "vcods/contraction-mappings#def-contraction-mapping"
+  ],
+  [
+   "vcods/contraction-mappings#cor-contraction-stopping",
+   "vcods/contraction-mappings#thm-contraction-fixed-point"
+  ],
+  [
+   "vcods/contraction-mappings#cor-contraction-stopping",
+   "vcods/discrete-dynamical-systems#def-fixed-point"
+  ],
+  [
+   "vcods/contraction-mappings#def-contraction-mapping",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/contraction-mappings#def-contraction-mapping",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/contraction-mappings#thm-contraction-fixed-point",
+   "lads/linear-algebra-inner-products#thm-triangle-inequality"
+  ],
+  [
+   "vcods/contraction-mappings#thm-contraction-fixed-point",
+   "mcs/induction#def-proof-by-induction"
+  ],
+  [
+   "vcods/contraction-mappings#thm-contraction-fixed-point",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "vcods/contraction-mappings#thm-contraction-fixed-point",
+   "mds/algebra-basics#def-power"
+  ],
+  [
+   "vcods/contraction-mappings#thm-contraction-fixed-point",
+   "mds/algebra-polynomials#def-diverges-to-infinity"
+  ],
+  [
+   "vcods/contraction-mappings#thm-contraction-fixed-point",
+   "vcods/contraction-mappings#def-contraction-mapping"
+  ],
+  [
+   "vcods/contraction-mappings#thm-contraction-fixed-point",
+   "vcods/discrete-dynamical-systems#def-fixed-point"
+  ],
+  [
+   "vcods/contraction-mappings#thm-contraction-fixed-point",
+   "vcods/discrete-dynamical-systems#def-orbit"
+  ],
+  [
+   "vcods/contraction-mappings#thm-contraction-fixed-point",
+   "vcods/optimization-existence#def-coercive"
+  ],
+  [
+   "vcods/contraction-mappings#thm-contraction-fixed-point",
+   "vcods/optimization-existence#thm-coercive-minimum"
+  ],
+  [
+   "vcods/contraction-mappings#thm-contraction-fixed-point",
+   "vcods/optimization-newton#def-vector-sequence-limit"
+  ],
+  [
+   "vcods/contraction-mappings#thm-contraction-fixed-point",
+   "vcods/vector-calculus-hessian#def-continuous-several"
   ],
   [
    "vcods/differential-equations#cor-gradient-flow-stability",

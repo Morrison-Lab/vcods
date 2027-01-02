@@ -5,6 +5,7 @@
 ## Pages
 
 - [Chaos](https://morrison-lab.github.io/vcods/chaos.llms.md)
+- [Contraction Mappings](https://morrison-lab.github.io/vcods/contraction-mappings.llms.md)
 - [Dependency Tree](https://morrison-lab.github.io/vcods/dependency-tree.llms.md)
 - [Differential Equations and Stability](https://morrison-lab.github.io/vcods/differential-equations.llms.md)
 - [Discrete Dynamical Systems](https://morrison-lab.github.io/vcods/discrete-dynamical-systems.llms.md)
