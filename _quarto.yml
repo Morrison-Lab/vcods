@@ -77,6 +77,7 @@ page-xrefs:
       - optimization-convex-sets.qmd
       - optimization-convexity.qmd
       - optimization-constrained.qmd
+      - optimization-curved-constraints.qmd
       - optimization-newton.qmd
       - optimization-gradient-descent.qmd
       - optimization-hard-surfaces.qmd

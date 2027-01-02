@@ -1,0 +1,79 @@
+<!-- check-literal-math-letters: ignore-file: f is the objective function, g is the function that a constraint sets to zero, x is their argument, S is a symmetric matrix, u is a direction along the constraint, s is the length of a step, w is a correction to it, and p counts the entries of x -->
+
+::: {#fig-lagrange-cusp}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: lagrange-cusp-r
+#| code-fold: true
+#| fig-width: 5
+#| fig-height: 3.5
+#| fig-alt: >-
+#|   A curve with two branches, one rising and one falling to the right.
+#|   They meet in a sharp corner at the origin, marked by a dot. The curve
+#|   has no point to the left of the vertical axis.
+roots <- seq(
+  from = -1.2,
+  to = 1.2,
+  by = 0.01
+)
+corner_rows <- tibble::tibble(root = roots) |>
+  dplyr::mutate(
+    first = root^2,
+    second = root^3
+  ) |>
+  labelled::set_variable_labels(
+    first = "First entry of x",
+    second = "Second entry of x"
+  )
+corner_rows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = first,
+    y = second
+  ) +
+  ggplot2::geom_path(colour = "#0072B2") +
+  ggplot2::geom_vline(
+    xintercept = 0,
+    linetype = "dashed"
+  ) +
+  ggplot2::annotate(
+    geom = "point",
+    x = 0,
+    y = 0,
+    size = 2
+  )
+```
+
+### Python
+
+```{python}
+#| label: lagrange-cusp-python
+#| code-fold: true
+#| fig-alt: >-
+#|   A curve with two branches, one rising and one falling to the right.
+#|   They meet in a sharp corner at the origin, marked by a dot. The curve
+#|   has no point to the left of the vertical axis.
+import matplotlib.pyplot as plt
+import numpy as np
+
+roots = np.linspace(-1.2, 1.2, 241)
+
+fig, ax = plt.subplots(figsize=(5, 3.5), layout="constrained")
+ax.plot(roots**2, roots**3, color="#0072B2")
+ax.axvline(0, color="black", linestyle="--")
+ax.plot(0, 0, "ko")
+ax.set_xlabel("First entry of x")
+ax.set_ylabel("Second entry of x")
+plt.show()
+```
+
+:::
+
+The [points](@lads:def-real-coordinate-space) with $x_2^2 = x_1^3$ (solid) and the [level curve](#def-level-curve) of $x_1$ at $0$ (dashed).
+The dot marks the [minimizer](#def-minimizer-over-feasible-set) of $x_1$ on the solid curve.
+
+:::

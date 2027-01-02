@@ -36,6 +36,8 @@ goes on to the page that now holds it.
 - [Quadratic Minimization under Linear Constraints](optimization-constrained.qmd):
   minimization problems, optimization algorithms, the Lagrangian, <!-- check-term-links: allow -->
   and the sensitivity of the minimum to the constraints. <!-- check-term-links: allow -->
+- The [Minimization under a Curved Constraint](optimization-curved-constraints.qmd) page:
+  the [Lagrange multiplier condition](#thm-lagrange-condition). <!-- check-forward-crossrefs: allow: this overview lists what each later page defines -->
 
 ## Newton's method and gradient descent
 
