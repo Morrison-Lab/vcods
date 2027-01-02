@@ -21,7 +21,8 @@ $$ {#eq-lagrange-condition}
 ::: proof
 
 Shorten $\gradf{f}(\vx^*)$ to $\gradf{f}$ and $\gradf{g}(\vx^*)$ to $\gradf{g}$.
-Choose $\lagmult$ so that $\vu = \gradf{f} + \lagmult \gradf{g}$ is [orthogonal](@lads:def-orthogonal-vectors) to $\gradf{g}$:
+Choose $\lagmult$
+so that $\vu = \gradf{f} + \lagmult \gradf{g}$ is [orthogonal](@lads:def-orthogonal-vectors) to $\gradf{g}$:
 
 $$
 \lagmult = -\frac{\tprod{\gradf{g}}{\gradf{f}}}{\normsq{\gradf{g}}}

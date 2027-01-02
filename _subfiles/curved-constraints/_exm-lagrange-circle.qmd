@@ -29,8 +29,10 @@ Every [point](@lads:def-real-coordinate-space) that satisfies it is an [eigenvec
 and $-\lagmult$ is its [eigenvalue](@lads:def-eigenvalue).
 There are four such points on the [circle](@lads:def-circle):
 
-- **Eigenvalue $1$:** $\pm \frac{1}{\sqrt{2}} (1, -1)$, where $f$ is $1$.
-- **Eigenvalue $3$:** $\pm \frac{1}{\sqrt{2}} (1, 1)$, where $f$ is $3$.
+- **Eigenvalue $1$:** $\pm \frac{1}{\sqrt{2}} (1, -1)$,
+  where $f$ is $1$.
+- **Eigenvalue $3$:** $\pm \frac{1}{\sqrt{2}} (1, 1)$,
+  where $f$ is $3$.
 
 [The minimum exists](#thm-extreme-value),
 because the circle is [closed](#def-closed-set) and [bounded](#def-bounded-set).
