@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 17:21:06 (PST)
+Last modified: 2027-01-01 17:53:37 (PST)
 
 The conditions on the [Optimality Conditions](optimization-optimality.llms.md#sec-optimality-first-order) page say what a [minimizer](https://morrison-lab.github.io/mds/algebra-basics.html#def-global-minimizer) must look like, if there is one. This page gives conditions under which one exists.
 

@@ -65,6 +65,10 @@
     {
      "page": "optimization-existence",
      "title": "When a Minimum Exists"
+    },
+    {
+     "page": "optimization-implicit-functions",
+     "title": "Inverse and Implicit Functions"
     }
    ]
   },
@@ -257,6 +261,16 @@
    "url": "https://morrison-lab.github.io/lads/linear-algebra-cholesky.html#thm-pd-operations"
   },
   {
+   "id": "lads/linear-algebra-cofactors#thm-det-transpose",
+   "site": "lads",
+   "page": "linear-algebra-cofactors",
+   "div": "thm-det-transpose",
+   "kind": "thm",
+   "title": "A matrix and its transpose have the same determinant",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-cofactors.html#thm-det-transpose"
+  },
+  {
    "id": "lads/linear-algebra-column-null-space#def-gram-matrix",
    "site": "lads",
    "page": "linear-algebra-column-null-space",
@@ -365,6 +379,16 @@
    "title": "Eigenvalues of shifts and powers",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-diagonalization.html#thm-eigen-shift-power"
+  },
+  {
+   "id": "lads/linear-algebra-diagonalization#thm-invertible-rank",
+   "site": "lads",
+   "page": "linear-algebra-diagonalization",
+   "div": "thm-invertible-rank",
+   "kind": "thm",
+   "title": "A square matrix is invertible exactly when it has full column rank",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-diagonalization.html#thm-invertible-rank"
   },
   {
    "id": "lads/linear-algebra-inner-products#def-norm",
@@ -585,6 +609,16 @@
    "title": "Linearly independent vectors",
    "external": true,
    "url": "https://morrison-lab.github.io/lads/linear-algebra-subspaces.html#def-linearly-independent"
+  },
+  {
+   "id": "lads/linear-algebra-trace#def-frobenius-norm",
+   "site": "lads",
+   "page": "linear-algebra-trace",
+   "div": "def-frobenius-norm",
+   "kind": "def",
+   "title": "Frobenius norm",
+   "external": true,
+   "url": "https://morrison-lab.github.io/lads/linear-algebra-trace.html#def-frobenius-norm"
   },
   {
    "id": "lads/linear-algebra-transposes#thm-transpose-product",
@@ -2605,6 +2639,36 @@
    "title": "Divergence of gradient descent on the double-well function",
    "external": false,
    "position": 2
+  },
+  {
+   "id": "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "site": "vcods",
+   "page": "optimization-implicit-functions",
+   "div": "lem-inverse-distances",
+   "kind": "lem",
+   "title": "A function with an invertible Jacobian matrix keeps nearby points apart",
+   "external": false,
+   "position": 0
+  },
+  {
+   "id": "vcods/optimization-implicit-functions#thm-implicit-function",
+   "site": "vcods",
+   "page": "optimization-implicit-functions",
+   "div": "thm-implicit-function",
+   "kind": "thm",
+   "title": "Implicit function theorem: an equation defines some of its variables as functions of the others",
+   "external": false,
+   "position": 2
+  },
+  {
+   "id": "vcods/optimization-implicit-functions#thm-inverse-function",
+   "site": "vcods",
+   "page": "optimization-implicit-functions",
+   "div": "thm-inverse-function",
+   "kind": "thm",
+   "title": "Inverse function theorem: a function with an invertible Jacobian matrix can be undone nearby",
+   "external": false,
+   "position": 1
   },
   {
    "id": "vcods/optimization-newton#def-gradient-linear-approximation",
@@ -6165,6 +6229,182 @@
   [
    "vcods/optimization-hard-surfaces#prp-double-well-divergence",
    "vcods/optimization-newton#def-iterate"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "lads/linear-algebra-diagonalization#thm-invertible-rank"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "lads/linear-algebra-inner-products#thm-cauchy-schwarz"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "lads/linear-algebra-inner-products#thm-triangle-inequality"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "lads/linear-algebra-matrices#def-matrix-row"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "lads/linear-algebra-trace#def-frobenius-norm"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "lads/linear-algebra-vectors#def-column-vector"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "mcs/subsets#def-bound"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "mds/algebra-basics#def-absolute-value"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "vcods/vector-calculus-hessian#def-closed-ball"
+  ],
+  [
+   "vcods/optimization-implicit-functions#lem-inverse-distances",
+   "vcods/vector-calculus-hessian#def-continuous-several"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-implicit-function",
+   "lads/linear-algebra-diagonalization#thm-invertible-rank"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-implicit-function",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-implicit-function",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-implicit-function",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-implicit-function",
+   "vcods/optimization-implicit-functions#thm-inverse-function"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-implicit-function",
+   "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-implicit-function",
+   "vcods/vector-calculus-differentiability#def-differentiable-several"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-implicit-function",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-implicit-function",
+   "vcods/vector-calculus-hessian#def-continuous-several"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "lads/linear-algebra-cofactors#thm-det-transpose"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "lads/linear-algebra-matrices#def-matrix"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "lads/linear-algebra-special-matrices#def-invertible-matrix"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "lads/linear-algebra-special-matrices#def-matrix-inverse"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "lads/linear-algebra-vectors#def-real-coordinate-space"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "mcs/functions#def-function"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "mds/algebra-basics#def-global-minimizer"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "mds/algebra-sums#def-fraction"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "vcods/optimization-existence#def-boundary-point"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "vcods/optimization-existence#thm-extreme-value"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "vcods/optimization-implicit-functions#lem-inverse-distances"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "vcods/optimization-optimality#thm-first-order-condition"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "vcods/vector-calculus-derivative-rules#def-jacobian-matrix"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "vcods/vector-calculus-differentiability#def-differentiable-several"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "vcods/vector-calculus-differentiability#thm-continuous-partials-differentiable"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "vcods/vector-calculus-gradients#def-partial-derivative"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "vcods/vector-calculus-hessian#def-ball"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "vcods/vector-calculus-hessian#def-closed-ball"
+  ],
+  [
+   "vcods/optimization-implicit-functions#thm-inverse-function",
+   "vcods/vector-calculus-hessian#def-continuous-several"
   ],
   [
    "vcods/optimization-newton#def-gradient-linear-approximation",

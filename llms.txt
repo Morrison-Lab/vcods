@@ -18,6 +18,7 @@
 - [Nonlinear Least Squares](https://morrison-lab.github.io/vcods/optimization-gauss-newton.llms.md)
 - [Gradient Descent](https://morrison-lab.github.io/vcods/optimization-gradient-descent.llms.md)
 - [Hard Cost Surfaces](https://morrison-lab.github.io/vcods/optimization-hard-surfaces.llms.md)
+- [Inverse and Implicit Functions](https://morrison-lab.github.io/vcods/optimization-implicit-functions.llms.md)
 - [Safeguards for Newton's Method](https://morrison-lab.github.io/vcods/optimization-newton-safeguards.llms.md)
 - [Newton's Method](https://morrison-lab.github.io/vcods/optimization-newton.llms.md)
 - [Optimality Conditions in Several Variables](https://morrison-lab.github.io/vcods/optimization-optimality.llms.md)

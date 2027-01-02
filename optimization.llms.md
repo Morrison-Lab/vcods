@@ -4,7 +4,7 @@ Code
 
 Published
 
-Last modified: 2027-01-01 17:21:06 (PST)
+Last modified: 2027-01-01 17:53:37 (PST)
 
 # 1 Topics by page
 
@@ -15,6 +15,7 @@ The optimization notes are split across several pages, in four groups. Related p
 - The [Critical Points and Optimization](optimization-critical-points.llms.md) page: flat points, critical points, the second derivative test, and inflection points.
 - The [Optimality Conditions in Several Variables](optimization-optimality.llms.md) page: Fermat’s theorem, stationary points, Taylor approximations, the first- and second-order conditions, and saddle points.
 - The [When a Minimum Exists](optimization-existence.llms.md) page: [closed](optimization-existence.llms.md#def-closed-set) and [bounded sets](optimization-existence.llms.md#def-bounded-set), the [extreme value theorem](optimization-existence.llms.md#thm-extreme-value), and [coercive functions](optimization-existence.llms.md#def-coercive).
+- The [Inverse and Implicit Functions](optimization-implicit-functions.llms.md) page: the [inverse function theorem](optimization-implicit-functions.llms.md#thm-inverse-function) and the [implicit function theorem](optimization-implicit-functions.llms.md#thm-implicit-function).
 
 ## 1.2 Convexity and constraints
 
