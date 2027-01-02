@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: g is a function, J is its Jacobian matrix, a is the point that the page works near and b its value, m and M are numbers that bound distances, D is the gap to a linear function, r is a radius, and t is a setting of a minimization problem -->
+<!-- check-literal-math-letters: ignore-file: g is a function, J is its Jacobian matrix, a is the point that the page works near, b is the value there, m is a number that bounds distances from below, and r is a radius -->
 
 ::: {#thm-inverse-function}
 #### Inverse function theorem: a function with an invertible Jacobian matrix can be undone nearby
@@ -32,7 +32,7 @@ then @eq-inverse-distances says that their distance is $0$.
 Let $\vy$ be in $C$.
 The [function](@mcs:def-function) $f(\vx) = \normsq{g(\vx) - \vy}$ is [continuous](#def-continuous-several).
 So [it has a minimizer on the closed ball](#thm-extreme-value).
-At the center, $f(\vecf{a}) < \paren{\frac{mr}{2}}^2$.
+At the center, $f(\vecf{a}) < \sqf{\frac{mr}{2}}$.
 At a [boundary point](#def-boundary-point) of $B$,
 $g(\vx)$ is at least $mr$ away from $\vecf{b}$.
 So it is more than $\frac{mr}{2}$ away from $\vy$.
@@ -55,9 +55,11 @@ $$
 \vy - \vecf{b} = \matr{J}(\vecf{a})(\vx - \vecf{a}) + \ve,
 $$ {#eq-inverse-linear}
 
-where $\norm{\ve}$ is at most any chosen [fraction](@mds:def-fraction) of $\norm{\vx - \vecf{a}}$ once $\vx$ is very close to $\vecf{a}$.
+where $\norm{\ve}$ is at most any chosen [fraction](@mds:def-fraction) of $\norm{\vx - \vecf{a}}$
+once $\vx$ is very close to $\vecf{a}$.
 By @eq-inverse-distances, $\norm{\vx - \vecf{a}}$ is at most $\frac{1}{m} \norm{\vy - \vecf{b}}$.
 Solving for $\vx - \vecf{a}$ gives $\inv{\matr{J}(\vecf{a})}(\vy - \vecf{b})$ minus $\inv{\matr{J}(\vecf{a})}\ve$.
-The second part is also at most any chosen fraction of $\norm{\vy - \vecf{b}}$ once $\vy$ is very close to $\vecf{b}$.
+The second part is also at most any chosen fraction of $\norm{\vy - \vecf{b}}$
+once $\vy$ is very close to $\vecf{b}$.
 
 :::

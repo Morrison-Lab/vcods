@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: g is a function, J is its Jacobian matrix, a is the point that the page works near and b its value, m and M are numbers that bound distances, D is the gap to a linear function, r is a radius, and t is a setting of a minimization problem -->
+<!-- check-literal-math-letters: ignore-file: g is a function, J is its Jacobian matrix, a is the point that the page works near, m is a number that bounds distances from below, M is a matrix of partial derivatives, and D is the gap to a linear function -->
 
 ::: {#lem-inverse-distances}
 #### A function with an invertible Jacobian matrix keeps nearby points apart
@@ -6,8 +6,9 @@
 Let $g : \reals^p \to \reals^p$ have [continuous](#def-continuous-several) [partial derivatives](#def-partial-derivative),
 and let $\matr{J}(\vx)$ be its [Jacobian matrix](#def-jacobian-matrix) at $\vx$.
 Let $\matr{J}(\vecf{a})$ be an [invertible matrix](@lads:def-invertible-matrix).
-Then some [closed ball](#def-closed-ball) around $\vecf{a}$ has this property:
-for a positive number $m$, no two of its [points](@lads:def-real-coordinate-space) get closer than $m$ times their distance,
+Then some [closed ball](#def-closed-ball) around $\vecf{a}$ and some positive number $m$ have this property:
+for every two [points](@lads:def-real-coordinate-space) of the ball,
+the distance between their values is at least $m$ times the distance between the points,
 
 $$
 \norm{g(\vx) - g(\vy)} \ge m \norm{\vx - \vy}.
@@ -31,7 +32,8 @@ Use this [bound](@mcs:def-bound) with $\matr{A} = \inv{\matr{J}(\vecf{a})}$ and 
 It shows that $\norm{\matr{J}(\vecf{a})\vv}$ is at least $2m \norm{\vv}$,
 where $\frac{1}{2m} = \normF{\inv{\matr{J}(\vecf{a})}}$.
 The [partial derivatives](#def-partial-derivative) are [continuous](#def-continuous-several).
-So some [closed ball](#def-closed-ball) around $\vecf{a}$ is so small that each of them differs from its value at $\vecf{a}$ by at most $\frac{m}{p}$.
+So there is a small [closed ball](#def-closed-ball) around $\vecf{a}$.
+On it, each of them differs from its value at $\vecf{a}$ by at most $\frac{m}{p}$.
 
 **Distances.**
 Let $D(\vx) = g(\vx) - \matr{J}(\vecf{a})\vx$.

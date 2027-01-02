@@ -1,4 +1,4 @@
-<!-- check-literal-math-letters: ignore-file: g is a function, J is its Jacobian matrix, a is the point that the page works near and b its value, m and M are numbers that bound distances, D is the gap to a linear function, r is a radius, and t is a setting of a minimization problem -->
+<!-- check-literal-math-letters: ignore-file: g is a function, J is its Jacobian matrix, and r is a radius -->
 
 ::: {#exm-polar-coordinates}
 #### Polar coordinates
