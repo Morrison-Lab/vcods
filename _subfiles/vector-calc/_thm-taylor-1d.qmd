@@ -1,3 +1,5 @@
+<!-- check-literal-math-letters: ignore-file: a and b are the ends of the interval, g is the function, and w, t and K are the local names of the proof -->
+
 :::{#thm-taylor-1d}
 #### Taylor's theorem with a second-order remainder
 
@@ -11,5 +13,38 @@ Then there is a $\midpt \in (a, b)$ with
 $$
 g(b) = g(a) + g'(a)\,(b - a) + \frac{1}{2}\,g''(\midpt)\,(b - a)^2.
 $$
+
+:::
+
+::: proof
+
+Let $K$ be the number with
+
+$$
+g(b) = g(a) + g'(a)\,(b - a) + K\,(b - a)^2.
+$$ {#eq-taylor-1d-constant}
+
+For $t$ in $[a, b]$, let
+
+$$
+w(t) = g(b) - g(t) - g'(t)\,(b - t) - K\,(b - t)^2.
+$$ {#eq-taylor-1d-gap}
+
+[The choice of $K$](#eq-taylor-1d-constant) makes $w(a)$ zero,
+and $w(b)$ is zero too.
+So by [Rolle's theorem](@mds:lem-rolle), the [derivative](@mds:def-derivative) of $w$ is zero at some $\midpt \in (a, b)$.
+That derivative is
+
+$$
+\ba
+w'(t)
+&= -g'(t) - g''(t)\,(b - t) + g'(t) + 2 K\,(b - t)
+\\
+&= (b - t) \paren{2 K - g''(t)}.
+\ea
+$$ {#eq-taylor-1d-gap-derivative}
+
+Since $b - \midpt$ is not zero,
+$K$ is $\frac{1}{2}\, g''(\midpt)$.
 
 :::

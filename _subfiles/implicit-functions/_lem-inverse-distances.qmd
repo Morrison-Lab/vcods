@@ -38,7 +38,7 @@ On it, each of them differs from its value at $\vecf{a}$ by at most $\frac{m}{p}
 **Distances.**
 Let $D(\vx) = g(\vx) - \matr{J}(\vecf{a})\vx$.
 Take two [points](@lads:def-real-coordinate-space) $\vx$ and $\vy$ of the [ball](#def-ball).
-The mean value theorem along the segment between them [@wikipedia_mean_value_theorem] applies to each entry of $D$. <!-- check-term-links: allow: "mean" is part of the name of a theorem -->
+The [mean value theorem](@mds:thm-mean-value) along the segment between them applies to each entry of $D$.
 So $D(\vx) - D(\vy) = \matr{M}(\vx - \vy)$ for a matrix $\matr{M}$ with no entry above $\frac{m}{p}$ in [absolute value](@mds:def-absolute-value).
 It has $p^2$ entries,
 so its Frobenius norm is at most $m$.
