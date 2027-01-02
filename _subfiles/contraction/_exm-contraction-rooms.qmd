@@ -1,0 +1,43 @@
+<!-- check-literal-math-letters: ignore-file: g is the map that is applied again and again, f is the distance that a step covers, and x and y are its states, the letters of the Discrete Dynamical Systems page -->
+
+::: {#exm-contraction-rooms}
+#### The temperatures of two rooms that share a wall
+
+Each hour, a room keeps half of its temperature
+and takes three tenths of the other room's temperature.
+Heating and the air outside add $2$ degrees to the first room and $5$ to the second:
+
+$$
+g(\vx) = \matr{A}\vx + \vecf{b}
+$$ {#eq-rooms-map}
+
+The [matrix](@lads:def-matrix) holds the two fractions,
+and the [vector](@lads:def-column-vector) holds the added degrees:
+
+$$
+\matr{A} = \begin{bmatrix} 0.5 & 0.3 \\ 0.3 & 0.5 \end{bmatrix},
+\quad
+\vecf{b} = \begin{bmatrix} 2 \\ 5 \end{bmatrix}
+$$ {#eq-rooms-numbers}
+
+Let $\vecf{z} = \vx - \vy$ be the [difference](@mds:def-signed-difference) of two states.
+One hour later the difference is $\matr{A}\vecf{z}$.
+Its squared length is
+
+$$
+\normsq{\matr{A}\vecf{z}} = 0.34\,(z_1^2 + z_2^2) + 0.6\,z_1 z_2.
+$$ {#eq-rooms-length}
+
+Since $2 z_1 z_2 \le z_1^2 + z_2^2$,
+the last [term](@mds:def-term) is at most $0.3\,(z_1^2 + z_2^2)$:
+
+$$
+\normsq{\matr{A}\vecf{z}} \le 0.64 \normsq{\vecf{z}}
+$$ {#eq-rooms-bound}
+
+So $g$ is a [contraction mapping](#def-contraction-mapping) with factor $\sqrt{0.64} = 0.8$.
+@fig-contraction-rooms shows a [circle](@lads:def-circle) of states after one, two, and three hours.
+
+{{< include /vcods/_subfiles/contraction/_fig-contraction-rooms.qmd >}}
+
+:::

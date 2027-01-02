@@ -1,0 +1,18 @@
+<!-- check-literal-math-letters: ignore-file: g is the map that is applied again and again, f is the distance that a step covers, and x and y are its states, the letters of the Discrete Dynamical Systems page -->
+
+::: {#exm-contraction-factor-one}
+#### A factor of one is not enough
+
+Two [functions](@mcs:def-function) show why the factor of a [contraction mapping](#def-contraction-mapping) has to be less than one:
+
+- **A [translation](@lads:def-translation):** $g(\vx) = \vx + \vecf{b}$ with $\vecf{b} \ne \vzero$ keeps every distance the same.
+  It moves every [point](@lads:def-real-coordinate-space).
+  So it has no [fixed point](#def-fixed-point).
+- **A quarter turn:** $g(x_1, x_2) = (-x_2, x_1)$ also keeps every distance the same.
+  Its only fixed point is $\vzero$.
+  The [orbit](#def-orbit) of $(1, 0)$ goes to $(0, 1)$, $(-1, 0)$, $(0, -1)$, and back to $(1, 0)$.
+  So it does not [converge](#def-vector-sequence-limit).
+
+<!-- no-figure: the orbit has only the four points that are listed, and the translation has no orbit that settles -->
+
+:::

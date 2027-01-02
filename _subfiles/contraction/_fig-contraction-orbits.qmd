@@ -1,0 +1,114 @@
+<!-- check-literal-math-letters: ignore-file: g is the map that is applied again and again, f is the distance that a step covers, and x and y are its states, the letters of the Discrete Dynamical Systems page -->
+
+::: {#fig-contraction-orbits}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: contraction-orbits-r
+#| code-fold: true
+#| fig-width: 6.5
+#| fig-height: 4
+#| fig-alt: >-
+#|   Four falling curves over hours 0 to 10, all starting at 1. The
+#|   dashed curve, 0.8 to the power of the hour, is the highest. The
+#|   starts 10 and 10, and 20 and 30, lie a little below it. The start
+#|   25 and 10 falls to 0.2 after one hour and is near 0 after three.
+start_states <- tibble::tribble(
+  ~start, ~first, ~second,
+  "10 and 10", 10, 10,
+  "20 and 30", 20, 30,
+  "25 and 10", 25, 10
+)
+distance_rows <- purrr::accumulate(
+  .x = 1:10,
+  .f = \(states, hour) {
+    dplyr::mutate(
+      states,
+      past_first = first,
+      first = 0.5 * first + 0.3 * second + 2,
+      second = 0.3 * past_first + 0.5 * second + 5
+    )
+  },
+  .init = start_states,
+  .simplify = FALSE
+) |>
+  purrr::list_rbind(names_to = "step") |>
+  dplyr::mutate(
+    hour = step - 1,
+    distance = sqrt((first - 15.625)^2 + (second - 19.375)^2),
+    share = distance / dplyr::first(distance),
+    bound = 0.8^hour,
+    .by = start
+  ) |>
+  labelled::set_variable_labels(
+    hour = "Hours",
+    share = "Distance, as a share of the start",
+    bound = "Distance, as a share of the start",
+    start = "Start, degrees"
+  )
+start_colours <- c("#009E73", "#CC3377", "#0072B2")
+distance_rows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = hour,
+    y = share,
+    colour = start,
+    shape = start
+  ) +
+  ggplot2::geom_line(
+    mapping = ggplot2::aes(y = bound),
+    colour = "black",
+    linetype = "dashed"
+  ) +
+  ggplot2::geom_line() +
+  ggplot2::geom_point() +
+  ggplot2::scale_colour_manual(values = start_colours) +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: contraction-orbits-python
+#| code-fold: true
+#| fig-alt: >-
+#|   Four falling curves over hours 0 to 10, all starting at 1. The
+#|   dashed curve, 0.8 to the power of the hour, is the highest. The
+#|   starts 10 and 10, and 20 and 30, lie a little below it. The start
+#|   25 and 10 falls to 0.2 after one hour and is near 0 after three.
+import matplotlib.pyplot as plt
+import numpy as np
+
+mixing = np.array([[0.5, 0.3], [0.3, 0.5]])
+fixed_point = np.array([15.625, 19.375])
+start_styles = {
+    "10 and 10": ([10, 10], "o", "#009E73"),
+    "20 and 30": ([20, 30], "^", "#CC3377"),
+    "25 and 10": ([25, 10], "s", "#0072B2"),
+}
+hours = np.arange(11)
+
+fig, ax = plt.subplots(figsize=(6.5, 4), layout="constrained")
+ax.plot(hours, 0.8**hours, color="black", linestyle="--")
+for name, (start, marker, colour) in start_styles.items():
+    gap = start - fixed_point
+    gaps = [np.linalg.matrix_power(mixing, t) @ gap for t in hours]
+    distances = np.linalg.norm(gaps, axis=1)
+    shares = distances / distances[0]
+    ax.plot(hours, shares, marker=marker, color=colour, label=name)
+ax.set_xlabel("Hours")
+ax.set_ylabel("Distance, as a share of the start")
+fig.legend(loc="outside lower center", ncols=3, title="Start, degrees")
+plt.show()
+```
+
+:::
+
+The distance from the temperatures of two rooms to the temperatures at which they settle,
+for three starts.
+The dashed curve is the largest distance that the factor $0.8$ allows.
+
+:::

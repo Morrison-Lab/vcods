@@ -1,0 +1,51 @@
+<!-- check-literal-math-letters: ignore-file: g is the map that is applied again and again, f is the distance that a step covers, and x and y are its states, the letters of the Discrete Dynamical Systems page -->
+
+::: {#exm-contraction-stopping}
+#### Two rooms that are close to settling
+
+```{r}
+#| include: false
+start_state <- tibble::tibble(
+  first = 10,
+  second = 10
+)
+tenth_hour <- purrr::accumulate(
+  .x = 1:10,
+  .f = \(states, hour) {
+    dplyr::mutate(
+      states,
+      past_first = first,
+      first = 0.5 * first + 0.3 * second + 2,
+      second = 0.3 * past_first + 0.5 * second + 5
+    )
+  },
+  .init = start_state,
+  .simplify = FALSE
+) |>
+  purrr::list_rbind() |>
+  dplyr::mutate(
+    first_step = first - dplyr::lag(first),
+    second_step = second - dplyr::lag(second),
+    step_length = sqrt(first_step^2 + second_step^2),
+    largest_distance = 4 * step_length,
+    distance_left = sqrt((first - 15.625)^2 + (second - 19.375)^2)
+  ) |>
+  dplyr::slice(11) |>
+  dplyr::mutate(dplyr::across(
+    c(step_length, largest_distance, distance_left),
+    \(x) round(x, digits = 3)
+  ))
+```
+
+For the rooms of @exm-contraction-rooms,
+the factor is $0.8$.
+So [the distance that remains is at most](#cor-contraction-stopping) $\frac{0.8}{0.2} = 4$ times the last [change](@mds:def-signed-difference).
+Start both rooms at $10$ degrees.
+The tenth hour changes the state by about $`r tenth_hour$step_length`$ degrees.
+So the state is at most $`r tenth_hour$largest_distance`$ degrees from the [fixed point](#def-fixed-point).
+The distance is in fact $`r tenth_hour$distance_left`$ degrees, to three decimals.
+The [bound](@mcs:def-bound) needs no knowledge of the fixed point.
+
+<!-- no-figure: the example checks one number at one hour -->
+
+:::

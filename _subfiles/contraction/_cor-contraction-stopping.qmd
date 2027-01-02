@@ -1,0 +1,33 @@
+<!-- check-literal-math-letters: ignore-file: g is the map that is applied again and again, f is the distance that a step covers, and x and y are its states, the letters of the Discrete Dynamical Systems page -->
+
+::: {#cor-contraction-stopping}
+#### The distance left is at most a multiple of the last step
+
+Let $g$ be a [contraction mapping](#def-contraction-mapping) with factor $\convrate$ and [fixed point](#def-fixed-point) $\vx^*$.
+The distance from a state to the fixed point is at most $\frac{\convrate}{1 - \convrate}$ times the length of the step that led there:
+
+$$
+\norm{\iterpoint{\vx}{\tidx} - \vx^*}
+\le \frac{\convrate}{1 - \convrate} \norm{\iterpoint{\vx}{\tidx} - \iterpoint{\vx}{\tidx - 1}}
+$$ {#eq-contraction-stopping}
+
+:::
+
+::: proof
+
+Let $d$ be the distance from $\iterpoint{\vx}{\tidx}$ to $\vx^*$,
+and let $s$ be the length of the last step.
+Go from $\iterpoint{\vx}{\tidx}$ to the next state,
+and from there to $\vx^*$.
+By @eq-contraction-mapping, the first part is at most $\convrate s$,
+and the second is at most $\convrate d$.
+By the [triangle inequality](@lads:thm-triangle-inequality),
+
+$$
+d \le \convrate s + \convrate d.
+$$ {#eq-contraction-two-parts}
+
+So $(1 - \convrate) d$ is at most $\convrate s$.
+Dividing by $1 - \convrate$ gives the [bound](@mcs:def-bound).
+
+:::
