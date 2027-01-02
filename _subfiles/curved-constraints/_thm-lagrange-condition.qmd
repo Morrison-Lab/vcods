@@ -1,0 +1,74 @@
+<!-- check-literal-math-letters: ignore-file: f is the objective function, g is the function that a constraint sets to zero, x is their argument, S is a symmetric matrix, u is a direction along the constraint, s is the length of a step, w is a correction to it, F is the feasible set, which has no macro, and p counts the entries of x -->
+
+::: {#thm-lagrange-condition}
+#### Lagrange multiplier theorem: one gradient is a multiple of the other at a minimizer over a constraint
+
+Let $g : \reals^p \to \reals$ have [continuous](#def-continuous-several) [partial derivatives](#def-partial-derivative).
+Let $F$ be the [feasible set](#def-feasible-set) of the [constraint](#def-constraints) $g(\vx) = 0$.
+Let $\vx^*$ be a [minimizer of $f$ over $F$](#def-minimizer-over-feasible-set) for a [function](@mcs:def-function) $f : \reals^p \to \reals$.
+Let $f$ be [differentiable at](#def-differentiable-several) $\vx^*$,
+and let the [gradient](#def-vector-derivative) of $g$ there not be the [zero vector](@lads:def-zero-vector).
+Then the gradient of $f$ at $\vx^*$ is a multiple of the gradient of $g$:
+some number $\lagmult$, the [Lagrange multiplier](#def-lagrange-multipliers), satisfies this equation
+[@wikipedia_lagrange_multiplier]:
+
+$$
+\gradf{f}(\vx^*) + \lagmult \gradf{g}(\vx^*) = \vzero
+$$ {#eq-lagrange-condition}
+
+:::
+
+::: proof
+
+Shorten $\gradf{f}(\vx^*)$ to $\gradf{f}$ and $\gradf{g}(\vx^*)$ to $\gradf{g}$.
+Choose $\lagmult$
+so that $\vu = \gradf{f} + \lagmult \gradf{g}$ is [orthogonal](@lads:def-orthogonal-vectors) to $\gradf{g}$:
+
+$$
+\lagmult = -\frac{\tprod{\gradf{g}}{\gradf{f}}}{\normsq{\gradf{g}}}
+$$ {#eq-lagrange-choice}
+
+It remains to show that $\vu$ is the [zero vector](@lads:def-zero-vector).
+
+**A path along the [constraint](#def-constraints).**
+A step $s \vu$ from $\vx^*$ can break the constraint.
+Correct it by a multiple $w$ of $\gradf{g}$:
+
+$$
+g(\vx^* + s \vu + w \gradf{g}) = 0
+$$ {#eq-lagrange-path}
+
+The numbers $s = 0$ and $w = 0$ solve this equation.
+There, the left side has the [partial derivative](#def-partial-derivative) $\normsq{\gradf{g}}$ in $w$ and $\tprod{\gradf{g}}{\vu}$ in $s$.
+The first is not zero.
+The second is zero.
+So [the equation defines $w$ as a function of $s$](#thm-implicit-function) near zero,
+and the [derivative](@mds:def-derivative) of $w$ at $s = 0$ is zero.
+Each step $s$ now gives a [point](@lads:def-real-coordinate-space) $\vx^* + s \vu + w \gradf{g}$ that satisfies the constraint.
+
+**The [objective](#def-objective-function) along the path.**
+The [function](@mcs:def-function) $f$ is [differentiable at](#def-differentiable-several) $\vx^*$,
+and $\abs{w}$ is at most any chosen [fraction](@mds:def-fraction) of $\abs{s}$ for small $s$.
+So the [change](@mds:def-signed-difference) in $f$ along the path is $s\, \tprod{\vu}{\gradf{f}}$ plus a remainder,
+and the remainder is also at most any chosen fraction of $\abs{s}$.
+No point of the path has a smaller value than $\vx^*$.
+So the change is not negative for small $s$ of either sign.
+So $\tprod{\vu}{\gradf{f}}$ is zero.
+
+**The conclusion.**
+Put $\gradf{f} = \vu - \lagmult \gradf{g}$ into the last product.
+The part with $\gradf{g}$ is zero,
+because $\vu$ is [orthogonal](@lads:def-orthogonal-vectors) to $\gradf{g}$:
+
+$$
+\ba
+0
+&= \tprod{\vu}{\gradf{f}}
+\\
+&= \normsq{\vu}
+\ea
+$$ {#eq-lagrange-conclusion}
+
+So $\vu$ is the [zero vector](@lads:def-zero-vector).
+
+:::

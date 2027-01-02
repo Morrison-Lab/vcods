@@ -1,0 +1,127 @@
+<!-- check-literal-math-letters: ignore-file: f is the objective function, g is the function that a constraint sets to zero, x is their argument, S is a symmetric matrix, u is a direction along the constraint, s is the length of a step, w is a correction to it, and p counts the entries of x -->
+
+::: {#fig-lagrange-circle}
+
+::: {.panel-tabset group="language"}
+
+### R
+
+```{r}
+#| label: lagrange-circle-r
+#| code-fold: true
+#| fig-width: 5
+#| fig-height: 5
+#| fig-alt: >-
+#|   A unit circle and two tilted ellipses with the same center. The
+#|   smaller ellipse, where f is 1, lies inside the circle and touches it
+#|   at the two ends of its long axis, at the upper left and the lower
+#|   right. The larger one, where f is 3, lies outside the circle and
+#|   touches it at the two ends of its short axis.
+turns <- seq(
+  from = 0,
+  to = 2 * pi,
+  length.out = 201
+)
+half <- sqrt(1 / 2)
+turn_rows <- tibble::tibble(turn = turns)
+level_rows <- tibble::tribble(
+  ~level, ~curve,
+  1, "f is 1",
+  3, "f is 3"
+) |>
+  dplyr::cross_join(turn_rows) |>
+  dplyr::mutate(
+    long = sqrt(level) * cos(turn),
+    short = sqrt(level / 3) * sin(turn),
+    first = half * (long + short),
+    second = half * (short - long)
+  ) |>
+  labelled::set_variable_labels(
+    first = "First entry of x",
+    second = "Second entry of x",
+    curve = "Level curve"
+  )
+circle_rows <- turn_rows |>
+  dplyr::mutate(
+    first = cos(turn),
+    second = sin(turn)
+  ) |>
+  labelled::set_variable_labels(
+    first = "First entry of x",
+    second = "Second entry of x"
+  )
+touching_rows <- tibble::tribble(
+  ~first, ~second,
+  -half, -half,
+  -half, half,
+  half, -half,
+  half, half
+)
+level_rows |>
+  ggplot2::ggplot() +
+  ggplot2::aes(
+    x = first,
+    y = second
+  ) +
+  ggplot2::geom_path(
+    data = circle_rows,
+    linewidth = 1
+  ) +
+  ggplot2::geom_path(
+    mapping = ggplot2::aes(
+      colour = curve,
+      linetype = curve
+    )
+  ) +
+  ggplot2::geom_point(
+    data = touching_rows,
+    size = 2
+  ) +
+  ggplot2::coord_equal() +
+  ggplot2::theme(legend.position = "bottom")
+```
+
+### Python
+
+```{python}
+#| label: lagrange-circle-python
+#| code-fold: true
+#| fig-alt: >-
+#|   A unit circle and two tilted ellipses with the same center. The
+#|   smaller ellipse, where f is 1, lies inside the circle and touches it
+#|   at the two ends of its long axis, at the upper left and the lower
+#|   right. The larger one, where f is 3, lies outside the circle and
+#|   touches it at the two ends of its short axis.
+import matplotlib.pyplot as plt
+import numpy as np
+
+turns = np.linspace(0, 2 * np.pi, 201)
+half = np.sqrt(1 / 2)
+styles = {1: ("#D55E00", "-"), 3: ("#0072B2", "--")}
+
+fig, ax = plt.subplots(figsize=(5, 5), layout="constrained")
+across = np.cos(turns)
+up = np.sin(turns)
+ax.plot(across, up, color="black", linewidth=2)
+for level, (color, style) in styles.items():
+    long = np.sqrt(level) * across
+    short = np.sqrt(level / 3) * up
+    first = half * (long + short)
+    second = half * (short - long)
+    name = f"f is {level}"
+    ax.plot(first, second, color=color, linestyle=style, label=name)
+corners = [-half, -half, half, half]
+ax.plot(corners, [-half, half, -half, half], "ko")
+ax.set_aspect("equal")
+ax.set_xlabel("First entry of x")
+ax.set_ylabel("Second entry of x")
+fig.legend(loc="outside lower center", ncols=2)
+plt.show()
+```
+
+:::
+
+The [vectors](@lads:def-column-vector) of length one (black [circle](@lads:def-circle)) and two [level curves](#def-level-curve) of $\qform{\matr{S}}{\vx}$ for the [matrix](@lads:def-matrix) $\matr{S}$ with $2$ on its diagonal and $1$ elsewhere.
+Dots mark where a level curve touches the circle.
+
+:::

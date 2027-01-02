@@ -82,6 +82,7 @@ website:
           - href: optimization-convex-sets.qmd
           - href: optimization-convexity.qmd
           - href: optimization-constrained.qmd
+          - href: optimization-curved-constraints.qmd
           - text: "---"
           - text: "Newton's method and gradient descent"
           - href: optimization-newton.qmd
@@ -144,6 +145,7 @@ website:
               - optimization-convex-sets.qmd
               - optimization-convexity.qmd
               - optimization-constrained.qmd
+              - optimization-curved-constraints.qmd
           - section: "2.3. Newton's method and gradient descent"
             contents:
               - optimization-newton.qmd

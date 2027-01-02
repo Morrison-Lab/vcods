@@ -1,0 +1,21 @@
+<!-- check-literal-math-letters: ignore-file: f is the objective function, g is the function that a constraint sets to zero, x is their argument, S is a symmetric matrix, u is a direction along the constraint, s is the length of a step, w is a correction to it, and p counts the entries of x -->
+
+::: {#exm-lagrange-cusp}
+#### A constraint whose gradient is zero at the minimizer
+
+Minimize $f(\vx) = x_1$ subject to $x_2^2 = x_1^3$.
+A square is never negative,
+so $x_1$ is never negative.
+So the [minimizer](#def-minimizer-over-feasible-set) is the origin.
+
+The [constraint](#def-constraints) is $g(\vx) = 0$ with $g(\vx) = x_2^2 - x_1^3$.
+At the origin the [gradient](#def-vector-derivative) of $f$ is $(1, 0)$,
+and the gradient of $g$ is the [zero vector](@lads:def-zero-vector).
+No $\lagmult$ solves @eq-lagrange-condition there.
+@thm-lagrange-condition does not apply,
+because it asks for a gradient of $g$ that is not zero.
+@fig-lagrange-cusp shows the sharp corner that the curve has at the origin.
+
+{{< include /vcods/_subfiles/curved-constraints/_fig-lagrange-cusp.qmd >}}
+
+:::

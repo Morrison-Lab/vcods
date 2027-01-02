@@ -1,0 +1,47 @@
+<!-- check-literal-math-letters: ignore-file: f is the objective function, g is the function that a constraint sets to zero, x is their argument, S is a symmetric matrix, u is a direction along the constraint, s is the length of a step, w is a correction to it, and p counts the entries of x -->
+
+::: {#exm-lagrange-circle}
+#### A quadratic form on the unit circle
+
+Minimize the [quadratic form](@lads:def-quadratic-form) $f(\vx) = \qform{\matr{S}}{\vx}$ over the [vectors](@lads:def-column-vector) of length one,
+where
+
+$$
+\matr{S} = \sbmat{2 & 1 \\ 1 & 2}.
+$$ {#eq-lagrange-matrix}
+
+The [constraint](#def-constraints) is $g(\vx) = 0$ with $g(\vx) = \tprod{\vx}{\vx} - 1$.
+The [gradients](#def-vector-derivative) are
+
+$$
+\gradf{f}(\vx) = 2 \matr{S} \vx,
+\quad
+\gradf{g}(\vx) = 2 \vx.
+$$ {#eq-lagrange-gradients}
+
+So [the condition](#thm-lagrange-condition) is
+
+$$
+\matr{S} \vx = -\lagmult \vx.
+$$ {#eq-lagrange-eigen}
+
+Every [point](@lads:def-real-coordinate-space) that satisfies it is an [eigenvector](@lads:def-eigenvector) of $\matr{S}$,
+and $-\lagmult$ is its [eigenvalue](@lads:def-eigenvalue).
+There are four such points on the [circle](@lads:def-circle):
+
+- **Eigenvalue $1$:** $\pm \frac{1}{\sqrt{2}} (1, -1)$,
+  where $f$ is $1$.
+- **Eigenvalue $3$:** $\pm \frac{1}{\sqrt{2}} (1, 1)$,
+  where $f$ is $3$.
+
+[The minimum exists](#thm-extreme-value),
+because the circle is [closed](#def-closed-set) and [bounded](#def-bounded-set).
+So the first two points are the [minimizers](#def-minimizer-over-feasible-set).
+The other two are maximizers.
+They satisfy the condition too.
+So the condition alone does not identify a minimizer.
+@fig-lagrange-circle shows that a [level curve](#def-level-curve) of $f$ touches the circle at each of the four points.
+
+{{< include /vcods/_subfiles/curved-constraints/_fig-lagrange-circle.qmd >}}
+
+:::
